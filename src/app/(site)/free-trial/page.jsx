@@ -26,13 +26,14 @@ export const metadata = contentMetadata({
 
 const BOOKING_QUESTION = "How do I book a free online Quran trial?";
 const BOOKING_STEPS = [
-  "Send the trial form with your preferred course and lesson time.",
+  "Send the trial form. You can add a course or lesson time if you already have a preference.",
   "Reply to the coordinator by WhatsApp or email to agree a class time and check teacher availability.",
   "Attend your live one-to-one lessons. Eligible plans include a 3-day free trial. The Weekend plan is excluded.",
 ];
 
 // The visible questions and the structured data share the same answers.
 const TRIAL_FAQS = [
+  { question: "What happens in the first Quran lesson?", answer: "The teacher asks about the learner’s goals and checks their current reading level. A beginner can start with Arabic letters, while an existing reader can recite a short passage. The teacher then explains what to practise next." },
   { question: "Is the free trial really free?", answer: "Yes. The trial gives 3 days of live one-to-one classes on eligible plans and no card is needed. The Weekend plan is excluded from the free trial." },
   { question: "What happens after I send the form?", answer: "A coordinator contacts you by WhatsApp or email to agree a class time, your course and your teacher preference before the trial lessons begin online." },
   { question: "Can I ask for a female teacher?", answer: "Yes. You can request a female teacher on the form. Admissions confirms whether a suitable female teacher is available for your course, teaching language and requested time before lessons are arranged." },
@@ -68,7 +69,10 @@ export default async function FreeTrialPage() {
           </Suspense>
         </div>
         <div className="space-y-4 lg:col-start-1 lg:row-start-2">
-          <Link className="inline-flex min-h-11 items-center rounded-xl border border-leaf-200 bg-white px-4 font-semibold text-mushaf-900 hover:bg-leaf-50" href="/trial-video">Watch the 15-second trial guide</Link>
+          <div className="flex flex-wrap gap-3">
+            <Link className="inline-flex min-h-11 items-center rounded-xl border border-leaf-200 bg-white px-4 font-semibold text-mushaf-900 hover:bg-leaf-50" href="/trial-video">Watch the 15-second trial guide</Link>
+            <Link className="inline-flex min-h-11 items-center rounded-xl border border-leaf-200 bg-white px-4 font-semibold text-mushaf-900 hover:bg-leaf-50" href="/teachers">Meet our teachers</Link>
+          </div>
           <Suspense fallback={<TrialPromisesView className="grid gap-4 sm:grid-cols-2" />}><TrialPromises plans={planList} academic={academic} className="grid gap-4 sm:grid-cols-2" /></Suspense>
         </div>
       </div>
