@@ -104,10 +104,12 @@ const valid = { reference: "TR-2026-00042", email: "parent@example.test", notifi
 before(async () => {
   const bundle = await build({ entryPoints: ["src/app/api/usa-lead-notification/route.js"], bundle: true, write: false, format: "esm", platform: "node",
     plugins: [{ name: "isolated-route-boundaries", setup(builder) {
-      builder.onResolve({ filter: /^next\/server$|^@\/lib\/supabase\/public$/ }, (args) => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^next\/server$|^@\/lib\/supabase\/(?:public|admin)$/ }, (args) => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, (args) => ({ contents: args.path === "next/server"
         ? "export const NextResponse={json:(value,init)=>Response.json(value,init)};"
-        : "export const publicDb={rpc:(...args)=>globalThis.__leadRoute.rpc(...args)};" }));
+        : args.path.endsWith("/admin")
+          ? "export const getServiceClient=()=>({rpc:(...args)=>globalThis.__leadRoute.serviceRpc(...args)});"
+          : "export const publicDb={rpc:(...args)=>globalThis.__leadRoute.rpc(...args)};" }));
       builder.onResolve({ filter: /^@\// }, (args) => ({ path: resolve("src", args.path.slice(2) + ".js") }));
     } }],
   });
@@ -142,7 +144,7 @@ function fakeResend({ status = 200, delay = 0 } = {}) {
 function setup({ data = lead(), error = null, env = ENV } = {}) {
   process.env = { ...realEnv, ...env };
   consoleLines.length = 0;
-  fixture = { calls: [], rpc: async (...args) => { fixture.calls.push(args); return { data, error }; } };
+  fixture = { calls: [], serviceCalls: [], serviceRpc: async (...args) => { fixture.serviceCalls.push(args); return { data: true, error: null }; }, rpc: async (...args) => { fixture.calls.push(args); return { data, error }; } };
   globalThis.__leadRoute = fixture;
 }
 beforeEach(() => { globalThis.fetch = async () => { throw new Error("unexpected network call"); }; });
@@ -239,8 +241,9 @@ test("verified USA trial syncs to HighLevel even when email delivery is unconfig
   assert.equal(calls[1].url, "https://services.leadconnectorhq.com/contacts/fixture-contact/tags");
   assert.deepEqual(calls[1].body.tags.slice(0, 2), ["website lead", "form: usa landing page"]);
   // The outcome is recorded for Admin with the same one-time proof.
-  const recorded = fixture.calls.find(([name]) => name === "record_lead_crm_sync");
+  const recorded = fixture.serviceCalls.find(([name]) => name === "record_lead_crm_sync");
   assert.ok(recorded);
+  assert.ok(!fixture.calls.some(([name]) => name === "record_lead_crm_sync"));
   assert.equal(recorded[1].p_ok, true);
   assert.equal(recorded[1].p_reference, valid.reference);
 });
