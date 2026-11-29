@@ -24,8 +24,14 @@ export const metadata = contentMetadata({
   cover_alt: COVER.alt,
 }, { path: "/free-trial", description: "Request a 3-day online Quran trial for a child or adult. Choose a preferred time and meet a teacher one-to-one. No card needed on eligible plans." });
 
-// What families ask before booking; every answer restates what the page and the
-// steps already promise (no new claims). Shown below the form and as FAQPage data.
+const BOOKING_QUESTION = "How do I book a free online Quran trial?";
+const BOOKING_STEPS = [
+  "Send the trial form with your preferred course and lesson time.",
+  "Reply to the coordinator by WhatsApp or email to agree a class time and check teacher availability.",
+  "Attend your live one-to-one lessons. Eligible plans include a 3-day free trial. The Weekend plan is excluded.",
+];
+
+// The visible questions and the structured data share the same answers.
 const TRIAL_FAQS = [
   { question: "Is the free trial really free?", answer: "Yes. The trial gives 3 days of live one-to-one classes on eligible plans and no card is needed. The Weekend plan is excluded from the free trial." },
   { question: "What happens after I send the form?", answer: "A coordinator contacts you by WhatsApp or email to agree a class time, your course and your teacher preference before the trial lessons begin online." },
@@ -46,7 +52,7 @@ export default async function FreeTrialPage() {
   return (
     <>
       <CmsPageSchema path="/free-trial" />
-    <section id="trial-form" aria-labelledby="trial-title" className="relative overflow-hidden bg-gradient-to-br from-leaf-100 via-leaf-50 to-gold-50 pb-12 pt-7 sm:pt-10 lg:pb-16">
+    <section aria-labelledby="trial-title" className="relative overflow-hidden bg-gradient-to-br from-leaf-100 via-leaf-50 to-gold-50 pb-12 pt-7 sm:pt-10 lg:pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
       <div className="page-wrap relative grid items-start gap-7 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
@@ -56,7 +62,7 @@ export default async function FreeTrialPage() {
             <ContentImage src={COVER.src} alt={COVER.alt} sizes="560px" className="aspect-[16/9] w-full object-cover" />
           </div>
         </div>
-        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div id="trial-form" tabIndex={-1} className="min-w-0 scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <Suspense fallback={<div className="surface h-[36rem] animate-pulse" aria-label="Loading trial form" />}>
             <QuickTrialForm academic={academic} currencies={quoteCurrencies(plans)} courses={courses.map(({ id, title }) => ({ id, title }))} plans={planList} consentText={forms.consent_text} successText={forms.trial_success} whatsappHref={wa} />
           </Suspense>
@@ -68,14 +74,12 @@ export default async function FreeTrialPage() {
       </div>
     </section>
     <section className="page-wrap max-w-3xl py-14" aria-labelledby="trial-faq">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(TRIAL_FAQS)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema([{ question: BOOKING_QUESTION, answer: BOOKING_STEPS.join(" ") }, ...TRIAL_FAQS])) }} />
       <h2 id="trial-faq" className="text-2xl text-mushaf-900 sm:text-3xl">Questions about the free trial</h2>
       <p className="mt-3 text-ink-soft">Before booking, you can <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">compare Quran courses</Link>, <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">check class fees and packages</Link> or <Link href="/locations" className="font-semibold text-leaf-700 underline underline-offset-4">plan a lesson in your local time</Link>.</p>
-      <h3 className="mt-6 text-lg font-semibold text-mushaf-900">How do I book a free online Quran trial?</h3>
+      <h3 className="mt-6 text-lg font-semibold text-mushaf-900">{BOOKING_QUESTION}</h3>
       <ol className="mt-2 list-decimal space-y-2 pl-5 text-ink-soft">
-        <li>Send the trial form with your preferred course and lesson time.</li>
-        <li>Reply to the coordinator by WhatsApp or email to agree a class time and check teacher availability.</li>
-        <li>Attend your live one-to-one lessons. Eligible plans include a 3-day free trial. The Weekend plan is excluded.</li>
+        {BOOKING_STEPS.map((step) => <li key={step}>{step}</li>)}
       </ol>
       <div className="mt-6"><FaqList faqs={TRIAL_FAQS.map((f, i) => ({ id: `trial-${i}`, ...f }))} defaultOpen={-1} /></div>
     </section>
