@@ -51,7 +51,9 @@ test("pricing and free-trial pages stay cacheable: no server-side searchParams",
 
 test("the free-trial FAQ repeats only what the page already promises", () => {
   const source = read("src/app/(site)/free-trial/page.jsx");
-  assert.match(source, /faqSchema\(TRIAL_FAQS\)/);
+  assert.match(source, /faqSchema\(\[\{ question: BOOKING_QUESTION, answer: BOOKING_STEPS\.join\(" "\) \}, \.\.\.TRIAL_FAQS\]\)/);
+  assert.match(source, /<h3[^>]+>\{BOOKING_QUESTION\}<\/h3>/);
+  assert.match(source, /BOOKING_STEPS\.map\(\(step\) => <li/);
   assert.match(source, /Weekend plan is excluded from the free trial/);
   assert.doesNotMatch(source, /24 hours/, "no unverified response-time promise (owner decision 2 Nov 2026)");
   assert.doesNotMatch(source, /sm:hidden/, "one promise list, not a duplicate for phones");

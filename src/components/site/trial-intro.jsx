@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CalendarCheck2, Clock3, HeartHandshake, ShieldCheck } from "@/components/site/icons";
 import { isTrialEligible } from "@/lib/trial-eligibility";
@@ -7,7 +8,7 @@ const PROMISES = [
   { icon: Clock3, title: "Admissions follow-up", text: "A coordinator contacts you by WhatsApp or email to discuss a suitable time." },
   { icon: HeartHandshake, title: "Share your teacher preference", text: "Share any teacher preference. Admissions confirms teacher availability and the teaching language." },
   { icon: CalendarCheck2, title: "3 days free on eligible plans", text: "No card needed for the free Quran trial classes. The Weekend plan is excluded." },
-  { icon: ShieldCheck, title: "Your details are safe", text: "Read our privacy policy to understand how enquiry details are collected and used." },
+  { icon: ShieldCheck, title: "How we use your details", text: <>Read our <Link href="/privacy-policy" className="font-semibold underline underline-offset-2">privacy policy</Link> to see how we collect and use enquiry details.</> },
 ];
 
 // The selected package (?plan=) is read in the browser so /free-trial stays a cached,
