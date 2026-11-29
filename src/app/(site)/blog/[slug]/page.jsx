@@ -126,21 +126,21 @@ export default async function PostPage({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) notFound();
-  const [posts, settings, quick] = await Promise.all([getPosts(50), getSettings(), articleNeedsAnswer(post.slug) ? Promise.all([getPlans(), getUsdRates()]).then(([plans, fx]) => articleAnswer(post.slug, { plans, fx })) : null]);
+  const [posts, settings, quick] = await Promise.all([getPosts(50), getSettings(), articleNeedsAnswer(post.slug) ? Promise.all([getPlans(), getUsdRates()]).then(([plans, fx]) => articleAnswer(post.slug, { plans, fx })) : articleAnswer(post.slug)]);
   const more = relatedArticles(post, posts);
   const resources = articleResources(post);
   const isAustraliaGuide = ["quran-lessons-australia-time-zones", "quran-teacher-online-in-australia"].includes(post.slug);
   const market = LOCATIONS.find(location => location.slug === articleMarkets[post.slug]);
   const trialHref = market
     ? `/free-trial?${new URLSearchParams({ country: market.name, currency: market.currency })}#trial-form`
-    : "/free-trial";
+    : "/free-trial#trial-form";
   const { html, headings } = articleNavigation(cleanHtml(post.body_html));
   const visual = contentVisual(post), dates = articleDates(post), author = articleAuthor(post.author_name);
   const supporting = supportingImage(post.slug, visual.src, html);
   const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Articles", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }];
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I read your article and would like to book a free trial.");
   const jsonLd = blogPosting(post, { siteUrl: SITE_URL, visual: { ...visual, src: publicImageUrl(visual.src) }, html, description: post.seo_description || post.excerpt || truncate(stripHtml(html), 158) });
-  // One FAQPage per article: the computed quick answer (fee posts) plus the article's own visible question headings.
+  // One FAQPage per article: the visible quick answer plus the article's own visible question headings.
   const faqs = [...(quick ? [quick] : []), ...articleQuestionAnswers(html).filter(f => f.question !== quick?.question)];
   const readingMinutes = Math.ceil(jsonLd.wordCount / 220);
 
@@ -228,7 +228,7 @@ export default async function PostPage({ params }) {
           </div>
         </section>
       )}
-      <div data-article-cta><CtaBand title="Put it into practice with a teacher" text="Book a free trial to discuss your learning level, course and lesson time with the college." whatsappHref={wa} primaryHref={trialHref} /></div>
+      <div data-article-cta><CtaBand title="Put it into practice with a teacher" text="Book a free trial to discuss your learning level, course and lesson time with the college." whatsappHref={wa} primaryHref={trialHref} primaryLabel="Request a free trial" ctaPlacement="blog_article_trial" /></div>
     </>
   );
 }

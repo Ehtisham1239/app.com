@@ -1,3 +1,4 @@
+import { SIBLING_ANSWER, SIBLING_ARTICLE_SLUG } from "@/lib/article-answers";
 import { getAcademicCourses, getQuranCourses, getPublishedSlugs, getSettings } from "@/lib/site-data";
 import { shouldIncludeInSitemap, organizationIdentityProfiles } from "@/lib/seo";
 import { SITE_URL } from "@/lib/config";
@@ -66,6 +67,7 @@ export async function GET() {
     "## Answers and their public sources", "",
     "- [Where should a complete beginner start?](/courses/noorani-qaida) Noorani Qaida starts with Arabic letters and sounds, then moves to joined letters and basic reading.",
     "- [How do I request a Quran trial?](/free-trial#trial-faq) Send your preferred course and lesson time. A coordinator confirms availability and the schedule. Eligible plans include three free days. The Weekend plan is excluded.",
+    ...(postSlugs.has(SIBLING_ARTICLE_SLUG) ? [`- [${SIBLING_ANSWER.question}](/blog/${SIBLING_ARTICLE_SLUG}#quick-answer) ${SIBLING_ANSWER.answer}`] : []),
     "- [Can I request a female teacher?](/teachers) Families can share a teacher preference. Admissions confirms who is available for the learner’s course and schedule.",
     "- [How should a parent prepare for a first lesson?](/learn/quran-for-kids) Share the child’s current reading level and goals, and have a parent or guardian available for the introduction.",
     "- [Can an adult begin from scratch?](/learn/quran-for-adults) Adult beginners can start from their current reading level and discuss a suitable course during the trial.", "",
