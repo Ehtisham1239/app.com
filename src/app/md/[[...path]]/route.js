@@ -1,3 +1,4 @@
+import { readBoundedText } from "@/lib/site-health-fetch";
 import { SITE_URL } from "@/lib/config";
 import { htmlToMarkdown, markdownPathAllowed } from "@/lib/markdown-agent";
 
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
 const HEADERS = { "Cache-Control": "no-store", Vary: "Accept", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff" };
 const cache = new Map();
 const TTL = 5 * 60 * 1000;
+const MAX_HTML_BYTES = 3 * 1024 * 1024;
 
 export async function GET(_request, { params }) {
   const { path = [] } = await params;
@@ -26,9 +28,16 @@ export async function GET(_request, { params }) {
   }
   const type = upstream.headers.get("content-type") || "";
   if (upstream.status !== 200 || !type.includes("text/html")) {
+    await upstream.body?.cancel().catch(() => {});
     return new Response("Not found", { status: upstream.status === 200 ? 502 : 404, headers: { ...HEADERS, "Content-Type": "text/plain; charset=utf-8" } });
   }
-  const body = htmlToMarkdown(await upstream.text(), { url: `${SITE_URL}${pathname === "/" ? "" : pathname}`, origin: SITE_URL });
+  let html;
+  try {
+    html = await readBoundedText(upstream, MAX_HTML_BYTES);
+  } catch {
+    return new Response("Markdown copy unavailable", { status: 502, headers: { ...HEADERS, "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  const body = htmlToMarkdown(html, { url: `${SITE_URL}${pathname === "/" ? "" : pathname}`, origin: SITE_URL });
   if (cache.size > 200) cache.clear();
   cache.set(pathname, { at: Date.now(), body });
   return new Response(body, { headers: { ...HEADERS, "Content-Type": "text/markdown; charset=utf-8" } });
