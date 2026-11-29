@@ -11,8 +11,16 @@ const ARTICLE_ANSWERS = {
   },
 };
 
+export const SIBLING_ARTICLE_SLUG = "family-quran-learning-multiple-children";
+export const SIBLING_ANSWER = {
+  question: "Can siblings take online Quran classes with the same academy?",
+  answer: "Yes. Siblings can enrol at Online Quran College and take separate live, one-to-one lessons matched to each child's reading level. If they share a device, ask Admissions for back-to-back slots. Admissions confirms teacher availability and any sibling discount before you enrol.",
+  link: { label: "Compare sibling fees", href: "/pricing#compare-plans" },
+};
+
 export const articleNeedsAnswer = (slug) => Boolean(ARTICLE_ANSWERS[slug]);
 export function articleAnswer(slug, data) {
+  if (slug === SIBLING_ARTICLE_SLUG) return SIBLING_ANSWER;
   return ARTICLE_ANSWERS[slug]?.(data) || null;
 }
 

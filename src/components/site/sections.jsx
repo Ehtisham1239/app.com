@@ -81,7 +81,7 @@ export function CoursesGrid({ courses, swipe = false }) {
 // ---------------------------------------------------------------------------
 // Call to action band
 // ---------------------------------------------------------------------------
-export function CtaBand({ title, text, whatsappHref, primaryHref = "/free-trial", primaryLabel = "Register for free" }) {
+export function CtaBand({ title, text, whatsappHref, primaryHref = "/free-trial", primaryLabel = "Register for free", ctaPlacement = "section_cta_primary" }) {
   return (
     <section className="page-wrap py-16 sm:py-20">
       <div className="public-cta relative overflow-hidden rounded-[2rem] border border-leaf-200 px-7 py-14 text-mushaf-900 sm:px-14 sm:py-16">
@@ -92,7 +92,7 @@ export function CtaBand({ title, text, whatsappHref, primaryHref = "/free-trial"
           <h2 className="text-[2.1rem] text-mushaf-900 sm:text-[2.7rem]">{title}</h2>
           {text && <p className="mt-4 text-[1.06rem] leading-relaxed text-ink-soft">{text}</p>}
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={primaryHref} className="btn btn-gold btn-lg" data-oqc-cta="section_cta_primary">
+            <Link href={primaryHref} className="btn btn-gold btn-lg" data-oqc-cta={ctaPlacement}>
               {primaryLabel} <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
             {whatsappHref && (

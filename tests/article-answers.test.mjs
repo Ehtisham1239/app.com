@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { articleAnswer, articleNeedsAnswer } from "../src/lib/article-answers.js";
+import { articleAnswer, articleNeedsAnswer, SIBLING_ARTICLE_SLUG } from "../src/lib/article-answers.js";
 import { feeAnswer } from "../src/lib/fee-answer.js";
 
 const fx = { base: "USD", rates: { USD: 1, GBP: 0.75 } };
@@ -27,4 +27,12 @@ test("the post page shows the answer first and as FAQPage data", () => {
   assert.match(page, /faqSchema\(faqs\)/);
   assert.match(page, /\.\.\.\(quick \? \[quick\] : \[\]\)/, "the quick answer leads the FAQPage");
   assert.ok(page.indexOf('id="quick-answer"') < page.indexOf("post.excerpt &&"), "answer comes before the excerpt");
+});
+
+test("siblings get a direct answer and a fee comparison without loading a currency quote", () => {
+  assert.equal(articleNeedsAnswer(SIBLING_ARTICLE_SLUG), false);
+  const answer = articleAnswer(SIBLING_ARTICLE_SLUG);
+  assert.match(answer.answer, /separate live, one-to-one lessons/);
+  assert.match(answer.answer, /Admissions confirms teacher availability and any sibling discount/);
+  assert.equal(answer.link.href, "/pricing#compare-plans");
 });
