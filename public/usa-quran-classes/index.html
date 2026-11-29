@@ -529,6 +529,25 @@ html:not(.ty-confirmed):not(.ty-generic) [data-ty="confirmed"] { display: none; 
   .explore a { transition: transform .2s ease, box-shadow .2s ease; }
   .explore a:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px var(--t-edge, #249c0c); }
 }
+
+@media screen {
+  :is(.course, .plan, .final-card, .hero-form) {
+    border-radius: clamp(1.1rem, 2vw, 1.55rem);
+  }
+
+  :is(.course, .plan, .final-card) {
+    box-shadow: 0 14px 25px -21px rgb(13 74 28 / .42);
+  }
+
+  .site-footer {
+    border-top: 1px solid #d7e3d3;
+  }
+
+  :is(input, select, textarea):focus-visible {
+    outline: 2px solid #23702e;
+    outline-offset: 2px;
+  }
+}
 </style>
 <script>/*
  * Online Quran College — USA Google Ads landing page configuration

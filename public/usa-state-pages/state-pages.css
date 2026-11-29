@@ -371,3 +371,24 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-9px) rotate(3deg); }
 }
+
+/* Match the public site's softer surfaces and focused navigation. */
+@media screen {
+  :is(.hero.state-hero, .states-hero) {
+    border-bottom: 1px solid #dae6d6;
+  }
+
+  :is(.card, .local-planning, .state-table-wrap, .faq details) {
+    border-radius: clamp(1rem, 2vw, 1.5rem);
+    box-shadow: 0 14px 25px -21px rgb(13 74 28 / .38);
+  }
+
+  .foot {
+    background: linear-gradient(152deg, #edf4e9, #faf8ef);
+  }
+
+  :is(a, button, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
