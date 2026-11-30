@@ -625,61 +625,79 @@ window.OQC_LP_CONFIG = {
   window.dataLayer = window.dataLayer || [];
   var hostOK = !c.analyticsHosts || c.analyticsHosts.indexOf(location.hostname) > -1;
   if (/^GTM-[A-Z0-9]{4,}$/.test(c.gtmId || '') && hostOK) {
-    // Same cookieless set-up as src/lib/analytics.js (owner decision, 26 Oct 2026):
-    // analytics granted, every ad signal denied, Google signals off, Google cookies
-    // kept in page memory only and a random client_id for each page load.
     var gtag = function () { window.dataLayer.push(arguments); };
-    var denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
-    gtag('consent', 'default', denied);
-    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-    (function shieldAnalyticsCookies(doc) {
-      if (doc.__oqcCookieShield) return;
-      var proto = Object.getPrototypeOf(doc), native = null;
-      while (proto && !native) { native = Object.getOwnPropertyDescriptor(proto, 'cookie'); proto = Object.getPrototypeOf(proto); }
-      if (!native || !native.get || !native.set) return;
-      var jar = {}, GOOGLE = /^\s*(?:_ga|_gid|_gat|_gcl)/;
-      try {
-        Object.defineProperty(doc, 'cookie', {
-          configurable: true,
-          get: function () {
-            var stored = native.get.call(doc), mem = Object.keys(jar).map(function (k) { return k + '=' + jar[k]; }).join('; ');
-            return [stored, mem].filter(Boolean).join('; ');
-          },
-          set: function (value) {
-            var text = String(value);
-            if (!GOOGLE.test(text)) { native.set.call(doc, text); return; }
-            var pair = text.split(';')[0], at = pair.indexOf('='), name = pair.slice(0, at).trim();
-            if (/max-age=0|expires=thu, 01 jan 1970/i.test(text)) delete jar[name]; else jar[name] = pair.slice(at + 1);
-          }
-        });
-        Object.defineProperty(doc, '__oqcCookieShield', { value: true });
-      } catch (e) {}
-    })(document);
-    gtag('set', {
-      client_storage: 'none',
-      client_id: (Math.floor(Math.random() * 2147483647) + 1) + '.' + Math.floor(Date.now() / 1000),
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
+    var started = false, pageViewSent = false;
+    var ga4 = 'G-57TGPTDNT4';
+    import('/assets/google-consent.js').then(function (preferences) {
+      gtag('consent', 'default', preferences.googleConsentSignals());
+      gtag('set', 'ads_data_redaction', true);
+      function applyConsent(choice) {
+        window.OQC_ANALYTICS_ON = choice.analytics;
+        window.OQC_ADS_ON = choice.advertising;
+        window['ga-disable-' + ga4] = !choice.analytics;
+        gtag('consent', 'update', preferences.googleConsentSignals(choice));
+        if (!started && (choice.analytics || choice.advertising)) {
+          started = true;
+          startTags();
+        }
+        if (choice.analytics && !pageViewSent) {
+          pageViewSent = true;
+          var here = location.origin + location.pathname, ref = '';
+          try {
+            var r = new URL(document.referrer);
+            ref = r.origin === location.origin ? r.origin + r.pathname : r.origin + '/';
+          } catch (e) {}
+          window.dataLayer.push({ event: 'oqc_page_view', page_location: here, page_path: location.pathname, page_title: document.title, page_referrer: ref });
+        }
+      }
+      var mount = function () { preferences.mountGooglePreferences(window, applyConsent); };
+      if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount, { once: true });
     });
-    if (/^AW-[0-9]{6,15}$/.test(c.adsId || '')) gtag('set', 'url_passthrough', true); // click IDs ride in the URL, nothing is stored
-    var here = location.origin + location.pathname, ref = '';
-    try { var r = new URL(document.referrer); ref = r.origin === location.origin ? r.origin + r.pathname : r.origin + '/'; } catch (e) {}
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js', page_location: here });
-    // The container's GA4 tags fire on the site's oqc_* events (no query strings, no form values).
-    window.dataLayer.push({ event: 'oqc_page_view', page_location: here, page_path: location.pathname, page_title: document.title, page_referrer: ref });
-    window.OQC_ANALYTICS_ON = true;
-    var s = document.createElement('script'); s.async = true; s.id = 'oqc-google-analytics';
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId;
-    document.head.appendChild(s);
-    if (/^GTM-[A-Z0-9]{4,}$/.test(c.gtmId2 || '')) {
-      var s2 = document.createElement('script'); s2.async = true; s2.id = 'oqc-google-tag-manager-2';
-      s2.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId2;
-      document.head.appendChild(s2);
-    }
-    if (/^AW-[0-9]{6,15}$/.test(c.adsId || '')) {
-      gtag('js', new Date());
-      gtag('config', c.adsId, { allow_ad_personalization_signals: false, client_storage: 'none' });
-      // No separate gtag.js: both containers already carry this Ads tag (owner, 19 Nov 2026).
+    function startTags() {
+      (function shieldAnalyticsCookies(doc) {
+        if (doc.__oqcCookieShield) return;
+        var proto = Object.getPrototypeOf(doc), native = null;
+        while (proto && !native) { native = Object.getOwnPropertyDescriptor(proto, 'cookie'); proto = Object.getPrototypeOf(proto); }
+        if (!native || !native.get || !native.set) return;
+        var jar = {}, GOOGLE = /^\s*(?:_ga|_gid|_gat)/;
+        try {
+          Object.defineProperty(doc, 'cookie', {
+            configurable: true,
+            get: function () {
+              var stored = native.get.call(doc), mem = Object.keys(jar).map(function (k) { return k + '=' + jar[k]; }).join('; ');
+              return [stored, mem].filter(Boolean).join('; ');
+            },
+            set: function (value) {
+              var text = String(value);
+              if (!GOOGLE.test(text)) { native.set.call(doc, text); return; }
+              var pair = text.split(';')[0], at = pair.indexOf('='), name = pair.slice(0, at).trim();
+              if (/max-age=0|expires=thu, 01 jan 1970/i.test(text)) delete jar[name]; else jar[name] = pair.slice(at + 1);
+            }
+          });
+          Object.defineProperty(doc, '__oqcCookieShield', { value: true });
+        } catch (e) {}
+      })(document);
+      gtag('set', {
+        client_storage: 'none',
+        client_id: (Math.floor(Math.random() * 2147483647) + 1) + '.' + Math.floor(Date.now() / 1000),
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      var here = location.origin + location.pathname;
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js', page_location: here });
+      var s = document.createElement('script'); s.async = true; s.id = 'oqc-google-analytics';
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId;
+      document.head.appendChild(s);
+      if (/^GTM-[A-Z0-9]{4,}$/.test(c.gtmId2 || '')) {
+        var s2 = document.createElement('script'); s2.async = true; s2.id = 'oqc-google-tag-manager-2';
+        s2.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId2;
+        document.head.appendChild(s2);
+      }
+      if (/^AW-[0-9]{6,15}$/.test(c.adsId || '')) {
+        gtag('js', new Date());
+        gtag('config', c.adsId, { allow_ad_personalization_signals: false });
+        // No separate gtag.js: both containers already carry this Ads tag (owner, 19 Nov 2026).
+      }
     }
   }
 })();
@@ -1241,13 +1259,14 @@ window.OQC_LP_CONFIG = {
   function note(text) { log('note: ' + text); }
   // Website GTM container events (same names and fields as src/lib/analytics.js).
   function oqcEmit(name, params) {
-    if (!window.OQC_ANALYTICS_ON) return;
-    var o = { event: 'oqc_' + name };
-    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
-    dl.push(o);
+    if (window.OQC_ANALYTICS_ON) {
+      var o = { event: 'oqc_' + name };
+      for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
+      dl.push(o);
+    }
     // Google Ads conversion, only when the owner has set the label; fired from the saved-lead signal.
     var cfg = window.OQC_LP_CONFIG || {};
-    if (name === 'generate_lead' && /^AW-[0-9]{6,15}$/.test(cfg.adsId || '') && /^[A-Za-z0-9_-]{6,40}$/.test(cfg.adsLabel || '')) {
+    if (window.OQC_ADS_ON && name === 'generate_lead' && /^AW-[0-9]{6,15}$/.test(cfg.adsId || '') && /^[A-Za-z0-9_-]{6,40}$/.test(cfg.adsLabel || '')) {
       (function () { dl.push(arguments); })('event', 'conversion', { send_to: cfg.adsId + '/' + cfg.adsLabel });
     }
   }

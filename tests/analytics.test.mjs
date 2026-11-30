@@ -176,14 +176,6 @@ test("the analytics component does not start GA4 on preview or other hosts", () 
   assert.match(src, /!isAnalyticsHost\(window\.location\.hostname\)\) return;/);
 });
 
-test("tags start after load when the browser is idle, never during first paint, with no interaction wait (19 Nov 2026)", () => {
-  const src = readFileSync(new URL("../src/components/site/analytics.jsx", import.meta.url), "utf8");
-  assert.match(src, /requestIdleCallback\(start, \{ timeout: 2000 \}\)/);
-  assert.match(src, /addEventListener\("load", schedule, \{ once: true \}\)/);
-  assert.doesNotMatch(src, /pointerdown|keydown|touchstart/, "no wait for a first interaction");
-  assert.doesNotMatch(src, /\n\s*start\(\);\n\s*return/, "tags no longer start synchronously during hydration");
-});
-
 test("second GTM container and Google Ads tag load site-wide under denied ad consent (owner request, 18 Nov 2026)", () => {
   const config = cookielessAnalyticsConfig(analyticsConfig({ enabled: true, ga4_measurement_id: ga4Id, gtm_container_id: gtmId }));
   assert.equal(config.gtm2Id, "GTM-52PTXDRF"); assert.equal(config.adsId, "AW-16564445897");
@@ -221,7 +213,7 @@ test("thank-you pages send one named event and Ads conversion fires only from a 
   const run = settings => {
     const { win } = fakeBrowser(); win.location = new URL("https://college.test/free-trial/thank-you?x=private");
     const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(analyticsConfig(settings)));
-    adapter.setConsent(true); adapter.pageView(win.location.href); adapter.pageView(win.location.href);
+    adapter.setConsent(true, true); adapter.pageView(win.location.href); adapter.pageView(win.location.href);
     win.dispatchEvent(leadEvent({ event: "generate_lead", form_type: "trial", market: "UK", email: "private@example.test" }));
     return { win, conversions: win.dataLayer.map(i => Array.from(i ?? [])).filter(i => i[0] === "event" && i[1] === "conversion") };
   };
@@ -234,17 +226,29 @@ test("thank-you pages send one named event and Ads conversion fires only from a 
   assert.deepEqual(withLabel.conversions.map(c => c[2]), [{ send_to: "AW-16564445897/AbC_123-xyz" }]);
 });
 
-test("url_passthrough is on with the Ads tag while every ad consent signal stays denied", () => {
-  const { win } = fakeBrowser();
-  const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(analyticsConfig({ ...noExtras, enabled: true, gtm_container_id: gtmId, google_ads_id: "AW-16564445897" })));
-  adapter.setConsent(true);
-  const sets = win.dataLayer.map(i => Array.from(i ?? [])).filter(i => i[0] === "set" && i[1] === "url_passthrough");
-  assert.equal(sets.length, 1); assert.equal(sets[0][2], true);
-  const consents = win.dataLayer.map(i => Array.from(i ?? [])).filter(i => i[0] === "consent");
-  assert.equal(consents.at(-1)[2].ad_storage, "denied"); assert.equal(consents.at(-1)[2].ad_user_data, "denied");
-  const { win: win2 } = fakeBrowser();
-  createAnalyticsController(win2, cookielessAnalyticsConfig(analyticsConfig({ ...noExtras, enabled: true, gtm_container_id: gtmId }))).setConsent(true);
-  assert.equal(win2.dataLayer.map(i => Array.from(i ?? [])).filter(i => i[1] === "url_passthrough").length, 0, "off without an Ads ID");
+test("Google Consent Mode v2 mirrors independent opt-ins and withdrawal", () => {
+  const { win, scripts } = fakeBrowser();
+  const adapter = createAnalyticsController(win, analyticsConfig({
+    enabled: true, ga4_measurement_id: ga4Id, gtm_container_id: gtmId,
+  }));
+  const states = () => win.dataLayer.map(item => Array.from(item)).filter(item => item[0] === "consent");
+  const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+  assert.deepEqual(states()[0], ["consent", "default", denied]);
+  adapter.setConsent(false, false);
+  assert.equal(scripts.length, 0);
+  assert.deepEqual(states().at(-1)[2], denied);
+  adapter.setConsent(false, true);
+  assert.deepEqual(states().at(-1)[2], { ...denied, ad_storage: "granted", ad_user_data: "granted" });
+  assert.equal(adapter.pageView("/contact"), false);
+  const count = scripts.length;
+  adapter.setConsent(true, false);
+  assert.deepEqual(states().at(-1)[2], { ...denied, analytics_storage: "granted" });
+  assert.equal(scripts.length, count);
+  adapter.setConsent(true, true);
+  assert.deepEqual(states().at(-1)[2], { ...denied, analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted" });
+  adapter.setConsent(false, false);
+  assert.deepEqual(states().at(-1)[2], denied);
+  assert.equal(adapter.pageView("/contact"), false);
 });
 
 test("free-trial thank-you sends thanku_generate_lead once per lead reference, never for contact, bad or missing refs", () => {
@@ -252,7 +256,7 @@ test("free-trial thank-you sends thanku_generate_lead once per lead reference, n
     const { win } = fakeBrowser(); win.location = new URL("https://college.test" + path);
     win.sessionStorage = store ?? new Map(Object.entries({})); if (!store) { const m = new Map(); win.sessionStorage = { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; }
     const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(analyticsConfig({ ...noExtras, enabled: true, gtm_container_id: gtmId })));
-    adapter.setConsent(true); adapter.pageView(win.location.href);
+    adapter.setConsent(true, true); adapter.pageView(win.location.href);
     return win.dataLayer.filter(i => i.event === "thanku_generate_lead");
   };
   assert.deepEqual(run("/free-trial/thank-you?ref=TR-ABCD1234"), [{ event: "thanku_generate_lead", lead_ref: "TR-ABCD1234" }]);

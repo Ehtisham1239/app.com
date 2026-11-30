@@ -42,13 +42,13 @@ test("both pages are production builds the site CSP allows", () => {
   assert.match(landing, /thankYouUrl: '\/usa-quran-classes\/thank-you'/);
 });
 
-test("analytics follow the site's owner decision: GTM-W7CMZS53, cookieless, ad signals denied, live domain only", () => {
+test("analytics follow the site's owner decision: GTM-W7CMZS53, visitor opt-in, live domain only", () => {
   for (const [name, html] of Object.entries(pages)) {
     assert.match(html, /gtmId: 'GTM-W7CMZS53'/, name);
     assert.match(html, /analyticsHosts: \['www\.onlinequrancollege\.com', 'onlinequrancollege\.com'\]/, name);
     assert.match(html, /client_storage: 'none'/, name);
     assert.match(html, /function shieldAnalyticsCookies/, name);
-    assert.match(html, /ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'/, name);
+    assert.match(html, /preferences\.googleConsentSignals\(choice\)/, name);
     assert.match(html, /event: 'oqc_page_view'/, name);
     assert.match(html, /gtmId2: 'GTM-52PTXDRF'/, name);
     assert.match(html, /adsId: 'AW-16564445897'/, name);
@@ -58,7 +58,7 @@ test("analytics follow the site's owner decision: GTM-W7CMZS53, cookieless, ad s
   }
   assert.match(landing, /oqcEmit\('generate_lead', \{ form_type: 'trial', market: 'USA' \}\)/);
   assert.match(thankYou, /event: 'thanku_generate_lead', lead_ref: pending\.lead_id/, 'USA thank-you feeds the container\'s lead event');
-  assert.match(thankYou, /!pending\.test && window\.OQC_ANALYTICS_ON/, 'test leads are never counted');
+  assert.match(thankYou, /!pending\.test && window\.OQC_ADS_ON/, 'test leads are never counted');
 });
 
 test("the landing page routes are rewritten to the static files", async () => {
