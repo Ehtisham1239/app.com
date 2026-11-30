@@ -1259,13 +1259,19 @@ window.OQC_LP_CONFIG = {
   function note(text) { log('note: ' + text); }
   // Website GTM container events (same names and fields as src/lib/analytics.js).
   function oqcEmit(name, params) {
-    if (window.OQC_ANALYTICS_ON) {
-      var o = { event: 'oqc_' + name };
-      for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
-      dl.push(o);
-    }
-    // Google Ads conversion, only when the owner has set the label; fired from the saved-lead signal.
     var cfg = window.OQC_LP_CONFIG || {};
+    if (window.OQC_ANALYTICS_ON) {
+      if (name === 'generate_lead') {
+        if (cfg.gtmId === 'GTM-W7CMZS53') {
+          (function () { dl.push(arguments); })('event', 'generate_lead', { form_type: 'free_trial', market: 'USA', send_to: 'G-57TGPTDNT4' });
+        }
+      } else {
+        var o = { event: 'oqc_' + name };
+        for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
+        dl.push(o);
+      }
+    }
+    // Google Ads conversion, only when the owner has set the label.
     if (window.OQC_ADS_ON && name === 'generate_lead' && /^AW-[0-9]{6,15}$/.test(cfg.adsId || '') && /^[A-Za-z0-9_-]{6,40}$/.test(cfg.adsLabel || '')) {
       (function () { dl.push(arguments); })('event', 'conversion', { send_to: cfg.adsId + '/' + cfg.adsLabel });
     }
