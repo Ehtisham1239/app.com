@@ -90,7 +90,7 @@ export async function LocationPage({ country, city }) {
           <a href={hubFee ? "#hub-fee" : "#local-fees"} className="underline underline-offset-4">{country.currency === "AUD" ? "Monthly fee estimates in AUD" : `Monthly fees in ${country.currency}`}</a>
           <a href="#local-courses" className="underline underline-offset-4">Compare Quran courses</a>
           {isAustralia && <a href="#australia-local-guide" className="underline underline-offset-4">{city ? "State and fee guide" : "States, territories and cities"}</a>}
-          {country.slug === "united-states" ? <a href="#us-states" className="underline underline-offset-4">Find online Quran classes by US state</a> : article && <Link href={article.path} prefetch={false} className="underline underline-offset-4">{article.label}</Link>}
+          {country.slug === "united-states" ? <a href={city ? "/locations/united-states#us-states" : "#us-states"} className="underline underline-offset-4">Find online Quran classes by US state</a> : article && <Link href={article.path} prefetch={false} className="underline underline-offset-4">{article.label}</Link>}
         </nav>
       )}
       {country.slug === "united-states" && !city && (
