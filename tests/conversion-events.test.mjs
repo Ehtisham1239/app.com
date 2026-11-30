@@ -19,9 +19,9 @@ test("saved lead signal contains only form type and mapped market, never form de
       ["United Arab Emirates", "UAE"],
       ["Pakistan", "Other"],
     ];
-    for (const [country, market] of markets) {
+    for (const [index, [country, market]] of markets.entries()) {
       assert.equal(announceLeadSaved({
-        formType: "trial", country, reference: "TR-20260001",
+        formType: "trial", country, reference: `TR-TEST-${index}`,
         email: "private@example.test", phone: "private", learner_name: "Private",
       }), true);
       const event = events.at(-1);
@@ -33,6 +33,7 @@ test("saved lead signal contains only form type and mapped market, never form de
     assert.equal(announceLeadSaved({ formType: "trial", reference: "TR-1", honeypot: "bot" }), false);
     assert.equal(announceLeadSaved({ formType: "unknown", reference: "TR-1" }), false);
     assert.equal(announceLeadSaved({ formType: "trial" }), false);
+    assert.equal(announceLeadSaved({ formType: "trial", reference: "TR-TEST-0" }), false);
     assert.equal(events.length, markets.length);
   } finally {
     if (previousWindow === undefined) delete globalThis.window; else globalThis.window = previousWindow;
