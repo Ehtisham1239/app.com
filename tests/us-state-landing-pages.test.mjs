@@ -88,6 +88,16 @@ test("priority commercial metadata descriptions stay within the snippet guardrai
   assert.ok(description.length >= 100 && description.length <= 160, "pricing description is concise and complete");
 });
 
+test("homepage prominently links to all ten population-prioritised US state pages", () => {
+  const home = read("src/app/(site)/page.jsx");
+  assert.match(home, /\["#us-states", "US states"\]/);
+  assert.match(home, /id="us-states"/);
+  for (const [slug] of states) {
+    assert.ok(home.includes(`href: "/${slug}-quran-classes"`) || home.includes(`"/${slug}-quran-classes"`), `${slug} is linked from the homepage`);
+  }
+  assert.match(home, /browse all featured states/);
+});
+
 test("US state pages offer answer-first scheduling and direct course and fee links", () => {
   for (const [slug, state] of states) {
     const html = read(`public/${slug}-quran-classes/index.html`);

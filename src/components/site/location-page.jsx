@@ -90,8 +90,25 @@ export async function LocationPage({ country, city }) {
           <a href={hubFee ? "#hub-fee" : "#local-fees"} className="underline underline-offset-4">{country.currency === "AUD" ? "Monthly fee estimates in AUD" : `Monthly fees in ${country.currency}`}</a>
           <a href="#local-courses" className="underline underline-offset-4">Compare Quran courses</a>
           {isAustralia && <a href="#australia-local-guide" className="underline underline-offset-4">{city ? "State and fee guide" : "States, territories and cities"}</a>}
-          {country.slug === "united-states" ? <Link href="/usa-quran-classes/states" prefetch={false} className="underline underline-offset-4">Find online Quran classes by US state</Link> : article && <Link href={article.path} prefetch={false} className="underline underline-offset-4">{article.label}</Link>}
+          {country.slug === "united-states" ? <a href={city ? "/locations/united-states#us-states" : "#us-states"} className="underline underline-offset-4">Find online Quran classes by US state</a> : article && <Link href={article.path} prefetch={false} className="underline underline-offset-4">{article.label}</Link>}
         </nav>
+      )}
+      {country.slug === "united-states" && !city && (
+        <section id="us-states" aria-labelledby="us-states-heading" className="page-wrap scroll-mt-24 py-10">
+          <h2 id="us-states-heading" className="text-3xl">Explore Quran classes by US state</h2>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            <li><Link href="/maryland-quran-classes" prefetch={false} className="btn btn-outline">Maryland</Link></li>
+            <li><Link href="/massachusetts-quran-classes" prefetch={false} className="btn btn-outline">Massachusetts</Link></li>
+            <li><Link href="/north-carolina-quran-classes" prefetch={false} className="btn btn-outline">North Carolina</Link></li>
+            <li><Link href="/minnesota-quran-classes" prefetch={false} className="btn btn-outline">Minnesota</Link></li>
+            <li><Link href="/arizona-quran-classes" prefetch={false} className="btn btn-outline">Arizona</Link></li>
+            <li><Link href="/wisconsin-quran-classes" prefetch={false} className="btn btn-outline">Wisconsin</Link></li>
+            <li><Link href="/missouri-quran-classes" prefetch={false} className="btn btn-outline">Missouri</Link></li>
+            <li><Link href="/connecticut-quran-classes" prefetch={false} className="btn btn-outline">Connecticut</Link></li>
+            <li><Link href="/indiana-quran-classes" prefetch={false} className="btn btn-outline">Indiana</Link></li>
+            <li><Link href="/tennessee-quran-classes" prefetch={false} className="btn btn-outline">Tennessee</Link></li>
+          </ul>
+        </section>
       )}
       <LocationSchedule countryName={country.name} currency={country.currency} places={places} />
       {isAustralia && (

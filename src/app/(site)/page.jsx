@@ -55,7 +55,7 @@ export default async function HomePage() {
       {/* One compact jump row, in the same order as the sections below. Scrolls sideways on phones instead of wrapping into several rows. */}
       <nav aria-label="On this page" className="page-wrap py-3 sm:py-5">
         <ul className="home-jump-row flex gap-2 overflow-x-auto px-1.5 py-2 sm:flex-wrap sm:justify-center sm:overflow-visible">
-          {[["#courses", "Courses"], ["#how-it-works", "How it works"], ...(homePlans.length ? [["#fees", "Fees"]] : []), ...(testimonials.length ? [["#reviews", "Reviews"]] : []), ["#countries", "Your country"], ...(faqs.length ? [["#questions", "Questions"]] : []), ["#contact", "Contact"]].map(([href, label]) => <li key={href} className="shrink-0"><a href={href} className="home-jump inline-flex min-h-11 items-center rounded-xl border border-leaf-100 bg-white px-4 text-sm font-semibold text-leaf-700 hover:bg-leaf-50">{label}</a></li>)}
+          {[["#courses", "Courses"], ["#how-it-works", "How it works"], ...(homePlans.length ? [["#fees", "Fees"]] : []), ...(testimonials.length ? [["#reviews", "Reviews"]] : []), ["#countries", "Your country"], ["#us-states", "US states"], ...(faqs.length ? [["#questions", "Questions"]] : []), ["#contact", "Contact"]].map(([href, label]) => <li key={href} className="shrink-0"><a href={href} className="home-jump inline-flex min-h-11 items-center rounded-xl border border-leaf-100 bg-white px-4 text-sm font-semibold text-leaf-700 hover:bg-leaf-50">{label}</a></li>)}
         </ul>
       </nav>
 
@@ -195,6 +195,38 @@ export default async function HomePage() {
         ].map(item => <Link key={item.href} href={item.href} prefetch={false} data-card-tone={cardTone(item.href)} className="surface editorial-card card-tinted group flex flex-col"><div className="mx-2 mt-2 aspect-[3/2] overflow-hidden rounded-[1.15rem]"><ContentImage src={`/images/learning/${item.image}-1200.webp`} alt={item.alt} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 300px" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" /></div><div className="flex flex-1 flex-col p-6"><h3 className="text-xl">{item.title}</h3><p className="mt-3 flex-1 text-sm text-ink-soft">{item.text}</p><span className="card-action mt-5">Explore <span className="card-arrow"><ArrowRight className="size-4" aria-hidden="true" /></span></span></div></Link>)}
         </div>
         <p className="mt-6 text-center text-sm text-ink-soft">Somewhere else? <Link href="/locations" className="font-semibold text-leaf-700 underline underline-offset-4">See every country we plan classes for</Link>. In the USA, <Link href="/usa-quran-classes/states" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">browse Quran classes by state</Link>.</p>
+      </section>
+
+      <section id="us-states" className="scroll-mt-24 border-y border-line bg-[#f5faf1] py-16 sm:py-20" aria-labelledby="us-states-heading">
+        <div className="page-wrap">
+          <SectionHeading
+            eyebrow="USA learning guide"
+            title={<span id="us-states-heading">Explore Quran classes by US state</span>}
+            intro="Find state-specific course information, nearby city examples and local scheduling guidance for live one-to-one online Quran lessons."
+          />
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              ["Maryland", "/maryland-quran-classes"],
+              ["Massachusetts", "/massachusetts-quran-classes"],
+              ["North Carolina", "/north-carolina-quran-classes"],
+              ["Minnesota", "/minnesota-quran-classes"],
+              ["Arizona", "/arizona-quran-classes"],
+              ["Wisconsin", "/wisconsin-quran-classes"],
+              ["Missouri", "/missouri-quran-classes"],
+              ["Connecticut", "/connecticut-quran-classes"],
+              ["Indiana", "/indiana-quran-classes"],
+              ["Tennessee", "/tennessee-quran-classes"],
+            ].map(([name, href]) => (
+              <Link key={href} href={href} prefetch={false} className="group flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-leaf-100 bg-white px-4 py-3 font-semibold text-mushaf-900 shadow-sm transition hover:-translate-y-0.5 hover:border-leaf-300 hover:bg-leaf-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-700">
+                <span>{name}</span>
+                <ArrowRight className="size-4 shrink-0 text-leaf-700 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-ink-soft">
+            Looking for another US area? <Link href="/usa-quran-classes" className="font-semibold text-leaf-700 underline underline-offset-4">Visit our USA Quran classes guide</Link> or <Link href="/usa-quran-classes/states" className="font-semibold text-leaf-700 underline underline-offset-4">browse all featured states</Link>.
+          </p>
+        </div>
       </section>
 
       <section id="about" aria-labelledby="about-heading" className="scroll-mt-24 bg-[#f5faf1] py-14 sm:py-20">
