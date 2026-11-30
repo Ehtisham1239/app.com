@@ -1,3 +1,5 @@
+import { googleConsentSignals } from "../../public/assets/google-consent.js";
+
 export const ANALYTICS_CONSENT_KEY = "oqc-analytics-consent-v1";
 export const ANALYTICS_CONSENT_EVENT = "oqc:analytics-consent";
 export const CONSENT_DENIED = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
@@ -25,8 +27,7 @@ export function analyticsConfig(value = {}) {
   return { enabled: value.enabled === true && Boolean(gtmId || ga4Id), mode: gtmId ? "gtm" : ga4Id ? "ga4" : "off", ga4Id, gtmId, gtm2Id, adsId, adsLabel };
 }
 
-// Site-wide mode since 26 Oct 2026: no consent banner, analytics granted, all ad
-// signals denied. When a GTM container is set it owns GA4 (the live container
+// When a GTM container is set it owns GA4 (the live container
 // already holds the G- tag), so the direct gtag script is not loaded: loading
 // both double-counts, and the standalone G- tag currently answers 404.
 // Cookieless: Google analytics cookies live only in page memory (see shieldAnalyticsCookies).
@@ -94,7 +95,7 @@ export function clearAnalyticsCookies(win) {
 // cookies are kept in page memory only: GA can read them while the page is
 // open, nothing is written to the visitor's device, and each page load gets a
 // fresh random client ID. Other cookies pass through untouched.
-const GOOGLE_COOKIE = /^\s*(?:_ga|_gid|_gat|_gcl)/;
+const GOOGLE_COOKIE = /^\s*(?:_ga|_gid|_gat)/;
 export function shieldAnalyticsCookies(doc) {
   if (!doc || doc.__oqcCookieShield) return false;
   let proto = Object.getPrototypeOf(doc), native = null;
@@ -149,14 +150,9 @@ export function pageClientId(random = Math.random, now = Date.now) {
   return `${Math.floor(random() * 2147483647) + 1}.${Math.floor(now() / 1000)}`;
 }
 
-// One transport per page. Banner mode: do not load Google before opt-in.
-// Cookieless mode (owner decision, 26 Oct 2026 — keep): GA4 loads straight away
-// with client_storage "none", so no cookie or identifier is written, and
-// analytics_storage is granted so page views and leads appear in GA4 reports.
-// With analytics_storage "denied" Google keeps hits only for modelling and the
-// reports stay almost empty. Ad storage, ad data and personalisation stay denied.
+// Load one Google transport after an explicit measurement choice.
 export function createAnalyticsController(win, config) {
-  let consent = false, initialized = false, lastPage = "", previousPage = "";
+  let consent = false, advertising = false, initialized = false, lastPage = "", previousPage = "";
   const doc = win.document, origin = win.location.origin;
   try { const referrer = new URL(doc.referrer); previousPage = referrer.origin === origin ? publicAnalyticsUrl(referrer.href, origin) || "" : referrer.origin + "/"; } catch { /* Direct visit or unavailable referrer. */ }
   win.dataLayer = win.dataLayer || [];
@@ -169,22 +165,23 @@ export function createAnalyticsController(win, config) {
     return true;
   };
   command("consent", "default", { ...CONSENT_DENIED });
-  function setConsent(granted) {
+  command("set", "ads_data_redaction", true);
+  function setConsent(granted, adsGranted = false) {
     consent = granted === true;
+    advertising = adsGranted === true;
+    if (!consent) lastPage = "";
     if (config.ga4Id) win[`ga-disable-${config.ga4Id}`] = !consent;
-    command("consent", "update", { ...CONSENT_DENIED, analytics_storage: consent ? "granted" : "denied" });
-    if (!allowed() || initialized) return;
-    initialized = true;
+    command("consent", "update", { ...googleConsentSignals({ analytics: consent, advertising }) });
+    if (!config.enabled || (!consent && !advertising) || initialized) return;
     const location = publicAnalyticsUrl(win.location.href, origin);
+    if (!location) return;
+    initialized = true;
     const cookieless = config.cookieless ? { client_storage: "none", client_id: pageClientId() } : {};
     if (config.cookieless) shieldAnalyticsCookies(doc);
     if (config.mode === "gtm") {
       // The container's Google tag reads these before its config: keep it
       // cookieless with Google signals and ad personalisation off.
       if (config.cookieless) command("set", { ...cookieless, allow_google_signals: false, allow_ad_personalization_signals: false });
-      // Ads click IDs travel in the page URL between pages instead of a cookie, so a landing page
-      // can still be tied to its thank-you page while ad storage stays denied (nothing is stored).
-      if (config.adsId) command("set", "url_passthrough", true);
       win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", page_location: location });
     }
     else {
@@ -201,10 +198,8 @@ export function createAnalyticsController(win, config) {
     // so a second loader never pushes a second page-load event.
     if (config.mode === "gtm" && config.gtm2Id) load("oqc-google-tag-manager-2", `https://www.googletagmanager.com/gtm.js?id=${config.gtm2Id}`);
     if (config.adsId) {
-      // Google Ads tag. Ad storage, ad data and personalisation stay denied (owner decision,
-      // 26 Oct 2026), so it sends cookieless pings only and sets no advertising cookie.
       command("js", new Date());
-      command("config", config.adsId, { allow_ad_personalization_signals: false, ...cookieless });
+      command("config", config.adsId, { allow_ad_personalization_signals: false });
       // With Tag Manager both containers already carry this Ads tag, so a separate gtag.js only
       // loaded it a third time (155 KB, ~250 ms of mobile script). Owner approved removal, 19 Nov 2026.
       if (config.mode !== "gtm") load("oqc-google-ads", `https://www.googletagmanager.com/gtag/js?id=${config.adsId}`);
@@ -221,7 +216,7 @@ export function createAnalyticsController(win, config) {
     // The Tag Manager container counts a lead (GA4 generate_lead and the Google Ads conversion) when it sees
     // `thanku_generate_lead`. It pushes that itself on /contact/thank-you only, so the free-trial thank-you page
     // sends the same event here, once per lead reference (same sessionStorage key, so the two never double up).
-    if (sent && new URL(location).pathname.replace(/\/$/, "") === "/free-trial/thank-you") {
+    if (advertising && publicAnalyticsUrl(win.location.href, origin) && new URL(location).pathname.replace(/\/$/, "") === "/free-trial/thank-you") {
       const ref = new URL(win.location.href).searchParams.get("ref") || "";
       if (/^TR-[A-Z0-9-]{4,32}$/.test(ref) && ref !== "TR-RECEIVED" && !leadAlreadyCounted(win, ref)) win.dataLayer.push({ event: "thanku_generate_lead", lead_ref: ref });
     }
@@ -231,11 +226,11 @@ export function createAnalyticsController(win, config) {
     const { form_type, market } = detail || {};
     if (detail?.event !== "generate_lead" || !["trial", "contact"].includes(form_type) || !["UK", "USA", "Canada", "Australia", "UAE", "Other"].includes(market)) return;
     const destination = config.ga4Id || (config.gtmId === "GTM-W7CMZS53" ? "G-57TGPTDNT4" : "");
-    if (!allowed()) return;
+    if (!publicAnalyticsUrl(win.location.href, origin) || !config.enabled) return;
     // The existing Google tag consumes this command in either mode. Do not also trigger a GTM GA4 event tag.
-    if (destination) command("event", "generate_lead", { form_type: form_type === "trial" ? "free_trial" : "contact", market, send_to: destination });
+    if (destination && consent) command("event", "generate_lead", { form_type: form_type === "trial" ? "free_trial" : "contact", market, send_to: destination });
     // Google Ads conversion: only once the owner supplies the label. Fired from the saved-lead signal, never from a page view, so reloads do not count twice.
-    if (config.adsId && config.adsLabel) command("event", "conversion", { send_to: `${config.adsId}/${config.adsLabel}` });
+    if (advertising && config.adsId && config.adsLabel) command("event", "conversion", { send_to: `${config.adsId}/${config.adsLabel}` });
   }
   const onLead = event => leadSaved(event.detail);
   const pagePath = () => {
