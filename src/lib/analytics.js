@@ -227,13 +227,17 @@ export function createAnalyticsController(win, config) {
     }
     return sent;
   }
-  const onLead = event => {
-    const { form_type, market } = event.detail || {};
-    if (event.detail?.event !== "generate_lead" || !["trial", "contact"].includes(form_type) || !["UK", "USA", "Canada", "Australia", "UAE", "Other"].includes(market)) return;
-    if (!emit("generate_lead", { form_type, market })) return; // Only a confirmed first-party save signal; no form field values.
+  function leadSaved(detail) {
+    const { form_type, market } = detail || {};
+    if (detail?.event !== "generate_lead" || !["trial", "contact"].includes(form_type) || !["UK", "USA", "Canada", "Australia", "UAE", "Other"].includes(market)) return;
+    const destination = config.ga4Id || (config.gtmId === "GTM-W7CMZS53" ? "G-57TGPTDNT4" : "");
+    if (!allowed()) return;
+    // The existing Google tag consumes this command in either mode. Do not also trigger a GTM GA4 event tag.
+    if (destination) command("event", "generate_lead", { form_type: form_type === "trial" ? "free_trial" : "contact", market, send_to: destination });
     // Google Ads conversion: only once the owner supplies the label. Fired from the saved-lead signal, never from a page view, so reloads do not count twice.
     if (config.adsId && config.adsLabel) command("event", "conversion", { send_to: `${config.adsId}/${config.adsLabel}` });
-  };
+  }
+  const onLead = event => leadSaved(event.detail);
   const pagePath = () => {
     const location = publicAnalyticsUrl(win.location.href, origin);
     return location ? new URL(location).pathname : "";
@@ -329,7 +333,7 @@ export function createAnalyticsController(win, config) {
     });
   }
   return {
-    setConsent, pageView, webVital,
+    setConsent, pageView, webVital, leadSaved,
     destroy() {
       win.removeEventListener("oqc:lead-saved", onLead);
       doc.removeEventListener("click", onClick);

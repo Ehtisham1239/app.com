@@ -56,7 +56,13 @@ test("GTM mode never loads direct GA4 and lead events contain only allowlisted f
   assert.equal(win.dataLayer.filter(item => item.event === "oqc_generate_lead").length, 0);
   adapter.setConsent(true); adapter.pageView("/contact"); win.dispatchEvent(leadEvent(detail));
   assert.equal(scripts.length, 1); assert.ok(scripts[0].src.includes("/gtm.js?"));
-  assert.deepEqual(win.dataLayer.find(item => item.event === "oqc_generate_lead"), { event: "oqc_generate_lead", form_type: "contact", market: "USA" });
+  assert.equal(win.dataLayer.filter(item => item.event === "oqc_generate_lead").length, 0);
+  win.dispatchEvent(leadEvent({ ...detail, form_type: "trial" }));
+  const leads = win.dataLayer.map(item => Array.from(item)).filter(item => item[0] === "event" && item[1] === "generate_lead");
+  assert.deepEqual(leads, [
+    ["event", "generate_lead", { form_type: "contact", market: "USA", send_to: ga4Id }],
+    ["event", "generate_lead", { form_type: "free_trial", market: "USA", send_to: ga4Id }],
+  ]);
   assert.ok(!JSON.stringify(win.dataLayer).includes("private@example.test"));
   const count = win.dataLayer.length; adapter.destroy(); win.dispatchEvent(leadEvent(detail)); assert.equal(win.dataLayer.length, count + 1);
 });
