@@ -19,12 +19,17 @@ export function WebsiteAnalytics({ config }) {
     clearAnalyticsCookies(window);
     try { window.localStorage.removeItem(ANALYTICS_CONSENT_KEY); } catch { /* storage blocked */ }
     let adapter, cancelled = false, idle, loadWait = false;
+    const pendingLeads = [];
+    const queueLead = event => pendingLeads.push(event.detail);
+    window.addEventListener("oqc:lead-saved", queueLead);
     const start = () => {
       if (cancelled) return;
+      window.removeEventListener("oqc:lead-saved", queueLead);
       adapter = createAnalyticsController(window, config);
       controller.current = adapter;
       adapter.setConsent(true);
       adapter.pageView(window.location.href);
+      pendingLeads.splice(0).forEach(adapter.leadSaved);
       // Metrics reported before the tags started (TTFB, FCP) are sent now.
       pending.current.splice(0).forEach((metric) => adapter.webVital(metric));
     };
@@ -45,6 +50,7 @@ export function WebsiteAnalytics({ config }) {
     document.addEventListener("visibilitychange", leaving);
     return () => {
       cancelled = true;
+      window.removeEventListener("oqc:lead-saved", queueLead);
       if (loadWait) window.removeEventListener("load", schedule);
       document.removeEventListener("visibilitychange", leaving);
       unschedule();
