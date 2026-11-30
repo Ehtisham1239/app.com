@@ -50,6 +50,7 @@ test("analytics follow the site's owner decision: GTM-W7CMZS53, visitor opt-in, 
     assert.match(html, /function shieldAnalyticsCookies/, name);
     assert.match(html, /preferences\.googleConsentSignals\(choice\)/, name);
     assert.match(html, /event: 'oqc_page_view'/, name);
+    assert.ok(html.includes("'event', 'generate_lead', { form_type: 'free_trial', market: 'USA', send_to: 'G-57TGPTDNT4' }"), name);
     assert.match(html, /gtmId2: 'GTM-52PTXDRF'/, name);
     assert.match(html, /adsId: 'AW-16564445897'/, name);
     assert.match(html, /adsLabel: ''/, `${name}: conversion label stays empty until the owner supplies it`);
