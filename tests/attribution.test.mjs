@@ -91,3 +91,31 @@ test("Google Ads click identifiers gclid, gbraid and wbraid are retained for off
     assert.equal(retained.wbraid, "QA-WBRAID");
   } finally { delete global.window; }
 });
+
+test("known AI referrers persist without retaining URLs or misclassifying unknown sources", () => {
+  const data = new Map();
+  global.window = { location: { hostname: "www.onlinequrancollege.com", pathname: "/courses", search: "" }, sessionStorage: { getItem: k => data.get(k), setItem: (k, v) => data.set(k, v) } };
+  global.document = { referrer: "https://chatgpt.com/c/private" };
+  try {
+    assert.deepEqual(captureAttribution(), { utm_source: "chatgpt", utm_medium: "ai_referral", attribution_method: "ai_referrer", landing_page: "/courses" });
+    window.location.pathname = "/free-trial";
+    document.referrer = "";
+    assert.equal(captureAttribution().utm_source, "chatgpt");
+    assert.equal(JSON.stringify([...data.values()]).includes("private"), false);
+    data.clear();
+    document.referrer = "https://chatgpt.com.example.test/";
+    assert.deepEqual(captureAttribution(), {});
+  } finally { delete global.window; delete global.document; }
+});
+
+test("auto-tagged Google Ads clicks are classified when UTMs are absent", () => {
+  global.window = { location: { pathname: "/free-trial" }, sessionStorage: { getItem: () => null, setItem() {} } };
+  try {
+    for (const key of ["gclid", "gbraid", "wbraid"]) {
+      window.location.search = `?${key}=test-click`;
+      assert.deepEqual(captureAttribution(), { utm_source: "google", utm_medium: "cpc", [key]: "test-click", landing_page: "/free-trial" });
+    }
+    window.location.search = "?gclid=test-click&utm_source=partner&utm_medium=referral";
+    assert.equal(captureAttribution().utm_medium, "referral");
+  } finally { delete global.window; }
+});

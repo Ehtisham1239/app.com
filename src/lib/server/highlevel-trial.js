@@ -163,7 +163,7 @@ export function trialContact(lead, siteUrl) {
     form_name: "Free Trial Form",
     page_url: page.href,
   };
-  if (attribution?.attribution_method !== "search_referrer") {
+  if (!["search_referrer", "ai_referrer"].includes(attribution?.attribution_method)) {
     for (const key of UTM_KEYS) fields[key] = string(attribution?.[key]).slice(0, 120);
   }
   return {
