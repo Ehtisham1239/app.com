@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { enabledHighLevelConfig, syncHighLevelAdmission } from "@/lib/server/highlevel";
+import { getServiceClient } from "@/lib/supabase/admin";
 import { publicDb } from "@/lib/supabase/public";
 import { permitsMutation } from "@/lib/request-origin";
 import { readBoundedText } from "@/lib/site-health-fetch";
@@ -59,8 +60,9 @@ export async function POST(request) {
     crm = await syncHighLevelAdmission(lead, "trial", { config: highLevel, form: "usa" });
     log(crm.ok ? "info" : "error", crm.ok ? "highlevel_synced" : `highlevel_${crm.reason}`, lead.reference);
     try {
-      await publicDb.rpc("record_lead_crm_sync", { p_reference: parsed.reference, p_email: parsed.email, p_token: parsed.notificationToken, p_ok: crm.ok === true, p_detail: crm.ok ? null : crm.reason });
-    } catch { /* best effort: staff status only */ }
+      const { error } = await getServiceClient()?.rpc("record_lead_crm_sync", { p_reference: parsed.reference, p_email: parsed.email, p_token: parsed.notificationToken, p_ok: crm.ok === true, p_detail: crm.ok ? null : crm.reason }) ?? {};
+      if (error) log("error", "crm_status_write_failed", lead.reference);
+    } catch { log("error", "crm_status_write_failed", lead.reference); }
   }
   if (!config) {
     if (!crm) return reply({ ok: false, error: "not_configured" }, 503);

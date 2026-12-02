@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { enabledHighLevelConfig, syncHighLevelAdmission } from "@/lib/server/highlevel";
+import { getServiceClient } from "@/lib/supabase/admin";
 import { publicDb } from "@/lib/supabase/public";
 import { permitsMutation } from "@/lib/request-origin";
 import { readBoundedText } from "@/lib/site-health-fetch";
@@ -27,8 +28,9 @@ function parseRequest(body) {
 // never changes the visitor's response or retries the CRM.
 async function recordCrmSync(reference, email, token, crm) {
   try {
-    await publicDb.rpc("record_lead_crm_sync", { p_reference: reference, p_email: email, p_token: token, p_ok: crm.ok === true, p_detail: crm.ok ? null : crm.reason });
-  } catch { /* best effort */ }
+    const { error } = await getServiceClient()?.rpc("record_lead_crm_sync", { p_reference: reference, p_email: email, p_token: token, p_ok: crm.ok === true, p_detail: crm.ok ? null : crm.reason }) ?? {};
+    if (error) log("error", "crm_status_write_failed", reference);
+  } catch { log("error", "crm_status_write_failed", reference); }
 }
 
 export async function POST(request) {
