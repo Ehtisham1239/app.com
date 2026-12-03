@@ -58,7 +58,8 @@ export function routeForSubmission(createdAt, config) {
 export function buildSlackAlert(lead, { siteUrl = "https://www.onlinequrancollege.com", route }) {
   const contact = lead.lead_type === "contact";
   const site = String(siteUrl).replace(/\/$/, "");
-  const form = contact ? "Contact message" : "Free trial request";
+  const usa = lead.utm?.landing_page === "/usa-quran-classes";
+  const form = contact ? "Contact message" : usa ? "USA landing page trial request" : "Free trial request";
   const topic = contact ? oneLine(lead.subject, 120) || "General enquiry" : oneLine(lead.course, 120) || "Not sure yet";
   const when = formatLeadTime(lead.created_at, SHIFT_TIME_ZONE);
   const url = `${site}/admin/${contact ? "contacts" : "trials"}/${encodeURIComponent(oneLine(lead.id, 64))}`;
@@ -106,4 +107,30 @@ export async function deliverSlackAlert({ config, lead, siteUrl, claim, record, 
   } catch {
     return { ok: false, reason: "slack_claim_error" };
   }
+}
+
+export async function deliverSlackAlertFromService({ config, db, lead, siteUrl, fetchImpl }) {
+  if (!config) return { ok: true, skipped: true };
+  if (!db) return { ok: false, reason: "slack_database_not_configured" };
+  return deliverSlackAlert({
+    config,
+    lead,
+    siteUrl,
+    fetchImpl,
+    claim: async () => {
+      const { data, error } = await db.rpc("claim_lead_slack_alert_service", { p_reference: lead.reference });
+      if (error) throw error;
+      return data === true;
+    },
+    record: async (sent) => {
+      const { error } = await db.rpc("record_lead_slack_alert_service", {
+        p_reference: lead.reference,
+        p_ok: sent.ok === true,
+        p_channel: sent.channel || null,
+        p_ts: sent.ts || null,
+        p_error: sent.ok ? null : sent.reason,
+      });
+      if (error) throw error;
+    },
+  });
 }
