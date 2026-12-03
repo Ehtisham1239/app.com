@@ -4,6 +4,7 @@ import { publicDb } from "@/lib/supabase/public";
 import { permitsMutation } from "@/lib/request-origin";
 import { readBoundedText } from "@/lib/site-health-fetch";
 import { SITE_URL } from "@/lib/config";
+import { contactFormKey } from "@/lib/careers";
 import { sendAutoReply } from "@/lib/lead-auto-reply";
 import { deliverSlackAlert, slackConfig } from "@/lib/lead-slack-alert";
 import { buildContactEmail, buildLeadEmail, buildReviewEmail, notificationConfig, notificationConfigIssues, sendLeadEmail } from "@/lib/usa-lead-notification";
@@ -89,7 +90,7 @@ export async function POST(request) {
 
   let crm = null;
   if (highLevel && lead.lead_type !== "review") {
-    crm = await syncHighLevelAdmission(lead, lead.lead_type, { config: highLevel, trialSiteUrl: SITE_URL, form: lead.lead_type === "contact" ? "contact" : undefined });
+    crm = await syncHighLevelAdmission(lead, lead.lead_type, { config: highLevel, trialSiteUrl: SITE_URL, form: lead.lead_type === "contact" ? contactFormKey(lead) : undefined });
     log(crm.ok ? "info" : "error", crm.ok ? "highlevel_synced" : `highlevel_${crm.reason}`, lead.reference);
     await recordCrmSync(parsed.reference, parsed.email, parsed.token, crm);
   }

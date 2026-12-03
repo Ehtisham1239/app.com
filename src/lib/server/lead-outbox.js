@@ -5,6 +5,7 @@
 // the lead reference, so a retry or an overlapping browser call cannot create a
 // duplicate contact or a second email.
 import { syncHighLevelAdmission } from "./highlevel.js";
+import { contactFormKey } from "../careers.js";
 import { sendAutoReply } from "../lead-auto-reply.js";
 import { deliverSlackAlertFromService, slackConfig } from "../lead-slack-alert.js";
 import { buildContactEmail, buildLeadEmail, sendLeadEmail } from "../usa-lead-notification.js";
@@ -33,7 +34,7 @@ async function deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchIm
   if (!highLevel) {
     result.crmOk = null;
   } else if (!job.crm_done) {
-    const options = lead.lead_type === "contact" ? { form: "contact" } : usa ? { form: "usa" } : { trialSiteUrl: siteUrl };
+    const options = lead.lead_type === "contact" ? { form: contactFormKey(lead) } : usa ? { form: "usa" } : { trialSiteUrl: siteUrl };
     const crm = await syncHighLevelAdmission(lead, lead.lead_type === "contact" ? "contact" : "trial", { config: highLevel, fetchImpl, ...options });
     result.crmOk = crm.ok === true;
     if (!crm.ok) result.error = `highlevel_${crm.reason}${crm.status ? `_${crm.status}` : ""}`;

@@ -11,6 +11,9 @@ sources:
   - code: src/app/api/cron/lead-sync/route.js
   - code: supabase/migrations/20261112140000_lead_sync_outbox.sql
   - code: .env.example
+  - code: src/lib/careers.js
+  - code: src/lib/server/highlevel-trial.js
+  - code: src/lib/server/highlevel.js
 verified_at: 6cf2d31
 ---
 
@@ -57,3 +60,9 @@ submission time in Asia/Karachi.
 > trigger for per-submission alerts.
 
 > ⚠️ `/api/cron/lead-sync` was not scheduled in production: every `lead_sync_jobs` row was `pending` with 0 attempts on 3 Dec.
+
+## Careers applications (3 Dec 2026)
+
+A contact message whose subject is "Careers & Opportunities" (the careers page form) is a job application, not an admissions lead. `contactFormKey` in `src/lib/careers.js` routes it to HighLevel as form `careers`: source "Website: Careers Form", tags `website job applicant` (trigger, removed and re-added so every application fires once), `form: careers` and country/region. It never gets the `website lead` tag, so it does not start the Student Acquisition workflow, and no Student Acquisition opportunity is created. The HighLevel workflow "0 - Website Job Applicant" starts on that tag and sends the applicant the hiring application form link. `tests/highlevel.test.mjs` pins this.
+
+⚠️ The admissions acknowledgement email (`src/lib/lead-auto-reply.js`) still treats a careers message as a contact message (owner decision 21 Nov 2026); changing its wording for applicants needs the owner's written approval.

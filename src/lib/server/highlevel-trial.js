@@ -126,9 +126,13 @@ const string = value => typeof value === "string" ? value.trim() : "";
 // the same website, form, country and region tags as the Free Trial Form, so
 // admissions can filter every website lead the same way. No custom fields are
 // written for these forms, so the CRM needs no new fields.
+// The first tag is the workflow trigger tag. Careers applications use their
+// own trigger ("website job applicant") so they start the hiring workflow and
+// never the student "website lead" workflow.
 const WEBSITE_FORMS = {
-  contact: { source: "Website: Contact Form", tag: "form: contact" },
-  usa: { source: "Website: USA Landing Page", tag: "form: usa landing page" },
+  contact: { source: "Website: Contact Form", tag: "form: contact", trigger: "website lead" },
+  usa: { source: "Website: USA Landing Page", tag: "form: usa landing page", trigger: "website lead" },
+  careers: { source: "Website: Careers Form", tag: "form: careers", trigger: "website job applicant" },
 };
 export function websiteFormProperties(form, country) {
   const known = WEBSITE_FORMS[form];
@@ -137,7 +141,7 @@ export function websiteFormProperties(form, country) {
   const market = MARKETS.get(name);
   return {
     source: known.source,
-    tags: ["website lead", known.tag, ...(market ? [`country: ${name}`, `region: ${market.region}`] : [])],
+    tags: [known.trigger, known.tag, ...(market ? [`country: ${name}`, `region: ${market.region}`] : [])],
   };
 }
 
