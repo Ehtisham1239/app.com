@@ -104,10 +104,12 @@ const valid = { reference: "TR-2026-00042", email: "parent@example.test", notifi
 before(async () => {
   const bundle = await build({ entryPoints: ["src/app/api/usa-lead-notification/route.js"], bundle: true, write: false, format: "esm", platform: "node",
     plugins: [{ name: "isolated-route-boundaries", setup(builder) {
-      builder.onResolve({ filter: /^next\/server$|^@\/lib\/supabase\/public$/ }, (args) => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^next\/server$|^@\/lib\/supabase\/(?:admin|public)$/ }, (args) => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, (args) => ({ contents: args.path === "next/server"
         ? "export const NextResponse={json:(value,init)=>Response.json(value,init)};"
-        : "export const publicDb={rpc:(...args)=>globalThis.__leadRoute.rpc(...args)};" }));
+        : args.path.endsWith("/admin")
+          ? "export const getServiceClient=()=>globalThis.__leadRoute.serviceDb;"
+          : "export const publicDb={rpc:(...args)=>globalThis.__leadRoute.rpc(...args)};" }));
       builder.onResolve({ filter: /^@\// }, (args) => ({ path: resolve("src", args.path.slice(2) + ".js") }));
     } }],
   });
@@ -261,4 +263,55 @@ test("config issues name the broken setting and never echo a value", () => {
   assert.match(issues[2], /^LEAD_NOTIFICATION_TO invalid/);
   assert.doesNotMatch(issues.join(" "), /secretvalue|nope|OQC Website/);
   assert.deepEqual(notificationConfigIssues(ENV), []);
+});
+
+test("the USA route posts one Slack alert for a verified submission across retries", async () => {
+  const env = {
+    ...ENV,
+    SLACK_BOT_TOKEN: "xoxb-1234567890-abcdefghij",
+    SLACK_LEADS_CHANNEL_ID: "C0ADMISSION",
+  };
+  setup({ env });
+  const serviceCalls = [];
+  fixture.serviceDb = {
+    rpc: async (name, params) => {
+      serviceCalls.push([name, params]);
+      return { data: serviceCalls.filter(([operation]) => operation === name).length === 1 };
+    },
+  };
+  const resend = fakeResend();
+  const sendEmail = globalThis.fetch;
+  const posts = [];
+  globalThis.fetch = async (url, init) => {
+    if (url === RESEND_ENDPOINT) return sendEmail(url, init);
+    assert.equal(url, "https://slack.com/api/chat.postMessage");
+    posts.push(JSON.parse(init.body));
+    return Response.json({ ok: true, channel: "C0ADMISSION", ts: "1790000000.000001" });
+  };
+
+  assert.equal((await route.POST(request(valid))).status, 200);
+  assert.equal((await route.POST(request(valid))).status, 200);
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].text, /Form: USA landing page trial request/);
+  assert.match(posts[0].text, /Course: Hifz-ul-Quran/);
+  assert.equal(toParent(resend.delivered).length, 1);
+  assert.deepEqual(serviceCalls.map(([name]) => name), [
+    "claim_lead_slack_alert_service",
+    "record_lead_slack_alert_service",
+    "claim_lead_slack_alert_service",
+  ]);
+  assert.equal(serviceCalls[1][1].p_ts, "1790000000.000001");
+});
+
+test("the USA route rejects an unverified submission before it attempts Slack delivery", async () => {
+  setup({ data: null, env: {
+    ...ENV,
+    SLACK_BOT_TOKEN: "xoxb-1234567890-abcdefghij",
+    SLACK_LEADS_CHANNEL_ID: "C0ADMISSION",
+  } });
+  const attempts = [];
+  fixture.serviceDb = { rpc: async (...args) => { attempts.push(args); return { data: true }; } };
+
+  assert.equal((await route.POST(request(valid))).status, 404);
+  assert.deepEqual(attempts, []);
 });
