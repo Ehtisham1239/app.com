@@ -452,6 +452,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sticky-cta .btn { min-height: 3rem; padding: .5rem .75rem; font-size: .95rem; }
 .lp-no-phone .sticky-cta { grid-template-columns: 1fr; }
 @media (min-width: 980px) { .sticky-cta { display: none; } }
+@media (max-width: 979px) { body:has(.sticky-cta.show) { --oqc-consent-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 979px) { body { padding-bottom: 76px; } }
 
 /* Thank-you page */

@@ -585,6 +585,8 @@ a.card-tinted:focus-visible .card-arrow { background: var(--card-ink); color: #f
 .mobile-action-bar[data-shown="true"] { transform: none; visibility: visible; transition: transform .25s ease; }
 @media (prefers-reduced-motion: reduce) { .mobile-action-bar, .mobile-action-bar[data-shown="true"] { transition: none; } }
 @media print { .mobile-action-bar { display: none !important; } }
+/* The privacy choice / "Cookie settings" button sits above the bar, never on its trial button. */
+@media (max-width: 1023px) { body:has(.mobile-action-bar[data-shown="true"]) { --oqc-consent-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
 
 /* Phones: card rows scroll sideways with snapping instead of stacking into a very long page. */
 @media (max-width: 639px) {
