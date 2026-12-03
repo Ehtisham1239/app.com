@@ -84,7 +84,7 @@ test("Resend outcomes: duplicates count as sent, failures are reported without d
   const answer = (status, body) => async () => Response.json(body, { status });
   const run = (fetchImpl) => sendLeadEmail({ config, message, reference: "TR-2026-00042", fetchImpl });
   assert.deepEqual(await run(answer(409, { name: "concurrent_idempotent_requests" })), { ok: true, pending: true });
-  assert.deepEqual(await run(answer(409, { name: "invalid_idempotent_request" })), { ok: true, alreadySent: true });
+  assert.deepEqual(await run(answer(409, { name: "invalid_idempotent_request" })), { ok: false, reason: "resend_409_invalid_idempotent_request" });
   assert.deepEqual(await run(answer(403, { name: "validation_error", message: "The example.test domain is not verified" })), { ok: false, reason: "resend_403_validation_error" });
   assert.deepEqual(await run(answer(500, {})), { ok: false, reason: "resend_500" });
   assert.deepEqual(await run(async () => { throw new TypeError("fetch failed"); }), { ok: false, reason: "resend_network" });

@@ -159,27 +159,42 @@ async function ensureOpenOpportunity(contactId, reference, config, fetchImpl) {
   return opportunityId ? { ok: true, opportunityId } : invalidResponse();
 }
 
+async function freeTrialPipeline(config, fetchImpl) {
+  const query = new URLSearchParams({ locationId: config.locationId });
+  const result = await highLevelRequest(`/opportunities/pipelines?${query}`, config, fetchImpl);
+  if (!result.ok) return result;
+  if (!Array.isArray(result.data?.pipelines)) return invalidResponse();
+  const pipelines = result.data.pipelines.filter((item) => item.name === "Student Acquisition");
+  const stages = Array.isArray(pipelines[0]?.stages)
+    ? pipelines[0].stages.filter((item) => item.name === "Form Submitted") : [];
+  if (pipelines.length !== 1 || stages.length !== 1 || !trim(pipelines[0].id) || !trim(stages[0].id)) {
+    return { ok: false, reason: "admissions_pipeline_not_found", retryable: false };
+  }
+  return { ok: true, config: { ...config, pipelineId: pipelines[0].id, stageId: stages[0].id } };
+}
+
 // Only call this after the submission proof has been validated by the database.
 export async function syncHighLevelAdmission(lead, kind, {
   config = highLevelConfig(), fetchImpl = fetch, trialSiteUrl, form,
 } = {}) {
   if (kind !== "trial" && kind !== "contact") return { ok: false, reason: "not_an_admission" };
-  if (kind === "trial" && trialSiteUrl && typeof lead.utm?.ghl_trial_query === "string") {
-    return upsertHighLevelContact({ email: lead.email, phone: lead.phone }, {
-      config, fetchImpl, trial: trialContact(lead, trialSiteUrl),
-    });
-  }
-  const name = kind === "contact"
-    ? lead.name
-    : trim(lead.guardian_name) || (lead.age_band === "adult" ? lead.learner_name : undefined);
+  const trial = kind === "trial" && trialSiteUrl && typeof lead.utm?.ghl_trial_query === "string"
+    ? trialContact(lead, trialSiteUrl)
+    : null;
+  const name = trial ? undefined : (kind === "contact" ? lead.name
+    : trim(lead.guardian_name) || (lead.age_band === "adult" ? lead.learner_name : undefined));
   const reference = trim(lead.reference);
-  if (config?.pipelineId && !/^(TR|MSG)-\d{4}-\d{5,7}$/.test(reference)) {
+  if ((trial || config?.pipelineId) && !/^(TR|MSG)-\d{4}-\d{5,7}$/.test(reference)) {
     return { ok: false, reason: "invalid_reference", retryable: false };
   }
   const website = form ? websiteFormProperties(form, lead.country) : null;
-  const result = await upsertHighLevelContact({ email: lead.email, phone: lead.phone, name }, { config, fetchImpl, website });
-  if (!result.ok || !config.pipelineId) return result;
-  const opportunity = await ensureOpenOpportunity(result.contactId, reference, config, fetchImpl);
+  const result = await upsertHighLevelContact({ email: lead.email, phone: lead.phone, name }, {
+    config, fetchImpl, trial, website,
+  });
+  if (!result.ok || (!trial && !config.pipelineId)) return result;
+  const routing = config.pipelineId ? { ok: true, config } : await freeTrialPipeline(config, fetchImpl);
+  if (!routing.ok) return routing;
+  const opportunity = await ensureOpenOpportunity(result.contactId, reference, routing.config, fetchImpl);
   return opportunity.ok ? { ...result, opportunityId: opportunity.opportunityId } : opportunity;
 }
 
