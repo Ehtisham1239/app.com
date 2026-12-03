@@ -138,7 +138,7 @@ test("the Free Trial specification maps approved values and adds tags without re
     if (target.pathname === "/opportunities/") {
       assert.deepEqual(JSON.parse(request.body), {
         locationId: config.locationId, pipelineId: "admissions", contactId: "contact-1",
-        pipelineStageId: "intake", status: "open", name: "OQC admissions TR-2026-00077",
+        pipelineStageId: "intake", status: "open", name: "OQC admissions TR-2026-00142",
       });
       return Response.json({ opportunity: { id: "opp-1" } });
     }
@@ -169,7 +169,7 @@ test("the Free Trial specification maps approved values and adds tags without re
     return Response.json({});
   };
   const lead = {
-    reference: "TR-2026-00077", learner_name: "Test Ahmed Khan", guardian_name: "Test Parent", age_band: "child_8_12", email: "parent@example.com",
+    reference: "TR-2026-00142", learner_name: "Test Ahmed Khan", guardian_name: "Test Parent", age_band: "child_8_12", email: "parent@example.com",
     phone: "+44 7700 900123", country: "United Kingdom", course: "Noorani Qaida", teacher_gender_pref: "female",
     utm: { ghl_trial_query: "utm_medium=paid_social&email=should-not-transfer", ghl_teacher_selected: true, utm_source: "facebook" },
   };
