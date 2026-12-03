@@ -7,7 +7,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { buildSlackAlert, deliverSlackAlert, routeForSubmission, sendSlackAlert, slackConfig } from "../src/lib/lead-slack-alert.js";
 
-const env = { SLACK_BOT_TOKEN: "xoxb-1234567890-abcdefghij", SLACK_LEADS_CHANNEL_ID: "C0ADMISSION", SLACK_DAY_USER_ID: "U0DAYPERSON", SLACK_NIGHT_USER_ID: "U0NIGHTPERS", SLACK_NIGHT_START_HOUR: "16" };
+const env = { SLACK_BOT_TOKEN: "xoxb-1234567890-abcdefghij", SLACK_LEADS_CHANNEL_ID: "C0ADMISSION", SLACK_DAY_USER_ID: "U0DAYPERSON", SLACK_NIGHT_USER_ID: "U0NIGHTPERS", SLACK_COVER_USER_ID: "U0COVERPERS", SLACK_NIGHT_START_HOUR: "16" };
 const config = slackConfig(env);
 // PKT = UTC+5
 const at = (pkt) => `${pkt}+05:00`;
@@ -30,10 +30,10 @@ test("routing uses the PKT submission time, including late-night and early-morni
   assert.equal(w("2026-12-02T23:59:59"), "evening");
   assert.equal(w("2026-12-03T00:05:00"), "evening", "after midnight still the evening shift");
   assert.equal(w("2026-12-03T06:59:59"), "evening");
-  assert.equal(w("2026-12-03T07:30:00"), "unassigned", "07:00–08:00 has no confirmed person");
+  assert.equal(w("2026-12-03T07:30:00"), "cover", "07:00–08:00 goes to the cover person");
   assert.equal(routeForSubmission(at("2026-12-02T10:00:00"), config).user, "U0DAYPERSON");
   assert.equal(routeForSubmission(at("2026-12-02T23:00:00"), config).user, "U0NIGHTPERS");
-  assert.equal(routeForSubmission(at("2026-12-03T07:30:00"), config).user, "");
+  assert.equal(routeForSubmission(at("2026-12-03T07:30:00"), config).user, "U0COVERPERS");
 });
 
 test("routing does not depend on the server's clock or zone: a UTC timestamp is read as PKT", () => {
@@ -116,4 +116,18 @@ test("claim is once per reference; failed and stale claims can be retried; anon 
   await assert.rejects(() => db.query("select public.claim_lead_slack_alert_service('TR-2026-90002')"));
   await assert.rejects(() => db.query("select * from public.lead_slack_alerts"));
   assert.equal((await one("select public.claim_lead_slack_alert('TR-2026-90003', 'a@example.test', repeat('0', 64)) as ok")).ok, false, "no valid proof token, no claim");
+});
+
+test("owner roster 3 Dec 2026: day to 16:00, cover 16:00-17:00, evening 17:00-07:00, cover 07:00-08:00", () => {
+  const c = slackConfig({ ...env, SLACK_NIGHT_START_HOUR: "17" });
+  const r = (pkt) => routeForSubmission(at(pkt), c);
+  assert.deepEqual([r("2026-12-02T15:59:59").window, r("2026-12-02T15:59:59").user], ["day", "U0DAYPERSON"]);
+  assert.deepEqual([r("2026-12-02T16:00:00").window, r("2026-12-02T16:00:00").user], ["cover", "U0COVERPERS"]);
+  assert.deepEqual([r("2026-12-02T16:59:59").window, r("2026-12-02T16:59:59").user], ["cover", "U0COVERPERS"]);
+  assert.deepEqual([r("2026-12-02T17:00:00").window, r("2026-12-02T17:00:00").user], ["evening", "U0NIGHTPERS"]);
+  assert.deepEqual([r("2026-12-03T00:30:00").window, r("2026-12-03T00:30:00").user], ["evening", "U0NIGHTPERS"]);
+  assert.deepEqual([r("2026-12-03T06:59:59").window, r("2026-12-03T06:59:59").user], ["evening", "U0NIGHTPERS"]);
+  assert.deepEqual([r("2026-12-03T07:00:00").window, r("2026-12-03T07:00:00").user], ["cover", "U0COVERPERS"]);
+  assert.deepEqual([r("2026-12-03T07:59:59").window, r("2026-12-03T07:59:59").user], ["cover", "U0COVERPERS"]);
+  assert.deepEqual([r("2026-12-03T08:00:00").window, r("2026-12-03T08:00:00").user], ["day", "U0DAYPERSON"]);
 });

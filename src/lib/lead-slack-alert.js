@@ -25,7 +25,8 @@ const clean = (value) => {
 };
 
 // Env: SLACK_BOT_TOKEN, SLACK_LEADS_CHANNEL_ID (shared channel), SLACK_DAY_USER_ID, SLACK_NIGHT_USER_ID,
-// SLACK_NIGHT_START_HOUR (PKT hour the evening person starts, 16 or 17; unset = no night mention).
+// SLACK_COVER_USER_ID (07:00–08:00 and the gap before the evening start), SLACK_NIGHT_START_HOUR (PKT hour the
+// evening person starts, 16 or 17; unset = no night/cover mention except 07:00–08:00).
 export function slackConfig(env = process.env) {
   const token = clean(env.SLACK_BOT_TOKEN);
   const channel = clean(env.SLACK_LEADS_CHANNEL_ID);
@@ -36,6 +37,7 @@ export function slackConfig(env = process.env) {
     token, channel,
     dayUser: member(env.SLACK_DAY_USER_ID),
     nightUser: member(env.SLACK_NIGHT_USER_ID),
+    coverUser: member(env.SLACK_COVER_USER_ID),
     nightStartHour: Number.isInteger(hour) && hour >= 12 && hour <= 20 ? hour : null,
   };
 }
@@ -43,15 +45,17 @@ export function slackConfig(env = process.env) {
 const hourFormat = new Intl.DateTimeFormat("en-GB", { timeZone: SHIFT_TIME_ZONE, hour: "2-digit", hourCycle: "h23" });
 export const pktHour = (value) => Number(hourFormat.format(new Date(value)));
 
-// Day recipient 08:00 until the evening start; evening recipient from the evening start until 07:00 the next
-// morning; 07:00–08:00 has no confirmed individual, so it goes to the shared channel with no mention.
+// Day recipient 08:00–16:00; cover recipient 16:00 until the evening start (when it is after 16:00) and 07:00–08:00;
+// evening recipient from the evening start until 07:00 the next morning. A window with no configured person goes
+// to the shared channel with no mention. Owner decision 3 Dec 2026: 16:00–17:00 and 07:00–08:00 are covered by Ehtisham.
 export function routeForSubmission(createdAt, config) {
   const hour = pktHour(createdAt);
+  const evening = config.nightStartHour;
   let window = "unassigned";
   let user = "";
-  if (hour >= 8 && config.nightStartHour !== null && hour < config.nightStartHour) { window = "day"; user = config.dayUser; }
-  else if (hour >= 8 && config.nightStartHour === null && hour < 16) { window = "day"; user = config.dayUser; }
-  else if (config.nightStartHour !== null && (hour >= config.nightStartHour || hour < 7)) { window = "evening"; user = config.nightUser; }
+  if (hour >= 8 && hour < 16) { window = "day"; user = config.dayUser; }
+  else if (evening !== null && (hour >= evening || hour < 7)) { window = "evening"; user = config.nightUser; }
+  else if ((hour === 7) || (evening !== null && hour >= 16 && hour < evening)) { window = "cover"; user = config.coverUser; }
   return { channel: config.channel, window, user };
 }
 
