@@ -250,6 +250,32 @@ test("contact form and USA landing leads reach HighLevel with a source and websi
   assert.doesNotMatch(JSON.stringify(calls), /Private/, "the message text never leaves the website");
 });
 
+test("careers applications go to the hiring trigger, never the student workflow or pipeline", async () => {
+  const { websiteFormProperties } = await import("../src/lib/server/highlevel-trial.js");
+  const { contactFormKey, isCareersLead } = await import("../src/lib/careers.js");
+  assert.deepEqual(websiteFormProperties("careers", "Pakistan"), {
+    source: "Website: Careers Form", tags: ["website job applicant", "form: careers", "country: pakistan", "region: south asia"],
+  });
+  assert.equal(contactFormKey({ lead_type: "contact", subject: "Careers & Opportunities" }), "careers");
+  assert.equal(contactFormKey({ lead_type: "contact", subject: "Course enquiry" }), "contact");
+  assert.equal(isCareersLead({ lead_type: "trial", subject: "Careers & Opportunities" }), false);
+
+  const calls = [];
+  const fetchImpl = async (url, request) => {
+    const path = new URL(url).pathname;
+    calls.push([path, request.method, JSON.parse(request.body)]);
+    return path === "/contacts/upsert" ? Response.json({ contact: { id: "c-7" } }) : Response.json({});
+  };
+  const withPipeline = { ...config, pipelineId: "pipe", stageId: "stage" };
+  const lead = { email: "teacher@example.com", name: "Applicant", phone: "0320 8123456", country: "Pakistan", reference: "MSG-2026-00099" };
+  assert.deepEqual(await syncHighLevelAdmission(lead, "contact", { config: withPipeline, fetchImpl, form: "careers" }), { ok: true, contactId: "c-7" });
+  assert.equal(calls[0][2].source, "Website: Careers Form");
+  assert.deepEqual(calls[1], ["/contacts/c-7/tags", "DELETE", { tags: ["website job applicant"] }]);
+  assert.deepEqual(calls[2], ["/contacts/c-7/tags", "POST", { tags: ["website job applicant", "form: careers", "country: pakistan", "region: south asia"] }]);
+  assert.equal(calls.length, 3, "no Student Acquisition opportunity for a job applicant");
+  assert.doesNotMatch(JSON.stringify(calls), /website lead/);
+});
+
 test("a local phone number is sent to HighLevel with the lead's calling code", async () => {
   const sent = [];
   const fetchImpl = async (url, request) => {

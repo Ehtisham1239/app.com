@@ -70,11 +70,12 @@ export async function upsertHighLevelContact(contact, {
 // A "Tag added" workflow trigger only fires when the tag is newly added, so a returning
 // contact who already carries "website lead" would never start the alert/thank-you workflow
 // again. Removing the trigger tag first makes every genuine submission fire once. A failed
-// removal is not fatal: the tag add still runs.
+// removal is not fatal: the tag add still runs. The first tag is the trigger tag
+// ("website lead" for admissions, "website job applicant" for careers).
 async function addWebsiteTags(contactId, tags, config, fetchImpl) {
   const path = `/contacts/${encodeURIComponent(contactId)}/tags`;
   const options = { version: "2021-07-28", timeout: 10000 };
-  await highLevelRequest(path, config, fetchImpl, { tags: [TRIGGER_TAG] }, { ...options, method: "DELETE" });
+  await highLevelRequest(path, config, fetchImpl, { tags: [tags[0] || TRIGGER_TAG] }, { ...options, method: "DELETE" });
   return trialRequest(path, config, fetchImpl, { tags });
 }
 
@@ -207,7 +208,8 @@ export async function syncHighLevelAdmission(lead, kind, {
   const result = await upsertHighLevelContact({ email: lead.email, phone: lead.phone, name, country: lead.country }, {
     config, fetchImpl, trial, website,
   });
-  if (!result.ok || (!trial && !config.pipelineId)) return result;
+  // Careers applicants are not admissions leads: no Student Acquisition opportunity.
+  if (!result.ok || form === "careers" || (!trial && !config.pipelineId)) return result;
   const routing = config.pipelineId ? { ok: true, config } : await freeTrialPipeline(config, fetchImpl);
   if (!routing.ok) return routing;
   const opportunity = await ensureOpenOpportunity(result.contactId, reference, routing.config, fetchImpl);
