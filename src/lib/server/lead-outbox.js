@@ -6,7 +6,7 @@
 // duplicate contact or a second email.
 import { syncHighLevelAdmission } from "./highlevel.js";
 import { sendAutoReply } from "../lead-auto-reply.js";
-import { deliverSlackAlert, slackConfig } from "../lead-slack-alert.js";
+import { deliverSlackAlertFromService, slackConfig } from "../lead-slack-alert.js";
 import { buildContactEmail, buildLeadEmail, sendLeadEmail } from "../usa-lead-notification.js";
 
 const USA_LANDING = "/usa-quran-classes";
@@ -42,15 +42,8 @@ async function deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchIm
   }
 
   // Slack alert for leads the browser never reported (page closed early). The claim makes it once per lead.
-  const slack = slackConfig();
-  if (slack && db) {
-    const alert = await deliverSlackAlert({
-      config: slack, lead, siteUrl, fetchImpl,
-      claim: async () => { const { data, error } = await db.rpc("claim_lead_slack_alert_service", { p_reference: lead.reference }); if (error) throw error; return data === true; },
-      record: async (sent) => { await db.rpc("record_lead_slack_alert_service", { p_reference: lead.reference, p_ok: sent.ok === true, p_channel: sent.channel || null, p_ts: sent.ts || null, p_error: sent.ok ? null : sent.reason }); },
-    });
-    if (!alert.ok) result.error ||= alert.reason;
-  }
+  const alert = await deliverSlackAlertFromService({ config: slackConfig(), db, lead, siteUrl, fetchImpl });
+  if (!alert.ok) result.error ||= alert.reason;
 
   if (!job.email_done) {
     if (!emailConfig) {
