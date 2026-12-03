@@ -49,7 +49,7 @@ Related: owner decision "USA landing page" in `AGENTS.md` (one admissions email 
 Each saved trial request and contact message posts one internal Slack alert from the website
 (`src/lib/lead-slack-alert.js`), from both `/api/lead-notification` and the worker. `lead_slack_alerts` is the
 dedupe record (claim, then post, then record). Off unless `SLACK_BOT_TOKEN` and `SLACK_LEADS_CHANNEL_ID` are set;
-`SLACK_DAY_USER_ID`, `SLACK_NIGHT_USER_ID` and `SLACK_NIGHT_START_HOUR` add mentions. Routing reads the original
+`SLACK_DAY_USER_ID`, `SLACK_NIGHT_USER_ID`, `SLACK_COVER_USER_ID` (07:00–08:00 and 16:00 until the evening start) and `SLACK_NIGHT_START_HOUR` add mentions. Routing reads the original
 submission time in Asia/Karachi.
 
 > ⚠️ The GoHighLevel workflow "OQC Join Form" starts on "tag added: form: free trial". A returning contact already
