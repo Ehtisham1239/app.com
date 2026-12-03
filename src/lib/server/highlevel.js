@@ -1,8 +1,10 @@
 import process from "node:process";
 import { trialContact, websiteFormProperties } from "./highlevel-trial.js";
+import { internationalPhone } from "../phone.js";
 
 const HIGHLEVEL_ORIGIN = "https://services.leadconnectorhq.com";
 const EMAIL = /^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/;
+const TRIGGER_TAG = "website lead";
 const INTERNATIONAL_PHONE = /^\+[1-9]\d{6,14}$/;
 const trim = (value) => typeof value === "string" ? value.trim() : "";
 
@@ -29,7 +31,10 @@ export async function upsertHighLevelContact(contact, {
 
   const payload = { locationId: config.locationId, email };
   const name = trim(contact.name);
-  const phone = trim(contact.phone).replace(/[\s().-]/g, "");
+  // Families often type a local number; the lead's country supplies the calling code so
+  // HighLevel can text it. Without "+" and a code, HighLevel skips SMS/WhatsApp steps.
+  const international = internationalPhone(trim(contact.phone), trim(contact.country));
+  const phone = international ? `+${international.digits}` : "";
   if (name) payload.name = name;
   if (INTERNATIONAL_PHONE.test(phone)) payload.phone = phone;
 
@@ -49,7 +54,7 @@ export async function upsertHighLevelContact(contact, {
     const contactId = trim(result.data?.contact?.id);
     if (!contactId) return invalidResponse();
     // Upsert replaces all existing tags. Add these separately to preserve CRM history.
-    const tagged = await trialRequest(`/contacts/${encodeURIComponent(contactId)}/tags`, config, fetchImpl, { tags });
+    const tagged = await addWebsiteTags(contactId, tags, config, fetchImpl);
     return tagged.ok ? { ok: true, contactId } : tagged;
   }
   if (website) payload.source = website.source;
@@ -58,18 +63,29 @@ export async function upsertHighLevelContact(contact, {
   const contactId = trim(result.data?.contact?.id);
   if (!contactId) return invalidResponse();
   if (!website?.tags?.length) return { ok: true, contactId };
-  const tagged = await trialRequest(`/contacts/${encodeURIComponent(contactId)}/tags`, config, fetchImpl, { tags: website.tags });
+  const tagged = await addWebsiteTags(contactId, website.tags, config, fetchImpl);
   return tagged.ok ? { ok: true, contactId } : tagged;
+}
+
+// A "Tag added" workflow trigger only fires when the tag is newly added, so a returning
+// contact who already carries "website lead" would never start the alert/thank-you workflow
+// again. Removing the trigger tag first makes every genuine submission fire once. A failed
+// removal is not fatal: the tag add still runs.
+async function addWebsiteTags(contactId, tags, config, fetchImpl) {
+  const path = `/contacts/${encodeURIComponent(contactId)}/tags`;
+  const options = { version: "2021-07-28", timeout: 10000 };
+  await highLevelRequest(path, config, fetchImpl, { tags: [TRIGGER_TAG] }, { ...options, method: "DELETE" });
+  return trialRequest(path, config, fetchImpl, { tags });
 }
 
 function invalidResponse() {
   return { ok: false, reason: "invalid_provider_response", retryable: true };
 }
 
-async function highLevelRequest(path, config, fetchImpl, payload, { version = "v3", timeout = 8000 } = {}) {
+async function highLevelRequest(path, config, fetchImpl, payload, { version = "v3", timeout = 8000, method } = {}) {
   try {
     const response = await fetchImpl(HIGHLEVEL_ORIGIN + path, {
-      method: payload ? "POST" : "GET",
+      method: method || (payload ? "POST" : "GET"),
       headers: {
         Authorization: `Bearer ${config.token}`,
         Version: version,
@@ -188,7 +204,7 @@ export async function syncHighLevelAdmission(lead, kind, {
     return { ok: false, reason: "invalid_reference", retryable: false };
   }
   const website = form ? websiteFormProperties(form, lead.country) : null;
-  const result = await upsertHighLevelContact({ email: lead.email, phone: lead.phone, name }, {
+  const result = await upsertHighLevelContact({ email: lead.email, phone: lead.phone, name, country: lead.country }, {
     config, fetchImpl, trial, website,
   });
   if (!result.ok || (!trial && !config.pipelineId)) return result;

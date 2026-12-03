@@ -165,6 +165,12 @@ test("the Free Trial specification maps approved values and adds tags without re
       if (++upserts === 1) return new Response(null, { status: 503 });
       return Response.json({ contact: { id: "contact-1" } });
     }
+    // A returning contact keeps the "website lead" tag, so it is removed first and re-added
+    // with the others; that is what makes the HighLevel "tag added" workflow fire again.
+    if (request.method === "DELETE") {
+      assert.deepEqual(body, { tags: ["website lead"] });
+      return Response.json({});
+    }
     assert.deepEqual(body, { tags: ["website lead", "form: free trial", "country: united kingdom", "region: uk ireland"] });
     return Response.json({});
   };
@@ -182,9 +188,9 @@ test("the Free Trial specification maps approved values and adds tags without re
     assert.deepEqual(await syncHighLevelAdmission(lead, "trial", options), { ok: true, contactId: "contact-1", opportunityId: "opp-1" });
   }
   assert.deepEqual(calls, [
-    "/locations/test-location/customFields", "/contacts/upsert", "/contacts/upsert", "/contacts/contact-1/tags",
+    "/locations/test-location/customFields", "/contacts/upsert", "/contacts/upsert", "/contacts/contact-1/tags", "/contacts/contact-1/tags",
     "/opportunities/pipelines", "/opportunities/search", "/opportunities/",
-    "/contacts/upsert", "/contacts/contact-1/tags", "/opportunities/pipelines", "/opportunities/search",
+    "/contacts/upsert", "/contacts/contact-1/tags", "/contacts/contact-1/tags", "/opportunities/pipelines", "/opportunities/search",
   ]);
 });
 
@@ -238,7 +244,22 @@ test("contact form and USA landing leads reach HighLevel with a source and websi
   const lead = { email: "parent@example.com", name: "Test Parent", phone: "+44 7700 900123", country: "United Kingdom", message: "Private" };
   assert.deepEqual(await syncHighLevelAdmission(lead, "contact", { config, fetchImpl, form: "contact" }), { ok: true, contactId: "contact-9" });
   assert.deepEqual(calls[0], ["/contacts/upsert", "v3", { locationId: "test-location", email: "parent@example.com", name: "Test Parent", phone: "+447700900123", source: "Website: Contact Form" }]);
-  assert.deepEqual(calls[1], ["/contacts/contact-9/tags", "2021-07-28", { tags: ["website lead", "form: contact", "country: united kingdom", "region: uk ireland"] }]);
-  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[1], ["/contacts/contact-9/tags", "2021-07-28", { tags: ["website lead"] }]);
+  assert.deepEqual(calls[2], ["/contacts/contact-9/tags", "2021-07-28", { tags: ["website lead", "form: contact", "country: united kingdom", "region: uk ireland"] }]);
+  assert.equal(calls.length, 3);
   assert.doesNotMatch(JSON.stringify(calls), /Private/, "the message text never leaves the website");
+});
+
+test("a local phone number is sent to HighLevel with the lead's calling code", async () => {
+  const sent = [];
+  const fetchImpl = async (url, request) => {
+    const path = new URL(url).pathname;
+    if (path === "/contacts/upsert") sent.push(JSON.parse(request.body).phone);
+    return path === "/contacts/upsert" ? Response.json({ contact: { id: "c" } }) : Response.json({});
+  };
+  const base = { email: "a@example.com", name: "A" };
+  for (const [phone, country] of [["0320 8123456", "Pakistan"], ["320 8123456", "Pakistan"], ["+92 320 8123456", "Pakistan"], ["07700 900123", "United Kingdom"], ["12", "Pakistan"]]) {
+    await syncHighLevelAdmission({ ...base, phone, country }, "contact", { config, fetchImpl, form: "contact" });
+  }
+  assert.deepEqual(sent, ["+923208123456", "+923208123456", "+923208123456", "+447700900123", undefined]);
 });
