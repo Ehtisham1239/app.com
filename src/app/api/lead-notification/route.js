@@ -5,6 +5,7 @@ import { permitsMutation } from "@/lib/request-origin";
 import { readBoundedText } from "@/lib/site-health-fetch";
 import { SITE_URL } from "@/lib/config";
 import { sendAutoReply } from "@/lib/lead-auto-reply";
+import { deliverSlackAlert, slackConfig } from "@/lib/lead-slack-alert";
 import { buildContactEmail, buildLeadEmail, buildReviewEmail, notificationConfig, notificationConfigIssues, sendLeadEmail } from "@/lib/usa-lead-notification";
 
 export const dynamic = "force-dynamic";
@@ -69,6 +70,18 @@ export async function POST(request) {
     crm = await syncHighLevelAdmission(lead, lead.lead_type, { config: highLevel, trialSiteUrl: SITE_URL, form: lead.lead_type === "contact" ? "contact" : undefined });
     log(crm.ok ? "info" : "error", crm.ok ? "highlevel_synced" : `highlevel_${crm.reason}`, lead.reference);
     await recordCrmSync(parsed.reference, parsed.email, parsed.token, crm);
+  }
+  // Internal Slack alert: independent of CRM and email results, once per lead (claimed in the database).
+  const slack = slackConfig();
+  if (slack && lead.lead_type !== "review") {
+    const args = [parsed.reference, parsed.email, parsed.token];
+    const alert = await deliverSlackAlert({
+      config: slack, lead, siteUrl: SITE_URL,
+      claim: async () => { const { data, error } = await publicDb.rpc("claim_lead_slack_alert", { p_reference: args[0], p_email: args[1], p_token: args[2] }); if (error) throw error; return data === true; },
+      record: async (sent) => { await publicDb.rpc("record_lead_slack_alert", { p_reference: args[0], p_email: args[1], p_token: args[2], p_ok: sent.ok === true, p_channel: sent.channel || null, p_ts: sent.ts || null, p_error: sent.ok ? null : sent.reason }); },
+    });
+    if (!alert.ok) log("error", alert.reason || "slack_failed", lead.reference);
+    else if (!alert.skipped) log("info", alert.alreadySent ? "slack_already_sent" : "slack_sent", lead.reference);
   }
   if (!config) {
     if (!crm) return reply({ ok: false, error: "not_configured" }, 503);

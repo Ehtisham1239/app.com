@@ -6,6 +6,7 @@
 // duplicate contact or a second email.
 import { syncHighLevelAdmission } from "./highlevel.js";
 import { sendAutoReply } from "../lead-auto-reply.js";
+import { deliverSlackAlert, slackConfig } from "../lead-slack-alert.js";
 import { buildContactEmail, buildLeadEmail, sendLeadEmail } from "../usa-lead-notification.js";
 
 const USA_LANDING = "/usa-quran-classes";
@@ -21,7 +22,7 @@ export function parseSyncSince(value) {
   return Number.isNaN(time) ? { since: null, valid: false } : { since: time, valid: true };
 }
 
-async function deliver(job, lead, { highLevel, emailConfig, siteUrl, fetchImpl, since }) {
+async function deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchImpl, since }) {
   if (since !== null && since !== undefined) {
     const created = Date.parse(lead.created_at);
     if (Number.isNaN(created) || created < since) return { crmOk: null, emailOk: true, error: null, skipped: true };
@@ -38,6 +39,17 @@ async function deliver(job, lead, { highLevel, emailConfig, siteUrl, fetchImpl, 
     if (!crm.ok) result.error = `highlevel_${crm.reason}${crm.status ? `_${crm.status}` : ""}`;
   } else {
     result.crmOk = true;
+  }
+
+  // Slack alert for leads the browser never reported (page closed early). The claim makes it once per lead.
+  const slack = slackConfig();
+  if (slack && db) {
+    const alert = await deliverSlackAlert({
+      config: slack, lead, siteUrl, fetchImpl,
+      claim: async () => { const { data, error } = await db.rpc("claim_lead_slack_alert_service", { p_reference: lead.reference }); if (error) throw error; return data === true; },
+      record: async (sent) => { await db.rpc("record_lead_slack_alert_service", { p_reference: lead.reference, p_ok: sent.ok === true, p_channel: sent.channel || null, p_ts: sent.ts || null, p_error: sent.ok ? null : sent.reason }); },
+    });
+    if (!alert.ok) result.error ||= alert.reason;
   }
 
   if (!job.email_done) {
@@ -80,7 +92,7 @@ export async function processLeadSyncBatch({ db, highLevel, emailConfig, siteUrl
         summary.failed_lookup += 1;
         outcome = { crmOk: null, emailOk: false, error: "lead_lookup_failed" };
       } else {
-        outcome = await deliver(job, lead, { highLevel, emailConfig, siteUrl, fetchImpl, since });
+        outcome = await deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchImpl, since });
         if (outcome.skipped) summary.skipped_before_since += 1;
       }
     } catch (caught) {
