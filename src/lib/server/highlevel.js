@@ -165,7 +165,8 @@ async function freeTrialPipeline(config, fetchImpl) {
   if (!result.ok) return result;
   if (!Array.isArray(result.data?.pipelines)) return invalidResponse();
   const pipelines = result.data.pipelines.filter((item) => item.name === "Student Acquisition");
-  const stages = pipelines[0]?.stages?.filter((item) => item.name === "Form Submitted") ?? [];
+  const stages = Array.isArray(pipelines[0]?.stages)
+    ? pipelines[0].stages.filter((item) => item.name === "Form Submitted") : [];
   if (pipelines.length !== 1 || stages.length !== 1 || !trim(pipelines[0].id) || !trim(stages[0].id)) {
     return { ok: false, reason: "admissions_pipeline_not_found", retryable: false };
   }
@@ -180,8 +181,8 @@ export async function syncHighLevelAdmission(lead, kind, {
   const trial = kind === "trial" && trialSiteUrl && typeof lead.utm?.ghl_trial_query === "string"
     ? trialContact(lead, trialSiteUrl)
     : null;
-  const name = kind === "contact" ? lead.name
-    : trim(lead.guardian_name) || (lead.age_band === "adult" ? lead.learner_name : undefined);
+  const name = trial ? undefined : (kind === "contact" ? lead.name
+    : trim(lead.guardian_name) || (lead.age_band === "adult" ? lead.learner_name : undefined));
   const reference = trim(lead.reference);
   if ((trial || config?.pipelineId) && !/^(TR|MSG)-\d{4}-\d{5,7}$/.test(reference)) {
     return { ok: false, reason: "invalid_reference", retryable: false };
