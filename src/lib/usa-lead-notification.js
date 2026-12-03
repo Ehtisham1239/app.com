@@ -261,7 +261,5 @@ export async function sendLeadEmail({ config, message, reference, source = "usa_
   if (response.ok && typeof body?.id === "string") return { ok: true, id: body.id };
   // Another request with this key is still sending: that one delivers the email.
   if (response.status === 409 && name === "concurrent_idempotent_requests") return { ok: true, pending: true };
-  // The key was already used for this lead: the email has been sent before.
-  if (response.status === 409 && name === "invalid_idempotent_request") return { ok: true, alreadySent: true };
   return { ok: false, reason: `resend_${response.status}${name ? `_${name}` : ""}` };
 }
