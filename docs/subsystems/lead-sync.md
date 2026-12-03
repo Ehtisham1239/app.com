@@ -11,6 +11,9 @@ sources:
   - code: src/app/api/cron/lead-sync/route.js
   - code: supabase/migrations/20261112140000_lead_sync_outbox.sql
   - code: .env.example
+  - code: src/lib/careers.js
+  - code: src/lib/server/highlevel-trial.js
+  - code: src/lib/server/highlevel.js
 verified_at: 6cf2d31
 ---
 
