@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { enabledHighLevelConfig, syncHighLevelAdmission } from "@/lib/server/highlevel";
 import { publicDb } from "@/lib/supabase/public";
+import { getServiceClient } from "@/lib/supabase/admin";
+import { deliverSlackAlertFromService, slackConfig } from "@/lib/lead-slack-alert";
 import { permitsMutation } from "@/lib/request-origin";
 import { readBoundedText } from "@/lib/site-health-fetch";
 import { SITE_URL } from "@/lib/config";
@@ -36,7 +38,8 @@ export async function POST(request) {
 
   const config = notificationConfig();
   const highLevel = enabledHighLevelConfig();
-  if ((!config && !highLevel) || !publicDb) {
+  const slack = slackConfig();
+  if ((!config && !highLevel && !slack) || !publicDb) {
     // Setting names only, never values, so the owner can see which Hostinger variable to fix.
     log("error", "not_configured", parsed.reference, [...notificationConfigIssues(), ...(publicDb ? [] : ["Supabase URL/key missing"])]);
     return reply({ ok: false, error: "not_configured" }, 503);
@@ -54,6 +57,15 @@ export async function POST(request) {
   // Unknown reference, different email, older than 30 minutes or not from this page.
   if (!lead || lead.reference !== parsed.reference) return reply({ ok: false, error: "not_found" }, 404);
 
+  // The scoped USA lookup above validates the proof token before any service-role operation.
+  // Use the same claim as the worker so retries of the saved submission share a single alert.
+  const pendingAlert = slack ? deliverSlackAlertFromService({
+    config: slack,
+    db: getServiceClient(),
+    lead: { ...lead, lead_type: "trial" },
+    siteUrl: SITE_URL,
+  }) : null;
+
   let crm = null;
   if (highLevel) {
     crm = await syncHighLevelAdmission(lead, "trial", { config: highLevel, form: "usa" });
@@ -62,9 +74,12 @@ export async function POST(request) {
       await publicDb.rpc("record_lead_crm_sync", { p_reference: parsed.reference, p_email: parsed.email, p_token: parsed.notificationToken, p_ok: crm.ok === true, p_detail: crm.ok ? null : crm.reason });
     } catch { /* best effort: staff status only */ }
   }
+  const alert = await pendingAlert;
+  if (alert && !alert.ok) log("error", alert.reason, lead.reference);
+  else if (alert && !alert.alreadySent && !alert.skipped) log("info", "slack_sent", lead.reference);
+
   if (!config) {
-    if (!crm) return reply({ ok: false, error: "not_configured" }, 503);
-    return crm.ok ? reply({ ok: true }) : reply({ ok: false, error: "notification_failed" }, 502);
+    return (crm || alert)?.ok ? reply({ ok: true }) : reply({ ok: false, error: "notification_failed" }, 502);
   }
 
   const sent = await sendLeadEmail({ config, message: buildLeadEmail(lead, { siteUrl: SITE_URL }), reference: lead.reference });
