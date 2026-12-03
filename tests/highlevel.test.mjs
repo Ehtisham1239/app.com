@@ -119,9 +119,30 @@ test("the Free Trial specification maps approved values and adds tags without re
   const calls = [];
   let upserts = 0;
   const fetchImpl = async (url, request) => {
-    assert.equal(request.headers.Version, "2021-07-28");
     const target = new URL(url);
     calls.push(target.pathname);
+    if (target.pathname === "/opportunities/pipelines") {
+      assert.equal(request.headers.Version, "v3");
+      assert.equal(target.searchParams.get("locationId"), config.locationId);
+      return Response.json({ pipelines: [
+        { id: "hiring", name: "Hiring", stages: [{ id: "candidate", name: "New Applicant" }] },
+        { id: "admissions", name: "Student Acquisition", stages: [{ id: "intake", name: "Form Submitted" }] },
+      ] });
+    }
+    if (target.pathname === "/opportunities/search") {
+      assert.equal(target.searchParams.get("pipelineId"), "admissions");
+      assert.equal(target.searchParams.get("contactId"), "contact-1");
+      const existing = { id: "opp-1", contactId: "contact-1", pipelineId: "admissions", status: "open" };
+      return Response.json({ opportunities: upserts > 2 ? [existing] : [] });
+    }
+    if (target.pathname === "/opportunities/") {
+      assert.deepEqual(JSON.parse(request.body), {
+        locationId: config.locationId, pipelineId: "admissions", contactId: "contact-1",
+        pipelineStageId: "intake", status: "open", name: "OQC admissions TR-2026-00077",
+      });
+      return Response.json({ opportunity: { id: "opp-1" } });
+    }
+    assert.equal(request.headers.Version, "2021-07-28");
     if (target.pathname.endsWith("/customFields")) {
       assert.equal(target.searchParams.get("model"), "contact");
       return Response.json({ customFields: keys.map(key => ({ fieldKey: `contact.${key}`, id: key })) });
@@ -148,17 +169,23 @@ test("the Free Trial specification maps approved values and adds tags without re
     return Response.json({});
   };
   const lead = {
-    learner_name: "Test Ahmed Khan", guardian_name: "Test Parent", age_band: "child_8_12", email: "parent@example.com",
+    reference: "TR-2026-00077", learner_name: "Test Ahmed Khan", guardian_name: "Test Parent", age_band: "child_8_12", email: "parent@example.com",
     phone: "+44 7700 900123", country: "United Kingdom", course: "Noorani Qaida", teacher_gender_pref: "female",
     utm: { ghl_trial_query: "utm_medium=paid_social&email=should-not-transfer", ghl_teacher_selected: true, utm_source: "facebook" },
   };
   const options = {
-    config: { ...config, pipelineId: "unused", stageId: "unused" },
+    config,
     fetchImpl,
     trialSiteUrl: "https://www.onlinequrancollege.com",
   };
-  for (let i = 0; i < 2; i++) assert.deepEqual(await syncHighLevelAdmission(lead, "trial", options), { ok: true, contactId: "contact-1" });
-  assert.deepEqual(calls, ["/locations/test-location/customFields", "/contacts/upsert", "/contacts/upsert", "/contacts/contact-1/tags", "/contacts/upsert", "/contacts/contact-1/tags"]);
+  for (let i = 0; i < 2; i++) {
+    assert.deepEqual(await syncHighLevelAdmission(lead, "trial", options), { ok: true, contactId: "contact-1", opportunityId: "opp-1" });
+  }
+  assert.deepEqual(calls, [
+    "/locations/test-location/customFields", "/contacts/upsert", "/contacts/upsert", "/contacts/contact-1/tags",
+    "/opportunities/pipelines", "/opportunities/search", "/opportunities/",
+    "/contacts/upsert", "/contacts/contact-1/tags", "/opportunities/pipelines", "/opportunities/search",
+  ]);
 });
 
 test("the Free Trial mapper covers the dropdown and omits absent or inferred values", async () => {
