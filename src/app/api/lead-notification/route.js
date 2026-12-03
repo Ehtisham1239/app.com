@@ -32,6 +32,24 @@ async function recordCrmSync(reference, email, token, crm) {
   } catch { /* best effort */ }
 }
 
+async function sendStaffEmail(lead, config) {
+  const isContact = lead.lead_type === "contact";
+  const isReview = lead.lead_type === "review";
+  const message = isContact
+    ? buildContactEmail(lead, { siteUrl: SITE_URL })
+    : isReview
+      ? buildReviewEmail(lead, { siteUrl: SITE_URL })
+      : buildLeadEmail(lead, { siteUrl: SITE_URL, sourceLabel: "website form" });
+  const sent = await sendLeadEmail({
+    config, message, reference: lead.reference,
+    source: isContact ? "website_contact" : isReview ? "website_review" : "website_trial",
+  });
+  if (!sent.ok) log("error", sent.reason, lead.reference);
+  else if (sent.pending) log("info", "staff_email_in_progress", lead.reference);
+  else log("info", "staff_email_accepted", lead.reference, sent.id);
+  return sent;
+}
+
 export async function POST(request) {
   if (!permitsMutation(request)) return reply({ ok: false, error: "forbidden" }, 403);
   if (!/^application\/json\b/i.test(request.headers.get("content-type") || "")) return reply({ ok: false, error: "bad_request" }, 415);
@@ -65,6 +83,10 @@ export async function POST(request) {
   }
   if (!lead || lead.reference !== parsed.reference || !["trial", "contact", "review"].includes(lead.lead_type)) return reply({ ok: false, error: "not_found" }, 404);
 
+  // Start internal email as soon as the saved lead is verified, even if CRM or Slack is slow.
+  const staffEmail = config ? sendStaffEmail(lead, config) : null;
+  if (!config) log("error", "staff_email_not_configured", lead.reference, notificationConfigIssues());
+
   let crm = null;
   if (highLevel && lead.lead_type !== "review") {
     crm = await syncHighLevelAdmission(lead, lead.lead_type, { config: highLevel, trialSiteUrl: SITE_URL, form: lead.lead_type === "contact" ? "contact" : undefined });
@@ -88,24 +110,10 @@ export async function POST(request) {
     return crm.ok ? reply({ ok: true }) : reply({ ok: false, error: "notification_failed" }, 502);
   }
 
-  const isContact = lead.lead_type === "contact";
-  const isReview = lead.lead_type === "review";
-  const message = isContact
-    ? buildContactEmail(lead, { siteUrl: SITE_URL })
-    : isReview
-      ? buildReviewEmail(lead, { siteUrl: SITE_URL })
-      : buildLeadEmail(lead, { siteUrl: SITE_URL, sourceLabel: "website form" });
-  const sent = await sendLeadEmail({
-    config, message, reference: lead.reference,
-    source: isContact ? "website_contact" : isReview ? "website_review" : "website_trial",
-  });
-  if (!sent.ok) {
-    log("error", sent.reason, lead.reference);
-    return reply({ ok: false, error: "email_failed" }, 502);
-  }
-  log("info", sent.alreadySent ? "already_sent" : sent.pending ? "send_in_progress" : "sent", lead.reference);
+  const sent = await staffEmail;
+  if (!sent.ok) return reply({ ok: false, error: "email_failed" }, 502);
   // Automatic acknowledgement to the person who submitted (trial and contact only); best effort.
-  if (!isReview) {
+  if (lead.lead_type !== "review") {
     const auto = await sendAutoReply({ config, lead, siteUrl: SITE_URL });
     if (!auto.ok) log("error", `auto_reply_${auto.reason}`, lead.reference);
   }
