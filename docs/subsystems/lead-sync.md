@@ -2,7 +2,7 @@
 title: Lead sync (HighLevel + admissions email outbox)
 type: subsystem
 created: 2026-11-20
-updated: 2026-12-03
+updated: 2026-12-04
 sources:
   - code: src/lib/server/lead-outbox.js
   - code: src/lib/lead-slack-alert.js
@@ -66,3 +66,11 @@ submission time in Asia/Karachi.
 A contact message whose subject is "Careers & Opportunities" (the careers page form) is a job application, not an admissions lead. `contactFormKey` in `src/lib/careers.js` routes it to HighLevel as form `careers`: source "Website: Careers Form", tags `website job applicant` (trigger, removed and re-added so every application fires once), `form: careers` and country/region. It never gets the `website lead` tag, so it does not start the Student Acquisition workflow, and no Student Acquisition opportunity is created. The HighLevel workflow "0 - Website Job Applicant" starts on that tag and sends the applicant the hiring application form link. `tests/highlevel.test.mjs` pins this.
 
 ⚠️ The admissions acknowledgement email (`src/lib/lead-auto-reply.js`) still treats a careers message as a contact message (owner decision 21 Nov 2026); changing its wording for applicants needs the owner's written approval.
+
+> ⚠️ Trial leads also create a "Student Acquisition" opportunity (since #479), so a contact can reach HighLevel
+> while the lead still shows "GHL failed". Since 4 December 2026 the stored detail names the rejecting call,
+> for example `provider_rejected_opportunity_unauthorized` (`crmFailureDetail` in `highlevel.js`; letters and
+> underscores only, the database rejects digits). Check the private integration's opportunity scopes for
+> `unauthorized`/`forbidden`. The retry worker does nothing without `CRON_SECRET` (host and GitHub) and
+> `SUPABASE_SERVICE_ROLE_KEY` on the host.
+
