@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SEARCH_INTENTS } from '../src/lib/search-intent.js';
 import { getLocation, countryInName } from '../src/lib/locations.js';
+import { getUsState } from '../src/lib/us-states.js';
 import { textContent } from '../src/lib/seo.js';
 import { auditOrigin } from './lib/audit-origin.mjs';
 
@@ -23,8 +24,9 @@ await Promise.all(Array.from({ length: 3 }, async () => {
       let phrase = SEARCH_INTENTS[path]?.phrase, source = 'Curated offering-matched topic';
       if (!phrase && path.startsWith('/locations/')) {
         const [, , countrySlug, citySlug] = path.split('/'), country = getLocation(countrySlug), city = country?.cities.find(c => c.slug === citySlug);
-        if (!country || (citySlug && !city)) throw Error('Unknown location in sitemap');
-        phrase = `online Quran classes in ${city ? `${city.name}, ${country.name}` : countryInName(country)}`; source = 'Existing local service and scheduling context';
+        const state = countrySlug === 'united-states' ? getUsState(citySlug) : null;
+        if (!country || (citySlug && !city && !state)) throw Error('Unknown location in sitemap');
+        phrase = `online Quran classes in ${state ? state.name : city ? `${city.name}, ${country.name}` : countryInName(country)}`; source = 'Existing local service and scheduling context';
       }
       if (!phrase) { phrase = heading || title.replace(/\s*[|·—]\s*(?:OQC|Online Quran College)\s*$/i, '').trim(); source = 'Published page topic; preserve original article, profile or policy intent'; }
       const placements = [['title', title], ['h1', heading], ['main', main]].filter(([, value]) => normal(value).includes(normal(phrase))).map(([key]) => key);
