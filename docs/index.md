@@ -22,6 +22,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 ## subsystems
 
 - [[lead-sync]] -- durable outbox delivering leads to HighLevel and admissions email
+- [[tracking]] -- Google tags, consent, and how a saved lead is counted once
 - [[academic-subjects]] -- academic tuition category, its page and what it must not claim
 - [[assistant-facts]] -- /llms-full.txt facts file that trains the Hatchium chatbot
 
