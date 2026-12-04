@@ -107,3 +107,9 @@ test("editorial images retain the authored alternative text and dimensions and d
   assert.match(html, /alt="A learner at home" width="800" height="600" loading="lazy" decoding="async"/);
   assert.match(html, /<figcaption>Illustrative lesson<\/figcaption>/);
 });
+
+test("a CMS pixel width cannot push a two-column public table off a phone", () => {
+  const rule = publicStyles.match(/\.article-table-scroll > table:not\(:has\(tr > :nth-child\(3\)[^{]*\{([^}]*)\}/);
+  assert.ok(rule);
+  assert.match(rule[1], /max-width:\s*100%\s*!important/);
+});

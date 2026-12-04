@@ -308,6 +308,8 @@
   }
   .article-table-scroll > table:not(:has(tr > :nth-child(3), [colspan]:not([colspan="1"]), [rowspan]:not([rowspan="1"]))) {
     width: 100%;
+    /* A fixed pixel width saved by the CMS editor must not push a two-column table off a phone. */
+    max-width: 100% !important;
   }
   .article-table-scroll > table:not(:has(tr > :nth-child(3), [colspan]:not([colspan="1"]), [rowspan]:not([rowspan="1"]))) :where(th, td) {
     min-width: 0;
