@@ -481,7 +481,7 @@ window.OQC_LP_CONFIG = {
   leadConfigUrl: '/api/public-form-config',
   thankYouUrl: '/usa-quran-classes/thank-you',
   gtmId: 'GTM-W7CMZS53',
-  // Google Ads tag, same opt-in set-up. Conversions are set up inside the container.
+  // Google Ads ID, for reference only: the container carries this tag and its conversions.
   adsId: 'AW-16564445897',
   analyticsHosts: ['www.onlinequrancollege.com', 'onlinequrancollege.com'],
   leadValueUSD: null,
@@ -582,11 +582,8 @@ window.OQC_LP_CONFIG = {
       var s = document.createElement('script'); s.async = true; s.id = 'oqc-google-analytics';
       s.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId;
       document.head.appendChild(s);
-      if (/^AW-[0-9]{6,15}$/.test(c.adsId || '')) {
-        gtag('js', new Date());
-        gtag('config', c.adsId, { allow_ad_personalization_signals: false });
-        // No separate gtag.js: the container already carries this Ads tag (owner, 19 Nov 2026).
-      }
+      // Google Ads: the container's Google tag owns the Ads ID. Do not configure it here as well;
+      // a second config makes Google drop conversions fired after page load (phone clicks).
     }
   }
 })();

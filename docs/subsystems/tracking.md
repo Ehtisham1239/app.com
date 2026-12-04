@@ -12,7 +12,7 @@ sources:
   - code: src/components/site/contact-form.jsx
   - code: scripts/analytics-install-smoke.mjs
   - code: AGENTS.md
-verified_at: ef36fa7
+verified_at: a28510b
 ---
 
 # Tracking and lead conversions
@@ -30,6 +30,11 @@ pages repeat the same rules inline.
 
 > ⚠️ Conversion tags in the container must trigger on `oqc_lead_saved` only. A thank-you URL or
 > history-change trigger counts direct visits and reloads again, and counts job applications.
+
+> ⚠️ Behind Tag Manager the site must not push `js` or `config` for the Ads ID. With that second
+> set-up, a conversion fired after page load (website forms, phone clicks) sent nothing at all, while
+> one queued before the container loaded still went out, so thank-you page loads looked healthy.
+> Observed on 4 Dec 2026 by A/B runs of the live pages with faked lead writes.
 
 > ⚠️ The second GA4 stream `G-Y7XQGEXTN4` arrives through the Ads tag's own Google settings, not
 > only through a container. The `ga-disable-G-Y7XQGEXTN4` switch in the adapter and both US pages is

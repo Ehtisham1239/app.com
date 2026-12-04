@@ -54,6 +54,7 @@ test("analytics follow the site's owner decision: GTM-W7CMZS53, visitor opt-in, 
     assert.doesNotMatch(html, /gtmId2|GTM-52PTXDRF/, `${name}: one container only (4 Dec 2026)`);
     assert.match(html, /window\['ga-disable-G-Y7XQGEXTN4'\] = true;/, `${name}: duplicate GA4 stream switched off`);
     assert.match(html, /adsId: 'AW-16564445897'/, name);
+    assert.doesNotMatch(html, /gtag\('config', c\.adsId/, `${name}: the container configures the Ads tag; a second config drops late conversions`);
     assert.doesNotMatch(html, /adsLabel|'event', 'conversion'/, `${name}: the container owns Ads conversions`);
     assert.match(html, /here \+= preferences\.campaignQuery\(location\.search\)/, `${name}: Google gets campaign parameters only`);
     assert.match(html, /import\('\/assets\/google-consent\.js\?v=\d{8}'\)/, `${name}: versioned import, the asset is cached for a week`);

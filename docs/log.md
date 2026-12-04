@@ -16,3 +16,5 @@ Append-only. Newest entries at the bottom.
 - 2026-11-21: added [[meta-description-audit]] (SEO session; teacher description moved to src/lib/teacher-description.js)
 
 - 2026-12-04: added [[tracking]] (tracking audit fix: one conversion per saved lead, duplicate tags removed)
+
+- 2026-12-04: [[tracking]] updated (removed the site's second Ads tag set-up, which dropped conversions fired after page load)
