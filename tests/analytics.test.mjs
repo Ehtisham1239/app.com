@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { analyticsConfig, analyticsSettingsError, publicAnalyticsUrl, createAnalyticsController, saveAnalyticsConsent, readAnalyticsConsent, cookielessAnalyticsConfig, shieldAnalyticsCookies, pageClientId, ANALYTICS_CONSENT_KEY, isAnalyticsHost } from "../src/lib/analytics.js";
+import { analyticsConfig, analyticsSettingsError, publicAnalyticsUrl, createAnalyticsController, saveAnalyticsConsent, readAnalyticsConsent, cookielessAnalyticsConfig, shieldAnalyticsCookies, pageClientId, googlePageLocation, ANALYTICS_CONSENT_KEY, isAnalyticsHost } from "../src/lib/analytics.js";
+import { campaignQuery } from "../public/assets/google-consent.js";
 
 // Test-only IDs. The fake document records script loads; no network requests occur.
 const ga4Id = "G-TEST123456", gtmId = "GTM-TEST123";
-// The base tests check the single-container behaviour; the extra container and Ads tag have their own tests below.
-const noExtras = { gtm_secondary_container_id: "", google_ads_id: "" };
+// The base tests check the container behaviour; the Ads tag has its own tests below.
+const noExtras = { google_ads_id: "" };
 function fakeBrowser() {
   const win = new EventTarget(), document = new EventTarget(), scripts = [], storage = new Map();
   document.title = "Online Quran College";
@@ -176,54 +177,133 @@ test("the analytics component does not start GA4 on preview or other hosts", () 
   assert.match(src, /!isAnalyticsHost\(window\.location\.hostname\)\) return;/);
 });
 
-test("second GTM container and Google Ads tag load site-wide under denied ad consent (owner request, 18 Nov 2026)", () => {
-  const config = cookielessAnalyticsConfig(analyticsConfig({ enabled: true, ga4_measurement_id: ga4Id, gtm_container_id: gtmId }));
-  assert.equal(config.gtm2Id, "GTM-52PTXDRF"); assert.equal(config.adsId, "AW-16564445897");
+test("one container and the Google Ads tag load site-wide under denied ad consent; the second container is gone (4 Dec 2026)", () => {
+  const config = cookielessAnalyticsConfig(analyticsConfig({ enabled: true, ga4_measurement_id: ga4Id, gtm_container_id: gtmId, gtm_secondary_container_id: "GTM-52PTXDRF" }));
+  assert.equal(config.gtm2Id, undefined, "a stored second container ID is ignored"); assert.equal(config.adsId, "AW-16564445897");
   const { win, scripts } = fakeBrowser();
   const adapter = createAnalyticsController(win, config);
   adapter.setConsent(true);
-  assert.deepEqual(scripts.map(s => s.src), [
-    "https://www.googletagmanager.com/gtm.js?id=" + gtmId,
-    "https://www.googletagmanager.com/gtm.js?id=GTM-52PTXDRF",
-  ], "no separate Ads gtag.js: both containers carry AW-16564445897 (owner, 19 Nov 2026)");
-  assert.equal(win.dataLayer.filter(item => item.event === "gtm.js").length, 1, "one page-load event serves both containers");
+  assert.deepEqual(scripts.map(s => s.src), ["https://www.googletagmanager.com/gtm.js?id=" + gtmId], "one loader: no second container, no separate Ads gtag.js");
+  assert.equal(win.dataLayer.filter(item => item.event === "gtm.js").length, 1);
   const adsConfig = win.dataLayer.map(item => Array.from(item ?? [])).find(item => item[0] === "config" && item[1] === "AW-16564445897");
   assert.equal(adsConfig[2].allow_ad_personalization_signals, false);
   const consents = win.dataLayer.map(item => Array.from(item ?? [])).filter(item => item[0] === "consent");
   assert.equal(consents.at(-1)[2].ad_storage, "denied");
+  assert.equal(win["ga-disable-G-Y7XQGEXTN4"], true, "the second GA4 stream attached to the Ads tag is switched off");
+  assert.notEqual(win[`ga-disable-${ga4Id}`], true);
   adapter.destroy();
+  for (const page of ["../public/usa-quran-classes/index.html", "../public/usa-quran-classes/thank-you/index.html", "../src/lib/analytics.js"]) {
+    assert.doesNotMatch(readFileSync(new URL(page, import.meta.url), "utf8"), /gtmId2|gtm2Id|id=GTM-52PTXDRF/, page);
+  }
 });
 
-test("the extra IDs can be changed or switched off from settings and are validated", () => {
-  const off = analyticsConfig({ enabled: true, gtm_container_id: gtmId, gtm_secondary_container_id: "", google_ads_id: "" });
-  assert.equal(off.gtm2Id, ""); assert.equal(off.adsId, "");
-  assert.equal(analyticsConfig({ enabled: true, gtm_container_id: gtmId, gtm_secondary_container_id: gtmId }).gtm2Id, "", "never the same container twice");
-  assert.ok(analyticsSettingsError({ gtm_secondary_container_id: "GTM-bad<script>" }));
+test("the Ads ID can be changed or switched off from settings and is validated", () => {
+  const off = analyticsConfig({ enabled: true, gtm_container_id: gtmId, google_ads_id: "" });
+  assert.equal(off.adsId, "");
   assert.ok(analyticsSettingsError({ google_ads_id: "AW-1<script>" }));
   const { win, scripts } = fakeBrowser();
   const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(off));
-  adapter.setConsent(true);
-  assert.equal(scripts.length, 1); adapter.destroy();
+  adapter.setConsent(true, true);
+  assert.equal(scripts.length, 1);
+  assert.ok(!win.dataLayer.map(item => Array.from(item ?? [])).some(item => item[0] === "config"));
+  adapter.destroy();
 });
 
-test("thank-you pages send one named event and Ads conversion fires only from a saved lead with a label", () => {
-  const base = { ...noExtras, enabled: true, ga4_measurement_id: ga4Id, gtm_container_id: gtmId, google_ads_id: "AW-16564445897" };
-  assert.equal(analyticsConfig(base).adsLabel, "", "no label until the owner supplies one");
-  assert.ok(analyticsSettingsError({ ...base, google_ads_conversion_label: "bad<script>" }));
-  const run = settings => {
-    const { win } = fakeBrowser(); win.location = new URL("https://college.test/free-trial/thank-you?x=private");
-    const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(analyticsConfig(settings)));
-    adapter.setConsent(true, true); adapter.pageView(win.location.href); adapter.pageView(win.location.href);
-    win.dispatchEvent(leadEvent({ event: "generate_lead", form_type: "trial", market: "UK", email: "private@example.test" }));
-    return { win, conversions: win.dataLayer.map(i => Array.from(i ?? [])).filter(i => i[0] === "event" && i[1] === "conversion") };
+const sessionStore = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+const commandsOf = win => win.dataLayer.map(item => Array.from(item ?? []));
+// One browser page with the live set-up: GTM container, GA4 through it, Ads tag.
+function leadPage({ analytics, advertising, store = sessionStore(), path = "/free-trial", settings = {} }) {
+  const { win, scripts } = fakeBrowser(); win.location = new URL("https://college.test" + path); win.sessionStorage = store;
+  const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(analyticsConfig({ enabled: true, ga4_measurement_id: ga4Id, gtm_container_id: gtmId, ...settings })));
+  adapter.setConsent(analytics, advertising); adapter.pageView(win.location.href);
+  return {
+    win, scripts, adapter,
+    ga4Leads: () => commandsOf(win).filter(i => i[0] === "event" && i[1] === "generate_lead").map(i => i[2]),
+    adsEvents: () => win.dataLayer.filter(i => i.event === "oqc_lead_saved"),
+    directConversions: () => commandsOf(win).filter(i => i[0] === "event" && i[1] === "conversion"),
   };
-  const without = run(base);
-  assert.equal(without.conversions.length, 0);
-  const views = without.win.dataLayer.filter(i => i.event === "oqc_thank_you_view");
-  assert.deepEqual(views, [{ event: "oqc_thank_you_view", form_type: "trial", page_path: "/free-trial/thank-you" }]);
-  assert.ok(!JSON.stringify(without.win.dataLayer).includes("private"));
-  const withLabel = run({ ...base, google_ads_conversion_label: "AbC_123-xyz" });
-  assert.deepEqual(withLabel.conversions.map(c => c[2]), [{ send_to: "AW-16564445897/AbC_123-xyz" }]);
+}
+const saved = (form_type, lead_ref, extra = {}) => leadEvent({ event: "generate_lead", form_type, market: "UK", lead_ref, ...extra });
+
+test("a saved lead is counted exactly once, in each product the visitor allowed", () => {
+  for (const [analytics, advertising, ga4, ads] of [[true, true, 1, 1], [true, false, 1, 0], [false, true, 0, 1], [false, false, 0, 0]]) {
+    for (const [form, ref, type] of [["trial", "TR-2026-00001", "free_trial"], ["contact", "MSG-2026-00001", "contact"]]) {
+      const page = leadPage({ analytics, advertising });
+      page.win.dispatchEvent(saved(form, ref, { email: "private@example.test" }));
+      page.win.dispatchEvent(saved(form, ref));
+      const label = `${form} analytics=${analytics} advertising=${advertising}`;
+      assert.deepEqual(page.ga4Leads(), ga4 ? [{ form_type: type, market: "UK", send_to: ga4Id }] : [], label);
+      assert.deepEqual(page.adsEvents(), ads ? [{ event: "oqc_lead_saved", form_type: type, market: "UK", lead_ref: ref }] : [], label);
+      assert.equal(page.directConversions().length, 0, label);
+      assert.ok(!JSON.stringify(page.win.dataLayer).includes("private@example.test"), label);
+      page.adapter.destroy();
+    }
+  }
+});
+
+test("the same reference is not counted again after a reload of the tab", () => {
+  const store = sessionStore();
+  const first = leadPage({ analytics: true, advertising: true, store });
+  first.win.dispatchEvent(saved("trial", "TR-2026-00002"));
+  first.adapter.destroy();
+  const second = leadPage({ analytics: true, advertising: true, store });
+  second.win.dispatchEvent(saved("trial", "TR-2026-00002"));
+  assert.equal(second.ga4Leads().length, 0); assert.equal(second.adsEvents().length, 0);
+  second.win.dispatchEvent(saved("trial", "TR-2026-00003"));
+  assert.equal(second.ga4Leads().length, 1); assert.equal(second.adsEvents().length, 1);
+});
+
+test("opening or reloading a thank-you page never records a conversion", () => {
+  for (const path of ["/free-trial/thank-you?ref=TR-ABCD1234", "/free-trial/thank-you?ref=TR-FAKE0000", "/free-trial/thank-you", "/contact/thank-you?ref=MSG-ABCD1234", "/contact/thank-you"]) {
+    const page = leadPage({ analytics: true, advertising: true, path });
+    page.adapter.pageView(page.win.location.href);
+    assert.equal(page.ga4Leads().length, 0, path); assert.equal(page.adsEvents().length, 0, path);
+    assert.ok(!page.win.dataLayer.some(i => i.event === "thanku_generate_lead"), path);
+    assert.equal(page.win.dataLayer.filter(i => i.event === "oqc_thank_you_view").length, 1, path);
+    assert.ok(!JSON.stringify(page.win.dataLayer).includes("ref="), `${path}: the lead reference never reaches Google`);
+    page.adapter.destroy();
+  }
+});
+
+test("without a container the site sends the Ads conversion itself, only with a label; with a container it never does", () => {
+  const label = { google_ads_conversion_label: "AbC_123-xyz" };
+  assert.ok(analyticsSettingsError({ enabled: true, gtm_container_id: gtmId, google_ads_conversion_label: "bad<script>" }));
+  const direct = leadPage({ analytics: false, advertising: true, settings: { gtm_container_id: "", ...label } });
+  direct.win.dispatchEvent(saved("trial", "TR-2026-00004"));
+  assert.deepEqual(direct.directConversions().map(c => c[2]), [{ send_to: "AW-16564445897/AbC_123-xyz" }]);
+  assert.equal(direct.adsEvents().length, 0);
+  const container = leadPage({ analytics: false, advertising: true, settings: label });
+  container.win.dispatchEvent(saved("trial", "TR-2026-00005"));
+  assert.equal(container.directConversions().length, 0, "the container owns Ads conversions: no second one");
+  assert.equal(container.adsEvents().length, 1);
+});
+
+test("Google receives campaign parameters and click IDs, never any other address value", () => {
+  assert.equal(campaignQuery("?utm_source=google&utm_medium=cpc&utm_campaign=Spring+UK&gclid=Abc_123-x&ref=TR-1&email=a%40b.test"), "?utm_source=google&utm_medium=cpc&utm_campaign=Spring+UK&gclid=Abc_123-x");
+  assert.equal(campaignQuery("?utm_term=person%40example.test&gclid=%3Cscript%3E"), "");
+  assert.equal(campaignQuery("?ref=TR-2026-00001&type=careers&market=AU"), "");
+  assert.equal(googlePageLocation("/admin?gclid=x", "https://college.test"), null);
+  const page = leadPage({ analytics: true, advertising: true, path: "/free-trial?gclid=CLICK123&utm_source=google&email=private@example.test" });
+  const address = "https://college.test/free-trial?utm_source=google&gclid=CLICK123";
+  page.adapter.pageView("/free-trial");
+  const views = page.win.dataLayer.filter(i => i.event === "oqc_page_view");
+  assert.equal(views.length, 1, "the route and the full address are the same page");
+  assert.equal(views[0].page_location, address);
+  assert.equal(page.win.dataLayer.find(i => i.event === "gtm.js").page_location, address);
+  const settings = commandsOf(page.win).filter(i => i[0] === "set" && i[1]?.page_location);
+  assert.deepEqual(settings.map(i => i[1].page_location), [address]);
+  assert.ok(page.win.dataLayer.indexOf(page.win.dataLayer.find(i => i[0] === "set" && i[1]?.page_location)) < page.win.dataLayer.findIndex(i => i.event === "gtm.js"), "set before the container loads");
+  assert.ok(!JSON.stringify(page.win.dataLayer).includes("private@example.test"));
+  page.win.location = new URL("https://college.test/free-trial/thank-you?ref=TR-2026-00006");
+  page.adapter.pageView("/free-trial/thank-you");
+  const latest = commandsOf(page.win).filter(i => i[0] === "set" && i[1]?.page_location).at(-1)[1];
+  assert.deepEqual(latest, { page_location: "https://college.test/free-trial/thank-you", page_referrer: "https://college.test/free-trial" });
+  assert.ok(!JSON.stringify(page.win.dataLayer).includes("TR-2026-00006"));
+});
+
+test("job applications are not counted as leads", () => {
+  const form = readFileSync(new URL("../src/components/site/contact-form.jsx", import.meta.url), "utf8");
+  assert.match(form, /if \(!careerSubject\) announceLeadSaved\(/);
 });
 
 test("Google Consent Mode v2 mirrors independent opt-ins and withdrawal", () => {
@@ -249,21 +329,6 @@ test("Google Consent Mode v2 mirrors independent opt-ins and withdrawal", () => 
   adapter.setConsent(false, false);
   assert.deepEqual(states().at(-1)[2], denied);
   assert.equal(adapter.pageView("/contact"), false);
-});
-
-test("free-trial thank-you sends thanku_generate_lead once per lead reference, never for contact, bad or missing refs", () => {
-  const run = (path, store) => {
-    const { win } = fakeBrowser(); win.location = new URL("https://college.test" + path);
-    win.sessionStorage = store ?? new Map(Object.entries({})); if (!store) { const m = new Map(); win.sessionStorage = { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; }
-    const adapter = createAnalyticsController(win, cookielessAnalyticsConfig(analyticsConfig({ ...noExtras, enabled: true, gtm_container_id: gtmId })));
-    adapter.setConsent(true, true); adapter.pageView(win.location.href);
-    return win.dataLayer.filter(i => i.event === "thanku_generate_lead");
-  };
-  assert.deepEqual(run("/free-trial/thank-you?ref=TR-ABCD1234"), [{ event: "thanku_generate_lead", lead_ref: "TR-ABCD1234" }]);
-  for (const path of ["/free-trial/thank-you", "/free-trial/thank-you?ref=TR-RECEIVED", "/free-trial/thank-you?ref=MSG-ABCD1234", "/free-trial/thank-you?ref=x", "/contact/thank-you?ref=MSG-ABCD1234", "/free-trial?ref=TR-ABCD1234"]) assert.deepEqual(run(path), [], path);
-  const keys = new Map(); const shared = { getItem: k => keys.get(k) ?? null, setItem: (k, v) => keys.set(k, v) };
-  assert.equal(run("/free-trial/thank-you?ref=TR-SAME1234", shared).length, 1);
-  assert.equal(run("/free-trial/thank-you?ref=TR-SAME1234", shared).length, 0, "a reload does not count twice");
 });
 
 test("Ads gtag.js loads only when no Tag Manager container carries the Ads tag (owner, 19 Nov 2026)", () => {

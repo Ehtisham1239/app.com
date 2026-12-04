@@ -1,30 +1,30 @@
-import { googleConsentSignals } from "../../public/assets/google-consent.js";
+import { campaignQuery, googleConsentSignals } from "../../public/assets/google-consent.js";
 
 export const ANALYTICS_CONSENT_KEY = "oqc-analytics-consent-v1";
 export const ANALYTICS_CONSENT_EVENT = "oqc:analytics-consent";
 export const CONSENT_DENIED = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 
-// Owner request, 18 Nov 2026 (written, in chat): a second Tag Manager container and the
-// Google Ads tag run site-wide, including the contact and free-trial thank-you pages and
-// the USA trial pages. They load through the same cookieless, consent-denied loader as
-// GTM-W7CMZS53; the CMS setting can override either ID (an explicit empty value turns it off).
-export const DEFAULT_SECONDARY_GTM_ID = "GTM-52PTXDRF";
+// The Google Ads tag runs site-wide through the same opt-in loader as GTM-W7CMZS53; the CMS
+// setting can override the ID (an explicit empty value turns it off). The second container
+// GTM-52PTXDRF was removed on 4 Dec 2026 (owner approval): it only repeated the Ads tag and
+// sent a duplicate GA4 stream, with unfiltered page addresses.
+// The Ads tag's own Google settings also attach that second GA4 stream, so removing the container
+// is not enough: Google's per-property opt-out switch keeps this site from sending to it.
+export const BLOCKED_GA4_IDS = ["G-Y7XQGEXTN4"];
 export const DEFAULT_GOOGLE_ADS_ID = "AW-16564445897";
 
 export function analyticsConfig(value = {}) {
   value = value && typeof value === "object" ? value : {};
   const pick = (key, fallback) => (typeof value[key] === "string" ? value[key].trim() : fallback);
-  const gtm2 = pick("gtm_secondary_container_id", DEFAULT_SECONDARY_GTM_ID);
   const ads = pick("google_ads_id", DEFAULT_GOOGLE_ADS_ID);
   const label = pick("google_ads_conversion_label", "");
   const ga4 = typeof value.ga4_measurement_id === "string" ? value.ga4_measurement_id.trim() : "";
   const gtm = typeof value.gtm_container_id === "string" ? value.gtm_container_id.trim() : "";
   const ga4Id = /^G-[A-Z0-9]{6,20}$/.test(ga4) ? ga4 : "";
   const gtmId = /^GTM-[A-Z0-9]{5,12}$/.test(gtm) ? gtm : "";
-  const gtm2Id = /^GTM-[A-Z0-9]{5,12}$/.test(gtm2) && gtm2 !== gtmId ? gtm2 : "";
   const adsId = /^AW-[0-9]{6,15}$/.test(ads) ? ads : "";
   const adsLabel = adsId && /^[A-Za-z0-9_-]{6,40}$/.test(label) ? label : "";
-  return { enabled: value.enabled === true && Boolean(gtmId || ga4Id), mode: gtmId ? "gtm" : ga4Id ? "ga4" : "off", ga4Id, gtmId, gtm2Id, adsId, adsLabel };
+  return { enabled: value.enabled === true && Boolean(gtmId || ga4Id), mode: gtmId ? "gtm" : ga4Id ? "ga4" : "off", ga4Id, gtmId, adsId, adsLabel };
 }
 
 // When a GTM container is set it owns GA4 (the live container
@@ -34,14 +34,13 @@ export function analyticsConfig(value = {}) {
 export function cookielessAnalyticsConfig(config) {
   const ga4Id = config?.ga4Id || "", gtmId = config?.gtmId || "";
   const mode = gtmId ? "gtm" : ga4Id ? "ga4" : "off";
-  return { ...config, enabled: Boolean(config?.enabled && mode !== "off"), mode, ga4Id, gtmId, gtm2Id: config?.gtm2Id || "", adsId: config?.adsId || "", adsLabel: config?.adsLabel || "", cookieless: true };
+  return { ...config, enabled: Boolean(config?.enabled && mode !== "off"), mode, ga4Id, gtmId, adsId: config?.adsId || "", adsLabel: config?.adsLabel || "", cookieless: true };
 }
 
 export function analyticsSettingsError(value = {}) {
   const config = analyticsConfig(value);
   if (value.ga4_measurement_id && !config.ga4Id) return "Enter only a valid GA4 Measurement ID beginning G-, without script code.";
   if (value.gtm_container_id && !config.gtmId) return "Enter only a valid Google Tag Manager Container ID beginning GTM-, without script code.";
-  if (value.gtm_secondary_container_id && !config.gtm2Id) return "Enter only a valid second Tag Manager Container ID beginning GTM- (different from the main one), without script code.";
   if (value.google_ads_id && !config.adsId) return "Enter only a valid Google Ads ID beginning AW- followed by digits, without script code.";
   if (value.google_ads_conversion_label && !config.adsLabel) return "Enter only the conversion label (letters, digits, - or _) and set a valid Google Ads ID first, without script code.";
   if (value.enabled && !config.enabled) return "Add your actual GA4 or GTM ID before enabling analytics.";
@@ -62,6 +61,12 @@ export function publicAnalyticsUrl(input, origin) {
     if (url.origin !== origin || !/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/?)*$/.test(url.pathname) || /^\/(admin|auth|api|verify-certificate)(\/|$)/.test(url.pathname)) return null;
     return url.origin + url.pathname; // Never include query strings, form values or certificate numbers.
   } catch { return null; }
+}
+
+// The address Google receives: the public path plus campaign parameters only.
+export function googlePageLocation(input, origin) {
+  const base = publicAnalyticsUrl(input, origin);
+  return base ? base + campaignQuery(new URL(input, origin).search) : null;
 }
 
 export function readAnalyticsConsent(win) {
@@ -139,6 +144,12 @@ export function pageTypeFor(pathname = "") {
 export const SCROLL_MILESTONES = [25, 50, 75, 100];
 export const BLOG_READ_MIN_SECONDS = 20;
 
+export const LEAD_MARKETS = ["UK", "USA", "Canada", "Australia", "UAE", "Other"];
+// The saved-lead reference (never a form value): the once-per-lead key and the Google Ads order ID.
+function leadReference(value, formType) {
+  const pattern = formType === "trial" ? /^TR-[A-Z0-9-]{4,32}$/ : /^MSG-[A-Z0-9-]{4,32}$/;
+  return typeof value === "string" && pattern.test(value) && !value.endsWith("-RECEIVED") ? value : "";
+}
 const countedLeads = new Set();
 function leadAlreadyCounted(win, ref) {
   const key = `lead_sent_${ref}`;
@@ -152,7 +163,7 @@ export function pageClientId(random = Math.random, now = Date.now) {
 
 // Load one Google transport after an explicit measurement choice.
 export function createAnalyticsController(win, config) {
-  let consent = false, advertising = false, initialized = false, lastPage = "", previousPage = "";
+  let consent = false, advertising = false, initialized = false, lastPage = "", previousPage = "", contextPage = "";
   const doc = win.document, origin = win.location.origin;
   try { const referrer = new URL(doc.referrer); previousPage = referrer.origin === origin ? publicAnalyticsUrl(referrer.href, origin) || "" : referrer.origin + "/"; } catch { /* Direct visit or unavailable referrer. */ }
   win.dataLayer = win.dataLayer || [];
@@ -164,12 +175,22 @@ export function createAnalyticsController(win, config) {
     else command("event", name, { ...params, send_to: config.ga4Id });
     return true;
   };
+  // Campaign parameters come from the address bar: route changes report only the path.
+  const pageAddress = base => (publicAnalyticsUrl(win.location.href, origin) === base ? googlePageLocation(win.location.href, origin) : base);
+  // Every hit from a page (events, saved leads, Ads tags) reports this filtered address instead of
+  // the raw one, which can carry a lead reference.
+  function setPageContext(base) {
+    if (!(consent || advertising) || base === contextPage) return;
+    contextPage = base;
+    command("set", { page_location: pageAddress(base), page_referrer: previousPage });
+  }
+  for (const id of BLOCKED_GA4_IDS) win[`ga-disable-${id}`] = true;
   command("consent", "default", { ...CONSENT_DENIED });
   command("set", "ads_data_redaction", true);
   function setConsent(granted, adsGranted = false) {
     consent = granted === true;
     advertising = adsGranted === true;
-    if (!consent) lastPage = "";
+    if (!consent) { lastPage = ""; contextPage = ""; }
     if (config.ga4Id) win[`ga-disable-${config.ga4Id}`] = !consent;
     command("consent", "update", { ...googleConsentSignals({ analytics: consent, advertising }) });
     if (!config.enabled || (!consent && !advertising) || initialized) return;
@@ -178,15 +199,17 @@ export function createAnalyticsController(win, config) {
     initialized = true;
     const cookieless = config.cookieless ? { client_storage: "none", client_id: pageClientId() } : {};
     if (config.cookieless) shieldAnalyticsCookies(doc);
+    setPageContext(location);
+    const address = pageAddress(location);
     if (config.mode === "gtm") {
       // The container's Google tag reads these before its config: keep it
       // cookieless with Google signals and ad personalisation off.
       if (config.cookieless) command("set", { ...cookieless, allow_google_signals: false, allow_ad_personalization_signals: false });
-      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", page_location: location });
+      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js", page_location: address });
     }
     else {
       command("js", new Date());
-      command("config", config.ga4Id, { send_page_view: false, page_location: location, page_referrer: previousPage, allow_google_signals: false, allow_ad_personalization_signals: false, ...cookieless });
+      command("config", config.ga4Id, { send_page_view: false, page_location: address, page_referrer: previousPage, allow_google_signals: false, allow_ad_personalization_signals: false, ...cookieless });
     }
     const load = (id, src) => {
       if (doc.getElementById(id)) return;
@@ -194,43 +217,44 @@ export function createAnalyticsController(win, config) {
       doc.head.appendChild(script);
     };
     load("oqc-google-analytics", config.mode === "gtm" ? `https://www.googletagmanager.com/gtm.js?id=${config.gtmId}` : `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`);
-    // One gtm.js event above serves every container: each one replays the dataLayer on load,
-    // so a second loader never pushes a second page-load event.
-    if (config.mode === "gtm" && config.gtm2Id) load("oqc-google-tag-manager-2", `https://www.googletagmanager.com/gtm.js?id=${config.gtm2Id}`);
     if (config.adsId) {
       command("js", new Date());
       command("config", config.adsId, { allow_ad_personalization_signals: false });
-      // With Tag Manager both containers already carry this Ads tag, so a separate gtag.js only
-      // loaded it a third time (155 KB, ~250 ms of mobile script). Owner approved removal, 19 Nov 2026.
+      // With Tag Manager the container already carries this Ads tag, so a separate gtag.js only
+      // loaded it again (155 KB, ~250 ms of mobile script). Owner approved removal, 19 Nov 2026.
       if (config.mode !== "gtm") load("oqc-google-ads", `https://www.googletagmanager.com/gtag/js?id=${config.adsId}`);
     }
   }
   function pageView(path) {
-    const location = publicAnalyticsUrl(path, origin);
-    if (!allowed() || !location || location === lastPage) return false;
-    const sent = emit("page_view", { page_location: location, page_path: new URL(location).pathname, page_title: doc.title, page_referrer: previousPage, page_type: pageTypeFor(new URL(location).pathname) });
-    if (sent) { lastPage = location; previousPage = location; resetEngagement(); }
-    // Confirmation pages: one named event per page view so GTM triggers do not have to match URLs.
-    const thanks = sent && /^\/(contact|free-trial|usa-quran-classes)\/thank-you\/?$/.exec(new URL(location).pathname);
-    if (thanks) emit("thank_you_view", { form_type: thanks[1] === "contact" ? "contact" : "trial", page_path: new URL(location).pathname });
-    // The Tag Manager container counts a lead (GA4 generate_lead and the Google Ads conversion) when it sees
-    // `thanku_generate_lead`. It pushes that itself on /contact/thank-you only, so the free-trial thank-you page
-    // sends the same event here, once per lead reference (same sessionStorage key, so the two never double up).
-    if (advertising && publicAnalyticsUrl(win.location.href, origin) && new URL(location).pathname.replace(/\/$/, "") === "/free-trial/thank-you") {
-      const ref = new URL(win.location.href).searchParams.get("ref") || "";
-      if (/^TR-[A-Z0-9-]{4,32}$/.test(ref) && ref !== "TR-RECEIVED" && !leadAlreadyCounted(win, ref)) win.dataLayer.push({ event: "thanku_generate_lead", lead_ref: ref });
-    }
+    const base = publicAnalyticsUrl(path, origin);
+    if (!config.enabled || !base || !publicAnalyticsUrl(win.location.href, origin)) return false;
+    setPageContext(base);
+    if (!consent || base === lastPage) return false;
+    const pathname = new URL(base).pathname;
+    const sent = emit("page_view", { page_location: pageAddress(base), page_path: pathname, page_title: doc.title, page_referrer: previousPage, page_type: pageTypeFor(pathname) });
+    if (sent) { lastPage = base; previousPage = base; resetEngagement(); }
+    // Confirmation pages: one named event per page view. It is not a lead signal: opening or
+    // reloading a thank-you page never records a conversion.
+    const thanks = sent && /^\/(contact|free-trial|usa-quran-classes)\/thank-you\/?$/.exec(pathname);
+    if (thanks) emit("thank_you_view", { form_type: thanks[1] === "contact" ? "contact" : "trial", page_path: pathname });
     return sent;
   }
+  // The only lead signal: dispatched after the database confirms a saved enquiry, counted once per reference.
   function leadSaved(detail) {
     const { form_type, market } = detail || {};
-    if (detail?.event !== "generate_lead" || !["trial", "contact"].includes(form_type) || !["UK", "USA", "Canada", "Australia", "UAE", "Other"].includes(market)) return;
+    if (detail?.event !== "generate_lead" || !["trial", "contact"].includes(form_type) || !LEAD_MARKETS.includes(market)) return;
+    if (!config.enabled || !(consent || advertising) || !publicAnalyticsUrl(win.location.href, origin)) return;
+    const reference = leadReference(detail.lead_ref, form_type);
+    if (reference && leadAlreadyCounted(win, reference)) return;
+    const type = form_type === "trial" ? "free_trial" : "contact";
     const destination = config.ga4Id || (config.gtmId === "GTM-W7CMZS53" ? "G-57TGPTDNT4" : "");
-    if (!publicAnalyticsUrl(win.location.href, origin) || !config.enabled) return;
-    // The existing Google tag consumes this command in either mode. Do not also trigger a GTM GA4 event tag.
-    if (destination && consent) command("event", "generate_lead", { form_type: form_type === "trial" ? "free_trial" : "contact", market, send_to: destination });
-    // Google Ads conversion: only once the owner supplies the label. Fired from the saved-lead signal, never from a page view, so reloads do not count twice.
-    if (advertising && config.adsId && config.adsLabel) command("event", "conversion", { send_to: `${config.adsId}/${config.adsLabel}` });
+    // GA4: the existing Google tag consumes this command in either mode. Do not also add a GTM GA4 event tag for it.
+    if (destination && consent) command("event", "generate_lead", { form_type: type, market, send_to: destination });
+    if (!advertising) return;
+    // Google Ads: with Tag Manager the container's conversion tags listen to this one event (lead_ref is
+    // their order ID). Without a container the site sends the conversion itself once a label is set.
+    if (config.mode === "gtm") win.dataLayer.push({ event: "oqc_lead_saved", form_type: type, market, lead_ref: reference || undefined });
+    else if (config.adsId && config.adsLabel) command("event", "conversion", { send_to: `${config.adsId}/${config.adsLabel}` });
   }
   const onLead = event => leadSaved(event.detail);
   const pagePath = () => {
