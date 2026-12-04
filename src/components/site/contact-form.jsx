@@ -62,7 +62,8 @@ export function ContactForm({ id, consentText, alternateContact, careerSubject }
       return;
     }
     requestLeadNotification(data, form.email.trim().toLowerCase());
-    announceLeadSaved({ formType: "contact", country: form.country, reference: data?.reference, honeypot: form.website });
+    // Job applications are saved the same way but are not student leads, so they are never counted as conversions.
+    if (!careerSubject) announceLeadSaved({ formType: "contact", country: form.country, reference: data?.reference, honeypot: form.website });
     const reference = typeof data?.reference === "string" && /^MSG-[A-Z0-9-]{4,32}$/.test(data.reference) && data.reference !== "MSG-RECEIVED" ? data.reference : "";
     const confirmation = new URLSearchParams();
     if (careerSubject) confirmation.set("type", "careers");

@@ -1,5 +1,6 @@
-// First-party success signal: no personal form values. The optional Google adapter
-// consumes this signal only when configured and the visitor has allowed analytics.
+// First-party success signal: no personal form values, only the form type, a broad market and
+// the saved lead's reference (the once-per-lead key). The optional adapters consume it only
+// when configured and the visitor has allowed measurement.
 const announcedReferences = new Set();
 
 export function announceLeadSaved({ formType, country, reference, honeypot = "" } = {}) {
@@ -17,7 +18,7 @@ export function announceLeadSaved({ formType, country, reference, honeypot = "" 
   const market = marketByCountry[country] || "Other";
   try {
     announcedReferences.add(reference);
-    window.dispatchEvent(new CustomEvent("oqc:lead-saved", { detail: { event: "generate_lead", form_type: formType, market } }));
+    window.dispatchEvent(new CustomEvent("oqc:lead-saved", { detail: { event: "generate_lead", form_type: formType, market, lead_ref: reference } }));
     return true;
   } catch { announcedReferences.delete(reference); return false; } // Optional instrumentation must never interrupt a saved enquiry.
 }

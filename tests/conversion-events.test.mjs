@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { announceLeadSaved } from "../src/lib/conversion-events.js";
 
-test("saved lead signal contains only form type and mapped market, never form details", () => {
+test("saved lead signal contains only form type, mapped market and the saved reference, never form details", () => {
   const events = [];
   const previousWindow = globalThis.window;
   const previousCustomEvent = globalThis.CustomEvent;
@@ -26,7 +26,7 @@ test("saved lead signal contains only form type and mapped market, never form de
       }), true);
       const event = events.at(-1);
       assert.equal(event.type, "oqc:lead-saved");
-      assert.deepEqual(event.detail, { event: "generate_lead", form_type: "trial", market });
+      assert.deepEqual(event.detail, { event: "generate_lead", form_type: "trial", market, lead_ref: `TR-TEST-${index}` });
     }
     assert.equal(announceLeadSaved({ formType: "trial", reference: "TR-RECEIVED" }), false);
     assert.equal(announceLeadSaved({ formType: "contact", reference: "MSG-RECEIVED" }), false);

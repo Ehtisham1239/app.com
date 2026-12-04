@@ -51,15 +51,19 @@ test("analytics follow the site's owner decision: GTM-W7CMZS53, visitor opt-in, 
     assert.match(html, /preferences\.googleConsentSignals\(choice\)/, name);
     assert.match(html, /event: 'oqc_page_view'/, name);
     assert.ok(html.includes("'event', 'generate_lead', { form_type: 'free_trial', market: 'USA', send_to: 'G-57TGPTDNT4' }"), name);
-    assert.match(html, /gtmId2: 'GTM-52PTXDRF'/, name);
+    assert.doesNotMatch(html, /gtmId2|GTM-52PTXDRF/, `${name}: one container only (4 Dec 2026)`);
+    assert.match(html, /window\['ga-disable-G-Y7XQGEXTN4'\] = true;/, `${name}: duplicate GA4 stream switched off`);
     assert.match(html, /adsId: 'AW-16564445897'/, name);
-    assert.match(html, /adsLabel: ''/, `${name}: conversion label stays empty until the owner supplies it`);
+    assert.doesNotMatch(html, /adsLabel|'event', 'conversion'/, `${name}: the container owns Ads conversions`);
+    assert.match(html, /here \+= preferences\.campaignQuery\(location\.search\)/, `${name}: Google gets campaign parameters only`);
+    assert.match(html, /import\('\/assets\/google-consent\.js\?v=\d{8}'\)/, `${name}: versioned import, the asset is cached for a week`);
     assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js\?id=G-/, `${name}: no direct GA4 gtag (the container owns GA4)`);
     assert.doesNotMatch(html, /getJSON\(LS, 'oqc_lp_attr'\)/, `${name}: attribution is session-only`);
   }
   assert.match(landing, /oqcEmit\('generate_lead', \{ form_type: 'trial', market: 'USA' \}\)/);
-  assert.match(thankYou, /event: 'thanku_generate_lead', lead_ref: pending\.lead_id/, 'USA thank-you feeds the container\'s lead event');
-  assert.match(thankYou, /!pending\.test && window\.OQC_ADS_ON/, 'test leads are never counted');
+  assert.match(thankYou, /afterConsent\(function \(\) \{ if \(window\.OQC_ADS_ON\) dl\.push\(\{ event: 'oqc_lead_saved', form_type: 'free_trial', market: 'USA', lead_ref: leadRef \}\)/, 'USA thank-you reports the saved lead only after the cookie choice is read');
+  assert.doesNotMatch(landing + thankYou, /thanku_generate_lead/);
+  assert.match(thankYou, /if \(!pending\.test\) \{\s+var leadRef = pending\.lead_id;\s+afterConsent\(/, 'test leads are never counted');
 });
 
 test("the landing page routes are rewritten to the static files", async () => {

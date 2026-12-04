@@ -1,6 +1,24 @@
 export const GOOGLE_CONSENT_KEY = "oqc-google-consent-v2";
 export const DENIED_GOOGLE_CHOICE = { analytics: false, advertising: false };
 
+// Campaign labels and Google ad click IDs are the only query values Google may receive:
+// they are what GA4 and Google Ads attribute a visit with. Lead references, form values
+// and everything else in an address stay on the site.
+export const CAMPAIGN_PARAMETERS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "gclid", "gbraid", "wbraid", "dclid"];
+
+export function campaignQuery(search) {
+  const kept = new URLSearchParams();
+  try {
+    const params = new URLSearchParams(search);
+    for (const key of CAMPAIGN_PARAMETERS) {
+      const value = params.get(key);
+      if (value && /^[A-Za-z0-9 ._~|:+-]{1,512}$/.test(value)) kept.set(key, value);
+    }
+  } catch { return ""; }
+  const text = kept.toString();
+  return text ? `?${text}` : "";
+}
+
 export function googleConsentSignals(choice = DENIED_GOOGLE_CHOICE) {
   const advertising = choice.advertising === true ? "granted" : "denied";
   return {

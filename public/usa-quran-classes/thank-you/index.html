@@ -481,10 +481,8 @@ window.OQC_LP_CONFIG = {
   leadConfigUrl: '/api/public-form-config',
   thankYouUrl: '/usa-quran-classes/thank-you',
   gtmId: 'GTM-W7CMZS53',
-  // Owner request 18 Nov 2026: second container and Google Ads tag, same denied-consent set-up.
-  gtmId2: 'GTM-52PTXDRF',
+  // Google Ads tag, same opt-in set-up. Conversions are set up inside the container.
   adsId: 'AW-16564445897',
-  adsLabel: '', // Google Ads conversion label (the part after AW-…/); empty = no conversion event
   analyticsHosts: ['www.onlinequrancollege.com', 'onlinequrancollege.com'],
   leadValueUSD: null,
   attributionDays: 1,
@@ -515,7 +513,20 @@ window.OQC_LP_CONFIG = {
     var gtag = function () { window.dataLayer.push(arguments); };
     var started = false, pageViewSent = false;
     var ga4 = 'G-57TGPTDNT4';
-    import('/assets/google-consent.js').then(function (preferences) {
+    // The Ads tag's Google settings attach a second, duplicate GA4 stream; this site does not send to it.
+    window['ga-disable-G-Y7XQGEXTN4'] = true;
+    // Resolves once the saved cookie choice has been applied; the thank-you step waits for it.
+    var consentApplied;
+    window.OQC_CONSENT_READY = new Promise(function (resolve) { consentApplied = resolve; });
+    var pageRef = '';
+    try {
+      var r = new URL(document.referrer);
+      pageRef = r.origin === location.origin ? r.origin + r.pathname : r.origin + '/';
+    } catch (e) {}
+    var here = location.origin + location.pathname;
+    import('/assets/google-consent.js?v=20261204').then(function (preferences) {
+      // Google receives the public path plus campaign labels and ad click IDs only.
+      here += preferences.campaignQuery(location.search);
       gtag('consent', 'default', preferences.googleConsentSignals());
       gtag('set', 'ads_data_redaction', true);
       function applyConsent(choice) {
@@ -529,15 +540,10 @@ window.OQC_LP_CONFIG = {
         }
         if (choice.analytics && !pageViewSent) {
           pageViewSent = true;
-          var here = location.origin + location.pathname, ref = '';
-          try {
-            var r = new URL(document.referrer);
-            ref = r.origin === location.origin ? r.origin + r.pathname : r.origin + '/';
-          } catch (e) {}
-          window.dataLayer.push({ event: 'oqc_page_view', page_location: here, page_path: location.pathname, page_title: document.title, page_referrer: ref });
+          window.dataLayer.push({ event: 'oqc_page_view', page_location: here, page_path: location.pathname, page_title: document.title, page_referrer: pageRef });
         }
       }
-      var mount = function () { preferences.mountGooglePreferences(window, applyConsent); };
+      var mount = function () { preferences.mountGooglePreferences(window, applyConsent); consentApplied(); };
       if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount, { once: true });
     });
     function startTags() {
@@ -565,25 +571,21 @@ window.OQC_LP_CONFIG = {
         } catch (e) {}
       })(document);
       gtag('set', {
+        page_location: here,
+        page_referrer: pageRef,
         client_storage: 'none',
         client_id: (Math.floor(Math.random() * 2147483647) + 1) + '.' + Math.floor(Date.now() / 1000),
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       });
-      var here = location.origin + location.pathname;
       window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js', page_location: here });
       var s = document.createElement('script'); s.async = true; s.id = 'oqc-google-analytics';
       s.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId;
       document.head.appendChild(s);
-      if (/^GTM-[A-Z0-9]{4,}$/.test(c.gtmId2 || '')) {
-        var s2 = document.createElement('script'); s2.async = true; s2.id = 'oqc-google-tag-manager-2';
-        s2.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId2;
-        document.head.appendChild(s2);
-      }
       if (/^AW-[0-9]{6,15}$/.test(c.adsId || '')) {
         gtag('js', new Date());
         gtag('config', c.adsId, { allow_ad_personalization_signals: false });
-        // No separate gtag.js: both containers already carry this Ads tag (owner, 19 Nov 2026).
+        // No separate gtag.js: the container already carries this Ads tag (owner, 19 Nov 2026).
       }
     }
   }
@@ -747,12 +749,8 @@ window.OQC_LP_CONFIG = {
         dl.push(o);
       }
     }
-    // Google Ads conversion, only when the owner has set the label.
-    if (window.OQC_ADS_ON && name === 'generate_lead' && /^AW-[0-9]{6,15}$/.test(cfg.adsId || '') && /^[A-Za-z0-9_-]{6,40}$/.test(cfg.adsLabel || '')) {
-      (function () { dl.push(arguments); })('event', 'conversion', { send_to: cfg.adsId + '/' + cfg.adsLabel });
-    }
   }
-  oqcEmit('thank_you_view', { form_type: 'trial', page_path: location.pathname });
+  afterConsent(function () { oqcEmit('thank_you_view', { form_type: 'trial', page_path: location.pathname }); });
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     var href = a ? a.getAttribute('href') || '' : '';
@@ -767,6 +765,9 @@ window.OQC_LP_CONFIG = {
   }
 
   track({ event: 'lp_context', page_type: page, page_variant: variant || 'default', lp_mode: PROD ? 'production' : 'preview' });
+
+  // The cookie choice is read asynchronously; run measurement that depends on it afterwards.
+  function afterConsent(fn) { if (window.OQC_CONSENT_READY) window.OQC_CONSENT_READY.then(fn); }
 
   /* ---------- logo fallback (never invent a logo) ---------- */
   var logo = document.querySelector('[data-logo]');
@@ -1288,9 +1289,12 @@ window.OQC_LP_CONFIG = {
       };
       if (typeof C.leadValueUSD === 'number') ev.value = C.leadValueUSD;
       track(ev);
-      // The GTM container counts leads (GA4 generate_lead + Google Ads conversion) from this event name,
-      // the same one /contact/thank-you pushes. Test leads are never counted; reloads are blocked by `done`.
-      if (!pending.test && window.OQC_ADS_ON) dl.push({ event: 'thanku_generate_lead', lead_ref: pending.lead_id });
+      // Google Ads: the same `oqc_lead_saved` event as the website forms, pushed once the cookie choice
+      // is known. GA4 was already told on submit. Test leads are never counted; reloads are blocked by `done`.
+      if (!pending.test) {
+        var leadRef = pending.lead_id;
+        afterConsent(function () { if (window.OQC_ADS_ON) dl.push({ event: 'oqc_lead_saved', form_type: 'free_trial', market: 'USA', lead_ref: leadRef }); });
+      }
       done.push(pending.lead_id);
       setJSON(SS, 'oqc_lp_converted', done.slice(-20));
       setJSON(SS, 'oqc_lp_confirmed', { lead_id: pending.lead_id });
