@@ -3,6 +3,7 @@ import { locationImage } from "@/lib/location-image";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { LocationDirectory } from "@/components/site/location-directory";
 import { STATIC_PAGES_REVIEWED } from "@/lib/seo";
+import { US_STATES, usStatePath } from "@/lib/us-states";
 import { PageHero } from "@/components/site/chrome";
 import { INDEXED_MARKETS, RESTORED_LOCATION_PATHS, getLocation, locationPath } from "@/lib/locations";
 
@@ -36,6 +37,7 @@ export default function LocationsPage() {
         </div>
       </section>
       <LocationDirectory countries={INDEXED_MARKETS.map(getLocation).map(country => { const image = locationImage(country); return { name: country.name, slug: country.slug, currency: country.currency, image: { src: image.url, alt: image.alt, variants: image.variants, avif: image.avif, width: image.width, height: image.height }, path: locationPath(country), cities: [] }; })} />
+      <section id="united-states-states" className="mt-10 scroll-mt-24" aria-labelledby="united-states-states-heading"><h2 id="united-states-states-heading" className="text-2xl">United States: lessons by state</h2><p className="mt-2 text-ink-soft">Choose your state for local time-zone and trial guidance.</p><ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{US_STATES.map((state) => <li key={state.slug}><Link prefetch={false} className="text-leaf-700 underline underline-offset-4" href={usStatePath(state.slug)}>{state.name}, United States</Link></li>)}</ul></section>
       <section className="mt-10" aria-labelledby="more-places"><h2 id="more-places" className="text-2xl">More countries and cities</h2><p className="mt-2 text-ink-soft">Find your city to check lesson times and ask about fees.</p><ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{RESTORED_LOCATION_PATHS.map((path) => { const [countrySlug, citySlug] = path.split("/"); const country = getLocation(countrySlug), city = citySlug ? country?.cities.find((c) => c.slug === citySlug) : null; return country ? <li key={path}><Link className="text-leaf-700 underline underline-offset-4" href={locationPath(country, city)}>{city ? `${city.name}, ${country.name}` : country.name}</Link></li> : null; })}</ul></section>
       <details className="mt-8 text-xs text-ink-soft"><summary className="cursor-pointer py-3">About the learning imagery</summary><p>AI-generated editorial scenes illustrate Quran learning at home. They do not depict documented students, teachers or local college branches.</p></details>
     </section></>;

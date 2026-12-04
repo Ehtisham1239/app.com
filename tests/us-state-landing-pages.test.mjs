@@ -4,6 +4,10 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAGES, STATE_LANDING_PAGES } from "../scripts/responsive-audit.mjs";
+import nextConfig from "../next.config.mjs";
+import { getLocation, locationPath, locationFromCmsSlug, locationIndexRecord } from "../src/lib/locations.js";
+import { US_STATES, getUsState, usStatePlace, splitStateBody } from "../src/lib/us-states.js";
+import { cleanHtml } from "../src/lib/sanitize.js";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const states = [
@@ -24,43 +28,48 @@ const read = (path) => readFileSync(resolve(root, path), "utf8");
 test("all ten US state pages and the state directory are included in live responsive audits", () => {
   assert.deepEqual(STATE_LANDING_PAGES, [
     "/usa-quran-classes/states",
-    ...states.map(([slug]) => `/${slug}-quran-classes`),
+    ...states.map(([slug]) => `/locations/united-states/${slug}`),
   ]);
   for (const path of STATE_LANDING_PAGES) {
     assert.ok(PAGES.includes(path), `${path} is included in the viewport audit`);
   }
 });
 
-test("US state landing pages have unique indexable SEO foundations and working trial paths", () => {
-  const sitemap = read("src/app/sitemap.js");
-  const config = read("next.config.mjs");
-  const allContent = [];
-
-  for (const [slug, state, cities] of states) {
-    const path = `public/${slug}-quran-classes/index.html`;
-    assert.ok(existsSync(resolve(root, path)), `${state} page exists`);
-    const html = read(path);
-    assert.match(html, new RegExp(`<title>Online Quran Classes in ${state.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\| OQC</title>`));
-    const description = html.match(/<meta name="description" content="([^"]+)">/)?.[1] || "";
-    assert.ok(description.length >= 80 && description.length <= 160, `${state} description is between 80 and 160 characters`);
-    assert.match(html, /<meta name="robots" content="index,follow,max-image-preview:large">/);
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.onlinequrancollege\\.com/${slug}-quran-classes">`));
-    assert.match(html, new RegExp(`<h1>Online Quran Classes in ${state} for Kids & Adults</h1>`));
-    assert.match(html, /"@type":"Service"/);
-    assert.match(html, /"@type":"FAQPage"/);
-    assert.equal((html.match(/<details>/g) || []).length, 5, `${state} has five visible FAQ entries`);
-    assert.ok(html.includes('"EducationalOrganization"'), `${state} includes the shared organization node`);
-    assert.ok(html.includes('data-hero-visual'), `${state} has a detectable hero visual`);
-    assert.ok(html.includes('width="1200" height="800"'), `${state} hero image reserves its actual dimensions`);
-    assert.match(html, /href="\/free-trial"/);
-    assert.match(html, /\/usa-state-pages\/state-pages\.css/);
-    assert.match(config, new RegExp(`source: "/${slug}-quran-classes"`));
-    assert.ok(sitemap.includes(`"/${slug}-quran-classes"`), `${state} included in sitemap`);
-    for (const city of cities) assert.ok(html.includes(city), `${state} includes ${city}`);
-    allContent.push(html);
+test("the ten states live under Locations → United States with their content", () => {
+  assert.deepEqual(US_STATES.map((s) => s.slug), states.map(([slug]) => slug));
+  const us = getLocation("united-states");
+  for (const [slug, name, cities] of states) {
+    const data = getUsState(slug);
+    const place = usStatePlace(data);
+    assert.equal(locationPath(us, place), `/locations/united-states/${slug}`);
+    assert.deepEqual(locationFromCmsSlug(`locations-united-states-${slug}`), { country: us, city: place });
+    assert.ok(!us.cities.some((city) => city.slug === slug), `${name} stays out of the city lists used by forms`);
+    assert.equal(data.title, `Online Quran Classes in ${name} for Kids & Adults`);
+    assert.equal(data.seoTitle, `Online Quran Classes in ${name} | OQC`);
+    assert.ok(data.seoDescription.length >= 80 && data.seoDescription.length <= 160, name);
+    const { sections, faq } = splitStateBody(cleanHtml(data.body));
+    assert.equal(sections.length, 4, `${name} keeps courses, steps, cities and checklist`);
+    assert.equal(faq.faqs.length, 5, `${name} has five FAQ entries`);
+    for (const city of cities) assert.ok(data.body.includes(city), `${name} includes ${city}`);
+    for (const link of ["/courses/noorani-qaida", "/courses/quran-nazara", "/courses/hifz-quran", "/pricing?currency=USD", "/locations/united-states"]) assert.ok(data.body.includes(`href="${link}"`), `${name} links ${link}`);
+    // Not approved in the CMS → noindex; the published CMS decision is authoritative.
+    assert.equal(locationIndexRecord(null, us, place).seo_noindex, true);
+    assert.equal(locationIndexRecord({ seo_noindex: false }, us, place).seo_noindex, false);
+    assert.ok(!existsSync(resolve(root, `public/${slug}-quran-classes/index.html`)), `old static ${name} file is gone`);
   }
+  assert.equal(new Set(US_STATES.map((s) => s.body)).size, 10);
+  assert.match(read("src/app/sitemap.js"), /US_STATES\.flatMap/);
+});
 
-  assert.equal(new Set(allContent).size, 10, "state page HTML is not identical");
+test("old state URLs permanently redirect to the Locations URLs", async () => {
+  const redirects = await nextConfig.redirects();
+  for (const [slug] of states) {
+    for (const source of [`/${slug}-quran-classes`, `/locations-united-states-${slug}`]) {
+      const rule = redirects.find((r) => r.source === source);
+      assert.equal(rule?.destination, `/locations/united-states/${slug}`, source);
+      assert.equal(rule.permanent, true);
+    }
+  }
 });
 
 test("US state hub is indexable and links to all ten pages", () => {
@@ -76,9 +85,9 @@ test("US state hub is indexable and links to all ten pages", () => {
   assert.doesNotMatch(hub, /Online classes, not local branches/);
   assert.ok(hub.includes('width="1200" height="800"'));
   assert.match(hub, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes\/states">/);
-  for (const [slug] of states) assert.ok(hub.includes(`href="/${slug}-quran-classes"`));
+  for (const [slug] of states) assert.ok(hub.includes(`href="/locations/united-states/${slug}"`));
   assert.ok(read("public/usa-quran-classes/index.html").includes('href="/usa-quran-classes/states"'));
-  assert.ok(read("src/app/sitemap.js").includes('"/usa-quran-classes/states"'));
+  assert.ok(read("src/app/sitemap.js").includes("/usa-quran-classes/states"));
   assert.ok(read("next.config.mjs").includes('source: "/usa-quran-classes/states"'));
 });
 
@@ -93,50 +102,13 @@ test("homepage prominently links to all ten population-prioritised US state page
   assert.match(home, /\["#us-states", "US states"\]/);
   assert.match(home, /id="us-states"/);
   for (const [slug] of states) {
-    assert.ok(home.includes(`href: "/${slug}-quran-classes"`) || home.includes(`"/${slug}-quran-classes"`), `${slug} is linked from the homepage`);
+    assert.ok(home.includes(`href: "/locations/united-states/${slug}"`) || home.includes(`"/locations/united-states/${slug}"`), `${slug} is linked from the homepage`);
   }
   assert.match(home, /browse all featured states/);
 });
 
-test("US state pages offer answer-first scheduling and direct course and fee links", () => {
-  for (const [slug, state] of states) {
-    const html = read(`public/${slug}-quran-classes/index.html`);
-    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
-    const page = graph.find((node) => node["@type"] === "WebPage");
-    const service = graph.find((node) => node["@type"] === "Service");
-    assert.equal(page.mainEntity["@id"], service["@id"], state);
-    assert.match(html, /href="#main-content"/);
-    assert.match(html, /id="main-content"/);
-    assert.match(html, /id="local-schedule"/);
-    assert.match(html, /href="\/locations\/united-states"/);
-    assert.match(html, /href="\/pricing\?currency=USD"/);
-    assert.match(html, /href="\/courses\/noorani-qaida"/);
-    assert.match(html, /href="\/courses\/quran-nazara"/);
-    assert.match(html, /href="\/courses\/hifz-quran"/);
-    assert.doesNotMatch(html, /<link rel="preload" as="image"/);
-  }
-});
-
-test("US state pages use the light hero, framed photo and colour hover styles", () => {
+test("featured state directory keeps the light hero and motion guards", () => {
   const css = read("public/usa-state-pages/state-pages.css");
-  const script = read("public/usa-state-pages/state-pages.js");
-  for (const [slug, state] of states) {
-    const html = read(`public/${slug}-quran-classes/index.html`);
-    assert.match(html, /<section class="hero state-hero" data-hero-visual>/, `${state} has the light hero`);
-    assert.match(html, /<picture class="hero-photo state-photo">/, `${state} frames the hero photo`);
-    assert.doesNotMatch(html, /class="quick"|Quran classes from home in/, `${state} has no dark side panel`);
-    assert.doesNotMatch(html, /class="btn light" href="\/free-trial">Request your/, `${state} hero uses the green primary button`);
-    assert.match(html, /<script src="\/usa-state-pages\/state-pages\.js\?v=\w+" defer><\/script>/, `${state} loads the pointer glow without blocking`);
-    assert.doesNotMatch(html, /style="color:#/, `${state} has no dark-theme inline colours`);
-    assert.match(html, /<link rel="preload" href="\/fonts\/oqc-outfit-text-v1\.woff2" as="font" type="font\/woff2" crossorigin>/, `${state} preloads the heading font (no layout shift)`);
-    assert.match(html, /<link rel="preload" href="\/fonts\/oqc-inter-text-v1\.woff2" as="font" type="font\/woff2" crossorigin>/, `${state} preloads the text font`);
-  }
-  assert.match(css, /\.hero:is\(\.directory-hero, \.state-hero\)/);
-  assert.match(css, /\.state-table tbody tr:hover > \*/);
-  assert.match(css, /\.faq details\[open\] summary::after/);
-  assert.match(css, /:is\(\.directory-photo, \.state-photo\)::after/);
-  assert.doesNotMatch(css, /\.cta \{[^}]*#0d4a1c, #0c6c0c/, "the closing CTA is a light panel");
   assert.match(css, /prefers-reduced-motion: reduce/);
-  assert.match(script, /prefers-reduced-motion: no-preference/);
-  assert.match(script, /pointer: fine/);
+  assert.match(read("public/usa-state-pages/state-pages.js"), /pointer: fine/);
 });

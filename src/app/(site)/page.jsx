@@ -206,16 +206,16 @@ export default async function HomePage() {
           />
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              ["Maryland", "/maryland-quran-classes"],
-              ["Massachusetts", "/massachusetts-quran-classes"],
-              ["North Carolina", "/north-carolina-quran-classes"],
-              ["Minnesota", "/minnesota-quran-classes"],
-              ["Arizona", "/arizona-quran-classes"],
-              ["Wisconsin", "/wisconsin-quran-classes"],
-              ["Missouri", "/missouri-quran-classes"],
-              ["Connecticut", "/connecticut-quran-classes"],
-              ["Indiana", "/indiana-quran-classes"],
-              ["Tennessee", "/tennessee-quran-classes"],
+              ["Maryland", "/locations/united-states/maryland"],
+              ["Massachusetts", "/locations/united-states/massachusetts"],
+              ["North Carolina", "/locations/united-states/north-carolina"],
+              ["Minnesota", "/locations/united-states/minnesota"],
+              ["Arizona", "/locations/united-states/arizona"],
+              ["Wisconsin", "/locations/united-states/wisconsin"],
+              ["Missouri", "/locations/united-states/missouri"],
+              ["Connecticut", "/locations/united-states/connecticut"],
+              ["Indiana", "/locations/united-states/indiana"],
+              ["Tennessee", "/locations/united-states/tennessee"],
             ].map(([name, href]) => (
               <Link key={href} href={href} prefetch={false} className="group flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-leaf-100 bg-white px-4 py-3 font-semibold text-mushaf-900 shadow-sm transition hover:-translate-y-0.5 hover:border-leaf-300 hover:bg-leaf-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-700">
                 <span>{name}</span>

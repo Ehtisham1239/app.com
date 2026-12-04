@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { enabledHighLevelConfig, syncHighLevelAdmission } from "@/lib/server/highlevel";
+import { crmFailureDetail, enabledHighLevelConfig, syncHighLevelAdmission } from "@/lib/server/highlevel";
 import { publicDb } from "@/lib/supabase/public";
 import { permitsMutation } from "@/lib/request-origin";
 import { readBoundedText } from "@/lib/site-health-fetch";
@@ -29,7 +29,7 @@ function parseRequest(body) {
 // never changes the visitor's response or retries the CRM.
 async function recordCrmSync(reference, email, token, crm) {
   try {
-    await publicDb.rpc("record_lead_crm_sync", { p_reference: reference, p_email: email, p_token: token, p_ok: crm.ok === true, p_detail: crm.ok ? null : crm.reason });
+    await publicDb.rpc("record_lead_crm_sync", { p_reference: reference, p_email: email, p_token: token, p_ok: crm.ok === true, p_detail: crm.ok ? null : crmFailureDetail(crm) });
   } catch { /* best effort */ }
 }
 
@@ -91,7 +91,7 @@ export async function POST(request) {
   let crm = null;
   if (highLevel && lead.lead_type !== "review") {
     crm = await syncHighLevelAdmission(lead, lead.lead_type, { config: highLevel, trialSiteUrl: SITE_URL, form: lead.lead_type === "contact" ? contactFormKey(lead) : undefined });
-    log(crm.ok ? "info" : "error", crm.ok ? "highlevel_synced" : `highlevel_${crm.reason}`, lead.reference);
+    log(crm.ok ? "info" : "error", crm.ok ? "highlevel_synced" : `highlevel_${crmFailureDetail(crm)}`, lead.reference);
     await recordCrmSync(parsed.reference, parsed.email, parsed.token, crm);
   }
   // Internal Slack alert: independent of CRM and email results, once per lead (claimed in the database).

@@ -2,20 +2,24 @@
 
 **Status:** Published on the production domain. The ten state pages, state directory, route rewrites and sitemap entries are present in the production release. This record replaces the earlier draft-only status.
 
+## Update, 4 December 2026
+
+Owner request: the ten pages now live under Locations → United States at `/locations/united-states/{state}`, are rendered by the site template and are editable in the CMS (`pages` slug `locations-united-states-{state}`; fallback text in `src/lib/us-states.js`). The old `/{state}-quran-classes` URLs 301 to the new ones and the static HTML files were removed. The design, rewrite and QA notes below describe the earlier static version where they differ.
+
 ## Scope and priority
 
 The ten pages follow the supplied priority order:
 
-1. Maryland — `/maryland-quran-classes`
-2. Massachusetts — `/massachusetts-quran-classes`
-3. North Carolina — `/north-carolina-quran-classes`
-4. Minnesota — `/minnesota-quran-classes`
-5. Arizona — `/arizona-quran-classes`
-6. Wisconsin — `/wisconsin-quran-classes`
-7. Missouri — `/missouri-quran-classes`
-8. Connecticut — `/connecticut-quran-classes`
-9. Indiana — `/indiana-quran-classes`
-10. Tennessee — `/tennessee-quran-classes`
+1. Maryland — `/locations/united-states/maryland`
+2. Massachusetts — `/locations/united-states/massachusetts`
+3. North Carolina — `/locations/united-states/north-carolina`
+4. Minnesota — `/locations/united-states/minnesota`
+5. Arizona — `/locations/united-states/arizona`
+6. Wisconsin — `/locations/united-states/wisconsin`
+7. Missouri — `/locations/united-states/missouri`
+8. Connecticut — `/locations/united-states/connecticut`
+9. Indiana — `/locations/united-states/indiana`
+10. Tennessee — `/locations/united-states/tennessee`
 
 The directory is `/usa-quran-classes/states`. The main USA page links to this directory. All ten page routes and the directory are included in the sitemap generator and Next.js rewrites.
 

@@ -1,7 +1,7 @@
 import { FREE_TRIAL_DAYS } from "@/lib/trial-eligibility";
 import { pageVideo, isVideoPageSlug } from "@/lib/page-video";
 import { guideForSlug } from "@/lib/learning-guides";
-import { LOCATIONS, locationPath, locationCmsSlug } from "@/lib/locations";
+import { locationPath, locationFromCmsSlug } from "@/lib/locations";
 // Website content managed with the generic list/edit screens in the admin panel.
 // Field types: text, slug, textarea, rich, number, bool, select, relation, tags, datetime, image, icon, status.
 import { CONTENT_STATUSES } from "@/lib/constants";
@@ -224,10 +224,8 @@ export const RESOURCES = {
     publicPath: (r) => {
       const guide = guideForSlug(r.slug);
       if (guide) return guide.path;
-      for (const country of LOCATIONS) {
-        if (r.slug === locationCmsSlug(country)) return locationPath(country);
-        for (const city of country.cities) if (r.slug === locationCmsSlug(country, city)) return locationPath(country, city);
-      }
+      const place = locationFromCmsSlug(r.slug);
+      if (place) return locationPath(place.country, place.city);
       return `/${r.slug}`;
     },
     columns: [
