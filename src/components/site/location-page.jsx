@@ -1,7 +1,7 @@
 import { AustraliaWhatsApp } from "./australia-contact";
 import { OfficialProfileLinks } from "./social-links";
 import { AUSTRALIA_REGIONS, australiaRegionPath } from "@/lib/australia-regions";
-import { MARKET_ARTICLES, MARKET_GUIDES, UK_CITY_BOOKING_TIPS } from "@/lib/market-guides";
+import { MARKET_ARTICLES, MARKET_GUIDES, UK_CITY_BOOKING_TIPS, UK_CITY_GUIDES } from "@/lib/market-guides";
 import { UK_HUB, ukHubFaqs } from "@/lib/uk-hub";
 import { COUNTRY_HUBS } from "@/lib/country-hubs";
 import { feeAnswer } from "@/lib/fee-answer";
@@ -52,6 +52,7 @@ export async function LocationPage({ country, city }) {
   // One live fee answer in the local currency, shown in the fee box and the FAQ.
   const localFee = hub ? feeAnswer(plans, fx, hub.currency, hub.place) : null;
   const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer };
+  const cityGuide = country.slug === "united-kingdom" && city ? UK_CITY_GUIDES[city.slug] || null : null;
   const faqs = [
     { question: `How do I arrange Quran lessons in ${city?.name || countryInName(country)}?`, answer: `Request an online trial with your learner’s level and preferred local time. ${city ? `Use ${places[0]?.timezone} for ${city.name}.` : zones.length > 1 ? `Choose your city in the time planner; ${countryInName(country)} has more than one time zone.` : `${countryInName(country)[0].toUpperCase()}${countryInName(country).slice(1)} uses ${zones[0]}; choose the actual lesson date in the planner so seasonal clock changes are included.`} The coordinator confirms teacher availability.` },
     { question: !city && country.slug === "united-kingdom" ? UK_HUB.feeQuestion : hub?.feeQuestion || `What are the fees in ${country.currency}?`, answer: hubFee ? hubFee.answer : lowest !== null ? `Published monthly options start at ${formatMoney(lowest, country.currency)}. The price depends on the package; confirm the lesson length, weekly schedule and payment terms before enrolling.` : approx !== null ? `Published monthly packages start at ${formatMoney(lowestUsd, "USD")}, about ${formatMoney(approx, country.currency)} at the latest available exchange rate. That figure is a guide only; the coordinator confirms your fee and the currency you pay in before you enrol.` : `Ask the coordinator for an approved quote in ${country.currency}. We do not treat a currency label as an approved local fee.` },
@@ -64,6 +65,7 @@ export async function LocationPage({ country, city }) {
     ] : []),
     ...(!city && country.slug === "united-kingdom" ? ukHubFaqs() : []),
     ...(hub?.faqs ? hub.faqs() : []),
+    ...(cityGuide?.faqs || []),
   ];
   const trustpilotProfile = trustpilotUrl(settings?.["site.social"]?.trustpilot) || "https://www.trustpilot.com/review/onlinequrancollege.com";
   const title = locationHeading(country, city, cms?.title);
@@ -139,6 +141,13 @@ export async function LocationPage({ country, city }) {
           <h2 id="uk-city-booking-title" className="text-2xl">Before your first lesson in {city.name}</h2>
           <p className="max-w-3xl leading-relaxed text-ink-soft">{bookingTip}</p>
           <Link href="/pricing?currency=GBP" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Compare monthly fees in GBP</Link>
+        </section>
+      )}
+      {cityGuide && (
+        <section aria-labelledby="city-guide-title" className="space-y-5">
+          <h2 id="city-guide-title" className="text-2xl">{cityGuide.title}</h2>
+          <p className="max-w-3xl leading-relaxed text-ink-soft">{cityGuide.intro}</p>
+          <div className="grid gap-4 md:grid-cols-3">{cityGuide.sections.map((section) => <article key={section.title} className="surface p-6"><h3 className="text-lg">{section.title}</h3><p className="mt-3 text-sm leading-relaxed text-ink-soft">{section.text}</p><Link href={section.href} prefetch={false} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-leaf-700 underline underline-offset-4">{section.label}</Link></article>)}</div>
         </section>
       )}
       {!hub && <LocationTimeFacts placeName={city ? `${city.name}, ${country.name}` : country.name} timeZone={city?.timezone || country.timezone} />}

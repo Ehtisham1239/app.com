@@ -6,6 +6,24 @@ export const UK_CITY_BOOKING_TIPS = {
   glasgow: "If the first lesson falls in a school holiday, also share a time that will work once school resumes. Ask Admissions to confirm both times on the UK clock.",
   bradford: "If an adult learner works shifts, propose two dates and times and ask what happens when a lesson needs moving. Confirm the rescheduling terms before enrolling.",
   leicester: "If you are unsure whether to choose Noorani Qaida or Tajweed, say what the learner can read now. Ask the teacher to listen to a short sample during the trial.",
+  wolverhampton: "If lessons need to fit around the school run, propose a time that still works on your busiest weekday and ask Admissions to confirm it on the UK clock.",
+};
+
+// City guidance with its own wording and questions. Classes are online: no local office or branch is claimed.
+export const UK_CITY_GUIDES = {
+  wolverhampton: {
+    title: "Quran classes for Wolverhampton families, taught live online",
+    intro: "If you are searching for Quran classes in Wolverhampton or Quran classes near me, these lessons happen at home: one learner and one teacher on a live video call, with no travel across the city.",
+    sections: [
+      { title: "Quran classes for kids", text: "Young learners usually begin with Arabic letters and Noorani Qaida (from age 4½). A child who already reads can ask about Quran reading with Tajweed. A parent can join the trial and hear how the teacher corrects mistakes.", href: "/courses/noorani-qaida", label: "See the Noorani Qaida course" },
+      { title: "Female Quran teacher online", text: "You can ask for a female teacher for a daughter, a son or yourself. Add the request to the trial form; Admissions confirms availability for the course and time before you enrol.", href: "/learn/female-quran-teacher", label: "Read about requesting a female teacher" },
+      { title: "Tajweed, Hifz and adults", text: "Adults and older children can work on recitation with Tajweed or plan Hifz with regular revision. Say what you can read today so the teacher can suggest a starting point.", href: "/courses/hifz-quran", label: "See the Hifz course" },
+    ],
+    faqs: [
+      { question: "Are there Quran classes near me in Wolverhampton?", answer: "Lessons are live and online, so a learner in Wolverhampton joins from home. There is no classroom to travel to." },
+      { question: "Can my child have a female Quran teacher online?", answer: "You can request one on the trial form. Admissions confirms whether a female teacher is available for your course and preferred UK time." },
+    ],
+  },
 };
 
 // Country-specific guidance for online learners. Fees, offers and teacher availability are coordinator-confirmed.
