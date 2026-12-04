@@ -185,8 +185,11 @@ test("one container and the Google Ads tag load site-wide under denied ad consen
   adapter.setConsent(true);
   assert.deepEqual(scripts.map(s => s.src), ["https://www.googletagmanager.com/gtm.js?id=" + gtmId], "one loader: no second container, no separate Ads gtag.js");
   assert.equal(win.dataLayer.filter(item => item.event === "gtm.js").length, 1);
-  const adsConfig = win.dataLayer.map(item => Array.from(item ?? [])).find(item => item[0] === "config" && item[1] === "AW-16564445897");
-  assert.equal(adsConfig[2].allow_ad_personalization_signals, false);
+  // The container's Google tag owns the Ads ID. A second `config` from the site made Google drop every
+  // conversion fired after page load (website forms, phone clicks), so the site must not push one.
+  const commands = win.dataLayer.map(item => Array.from(item ?? []));
+  assert.deepEqual(commands.filter(item => item[0] === "config" || item[0] === "js"), [], "no second Ads tag set-up beside the container");
+  assert.equal(commands.find(item => item[0] === "set" && item[1]?.client_storage)[1].allow_ad_personalization_signals, false);
   const consents = win.dataLayer.map(item => Array.from(item ?? [])).filter(item => item[0] === "consent");
   assert.equal(consents.at(-1)[2].ad_storage, "denied");
   assert.equal(win["ga-disable-G-Y7XQGEXTN4"], true, "the second GA4 stream attached to the Ads tag is switched off");
@@ -338,6 +341,8 @@ test("Ads gtag.js loads only when no Tag Manager container carries the Ads tag (
   const adapter = createAnalyticsController(win, config);
   adapter.setConsent(true);
   assert.ok(scripts.some(s => s.src === "https://www.googletagmanager.com/gtag/js?id=AW-16564445897"), "GA4-only set-up still loads the Ads tag itself");
+  const ads = win.dataLayer.map(item => Array.from(item ?? [])).find(item => item[0] === "config" && item[1] === "AW-16564445897");
+  assert.equal(ads[2].allow_ad_personalization_signals, false, "without a container the site configures the Ads tag once");
   adapter.destroy();
   for (const page of ["../public/usa-quran-classes/index.html", "../public/usa-quran-classes/thank-you/index.html"]) {
     assert.doesNotMatch(readFileSync(new URL(page, import.meta.url), "utf8"), /gtag\/js\?id=' \+ c\.adsId/, page);

@@ -217,12 +217,13 @@ export function createAnalyticsController(win, config) {
       doc.head.appendChild(script);
     };
     load("oqc-google-analytics", config.mode === "gtm" ? `https://www.googletagmanager.com/gtm.js?id=${config.gtmId}` : `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`);
-    if (config.adsId) {
+    // With Tag Manager the container's Google tag owns the Ads ID: no loader, `js` or `config` from
+    // the site. A second `config` made Google drop every conversion fired after page load (website
+    // forms and phone clicks). Ad personalisation stays off through consent and the `set` above.
+    if (config.adsId && config.mode !== "gtm") {
       command("js", new Date());
       command("config", config.adsId, { allow_ad_personalization_signals: false });
-      // With Tag Manager the container already carries this Ads tag, so a separate gtag.js only
-      // loaded it again (155 KB, ~250 ms of mobile script). Owner approved removal, 19 Nov 2026.
-      if (config.mode !== "gtm") load("oqc-google-ads", `https://www.googletagmanager.com/gtag/js?id=${config.adsId}`);
+      load("oqc-google-ads", `https://www.googletagmanager.com/gtag/js?id=${config.adsId}`);
     }
   }
   function pageView(path) {
