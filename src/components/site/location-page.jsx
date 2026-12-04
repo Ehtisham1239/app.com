@@ -97,16 +97,16 @@ export async function LocationPage({ country, city }) {
         <section id="us-states" aria-labelledby="us-states-heading" className="page-wrap scroll-mt-24 py-10">
           <h2 id="us-states-heading" className="text-3xl">Explore Quran classes by US state</h2>
           <ul className="mt-5 flex flex-wrap gap-3">
-            <li><Link href="/maryland-quran-classes" prefetch={false} className="btn btn-outline">Maryland</Link></li>
-            <li><Link href="/massachusetts-quran-classes" prefetch={false} className="btn btn-outline">Massachusetts</Link></li>
-            <li><Link href="/north-carolina-quran-classes" prefetch={false} className="btn btn-outline">North Carolina</Link></li>
-            <li><Link href="/minnesota-quran-classes" prefetch={false} className="btn btn-outline">Minnesota</Link></li>
-            <li><Link href="/arizona-quran-classes" prefetch={false} className="btn btn-outline">Arizona</Link></li>
-            <li><Link href="/wisconsin-quran-classes" prefetch={false} className="btn btn-outline">Wisconsin</Link></li>
-            <li><Link href="/missouri-quran-classes" prefetch={false} className="btn btn-outline">Missouri</Link></li>
-            <li><Link href="/connecticut-quran-classes" prefetch={false} className="btn btn-outline">Connecticut</Link></li>
-            <li><Link href="/indiana-quran-classes" prefetch={false} className="btn btn-outline">Indiana</Link></li>
-            <li><Link href="/tennessee-quran-classes" prefetch={false} className="btn btn-outline">Tennessee</Link></li>
+            <li><Link href="/locations/united-states/maryland" prefetch={false} className="btn btn-outline">Maryland</Link></li>
+            <li><Link href="/locations/united-states/massachusetts" prefetch={false} className="btn btn-outline">Massachusetts</Link></li>
+            <li><Link href="/locations/united-states/north-carolina" prefetch={false} className="btn btn-outline">North Carolina</Link></li>
+            <li><Link href="/locations/united-states/minnesota" prefetch={false} className="btn btn-outline">Minnesota</Link></li>
+            <li><Link href="/locations/united-states/arizona" prefetch={false} className="btn btn-outline">Arizona</Link></li>
+            <li><Link href="/locations/united-states/wisconsin" prefetch={false} className="btn btn-outline">Wisconsin</Link></li>
+            <li><Link href="/locations/united-states/missouri" prefetch={false} className="btn btn-outline">Missouri</Link></li>
+            <li><Link href="/locations/united-states/connecticut" prefetch={false} className="btn btn-outline">Connecticut</Link></li>
+            <li><Link href="/locations/united-states/indiana" prefetch={false} className="btn btn-outline">Indiana</Link></li>
+            <li><Link href="/locations/united-states/tennessee" prefetch={false} className="btn btn-outline">Tennessee</Link></li>
           </ul>
         </section>
       )}

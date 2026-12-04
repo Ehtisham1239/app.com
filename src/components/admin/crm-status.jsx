@@ -15,6 +15,13 @@ const REASONS = {
   not_configured: "GHL is not configured",
 };
 
+// "provider_rejected_opportunity_unauthorized" names the failing GHL call and the cause.
+function failureReason(detail) {
+  const step = /^provider_rejected_(pipeline|opportunity)_([a-z_]+)$/.exec(detail || "");
+  if (step) return `GHL rejected the ${step[1]} step (${step[2].replaceAll("_", " ")})`;
+  return REASONS[detail] || "unknown reason";
+}
+
 export function useCrmStatus(references) {
   const refs = (references || []).filter(Boolean);
   const key = refs.join(",");
@@ -39,5 +46,5 @@ export function CrmDetail({ status }) {
   const when = formatDateTime(status.updated_at, "Asia/Karachi");
   return status.status === "synced"
     ? <span><Badge tone="green">In GHL</Badge> <span className="text-ink-faint">sent {when} PKT</span></span>
-    : <span><Badge tone="red">GHL failed</Badge> <span className="text-ink-faint">{REASONS[status.detail] || "unknown reason"} · {when} PKT</span></span>;
+    : <span><Badge tone="red">GHL failed</Badge> <span className="text-ink-faint">{failureReason(status.detail)} · {when} PKT</span></span>;
 }

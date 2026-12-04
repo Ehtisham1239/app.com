@@ -11,16 +11,16 @@ const shots = process.env.RESPONSIVE_SHOTS_DIR || "";
 
 export const STATE_LANDING_PAGES = [
   "/usa-quran-classes/states",
-  "/maryland-quran-classes",
-  "/massachusetts-quran-classes",
-  "/north-carolina-quran-classes",
-  "/minnesota-quran-classes",
-  "/arizona-quran-classes",
-  "/wisconsin-quran-classes",
-  "/missouri-quran-classes",
-  "/connecticut-quran-classes",
-  "/indiana-quran-classes",
-  "/tennessee-quran-classes",
+  "/locations/united-states/maryland",
+  "/locations/united-states/massachusetts",
+  "/locations/united-states/north-carolina",
+  "/locations/united-states/minnesota",
+  "/locations/united-states/arizona",
+  "/locations/united-states/wisconsin",
+  "/locations/united-states/missouri",
+  "/locations/united-states/connecticut",
+  "/locations/united-states/indiana",
+  "/locations/united-states/tennessee",
 ];
 const WIDTHS = [320, 360, 390, 430, 768, 820, 1024, 1280, 1440, 1600, 1920, 2560];
 const DEVICE_PROFILES = ["iPhone 13", "iPhone 14 Pro Max", "Pixel 7", "iPad Pro 11"];

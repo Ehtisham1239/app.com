@@ -1,3 +1,4 @@
+import { getUsState, usStatePlace } from "./us-states.js";
 export const LOCATIONS = [
   {
     "name": "United States",
@@ -897,6 +898,8 @@ export const isCityState = (country, city) => Boolean(city) && city.name === cou
 export const locationCmsSlug = (country, city) => `locations-${country.slug}${city ? `-${city.slug}` : ""}`;
 
 export function locationFromCmsSlug(slug) {
+  const state = getUsState(/^locations-united-states-(.+)$/.exec(slug || "")?.[1]);
+  if (state) return { country: getLocation("united-states"), city: usStatePlace(state) };
   for (const country of LOCATIONS) {
     if (slug === locationCmsSlug(country)) return { country, city: null };
     const city = country.cities.find((c) => slug === locationCmsSlug(country, c));

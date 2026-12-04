@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enabledHighLevelConfig, highLevelConfig, syncHighLevelAdmission, upsertHighLevelContact } from "../src/lib/server/highlevel.js";
+import { enabledHighLevelConfig, highLevelConfig, syncHighLevelAdmission, upsertHighLevelContact, crmFailureDetail } from "../src/lib/server/highlevel.js";
 
 const config = { token: "test-token", locationId: "test-location" };
 const contact = { email: " GUARDIAN@example.com ", name: "Test Guardian", phone: "+1 (202) 555-0100" };
@@ -288,4 +288,16 @@ test("a local phone number is sent to HighLevel with the lead's calling code", a
     await syncHighLevelAdmission({ ...base, phone, country }, "contact", { config, fetchImpl, form: "contact" });
   }
   assert.deepEqual(sent, ["+923208123456", "+923208123456", "+923208123456", "+447700900123", undefined]);
+});
+
+test("a rejected opportunity call is stored with its step and cause", async () => {
+  assert.equal(crmFailureDetail({ ok: false, reason: "provider_rejected", status: 401, step: "opportunity" }), "provider_rejected_opportunity_unauthorized");
+  assert.equal(crmFailureDetail({ ok: false, reason: "provider_rejected", status: 503, step: "pipeline" }), "provider_rejected_pipeline_error");
+  assert.equal(crmFailureDetail({ ok: false, reason: "provider_rejected", status: 401 }), "provider_rejected");
+  for (const status of [400, 401, 403, 404, 422, 429, 500]) assert.match(crmFailureDetail({ reason: "provider_rejected", status, step: "opportunity" }), /^[a-z_]{1,60}$/);
+  const fetchImpl = async (url) => String(url).includes("/contacts/upsert")
+    ? Response.json({ contact: { id: "c1" } })
+    : new Response("{}", { status: 401 });
+  const result = await syncHighLevelAdmission({ reference: "MSG-2026-00001", email: "parent@example.com", name: "Test" }, "contact", { config: { token: "t", locationId: "l", pipelineId: "p", stageId: "s" }, fetchImpl });
+  assert.equal(crmFailureDetail(result), "provider_rejected_opportunity_unauthorized");
 });

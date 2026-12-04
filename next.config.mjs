@@ -1,6 +1,7 @@
 // Validate public database credentials before Next.js compiles client bundles.
 import "./src/lib/config.js";
 import { LOCATIONS, INDEXED_MARKETS, isLiveLocation, locationPath, locationCmsSlug } from "./src/lib/locations.js";
+import { US_STATES, usStatePath } from "./src/lib/us-states.js";
 import { LEARNING_GUIDES } from "./src/lib/learning-guides.js";
 import { readFileSync } from "node:fs";
 import { legacyImageRedirects } from "./src/lib/legacy-image-redirects.js";
@@ -69,18 +70,8 @@ const nextConfig = {
         { source: "/favicon.ico", destination: "/icon" },
         { source: "/blog", has: [{ type: "query", key: "page" }], destination: "/blog/browse" },
         // USA Google Ads landing page: static, self-contained files in public/usa-quran-classes.
-        // State-specific USA organic landing pages; each is a self-contained static page.
+        // Featured US states directory: a self-contained static page.
         { source: "/usa-quran-classes/states", destination: "/usa-quran-classes/states/index.html" },
-        { source: "/maryland-quran-classes", destination: "/maryland-quran-classes/index.html" },
-        { source: "/massachusetts-quran-classes", destination: "/massachusetts-quran-classes/index.html" },
-        { source: "/north-carolina-quran-classes", destination: "/north-carolina-quran-classes/index.html" },
-        { source: "/minnesota-quran-classes", destination: "/minnesota-quran-classes/index.html" },
-        { source: "/arizona-quran-classes", destination: "/arizona-quran-classes/index.html" },
-        { source: "/wisconsin-quran-classes", destination: "/wisconsin-quran-classes/index.html" },
-        { source: "/missouri-quran-classes", destination: "/missouri-quran-classes/index.html" },
-        { source: "/connecticut-quran-classes", destination: "/connecticut-quran-classes/index.html" },
-        { source: "/indiana-quran-classes", destination: "/indiana-quran-classes/index.html" },
-        { source: "/tennessee-quran-classes", destination: "/tennessee-quran-classes/index.html" },
         { source: "/usa-quran-classes", destination: "/usa-quran-classes/index.html" },
         { source: "/usa-quran-classes/thank-you", destination: "/usa-quran-classes/thank-you/index.html" },
         // Old WordPress URLs with no equivalent page (Search Console 404/403 list, 18 Nov 2026):
@@ -121,6 +112,8 @@ const nextConfig = {
       ...LOCATIONS.flatMap((country) => country.cities.filter((city) => !isLiveLocation(country, city)).map((city) => ({ source: locationPath(country, city), destination: retiredLocationTarget(country), permanent: true }))),
       ...LOCATIONS.flatMap((country) => [null, ...country.cities].map((city) => ({ source: `/${locationCmsSlug(country, city)}`, destination: isLiveLocation(country, city) ? locationPath(country, city) : city ? retiredLocationTarget(country) : "/courses", permanent: true }))),
       ...LEARNING_GUIDES.map((guide) => ({ source: `/${guide.slug}`, destination: guide.path, permanent: true })),
+      // The state pages moved under Locations → United States (owner, 4 Dec 2026).
+      ...US_STATES.flatMap((state) => [`/${state.slug}-quran-classes`, `/${state.slug}-quran-classes/index.html`, `/locations-united-states-${state.slug}`].map((source) => ({ source, destination: usStatePath(state.slug), permanent: true }))),
       { source: "/online-quran-classes-usa", destination: "/locations/united-states", permanent: true },
       { source: "/online-quran-classes-australia", destination: "/locations/australia", permanent: true },
       { source: "/online-quran-classes-uk", destination: "/locations/united-kingdom", permanent: true },

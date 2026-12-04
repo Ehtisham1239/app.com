@@ -99,7 +99,7 @@ export function locationServiceSchema({ country, city, placeName, url, siteUrl }
     availableLanguage: "en",
     url,
     provider: { "@id": `${siteUrl}/#organization` },
-    areaServed: city ? { "@type": "City", name: city.name, containedInPlace: countryPlace } : countryPlace,
+    areaServed: city ? { "@type": city.state ? "State" : "City", name: city.name, containedInPlace: countryPlace } : countryPlace,
     availableChannel: { "@type": "ServiceChannel", serviceUrl: `${siteUrl}/free-trial` },
   };
 }

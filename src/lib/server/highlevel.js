@@ -190,6 +190,16 @@ async function freeTrialPipeline(config, fetchImpl) {
   return { ok: true, config: { ...config, pipelineId: pipelines[0].id, stageId: stages[0].id } };
 }
 
+const STATUS_WORDS = { 400: "invalid_request", 401: "unauthorized", 403: "forbidden", 404: "not_found", 422: "invalid_request", 429: "rate_limited" };
+const atStep = (result, step) => ({ ...result, step });
+
+// Stored with the lead and logged so staff can see which GHL call failed and why.
+// Letters and underscores only: the database rejects anything else.
+export function crmFailureDetail(crm) {
+  if (!crm?.step || crm.reason !== "provider_rejected") return crm?.reason;
+  return `${crm.reason}_${crm.step}_${STATUS_WORDS[crm.status] || "error"}`;
+}
+
 // Only call this after the submission proof has been validated by the database.
 export async function syncHighLevelAdmission(lead, kind, {
   config = highLevelConfig(), fetchImpl = fetch, trialSiteUrl, form,
@@ -211,9 +221,9 @@ export async function syncHighLevelAdmission(lead, kind, {
   // Careers applicants are not admissions leads: no Student Acquisition opportunity.
   if (!result.ok || form === "careers" || (!trial && !config.pipelineId)) return result;
   const routing = config.pipelineId ? { ok: true, config } : await freeTrialPipeline(config, fetchImpl);
-  if (!routing.ok) return routing;
+  if (!routing.ok) return atStep(routing, "pipeline");
   const opportunity = await ensureOpenOpportunity(result.contactId, reference, routing.config, fetchImpl);
-  return opportunity.ok ? { ...result, opportunityId: opportunity.opportunityId } : opportunity;
+  return opportunity.ok ? { ...result, opportunityId: opportunity.opportunityId } : atStep(opportunity, "opportunity");
 }
 
 export function enabledHighLevelConfig(environment = process.env) {
