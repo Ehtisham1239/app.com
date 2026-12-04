@@ -65,6 +65,10 @@ export const LOCATIONS = [
       {
         "name": "Leicester",
         "slug": "leicester"
+      },
+      {
+        "name": "Wolverhampton",
+        "slug": "wolverhampton"
       }
     ]
   },
