@@ -42,11 +42,6 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // Tag Assistant (GTM Preview) opens the page from another origin and needs window.opener. Relaxed only
-      // on public pages, only for its ?gtm_debug address, and only in a browser where the site team has set
-      // the oqc_tag_debug=1 cookie by hand. A visitor cannot be given that cookie by a link, so everyone
-      // else keeps the site-wide opener policy.
-      { source: "/:path((?!api|admin|auth|parents|login).*)", has: [{ type: "query", key: "gtm_debug" }, { type: "cookie", key: "oqc_tag_debug", value: "1" }], headers: [{ key: "Cross-Origin-Opener-Policy", value: "unsafe-none" }] },
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }] },
       { source: "/images/learning/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       { source: "/images/learning/:asset(.*-(?:r[0-9]+|v[0-9]+)-[0-9]+\\.(?:webp|avif))", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
