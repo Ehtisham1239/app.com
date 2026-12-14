@@ -511,7 +511,7 @@ window.OQC_LP_CONFIG = {
   var hostOK = !c.analyticsHosts || c.analyticsHosts.indexOf(location.hostname) > -1;
   if (/^GTM-[A-Z0-9]{4,}$/.test(c.gtmId || '') && hostOK) {
     var gtag = function () { window.dataLayer.push(arguments); };
-    var started = false, pageViewSent = false;
+    var started = false, pageViewSent = false, idle;
     var ga4 = 'G-57TGPTDNT4';
     // The Ads tag's Google settings attach a second, duplicate GA4 stream; this site does not send to it.
     window['ga-disable-G-Y7XQGEXTN4'] = true;
@@ -524,14 +524,15 @@ window.OQC_LP_CONFIG = {
       pageRef = r.origin === location.origin ? r.origin + r.pathname : r.origin + '/';
     } catch (e) {}
     var here = location.origin + location.pathname;
-    import('/assets/google-consent.js?v=20261204').then(function (preferences) {
+    import('/assets/google-consent.js?v=20261207').then(function (preferences) {
       // Google receives the public path plus campaign labels and ad click IDs only.
       here += preferences.campaignQuery(location.search);
+      idle = preferences.whenIdle;
       gtag('consent', 'default', preferences.googleConsentSignals());
       gtag('set', 'ads_data_redaction', true);
       function applyConsent(choice) {
         window.OQC_ANALYTICS_ON = choice.analytics;
-        window.OQC_ADS_ON = choice.advertising;
+        window.OQC_ADS_ON = choice.advertising || choice.conversions === true;
         window['ga-disable-' + ga4] = !choice.analytics;
         gtag('consent', 'update', preferences.googleConsentSignals(choice));
         if (!started && (choice.analytics || choice.advertising)) {
@@ -581,7 +582,8 @@ window.OQC_LP_CONFIG = {
       window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js', page_location: here });
       var s = document.createElement('script'); s.async = true; s.id = 'oqc-google-analytics';
       s.src = 'https://www.googletagmanager.com/gtm.js?id=' + c.gtmId;
-      document.head.appendChild(s);
+      // The dataLayer already holds the consent and page commands; the container starts once the page is idle.
+      idle(window, function () { document.head.appendChild(s); });
       // Google Ads: the container's Google tag owns the Ads ID. Do not configure it here as well;
       // a second config makes Google drop conversions fired after page load (phone clicks).
     }

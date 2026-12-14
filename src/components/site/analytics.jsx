@@ -15,7 +15,7 @@ export function WebsiteAnalytics({ config }) {
     const adapter = createAnalyticsController(window, config);
     controller.current = adapter;
     const removePreferences = mountGooglePreferences(window, choice => {
-      adapter.setConsent(choice.analytics, choice.advertising);
+      adapter.setConsent(choice.analytics, choice.advertising, choice.conversions);
       adapter.pageView(window.location.href);
     });
 

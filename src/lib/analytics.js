@@ -1,4 +1,4 @@
-import { campaignQuery, googleConsentSignals } from "../../public/assets/google-consent.js";
+import { campaignQuery, googleConsentSignals, whenIdle } from "../../public/assets/google-consent.js";
 
 export const ANALYTICS_CONSENT_KEY = "oqc-analytics-consent-v1";
 export const ANALYTICS_CONSENT_EVENT = "oqc:analytics-consent";
@@ -163,7 +163,7 @@ export function pageClientId(random = Math.random, now = Date.now) {
 
 // Load one Google transport after an explicit measurement choice.
 export function createAnalyticsController(win, config) {
-  let consent = false, advertising = false, initialized = false, lastPage = "", previousPage = "", contextPage = "";
+  let consent = false, advertising = false, adsConversions = false, initialized = false, lastPage = "", previousPage = "", contextPage = "";
   const doc = win.document, origin = win.location.origin;
   try { const referrer = new URL(doc.referrer); previousPage = referrer.origin === origin ? publicAnalyticsUrl(referrer.href, origin) || "" : referrer.origin + "/"; } catch { /* Direct visit or unavailable referrer. */ }
   win.dataLayer = win.dataLayer || [];
@@ -187,9 +187,10 @@ export function createAnalyticsController(win, config) {
   for (const id of BLOCKED_GA4_IDS) win[`ga-disable-${id}`] = true;
   command("consent", "default", { ...CONSENT_DENIED });
   command("set", "ads_data_redaction", true);
-  function setConsent(granted, adsGranted = false) {
+  function setConsent(granted, adsGranted = false, conversions = false) {
     consent = granted === true;
     advertising = adsGranted === true;
+    adsConversions = conversions === true;
     if (!consent) { lastPage = ""; contextPage = ""; }
     if (config.ga4Id) win[`ga-disable-${config.ga4Id}`] = !consent;
     command("consent", "update", { ...googleConsentSignals({ analytics: consent, advertising }) });
@@ -211,10 +212,15 @@ export function createAnalyticsController(win, config) {
       command("js", new Date());
       command("config", config.ga4Id, { send_page_view: false, page_location: address, page_referrer: previousPage, allow_google_signals: false, allow_ad_personalization_signals: false, ...cookieless });
     }
+    // The dataLayer already holds the consent, page and event commands; the script that reads them starts
+    // once the page is idle, so measuring every visitor does not slow first paint (owner, 19 Nov 2026).
     const load = (id, src) => {
       if (doc.getElementById(id)) return;
-      const script = doc.createElement("script"); script.id = id; script.async = true; script.src = src;
-      doc.head.appendChild(script);
+      whenIdle(win, () => {
+        if (doc.getElementById(id)) return;
+        const script = doc.createElement("script"); script.id = id; script.async = true; script.src = src;
+        doc.head.appendChild(script);
+      });
     };
     load("oqc-google-analytics", config.mode === "gtm" ? `https://www.googletagmanager.com/gtm.js?id=${config.gtmId}` : `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`);
     // With Tag Manager the container's Google tag owns the Ads ID: no loader, `js` or `config` from
@@ -251,7 +257,7 @@ export function createAnalyticsController(win, config) {
     const destination = config.ga4Id || (config.gtmId === "GTM-W7CMZS53" ? "G-57TGPTDNT4" : "");
     // GA4: the existing Google tag consumes this command in either mode. Do not also add a GTM GA4 event tag for it.
     if (destination && consent) command("event", "generate_lead", { form_type: type, market, send_to: destination });
-    if (!advertising) return;
+    if (!advertising && !adsConversions) return;
     // Google Ads: with Tag Manager the container's conversion tags listen to this one event (lead_ref is
     // their order ID). Without a container the site sends the conversion itself once a label is set.
     if (config.mode === "gtm") win.dataLayer.push({ event: "oqc_lead_saved", form_type: type, market, lead_ref: reference || undefined });
