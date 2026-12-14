@@ -20,7 +20,7 @@ test("course schema keeps the Quran package facts but claims nothing unconfirmed
   const base = { slug: "x", title: "X", summary: "A summary." };
   const quran = courseSchema({ ...base, category: "quran" }, "https://example.test");
   assert.equal(quran.hasCourseInstance.courseSchedule.duration, "PT30M");
-  assert.equal(quran.offers.category, "Subscription");
+  assert.equal("offers" in quran, false);
   const academic = courseSchema({ ...base, category: "academic" }, "https://example.test");
   assert.equal(academic.hasCourseInstance.courseMode, "Online");
   assert.equal("courseSchedule" in academic.hasCourseInstance, false);
