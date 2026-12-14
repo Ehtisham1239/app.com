@@ -2,7 +2,7 @@
 title: Tracking and lead conversions (GTM, GA4, Google Ads)
 type: subsystem
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-14
 sources:
   - code: src/lib/analytics.js
   - code: src/lib/conversion-events.js
@@ -17,16 +17,22 @@ verified_at: a28510b
 
 # Tracking and lead conversions
 
-Google tags load only after the visitor allows analytics or advertising in Cookie settings
-(`public/assets/google-consent.js`), on the live host only. One container, `GTM-W7CMZS53`, plus the
+Since 7 Dec 2026 there is no Google cookie banner: GA4 measures every visitor cookielessly
+(`COOKIELESS_GOOGLE_ANALYTICS` in `public/assets/google-consent.js`); ad storage, user data and
+personalization stay denied. The container starts when the page is idle, on the live host only. One container, `GTM-W7CMZS53`, plus the
 Ads tag. The website uses `createAnalyticsController` (`src/lib/analytics.js`); the two US static
 pages repeat the same rules inline.
 
 | Signal | Sent when | Consumer |
 | --- | --- | --- |
-| `generate_lead` (gtag command to GA4) | database confirmed the save; analytics allowed | GA4 key event |
-| `oqc_lead_saved` {`form_type`, `market`, `lead_ref`} | same save; advertising allowed | GTM Ads conversion tags |
+| `generate_lead` (gtag command to GA4) | database confirmed the save; analytics allowed (always, since 7 Dec) | GA4 key event |
+| `oqc_lead_saved` {`form_type`, `market`, `lead_ref`} | same save; advertising allowed, or `conversions: true` (always, since 7 Dec: cookieless pings, ad storage denied) | GTM Ads conversion tags |
 | `oqc_thank_you_view` | a confirmation page was viewed | reporting only, never a conversion |
+
+> ⚠️ `leadSaved` used to push `oqc_lead_saved` only when the visitor had chosen advertising. With the
+> Google banner gone nobody can choose it, so the Ads event is gated on `advertising || conversions`
+> and the site passes `conversions: true`; removing that flag stops every Google Ads lead count without
+> any error or failing page.
 
 > ⚠️ Conversion tags in the container must trigger on `oqc_lead_saved` only. A thank-you URL or
 > history-change trigger counts direct visits and reloads again, and counts job applications.

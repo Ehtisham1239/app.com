@@ -163,7 +163,7 @@ export function pageClientId(random = Math.random, now = Date.now) {
 
 // Load one Google transport after an explicit measurement choice.
 export function createAnalyticsController(win, config) {
-  let consent = false, advertising = false, initialized = false, lastPage = "", previousPage = "", contextPage = "";
+  let consent = false, advertising = false, adsConversions = false, initialized = false, lastPage = "", previousPage = "", contextPage = "";
   const doc = win.document, origin = win.location.origin;
   try { const referrer = new URL(doc.referrer); previousPage = referrer.origin === origin ? publicAnalyticsUrl(referrer.href, origin) || "" : referrer.origin + "/"; } catch { /* Direct visit or unavailable referrer. */ }
   win.dataLayer = win.dataLayer || [];
@@ -187,9 +187,10 @@ export function createAnalyticsController(win, config) {
   for (const id of BLOCKED_GA4_IDS) win[`ga-disable-${id}`] = true;
   command("consent", "default", { ...CONSENT_DENIED });
   command("set", "ads_data_redaction", true);
-  function setConsent(granted, adsGranted = false) {
+  function setConsent(granted, adsGranted = false, conversions = false) {
     consent = granted === true;
     advertising = adsGranted === true;
+    adsConversions = conversions === true;
     if (!consent) { lastPage = ""; contextPage = ""; }
     if (config.ga4Id) win[`ga-disable-${config.ga4Id}`] = !consent;
     command("consent", "update", { ...googleConsentSignals({ analytics: consent, advertising }) });
@@ -256,7 +257,7 @@ export function createAnalyticsController(win, config) {
     const destination = config.ga4Id || (config.gtmId === "GTM-W7CMZS53" ? "G-57TGPTDNT4" : "");
     // GA4: the existing Google tag consumes this command in either mode. Do not also add a GTM GA4 event tag for it.
     if (destination && consent) command("event", "generate_lead", { form_type: type, market, send_to: destination });
-    if (!advertising) return;
+    if (!advertising && !adsConversions) return;
     // Google Ads: with Tag Manager the container's conversion tags listen to this one event (lead_ref is
     // their order ID). Without a container the site sends the conversion itself once a label is set.
     if (config.mode === "gtm") win.dataLayer.push({ event: "oqc_lead_saved", form_type: type, market, lead_ref: reference || undefined });

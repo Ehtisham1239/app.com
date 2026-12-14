@@ -11,7 +11,7 @@ function fakeWindow({ idle = true, readyState = "complete" } = {}) {
   Object.assign(doc, { readyState, visibilityState: "visible", title: "T", referrer: "", cookie: "", head: { appendChild: s => scripts.push(s) }, body: { append() { throw new Error("no banner may be mounted"); } } });
   doc.getElementById = id => scripts.find(s => s.id === id);
   doc.createElement = () => ({});
-  Object.assign(win, { document: doc, location: new URL("https://college.test/contact"), Event, localStorage: { getItem: () => null, setItem() {} } });
+  Object.assign(win, { CustomEvent, document: doc, location: new URL("https://college.test/contact"), Event, localStorage: { getItem: () => null, setItem() {} } });
   if (idle) win.requestIdleCallback = fn => { queue.push(fn); return queue.length; };
   return { win, doc, scripts, queue };
 }
@@ -25,7 +25,7 @@ test("no preference control is mounted and the choice applies at once", () => {
   const { win } = fakeWindow();
   const choices = [];
   const cleanup = mountGooglePreferences(win, choice => choices.push(choice));
-  assert.deepEqual(choices, [{ analytics: true, advertising: false }]);
+  assert.deepEqual(choices, [{ analytics: true, advertising: false, conversions: true }]);
   cleanup();
 });
 
@@ -74,4 +74,20 @@ test("both US pages use the idle start and the bumped asset version", () => {
     assert.match(html, /idle = preferences\.whenIdle;/);
     assert.match(html, /idle\(window, function \(\) \{ document\.head\.appendChild\(s\); \}\);/);
   }
+});
+
+test("a saved lead is still counted once in GA4 and once for Google Ads while ad storage stays denied", () => {
+  const { win } = fakeWindow();
+  const store = new Map(); win.sessionStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  const adapter = createAnalyticsController(win, analyticsConfig({ enabled: true, ga4_measurement_id: "G-TEST123456", gtm_container_id: "GTM-TEST123", google_ads_id: "AW-123456789" }));
+  adapter.setConsent(COOKIELESS_GOOGLE_CHOICE.analytics, COOKIELESS_GOOGLE_CHOICE.advertising, COOKIELESS_GOOGLE_CHOICE.conversions);
+  const lead = () => win.dispatchEvent(new CustomEvent("oqc:lead-saved", { detail: { event: "generate_lead", form_type: "trial", market: "UK", lead_ref: "TR-2026-00001" } }));
+  const names = () => win.dataLayer.map(item => Array.from(item ?? []));
+  lead(); lead();
+  assert.equal(win.dataLayer.filter(item => item?.event === "oqc_lead_saved").length, 1);
+  assert.equal(names().filter(item => item[0] === "event" && item[1] === "generate_lead").length, 1);
+  const updates = names().filter(item => item[0] === "consent" && item[1] === "update");
+  assert.equal(updates.at(-1)[2].ad_storage, "denied");
+  assert.equal(updates.at(-1)[2].ad_user_data, "denied");
+  adapter.destroy();
 });

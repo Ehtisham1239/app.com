@@ -62,7 +62,9 @@ function deleteAdvertisingCookies(win) {
 // memory only); Google Ads storage, user data and personalization stay denied. Set this to false to bring
 // back the opt-in control of the 30 Nov 2026 decision.
 export const COOKIELESS_GOOGLE_ANALYTICS = true;
-export const COOKIELESS_GOOGLE_CHOICE = { analytics: true, advertising: false };
+// `conversions` only lets the saved-lead event reach the container's Google Ads conversion tags; with ad storage
+// denied those tags send cookieless conversion pings and write nothing to the device.
+export const COOKIELESS_GOOGLE_CHOICE = { analytics: true, advertising: false, conversions: true };
 
 // Runs fn once the page has loaded and the browser is idle (at most 2 s later), so measurement never
 // competes with first paint; at once when the visitor leaves first. Without idle scheduling it runs now.

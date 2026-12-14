@@ -532,7 +532,7 @@ window.OQC_LP_CONFIG = {
       gtag('set', 'ads_data_redaction', true);
       function applyConsent(choice) {
         window.OQC_ANALYTICS_ON = choice.analytics;
-        window.OQC_ADS_ON = choice.advertising;
+        window.OQC_ADS_ON = choice.advertising || choice.conversions === true;
         window['ga-disable-' + ga4] = !choice.analytics;
         gtag('consent', 'update', preferences.googleConsentSignals(choice));
         if (!started && (choice.analytics || choice.advertising)) {
