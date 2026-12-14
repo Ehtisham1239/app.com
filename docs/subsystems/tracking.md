@@ -9,10 +9,11 @@ sources:
   - code: public/assets/google-consent.js
   - code: public/usa-quran-classes/index.html
   - code: public/usa-quran-classes/thank-you/index.html
+  - code: src/components/site/analytics.jsx
   - code: src/components/site/contact-form.jsx
   - code: scripts/analytics-install-smoke.mjs
   - code: AGENTS.md
-verified_at: a28510b
+verified_at: ebf3f30
 ---
 
 # Tracking and lead conversions
