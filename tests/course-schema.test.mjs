@@ -16,7 +16,7 @@ test("published course markup describes real courses with only facts true for ev
     assert.equal(new URL(schema.url).pathname, `/courses/${course.slug}`);
     for (const key of ["aggregateRating", "startDate", "endDate"]) assert.equal(key in schema, false);
     assert.deepEqual(schema.hasCourseInstance, { "@type": "CourseInstance", courseMode: "Online", courseSchedule: { "@type": "Schedule", duration: "PT30M", repeatFrequency: "Weekly" } });
-    assert.equal(schema.offers.category, "Subscription"); assert.equal("price" in schema.offers, false);
+    assert.equal("offers" in schema, false); // an Offer without price is invalid structured data
   }
 });
 

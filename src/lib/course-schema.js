@@ -21,7 +21,8 @@ export function courseSchema(course, siteUrl, providerName = "Online Quran Colle
     hasCourseInstance: isAcademicCourse(course)
       ? { "@type": "CourseInstance", courseMode: "Online" }
       : { "@type": "CourseInstance", courseMode: "Online", courseSchedule: { "@type": "Schedule", duration: "PT30M", repeatFrequency: "Weekly" } },
-    ...(isAcademicCourse(course) ? {} : { offers: { "@type": "Offer", category: "Subscription", url: new URL("/pricing", siteUrl).href } }),
+    // No Offer: prices vary by plan and country, and an Offer without price and priceCurrency is
+    // invalid structured data (Semrush issue 45). Add one only when a real price is stored.
     provider: {
       "@type": "EducationalOrganization",
       "@id": new URL("/#organization", siteUrl).href,
