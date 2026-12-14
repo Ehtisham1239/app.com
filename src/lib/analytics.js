@@ -1,4 +1,4 @@
-import { campaignQuery, googleConsentSignals } from "../../public/assets/google-consent.js";
+import { campaignQuery, googleConsentSignals, whenIdle } from "../../public/assets/google-consent.js";
 
 export const ANALYTICS_CONSENT_KEY = "oqc-analytics-consent-v1";
 export const ANALYTICS_CONSENT_EVENT = "oqc:analytics-consent";
@@ -211,10 +211,15 @@ export function createAnalyticsController(win, config) {
       command("js", new Date());
       command("config", config.ga4Id, { send_page_view: false, page_location: address, page_referrer: previousPage, allow_google_signals: false, allow_ad_personalization_signals: false, ...cookieless });
     }
+    // The dataLayer already holds the consent, page and event commands; the script that reads them starts
+    // once the page is idle, so measuring every visitor does not slow first paint (owner, 19 Nov 2026).
     const load = (id, src) => {
       if (doc.getElementById(id)) return;
-      const script = doc.createElement("script"); script.id = id; script.async = true; script.src = src;
-      doc.head.appendChild(script);
+      whenIdle(win, () => {
+        if (doc.getElementById(id)) return;
+        const script = doc.createElement("script"); script.id = id; script.async = true; script.src = src;
+        doc.head.appendChild(script);
+      });
     };
     load("oqc-google-analytics", config.mode === "gtm" ? `https://www.googletagmanager.com/gtm.js?id=${config.gtmId}` : `https://www.googletagmanager.com/gtag/js?id=${config.ga4Id}`);
     // With Tag Manager the container's Google tag owns the Ads ID: no loader, `js` or `config` from

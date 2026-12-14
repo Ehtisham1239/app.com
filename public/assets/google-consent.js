@@ -57,7 +57,40 @@ function deleteAdvertisingCookies(win) {
   } catch { /* Consent still applies when the browser blocks cookie access. */ }
 }
 
+// Owner decision (7 Dec 2026, answered in chat: "Cookieless GA4, banner nahi"): no Google preference
+// control. Google Analytics measures every visitor cookielessly (the cookie shield keeps _ga* in page
+// memory only); Google Ads storage, user data and personalization stay denied. Set this to false to bring
+// back the opt-in control of the 30 Nov 2026 decision.
+export const COOKIELESS_GOOGLE_ANALYTICS = true;
+export const COOKIELESS_GOOGLE_CHOICE = { analytics: true, advertising: false };
+
+// Runs fn once the page has loaded and the browser is idle (at most 2 s later), so measurement never
+// competes with first paint; at once when the visitor leaves first. Without idle scheduling it runs now.
+export function whenIdle(win, fn) {
+  const doc = win.document;
+  const later = typeof win.requestIdleCallback === "function"
+    ? run => win.requestIdleCallback(run, { timeout: 2000 })
+    : typeof win.setTimeout === "function" ? run => win.setTimeout(run, 200) : null;
+  if (!later) { fn(); return; }
+  let done = false;
+  const onHide = () => { if (doc.visibilityState === "hidden") run(); };
+  function run() {
+    if (done) return;
+    done = true;
+    win.removeEventListener("pagehide", run);
+    doc.removeEventListener("visibilitychange", onHide);
+    fn();
+  }
+  win.addEventListener("pagehide", run);
+  doc.addEventListener("visibilitychange", onHide);
+  if (doc.readyState === "complete") later(run); else win.addEventListener("load", () => later(run), { once: true });
+}
+
 export function mountGooglePreferences(win, onChoice) {
+  if (COOKIELESS_GOOGLE_ANALYTICS) {
+    onChoice({ ...COOKIELESS_GOOGLE_CHOICE });
+    return () => {};
+  }
   const doc = win.document;
   const wrapper = doc.createElement("aside");
   wrapper.setAttribute("aria-label", "Google privacy preferences");
