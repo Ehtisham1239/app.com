@@ -148,6 +148,12 @@ const nextConfig = {
       // they returned 404). Send them to the real city pages until the CMS text is corrected.
       { source: "/locations/australia/australia-melbourne", destination: "/locations/australia/melbourne", permanent: true },
       { source: "/locations/australia/locations-australia-brisbane", destination: "/locations/australia/brisbane", permanent: true },
+      // Blog links inside the CMS bodies of 11 Australian articles point to slugs that never existed
+      // (Semrush Site Audit, 12 Dec 2026: 25 broken internal links, 3 URLs answering 404). Send each to the
+      // published article on the same question until the CMS text is corrected.
+      { source: "/blog/how-parents-can-monitor-their-childs-online-quran-learning-progress", destination: "/blog/how-can-parents-monitor-their-child-s-online-quran-learning-progress", permanent: true },
+      { source: "/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child", destination: "/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia", permanent: true },
+      { source: "/blog/how-to-keep-children-engaged-during-online-quran-lessons", destination: "/blog/help-your-kids-learn-quran-online", permanent: true },
       ...courses.map((slug) => ({ source: `/${slug}`, destination: `/courses/${slug}`, permanent: true })),
       { source: "/hifz-ul-quran-course", destination: "/courses/hifz-quran", permanent: true },
       // Duplicate course (17 Nov 2026, owner): "Quran Recitation" repeated the Nazara course's

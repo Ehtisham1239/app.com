@@ -109,7 +109,7 @@ export default async function TeachersPage() {
         <h2 id="teacher-questions" className="text-2xl">Questions about teachers</h2>
         <div className="mt-6"><FaqList faqs={TEACHER_FAQS} defaultOpen={0} /></div>
       </section>
-      <CtaBand title="Meet your teacher in a free class" text="Share any teacher preference and your preferred times. Admissions confirms availability before lessons are arranged." whatsappHref={wa} />
+      <CtaBand title="Meet your teacher in a 3-day free trial" text="Eligible plans start with 3 days of free classes. Share any teacher preference and your preferred times. Admissions confirms availability before lessons are arranged." whatsappHref={wa} />
     </>
   );
 }
