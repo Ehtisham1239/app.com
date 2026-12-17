@@ -46,6 +46,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SUBMIT: ${{ inputs.submit }}
           PATHS: ${{ inputs.paths }}
+          # Retry page checks that fail before any response; the IndexNow POST is never retried.
+          NODE_OPTIONS: --import ./scripts/lib/install-fetch-retry.mjs
         run: |
           flags=()
           if [ "$EVENT_NAME" = "schedule" ] || [ "$SUBMIT" = "true" ]; then flags+=(--submit); fi

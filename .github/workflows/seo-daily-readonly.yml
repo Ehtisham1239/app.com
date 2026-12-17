@@ -20,6 +20,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Run SEO audit
+        env:
+          # Retry fetches that fail before any response (runner-to-host connect timeouts).
+          NODE_OPTIONS: --import ./scripts/lib/install-fetch-retry.mjs
         run: npm run seo:agent
       - name: Upload audit artifacts
         if: always()
