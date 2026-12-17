@@ -82,7 +82,7 @@ export async function CmsPage({ page }) {
             {[
               { href: "/courses", title: "Choose a starting point", detail: "Compare Noorani Qaida, Tajweed and Hifz by the learner’s current level." },
               { href: "/teachers", title: "Discuss teacher preferences", detail: "Explore teacher profiles and tell admissions what works for your family." },
-              { href: "/free-trial", title: "Arrange a trial lesson", detail: "Share your time zone and availability so admissions can discuss class times." },
+              { href: "/free-trial", title: "Arrange a 3-day free trial", detail: "Share your time zone and availability so admissions can discuss class times." },
             ].map(({ href, title, detail }) => (
               <Link key={href} href={href} prefetch={false} data-card-tone={cardTone(href)} className="editorial-card card-tinted block p-6">
                 <h3 className="text-xl font-semibold text-mushaf-900">{title}</h3>

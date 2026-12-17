@@ -124,3 +124,18 @@ test('mistyped Australia city links in the CMS body redirect to the real city pa
     assert.ok(RESTORED_LOCATION_PATHS.includes(to)||INDEXED_MARKETS.some(m=>to.startsWith('/locations/'+m+'/')),to+' is a live city page');
   }
 });
+
+// Semrush Site Audit, 12 Dec 2026: 11 Australian articles link to three blog slugs that were never published.
+test('mistyped blog links in CMS bodies reach the published article in one hop',()=>{
+  const expected={
+    '/blog/how-parents-can-monitor-their-childs-online-quran-learning-progress':'/blog/how-can-parents-monitor-their-child-s-online-quran-learning-progress',
+    '/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child':'/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia',
+    '/blog/how-to-keep-children-engaged-during-online-quran-lessons':'/blog/help-your-kids-learn-quran-online',
+  };
+  for(const [source,destination] of Object.entries(expected)){
+    const rule=bySource.get(source);
+    assert.equal(rule?.destination,destination,source);
+    assert.equal(rule.permanent,true);
+    assert.equal(bySource.has(destination),false,destination+' must not redirect again');
+  }
+});

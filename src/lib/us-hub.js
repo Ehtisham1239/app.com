@@ -14,7 +14,7 @@ export const US_HUB = {
   ],
   pathsHeading: "Learn Quran online in the USA: kids, adults and new Muslims",
   paths: [
-    { title: "Quran classes for kids", text: "Children start with Noorani Qaida or Quran reading at their level. A parent sets up the lesson and can sit nearby.", href: "/learn/quran-for-kids", link: "Parent learning guide" },
+    { title: "Quran classes for kids", text: "Children start with Noorani Qaida or Quran reading at their level. A parent sets up the lesson and can sit nearby.", href: "/learn/quran-for-kids", link: "Online Quran classes for kids" },
     { title: "Online Quran classes for adults", text: "Begin from the Arabic letters or return after a break, at a pace that fits work and family.", href: "/learn/quran-for-adults", link: "Adult beginner guide" },
     { title: "Quran classes for new Muslims", text: "Start from the first letters, study meaning in English and ask questions freely in one-to-one lessons.", href: "/learn/quran-for-reverts", link: "Guide for reverts" },
     { title: "Learning with a female teacher", text: "Sisters, girls and young children can ask for a female teacher when booking.", href: "/learn/female-quran-teacher", link: "Female teacher guide" },
