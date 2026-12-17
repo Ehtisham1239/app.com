@@ -130,7 +130,6 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
   const expected={
     '/blog/how-parents-can-monitor-their-childs-online-quran-learning-progress':'/blog/how-can-parents-monitor-their-child-s-online-quran-learning-progress',
     '/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child':'/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia',
-    '/blog/how-to-keep-children-engaged-during-online-quran-lessons':'/blog/help-your-kids-learn-quran-online',
   };
   for(const [source,destination] of Object.entries(expected)){
     const rule=bySource.get(source);
@@ -138,4 +137,6 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
     assert.equal(rule.permanent,true);
     assert.equal(bySource.has(destination),false,destination+' must not redirect again');
   }
+  // Published as an article on 17 Dec 2026: a redirect would hide it.
+  assert.equal(bySource.has('/blog/how-to-keep-children-engaged-during-online-quran-lessons'),false);
 });
