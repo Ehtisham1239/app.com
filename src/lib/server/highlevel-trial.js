@@ -115,6 +115,8 @@ const COURSES = new Map([
   ["Hadith & Islamic Studies", "Hadith & Islamic Studies"],
   ["Hadith Translation", "Hadith & Islamic Studies"],
 ]);
+const FBCLID = /^[A-Za-z0-9_-]{10,120}$/;
+export const OPTIONAL_FIELDS = new Set(["fbclid"]);
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
 // The trial form records a package chosen on /pricing as the first notes line
 // ("Package of interest: Package 2"). It reaches HighLevel as a tag, so no new
@@ -170,6 +172,10 @@ export function trialContact(lead, siteUrl) {
   if (!["search_referrer", "ai_referrer"].includes(attribution?.attribution_method)) {
     for (const key of UTM_KEYS) fields[key] = string(attribution?.[key]).slice(0, 120);
   }
+  // Meta click ID for Conversions API matching. Optional: it is sent only when the visitor
+  // arrived from a Meta ad, and only if the CRM has the custom field (see OPTIONAL_FIELDS).
+  const fbclid = string(attribution?.fbclid);
+  if (FBCLID.test(fbclid)) fields.fbclid = fbclid;
   return {
     properties: {
       ...(firstName ? { firstName } : {}),
