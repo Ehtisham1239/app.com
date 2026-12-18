@@ -301,3 +301,12 @@ test("a rejected opportunity call is stored with its step and cause", async () =
   const result = await syncHighLevelAdmission({ reference: "MSG-2026-00001", email: "parent@example.com", name: "Test" }, "contact", { config: { token: "t", locationId: "l", pipelineId: "p", stageId: "s" }, fetchImpl });
   assert.equal(crmFailureDetail(result), "provider_rejected_opportunity_unauthorized");
 });
+
+test("trial contact carries a valid fbclid and drops a malformed one", async () => {
+  const { trialContact } = await import("../src/lib/server/highlevel-trial.js");
+  const base = { learner_name: "Test Ahmed", country: "United Kingdom", age_band: "child_8_12", course: "Noorani Qaida" };
+  const good = trialContact({ ...base, utm: { fbclid: "IwAR0abcDEF123_-xyz" } }, "https://www.onlinequrancollege.com");
+  assert.deepEqual(good.fields.find(([key]) => key === "fbclid"), ["fbclid", "IwAR0abcDEF123_-xyz"]);
+  const bad = trialContact({ ...base, utm: { fbclid: "x y<script>" } }, "https://www.onlinequrancollege.com");
+  assert.equal(bad.fields.some(([key]) => key === "fbclid"), false);
+});

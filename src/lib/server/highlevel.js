@@ -1,5 +1,5 @@
 import process from "node:process";
-import { trialContact, websiteFormProperties } from "./highlevel-trial.js";
+import { OPTIONAL_FIELDS, trialContact, websiteFormProperties } from "./highlevel-trial.js";
 import { internationalPhone } from "../phone.js";
 
 const HIGHLEVEL_ORIGIN = "https://services.leadconnectorhq.com";
@@ -42,6 +42,8 @@ export async function upsertHighLevelContact(contact, {
   if (trial) {
     const fieldIds = await trialFieldIds(config, fetchImpl);
     if (!fieldIds.ok) return fieldIds;
+    // Optional fields (fbclid) are skipped when the CRM does not have them yet; all others are required.
+    trial.fields = trial.fields.filter(([key]) => fieldIds.ids.has(key) || !OPTIONAL_FIELDS.has(key));
     if (trial.fields.some(([key]) => !fieldIds.ids.has(key))) {
       return { ok: false, reason: "missing_custom_fields", retryable: false };
     }
