@@ -15,8 +15,10 @@ export function isRetryableNetworkError(error) {
 }
 
 export function withRetry(baseFetch, {
-  attempts = 3,
-  delaysMs = [10_000, 30_000],
+  // 17 and 18 Dec 2026: three tries 10 s and 30 s apart all timed out, so the host stays
+  // unreachable from the runner for longer than that. Spread four tries over about 5 minutes.
+  attempts = 4,
+  delaysMs = [30_000, 90_000, 180_000],
   retryTimeoutMs = 30_000,
   sleep = ms => new Promise(done => setTimeout(done, ms)),
   log = message => console.warn(message),
