@@ -192,3 +192,18 @@ test("hero and final call-to-action use real photos under a brand-green overlay"
   }
   assert.match(css, /\.hero h1, \.hero \.verse, \.hero \.verse-note strong \{ color: var\(--white\); \}/, "hero text is white on the photo");
 });
+
+// Semrush "structured data with markup errors" (12 Dec 2026): the course carousel listed embedded
+// Course objects without a url. Each ListItem now points at its real course page, whose own Course
+// markup carries the details.
+test("US landing course list links every item to a live course page", () => {
+  const block = landing.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+  assert.ok(block, "JSON-LD block present");
+  const list = JSON.parse(block[1])["@graph"].find((node) => node["@type"] === "ItemList");
+  assert.ok(list && list.itemListElement.length >= 6, "course list present");
+  list.itemListElement.forEach((item, index) => {
+    assert.equal(item.position, index + 1);
+    assert.match(item.url, /^https:\/\/www\.onlinequrancollege\.com\/courses\/[a-z-]+$/);
+    assert.equal(item.item, undefined, "no embedded Course object without a url");
+  });
+});
