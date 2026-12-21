@@ -109,6 +109,6 @@ test("homepage prominently links to all ten population-prioritised US state page
 
 test("featured state directory keeps the light hero and motion guards", () => {
   const css = read("public/usa-state-pages/state-pages.css");
-  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(read("public/usa-state-pages/state-pages.js"), /pointer: fine/);
 });
