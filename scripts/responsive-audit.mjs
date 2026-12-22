@@ -5,6 +5,7 @@
 // permanently redirect to their country hub (owner decision, 16 Nov 2026). Screenshots at 390px go to RESPONSIVE_SHOTS_DIR when set.
 import { chromium, devices } from "playwright";
 import { mkdirSync } from "node:fs";
+import { blockAnalytics } from "./lib/analytics-guard.mjs";
 
 const base = (process.env.SMOKE_BASE_URL || "https://www.onlinequrancollege.com").replace(/\/$/, "");
 const shots = process.env.RESPONSIVE_SHOTS_DIR || "";
@@ -232,7 +233,7 @@ async function main() {
   const failures = [];
   let checks = 0;
   for (const width of WIDTHS) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 768, hasTouch: width < 768, deviceScaleFactor: 1 });
+    const context = await blockAnalytics(await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 768, hasTouch: width < 768, deviceScaleFactor: 1 }));
     const page = await context.newPage();
     for (const path of PAGES) {
       const response = await auditedGoto(page, `${base}${path}`);
@@ -257,7 +258,7 @@ async function main() {
   for (const deviceName of DEVICE_PROFILES) {
     const descriptor = devices[deviceName];
     if (!descriptor) { failures.push(`Playwright device descriptor missing: ${deviceName}`); continue; }
-    const context = await browser.newContext({ ...descriptor });
+    const context = await blockAnalytics(await browser.newContext({ ...descriptor }));
     const devicePage = await context.newPage();
     for (const path of DEVICE_PAGES) {
       const response = await auditedGoto(devicePage, `${base}${path}`);
@@ -268,7 +269,8 @@ async function main() {
     }
     await context.close();
   }
-  const page = await browser.newPage();
+  const hubContext = await blockAnalytics(await browser.newContext());
+  const page = await hubContext.newPage();
   for (const path of HUBS) {
     await auditedGoto(page, `${base}${path}`);
     const langs = await page.$$eval('link[rel="alternate"][hreflang]', (els) => els.map((e) => `${e.getAttribute("hreflang")}=${new URL(e.href).pathname}`).sort());
