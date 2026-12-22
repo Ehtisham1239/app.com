@@ -154,6 +154,12 @@ const nextConfig = {
       // (migration 20261217060000), so it has no redirect.
       { source: "/blog/how-parents-can-monitor-their-childs-online-quran-learning-progress", destination: "/blog/how-can-parents-monitor-their-child-s-online-quran-learning-progress", permanent: true },
       { source: "/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child", destination: "/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia", permanent: true },
+      // Site crawl 21 Dec 2026: four blog slugs linked from published articles were never published.
+      // Bodies corrected by migration 20261222050000; keep any old copy of those links working.
+      { source: "/blog/female-quran-teachers-for-online-reading-and-tajweed-lessons", destination: "/blog/female-quran-teacher-online-for-women-and-girls", permanent: true },
+      { source: "/blog/online-quran-learning-for-adults-returning-after-a-long-break", destination: "/blog/returning-to-quran-study-adults", permanent: true },
+      { source: "/blog/online-quran-recitation-classes-with-personalised-feedback", destination: "/blog/tajweed-practice-with-feedback", permanent: true },
+      { source: "/blog/what-to-look-for-in-one-to-one-online-tajweed-lessons", destination: "/courses/tajweed", permanent: true },
       ...courses.map((slug) => ({ source: `/${slug}`, destination: `/courses/${slug}`, permanent: true })),
       { source: "/hifz-ul-quran-course", destination: "/courses/hifz-quran", permanent: true },
       // Duplicate course (17 Nov 2026, owner): "Quran Recitation" repeated the Nazara course's
