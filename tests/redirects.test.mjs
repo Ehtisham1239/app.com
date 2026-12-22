@@ -130,6 +130,11 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
   const expected={
     '/blog/how-parents-can-monitor-their-childs-online-quran-learning-progress':'/blog/how-can-parents-monitor-their-child-s-online-quran-learning-progress',
     '/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child':'/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia',
+    // Never-published slugs found by the 21 Dec 2026 site crawl.
+    '/blog/female-quran-teachers-for-online-reading-and-tajweed-lessons':'/blog/female-quran-teacher-online-for-women-and-girls',
+    '/blog/online-quran-learning-for-adults-returning-after-a-long-break':'/blog/returning-to-quran-study-adults',
+    '/blog/online-quran-recitation-classes-with-personalised-feedback':'/blog/tajweed-practice-with-feedback',
+    '/blog/what-to-look-for-in-one-to-one-online-tajweed-lessons':'/courses/tajweed',
   };
   for(const [source,destination] of Object.entries(expected)){
     const rule=bySource.get(source);
