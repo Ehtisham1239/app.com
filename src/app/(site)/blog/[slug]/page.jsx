@@ -14,7 +14,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock3 } from "@/components/site/icons";
 import { CtaBand } from "@/components/site/sections";
-import { getPlans, getPost, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getPlans, getPost, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
 import { cleanHtml } from "@/lib/sanitize";
 import { formatDate, truncate, stripHtml, whatsappLink } from "@/lib/format";
 import { SITE_URL } from "@/lib/config";
@@ -126,7 +126,7 @@ export default async function PostPage({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) notFound();
-  const [posts, settings, quick] = await Promise.all([getPosts(50), getSettings(), articleNeedsAnswer(post.slug) ? Promise.all([getPlans(), getUsdRates()]).then(([plans, fx]) => articleAnswer(post.slug, { plans, fx })) : articleAnswer(post.slug)]);
+  const [posts, settings, quick] = await Promise.all([getPosts(ALL_POSTS_LIMIT), getSettings(), articleNeedsAnswer(post.slug) ? Promise.all([getPlans(), getUsdRates()]).then(([plans, fx]) => articleAnswer(post.slug, { plans, fx })) : articleAnswer(post.slug)]);
   const more = relatedArticles(post, posts);
   const resources = articleResources(post);
   const isAustraliaGuide = ["quran-lessons-australia-time-zones", "quran-teacher-online-in-australia"].includes(post.slug);

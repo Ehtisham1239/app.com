@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowRight } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
-import { getPostPage } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getPostPage, getPosts } from "@/lib/site-data";
 import { blogUrl } from "@/lib/blog-seo";
 import { safeJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/config";
@@ -60,8 +60,11 @@ function PostCard({ post, large = false }) {
 export async function BlogIndex({ filters }) {
   if (!filters) notFound();
   const { page } = filters;
-  const { posts, hasNext } = await getPostPage(page);
+  const [{ posts, hasNext }, everyPost] = await Promise.all([getPostPage(page), page === 1 ? getPosts(ALL_POSTS_LIMIT) : []]);
   if (page > 1 && !posts.length) notFound();
+  // 22 Dec 2026: older articles sat 7-9 "Next articles" clicks deep and Google left several as
+  // "Discovered - currently not indexed". The first page links every article once, A to Z.
+  const allArticles = [...everyPost].sort((a, b) => a.title.localeCompare(b.title));
   const collection = { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE_URL}${blogUrl(page)}#blog`, url: `${SITE_URL}${blogUrl(page)}`, name: "Quran learning articles", publisher: { "@id": `${SITE_URL}/#organization` }, mainEntity: { "@type": "ItemList", itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: (page - 1) * 9 + index + 1, url: `${SITE_URL}/blog/${post.slug}`, name: post.title })) } };
   return (
     <>
@@ -96,6 +99,16 @@ export async function BlogIndex({ filters }) {
           </div>
         )}
         {(page > 1 || hasNext) && <nav aria-label="Article pages" className="mt-10 grid grid-cols-[1fr_auto_1fr] items-center gap-3">{page > 1 ? <Link rel="prev" className="btn btn-outline whitespace-normal text-center" href={blogUrl(page-1)}>Previous articles</Link> : <span />}<span aria-current="page" className="text-sm">Page {page}</span>{hasNext ? <Link rel="next" className="btn btn-primary whitespace-normal text-center" href={blogUrl(page+1)}>Next articles</Link> : <span />}</nav>}
+        {allArticles.length > 0 && (
+          <nav aria-labelledby="blog-all-articles" data-blog-all-articles className="mt-14 border-t border-line pt-10">
+            <h2 id="blog-all-articles" className="text-2xl text-mushaf-900">All Quran learning articles, A to Z</h2>
+            <ul className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+              {allArticles.map(post => (
+                <li key={post.slug}><Link prefetch={false} className="inline-flex min-h-11 items-center text-sm text-leaf-700 underline underline-offset-4" href={`/blog/${post.slug}`}>{post.title}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <p className="mt-8 text-sm text-ink-soft"><a href="/blog/feed.xml" className="underline underline-offset-4">Subscribe to the article RSS feed</a></p>
       </section>
     </>
