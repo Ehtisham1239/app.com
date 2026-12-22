@@ -18,3 +18,4 @@ Append-only. Newest entries at the bottom.
 - 2026-12-04: added [[tracking]] (tracking audit fix: one conversion per saved lead, duplicate tags removed)
 
 - 2026-12-04: [[tracking]] updated (removed the site's second Ads tag set-up, which dropped conversions fired after page load)
+- 2026-12-22: added [[semrush-export-triage]]; [[academic-subjects]] notes the hub link on academic detail pages
