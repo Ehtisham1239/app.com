@@ -170,6 +170,7 @@ export default async function CoursePage({ params }) {
                   Compare packages
                 </Link>
               )}
+              {academic && <Link href="/academic-subjects" className="btn btn-ghost w-full">All academic subjects</Link>}
             </div>
           </div>
         </aside>

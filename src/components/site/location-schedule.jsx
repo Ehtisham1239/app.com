@@ -11,7 +11,7 @@ export function LocationSchedule({ countryName, currency, places }) {
   const result = place && date ? schedulePreview(date, time, place.timezone) : null;
   const invalidSelection = Boolean(date && !result);
   const query = new URLSearchParams({ country: countryName, currency, ...(place ? { city: place.name } : {}), ...(result ? { lesson_date: date, lesson_time: time, lesson_timezone: place.timezone } : {}) });
-  if (place) query.set("lesson_timezone", place.timezone);
+  // Without a chosen date the form works the zone out from the city, so the link needs no extra parameter.
   return <section className="surface space-y-5 p-6 sm:p-8" aria-labelledby="schedule-title">
     <h2 id="schedule-title" className="scroll-mt-24 text-2xl">Plan a lesson in your local time</h2>
     <p className="text-ink-soft">Choose your city, a date and a time that works for you. We’ll include those details with your trial request so Admissions can check teacher availability.</p>

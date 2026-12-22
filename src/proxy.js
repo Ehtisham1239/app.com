@@ -5,8 +5,22 @@ import { staffContentSecurityPolicy } from "@/lib/staff-csp";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot"];
 
+const APEX_HOST = "onlinequrancollege.com";
+
+// Canonical host: the bare domain always moves to www, keeping path and query. The answer carries HSTS for
+// the bare domain itself; includeSubDomains is left out so no other subdomain is affected.
+function apexRedirect(request) {
+  if ((request.headers.get("host") || "").toLowerCase().split(":")[0] !== APEX_HOST) return null;
+  const url = new URL("https://www.onlinequrancollege.com");
+  url.pathname = request.nextUrl.pathname;
+  url.search = request.nextUrl.search;
+  return NextResponse.redirect(url, { status: 308, headers: { "Strict-Transport-Security": "max-age=63072000" } });
+}
+
 // Refreshes the admin session cookie and keeps the admin panel behind sign-in.
 export async function proxy(request) {
+  const apex = apexRedirect(request);
+  if (apex) return apex;
   // Page-builder plugin requests (?jkit-ajax-request=...) are not pages and the plugin is gone.
   // Google indexed one on 3 Nov 2026; 410 Gone removes it from the index (18 Nov 2026, owner).
   if (request.nextUrl.searchParams.has("jkit-ajax-request")) {
@@ -95,6 +109,7 @@ export async function proxy(request) {
 
 export const config = {
   matcher: [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "onlinequrancollege.com" }] },
     "/admin/:path*", "/auth/:path*", "/parents", "/parents/:path*",
     { "source": "/:path*", "has": [{ "type": "query", "key": "jkit-ajax-request" }] },
     { "source": "/blog", "has": [{ "type": "query", "key": "page" }] },

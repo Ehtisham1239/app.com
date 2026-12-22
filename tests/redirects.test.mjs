@@ -12,19 +12,20 @@ const redirects=allRedirects.filter(r=>!hostRules.includes(r));
 const bySource=new Map(redirects.map(r=>[r.source,r]));
 
 test('host rules only send the bare domain to the canonical www origin',()=>{
-  assert.equal(hostRules.length,1);
-  for(const rule of hostRules){
-    assert.deepEqual(rule.has,[{type:'host',value:'onlinequrancollege.com'}]);
-    assert.equal(rule.destination,'https://www.onlinequrancollege.com/:path*');
-    assert.equal(rule.permanent,true);
-  }
+  // The rule lives in src/proxy.js (22 Dec 2026) so the redirect carries HSTS; config must not repeat it.
+  assert.equal(hostRules.length,0);
+  const source=readFileSync(new URL('../src/proxy.js',import.meta.url),'utf8');
+  assert.match(source,/const APEX_HOST = "onlinequrancollege\.com";/);
+  assert.match(source,/!== APEX_HOST\) return null;/);
+  assert.match(source,/new URL\("https:\/\/www\.onlinequrancollege\.com"\)/);
+  assert.match(source,/status: 308/);
 });
 
 test('homepage and canonical learning/location pages are not redirect sources',()=>{
   for(const path of ['/','/courses','/blog','/pricing','/free-trial','/locations',...INDEXED_MARKETS.map(slug=>'/locations/'+slug)])assert.equal(bySource.has(path),false,path);
   const source=readFileSync(new URL('../src/proxy.js',import.meta.url),'utf8');
   const matchers=JSON.parse(source.match(/matcher:\s*(\[[\s\S]*?^  \]),/m)[1]);
-  assert.deepEqual(matchers,['/admin/:path*','/auth/:path*','/parents','/parents/:path*',{source:'/:path*',has:[{type:'query',key:'jkit-ajax-request'}]}, ...['page','category'].map(key=>({source:'/blog',has:[{type:'query',key}]}))]);
+  assert.deepEqual(matchers,[{source:'/:path*',has:[{type:'host',value:'onlinequrancollege.com'}]},'/admin/:path*','/auth/:path*','/parents','/parents/:path*',{source:'/:path*',has:[{type:'query',key:'jkit-ajax-request'}]}, ...['page','category'].map(key=>({source:'/blog',has:[{type:'query',key}]}))]);
 });
 
 // Owner decisions: 16 Nov 2026 retired all city and non-hub country pages; 18 Nov 2026 restored the 52 in

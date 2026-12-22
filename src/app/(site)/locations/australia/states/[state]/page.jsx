@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
 export default async function AustraliaRegionPage({ params }) {
   const [region, settings] = await Promise.all([getRegion(params), getSettings()]);
   const path = australiaRegionPath(region.slug);
-  const query = new URLSearchParams({ country: "Australia", currency: "AUD", city: region.city, lesson_timezone: region.timezone });
+  const query = new URLSearchParams({ country: "Australia", currency: "AUD", city: region.city });
   const places = [{ slug: region.citySlug || region.slug, name: region.city, timezone: region.timezone }];
 
   return (
