@@ -153,6 +153,11 @@ export const getTeacher = cache(async (slug) =>
   ),
 );
 
+// Upper bound for "every published article" (94 on 22 Dec 2026). Related-article links and the
+// /blog A-Z list must see the whole set: with getPosts(50) the 44 oldest posts never received a
+// related link, and Search Console listed several of them as "Discovered - currently not indexed".
+export const ALL_POSTS_LIMIT = 500;
+
 const POST_FIELDS = "id, slug, title, excerpt, cover_url, cover_alt, category, tags, author_name, reading_minutes, published_at, updated_at";
 
 export const getPosts = cache(async (limit = 50) => {
