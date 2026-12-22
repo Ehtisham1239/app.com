@@ -9,16 +9,16 @@ const quiet = { sleep: async () => {}, log: () => {} };
 
 test("a connect timeout is retried and the later response is returned", async () => {
   let calls = 0;
-  const fetch = withRetry(async () => { calls++; if (calls < 3) throw connectTimeout(); return new Response("ok"); }, quiet);
+  const fetch = withRetry(async () => { calls++; if (calls < 4) throw connectTimeout(); return new Response("ok"); }, quiet);
   assert.equal(await (await fetch("https://example.test/")).text(), "ok");
-  assert.equal(calls, 3);
+  assert.equal(calls, 4);
 });
 
 test("it gives up after the last attempt with the original error", async () => {
   let calls = 0;
   const fetch = withRetry(async () => { calls++; throw connectTimeout(); }, quiet);
   await assert.rejects(fetch("https://example.test/"), error => isRetryableNetworkError(error));
-  assert.equal(calls, 3);
+  assert.equal(calls, 4);
 });
 
 test("HTTP error statuses, aborts and POST requests are never retried", async () => {
