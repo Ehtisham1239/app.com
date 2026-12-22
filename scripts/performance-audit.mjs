@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { auditOrigin } from './lib/audit-origin.mjs';
+import { LIGHTHOUSE_ANALYTICS_BEACONS } from './lib/analytics-guard.mjs';
 
 // Page never painted, never started navigating, or Chrome showed a one-off interstitial: a runner/page-load hiccup, retried up to 3 times.
 // Any other Lighthouse error, and a persistent one, still fails the audit.
@@ -56,7 +57,8 @@ try {
           port: launched.port,
           output: ['json', 'html'],
           onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-          ...(remote ? {} : { blockedUrlPatterns: ['*googletagmanager.com/*', '*google-analytics.com/*', '*app.hatchium.ai/*', '*/_vercel/speed-insights/*'] }),
+          // Remote runs keep the tag scripts (real cost) but never send a hit to analytics or ads.
+          blockedUrlPatterns: remote ? LIGHTHOUSE_ANALYTICS_BEACONS : ['*googletagmanager.com/*', '*google-analytics.com/*', '*app.hatchium.ai/*', '*/_vercel/speed-insights/*'],
         }, device === 'desktop' ? desktopConfig : undefined);
         const { lhr, report } = result;
         if (lhr.runtimeError) {
