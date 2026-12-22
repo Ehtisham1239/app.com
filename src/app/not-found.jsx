@@ -5,7 +5,7 @@ export const metadata = { title: "Page not found", robots: { index: false, follo
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[80vh] items-center overflow-hidden bg-mushaf-950 text-white">
+    <main className="relative flex min-h-dvh items-center overflow-hidden bg-mushaf-950 text-white">
       <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" />
       <div className="page-wrap relative max-w-2xl py-20 text-center">
         <span className="brand-mark mx-auto block size-28 text-gold-400 opacity-90" aria-hidden="true" />
@@ -16,6 +16,9 @@ export default function NotFound() {
           <Link href="/" className="btn btn-gold">Go to the home page</Link>
           <Link href="/courses" className="btn btn-outline-light">Browse courses</Link>
         </div>
+        <p className="mt-6 text-sm text-white/70">
+          Looking to start lessons? <Link href="/free-trial" className="font-semibold text-gold-300 underline underline-offset-4">Book a 3-day free trial</Link> or <Link href="/contact" className="font-semibold text-gold-300 underline underline-offset-4">contact admissions</Link>.
+        </p>
       </div>
     </main>
   );
