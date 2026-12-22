@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { BadgeCheck, Loader2, Search, SearchX } from "@/components/site/icons";
@@ -90,8 +91,8 @@ export function VerifyCertificate() {
           <div>
             <h2 className="font-sans text-[1.1rem] font-bold text-mushaf-900">No issued certificate found</h2>
             <p className="mt-1 text-[0.97rem] text-ink-soft">
-              We could not find an issued certificate with the number <span className="font-mono font-semibold text-ink">{state.checked}</span>. Please check the number, or contact us
-              and we will confirm it for you.
+              We could not find an issued certificate with the number <span className="font-mono font-semibold text-ink">{state.checked}</span>. Please check the number, or{" "}
+              <Link href="/contact" className="font-semibold text-leaf-700 underline underline-offset-2">contact us</Link> and we will confirm it for you.
             </p>
           </div>
         </div>

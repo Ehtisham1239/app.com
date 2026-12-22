@@ -120,7 +120,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
 
   function validate() {
     const e = {};
-    if (form.learner_name.trim().length < 2) e.learner_name = "Please enter the learner’s name.";
+    if (form.learner_name.trim().length < 2) e.learner_name = isChild ? "Please enter the student’s name." : "Please enter your name.";
     if (isChild && form.guardian_name.trim().length < 2) e.guardian_name = "Please enter the parent or guardian’s name.";
     if (!form.age_band) e.age_band = "Please choose an age group.";
     if (!form.country) e.country = "Please choose your country.";
