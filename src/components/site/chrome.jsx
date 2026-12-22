@@ -113,7 +113,7 @@ function ImmersiveHero({ eyebrow, title, titleAccent, intro, children, arabic, i
   );
 }
 
-export function PageHero({ eyebrow, title, titleAccent, intro, children, arabic, visual, path, art, imageOverride, immersive = false, features, modified, published }) {
+export function PageHero({ eyebrow, title, titleAccent, intro, children, arabic, visual, path, art, imageOverride, immersive = false, features, modified, published, visualOnMobile = true }) {
   const dateModified = modifiedIso(modified);
   const datePublished = modifiedIso(published);
   const image = imageOverride || heroArt(art || path || title);
@@ -142,7 +142,7 @@ export function PageHero({ eyebrow, title, titleAccent, intro, children, arabic,
         {children}
         <HeroAyah path={path || title} />
         </div>
-        <div data-hero-visual className="inner-hero-visual min-w-0 overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-[0_20px_60px_-25px_rgb(0_0_0/.4)]">{visual || <ContentImage src={image.src} alt={image.alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}</div>
+        <div data-hero-visual className={`inner-hero-visual min-w-0 overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-[0_20px_60px_-25px_rgb(0_0_0/.4)]${visualOnMobile ? "" : " max-lg:hidden"}`}>{visual || <ContentImage src={image.src} alt={image.alt} priority={visualOnMobile} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}</div>
       </div>
     </section>
   );

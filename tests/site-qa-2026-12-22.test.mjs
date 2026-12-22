@@ -27,3 +27,22 @@ test("the plan comparison badge is read as a separate word", () => {
   const source = read("src/components/site/fee-compare.jsx");
   assert.match(source, /is_featured && <>\{" "\}<span[^>]*>Popular<\/span><\/>/);
 });
+
+test("the certificate page puts the number box before the picture on phones", () => {
+  const hero = read("src/components/site/chrome.jsx");
+  assert.match(hero, /visualOnMobile = true \}\) \{/);
+  assert.match(hero, /visualOnMobile \? "" : " max-lg:hidden"/);
+  assert.match(hero, /priority=\{visualOnMobile\}/);
+  assert.match(read("src/app/(site)/verify-certificate/page.jsx"), /<PageHero path="\/verify-certificate" visualOnMobile=\{false\}/);
+});
+
+test("package cards and the comparison table use the same badge word", () => {
+  assert.match(read("src/components/site/pricing-cards.jsx"), />Popular<\/span>/);
+  assert.doesNotMatch(read("src/components/site/pricing-cards.jsx"), />Featured<\/span>/);
+});
+
+test("teacher languages migration splits the one-string entry", () => {
+  const sql = read("supabase/migrations/20261222080000_teacher_profile_text_cleanup.sql");
+  assert.match(sql, /array\['English', 'Urdu', 'Hindi'\]/);
+  assert.match(sql, /where slug = 'saba-urooj'\s+and languages = array\['English urdu and Hindi'\]/);
+});
