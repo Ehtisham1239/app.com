@@ -42,7 +42,7 @@ export function PricingCards({ plans, compact = false, currency, fx }) {
           >
             <div className="package-caption">
               <h3 className="text-xl font-bold leading-tight text-mushaf-900">{p.name}</h3>
-              {featured && <span className="rounded-full bg-leaf-700 px-2.5 py-1 text-xs font-semibold text-white">Featured</span>}
+              {featured && <span className="rounded-full bg-leaf-700 px-2.5 py-1 text-xs font-semibold text-white">Popular</span>}
             </div>
             {p.tagline && <p className="mt-1 text-[0.9rem] leading-snug text-ink-soft">{p.tagline}</p>}
             <p className="mt-5 flex flex-wrap items-baseline gap-x-1.5">
