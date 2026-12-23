@@ -38,6 +38,7 @@
     "@fontsource/amiri-quran": "5.3.0",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.117.3",
+    "@tiptap/extension-table": "3.31.4",
     "@tiptap/pm": "3.31.4",
     "@tiptap/react": "3.31.4",
     "@tiptap/starter-kit": "3.31.4",
@@ -48,11 +49,10 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sanitize-html": "2.18.1",
+    "sanitize-html": "2.19.0",
     "sharp": "0.35.5",
     "sonner": "2.0.8",
-    "turndown": "^7.2.5",
-    "@tiptap/extension-table": "3.31.4"
+    "turndown": "^7.2.5"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.11",
