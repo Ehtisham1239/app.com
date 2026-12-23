@@ -134,7 +134,6 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
     '/blog/female-quran-teachers-for-online-reading-and-tajweed-lessons':'/blog/female-quran-teacher-online-for-women-and-girls',
     '/blog/online-quran-learning-for-adults-returning-after-a-long-break':'/blog/returning-to-quran-study-adults',
     '/blog/online-quran-recitation-classes-with-personalised-feedback':'/blog/tajweed-practice-with-feedback',
-    '/blog/what-to-look-for-in-one-to-one-online-tajweed-lessons':'/courses/tajweed',
   };
   for(const [source,destination] of Object.entries(expected)){
     const rule=bySource.get(source);
@@ -142,6 +141,7 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
     assert.equal(rule.permanent,true);
     assert.equal(bySource.has(destination),false,destination+' must not redirect again');
   }
-  // Published as an article on 17 Dec 2026: a redirect would hide it.
+  // Published as articles (17 and 23 Dec 2026): a redirect would hide them.
+  assert.equal(bySource.has('/blog/what-to-look-for-in-one-to-one-online-tajweed-lessons'),false);
   assert.equal(bySource.has('/blog/how-to-keep-children-engaged-during-online-quran-lessons'),false);
 });
