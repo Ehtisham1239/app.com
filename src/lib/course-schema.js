@@ -4,7 +4,16 @@ import { isAcademicCourse } from "./academic.js";
 // Lessons are arranged individually, so the instance states only what is true
 // for every course: live online, 30-minute classes, repeated weekly, sold as
 // monthly packages. No start dates, prices or ratings are invented here.
-export function courseSchema(course, siteUrl, providerName = "Online Quran College") {
+// offerRange (optional) is the real public monthly USD price range from the pricing plans:
+// { low, high, count } in minor units (cents). Quran courses only; academic tuition has no confirmed price.
+export function courseOffers(plans = [], courseId = null) {
+  const amounts = plans
+    .filter((plan) => plan.billing_period === "monthly" && (!plan.course_id || plan.course_id === courseId))
+    .flatMap((plan) => (plan.prices || []).filter((price) => price.currency === "USD" && Number.isInteger(price.amount_minor) && price.amount_minor > 0).map((price) => price.amount_minor));
+  return amounts.length ? { low: Math.min(...amounts), high: Math.max(...amounts), count: amounts.length } : null;
+}
+
+export function courseSchema(course, siteUrl, providerName = "Online Quran College", offerRange = null) {
   const url = new URL(`/courses/${course.slug}`, siteUrl).href;
   const description = textContent(course.summary || course.description_html || "");
   if (!course.title?.trim() || !description) return null;
@@ -21,8 +30,19 @@ export function courseSchema(course, siteUrl, providerName = "Online Quran Colle
     hasCourseInstance: isAcademicCourse(course)
       ? { "@type": "CourseInstance", courseMode: "Online" }
       : { "@type": "CourseInstance", courseMode: "Online", courseSchedule: { "@type": "Schedule", duration: "PT30M", repeatFrequency: "Weekly" } },
-    // No Offer: prices vary by plan and country, and an Offer without price and priceCurrency is
-    // invalid structured data (Semrush issue 45). Add one only when a real price is stored.
+    // An offer is emitted only from real stored plan prices (USD list price per month; other
+    // currencies are display conversions), never for academic tuition, and never without price and currency.
+    ...(offerRange && !isAcademicCourse(course) ? {
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: (offerRange.low / 100).toFixed(2),
+        highPrice: (offerRange.high / 100).toFixed(2),
+        offerCount: offerRange.count,
+        category: "Paid",
+        url,
+      },
+    } : {}),
     provider: {
       "@type": "EducationalOrganization",
       "@id": new URL("/#organization", siteUrl).href,

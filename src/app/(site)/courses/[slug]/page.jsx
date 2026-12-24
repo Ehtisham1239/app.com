@@ -5,7 +5,7 @@ import { ContentImage } from "@/components/site/content-image";
 import { SITE_URL } from "@/lib/config";
 import { safeJsonLd, faqSchema, breadcrumbSchema } from "@/lib/seo";
 import { contentMetadata, publicImageUrl } from "@/lib/seo-metadata";
-import { courseSchema } from "@/lib/course-schema";
+import { courseSchema, courseOffers } from "@/lib/course-schema";
 import { courseHeading } from "@/lib/course-heading";
 import { courseReading } from "@/lib/course-reading";
 import Link from "next/link";
@@ -49,7 +49,7 @@ export default async function CoursePage({ params }) {
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, `Assalamu alaikum, I am interested in the ${course.title} course.`);
 
   const intent = SEARCH_INTENTS[`/courses/${course.slug}`];
-  const jsonLd = courseSchema({ ...course, cover_url: publicImageUrl(course.cover_url) }, SITE_URL, settings["site.identity"]?.name);
+  const jsonLd = courseSchema({ ...course, cover_url: publicImageUrl(course.cover_url) }, SITE_URL, settings["site.identity"]?.name, courseOffers(plans, course.id));
 
   return (
     <>
