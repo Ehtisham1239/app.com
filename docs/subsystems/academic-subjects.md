@@ -2,7 +2,7 @@
 title: Academic subjects (school and college tuition)
 type: subsystem
 created: 2026-11-24
-updated: 2026-12-14
+updated: 2026-12-24
 sources:
   - code: src/lib/academic.js
   - code: src/lib/site-data.js
@@ -15,7 +15,7 @@ sources:
   - code: src/components/site/quick-trial-form.jsx
   - code: src/app/(site)/free-trial/page.jsx
   - code: tests/academic-subjects.test.mjs
-verified_at: 72221cc
+verified_at: 5ae2a8d
 ---
 
 # Academic subjects
@@ -65,4 +65,4 @@ The 17 subjects were inserted as published rows (slugs `<subject>-tuition`, sort
 Real booking and tutor availability (the availability tables are empty), pricing, programming and exam
 courses. See the plan.
 
-> ⚠️ Course JSON-LD carries no `offers`: an Offer without `price`/`priceCurrency` is invalid structured data (Semrush issue 45). Add one only when a real price is stored. Every JSON-LD `provider` needs `name` and `url`, not just an `@id`.
+> ⚠️ Quran course JSON-LD carries an `AggregateOffer` built by `courseOffers()` from real published public monthly USD plan prices (never invented, never for academic subjects, never without price and currency: Semrush issue 45). `courseSchedule.repeatCount` is deliberately not set because classes per week vary by plan. Every JSON-LD `provider` needs `name` and `url`, not just an `@id`.
