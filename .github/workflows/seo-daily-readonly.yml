@@ -12,23 +12,39 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    steps:
+    outputs:
+      reachable: ${{ steps.reach.outputs.reachable }}
+    steps: &steps
       - uses: actions/checkout@v4
+      - name: Check that this machine can reach the site
+        id: reach
+        run: bash scripts/live-site-reachable.sh
       - uses: actions/setup-node@v4
+        if: steps.reach.outputs.reachable == 'yes'
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+        if: steps.reach.outputs.reachable == 'yes'
       - name: Run SEO audit
+        if: steps.reach.outputs.reachable == 'yes'
         env:
           # Retry fetches that fail before any response (runner-to-host connect timeouts).
           NODE_OPTIONS: --import ./scripts/lib/install-fetch-retry.mjs
         run: npm run seo:agent
       - name: Upload audit artifacts
-        if: always()
+        if: always() && steps.reach.outputs.reachable == 'yes'
         uses: actions/upload-artifact@v4
         with:
           name: oqc-seo-audit
           path: artifacts/seo-agent/latest/
           if-no-files-found: warn
           retention-days: 14
+
+  # Some GitHub machines cannot connect to the host at all. Another one runs the same steps, and fails if it cannot either.
+  audit-second-machine:
+    needs: audit
+    if: needs.audit.outputs.reachable == 'no'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps: *steps
