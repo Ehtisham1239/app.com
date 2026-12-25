@@ -28,7 +28,8 @@ test("every edit adds a described link to another page and keeps the sentence", 
 test("edits run once, only on matching published text", async () => {
   const db = new PGlite();
   await db.exec("create table public.blog_posts (slug text, locale text default 'en', status text default 'published', seo_title text, body_html text)");
-  const bySlug = Map.groupBy(edits, (edit) => edit.slug);
+  const bySlug = new Map();
+  for (const edit of edits) bySlug.set(edit.slug, [...(bySlug.get(edit.slug) || []), edit]);
   for (const [slug, list] of bySlug) await db.query("insert into public.blog_posts (slug, body_html) values ($1, $2)", [slug, list.map((edit) => edit.before).join("\n")]);
   await db.query("insert into public.blog_posts (slug, body_html, status) values ('makharij-explained-for-beginners', $1, 'draft')", [bySlug.get("makharij-explained-for-beginners")[0].before]);
   await db.query("insert into public.blog_posts (slug, body_html, seo_title) values ('online-quran-pronunciation-lessons', '<p>Rewritten by staff.</p>', 'Online Quran Pronunciation Lessons: What Should Students Look For?')");
