@@ -4,7 +4,6 @@ import { SiteMotion } from "@/components/site/site-motion";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
 import { ReviewsButton } from "@/components/site/reviews-button";
 import { reviewsButtonConfig } from "@/lib/reviews-button";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { safeJsonLd, organizationPostalAddress, organizationIdentityProfiles } from "@/lib/seo";
 import { SITE_URL } from "@/lib/config";
 import { CampaignAttribution } from "@/components/site/campaign-attribution";
@@ -76,9 +75,6 @@ export default async function SiteLayout({ children }) {
       <MobileActionBar chatEnabled={chatEnabled} />
       <ReviewsButton config={reviewsButtonConfig(settings["site.reviews_button"], settings["site.social"])} consentText={settings["site.forms"]?.consent_text} />
       <HatchiumChat enabled={chatEnabled} widgetKey={chat.widget_key} />
-      {/* Vercel Speed Insights: cookieless real-visit Core Web Vitals per route. Its script
-          only exists on Vercel, so other hosts (Hostinger) skip it instead of loading a 404. */}
-      {process.env.VERCEL === "1" && <SpeedInsights />}
       {analytics.enabled && <WebsiteAnalytics config={analytics} />}
       {/* Meta Pixel: off until META_PIXEL_ID is set; loads only after the visitor accepts (owner, 19 Nov 2026). */}
       {marketingPixelId && <MetaPixel pixelId={marketingPixelId} />}

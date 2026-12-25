@@ -10,12 +10,13 @@ sources:
   - code: public/usa-quran-classes/index.html
   - code: public/usa-quran-classes/thank-you/index.html
   - code: src/components/site/analytics.jsx
+  - code: src/components/site/web-vitals.jsx
   - code: src/components/site/meta-pixel.jsx
   - code: src/lib/meta-pixel.js
   - code: src/components/site/contact-form.jsx
   - code: scripts/analytics-install-smoke.mjs
   - code: AGENTS.md
-verified_at: 017d0ec
+verified_at: 9711dd3
 ---
 
 # Tracking and lead conversions
@@ -66,6 +67,12 @@ small box at the bottom, above the trial bar once that bar is shown.
 > ⚠️ Until 25 Dec 2026 the box covered the whole "Register for free" button on a 360x640 screen. The question now waits for a
 > scroll while a trial button lies under it (`coversMainButton`). It appears only on the live host name, so a local copy or a
 > preview never shows it: test it under the real host name with the network answered from the local build.
+
+## Page speed measurements
+
+`src/components/site/web-vitals.jsx` reports LCP, INP, CLS, FCP and TTFB as `oqc_*` events. It is loaded once the page is idle:
+the browser keeps the earlier entries and hands them over, so nothing is lost by starting late. Vercel Speed Insights was
+removed on 25 Dec 2026, because its script exists only on Vercel and the site runs on Hostinger.
 
 Checks: `npm test` (analytics, usa-landing, conversion-events). `scripts/analytics-install-smoke.mjs`
 only loads tags on the live host, so run it against production after a deploy.

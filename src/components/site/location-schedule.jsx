@@ -1,7 +1,7 @@
 "use client";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useState } from "react";
-import { schedulePreview } from "@/lib/location-schedule";
+import { schedulePreview } from "@/lib/lesson-time";
 
 export function LocationSchedule({ countryName, currency, places }) {
   const [citySlug, setCitySlug] = useState(places[0]?.slug || "");

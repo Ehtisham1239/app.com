@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { schedulePreview, schedulingLocations } from "../src/lib/location-schedule.js";
+import { schedulePreview } from "../src/lib/lesson-time.js";
+import { schedulingLocations } from "../src/lib/location-schedule.js";
 import { getLocation, locationTimeZone } from "../src/lib/locations.js";
 import { CURRENCIES } from "../src/lib/constants.js";
 import { LOCATIONS } from "../src/lib/locations.js";

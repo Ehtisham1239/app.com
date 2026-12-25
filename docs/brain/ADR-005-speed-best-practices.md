@@ -20,8 +20,9 @@ Sources: Next.js production checklist and CDN caching guide (bundled in `node_mo
 | Server Components by default; small `"use client"` islands | Inferred: first-party JS is not the bottleneck (CHK-005) |
 | CDN on, HTTP/3, brotli | Observed: hcdn on |
 | Edge caching of ISR HTML (`s-maxage=300`) | Observed: hcdn reports DYNAMIC. Not changed: needs the host to honour `Vary`/`_rsc` and per-visitor `/api/geo` must stay uncached |
-| Real-user vitals (web-vitals to GA4) | Done (`oqc_*` events, GTM) |
+| Real-user vitals (web-vitals to GA4) | Done (`oqc_*` events, GTM); since 25 Dec the code loads after the page is idle |
+| No server-only data or date library in browser code | Done 25 Dec: the planner on location pages uses the browser's own time zones (`src/lib/lesson-time.js`), about 35 KB less code per page |
 | Lighthouse in CI on live pages | Done (`live-performance-audit`) |
 
 **Rule for new work:** do not add a script, font file, hero-size image or client component without checking the live audit afterwards; a regression of LCP, TBT or CLS blocks the merge.
-**Unknown:** whether hcdn can cache the ISR HTML safely; test on a single static route first.
+**CDN (observed 25 Dec 2026):** the Hostinger panel offers image options only, already on; it has no setting for caching HTML. The server answers pages from its own cache, so there is nothing further to switch on there.

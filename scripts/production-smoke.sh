@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Read-only checks of the live site after a merge. Run by the production-smoke jobs in .github/workflows/oqc-quality-checks.yml;
+# also usable by hand: bash scripts/production-smoke.sh
+set -euo pipefail
+base="https://www.onlinequrancollege.com"
+work=$(mktemp -d)
+fail() { echo "::error::$1"; exit 1; }
+page() { curl -fsS --retry 6 --retry-delay 10 "$base$1" -o "$2"; }
+
+echo "== The deployment has reached production"
+ready=0
+for attempt in $(seq 1 30); do
+  home_status=$(curl -sS --connect-timeout 10 --max-time 30 -o "$work/home.html" -w '%{http_code}' "$base/" || true)
+  australia_status=$(curl -sS --connect-timeout 10 --max-time 30 -o "$work/australia.html" -w '%{http_code}' "$base/locations/australia" || true)
+  if [ "$home_status" = "200" ] && [ "$australia_status" = "200" ] \
+    && grep -Fq "Arrange online Quran classes from Perth" "$work/australia.html" \
+    && grep -Fq "city=Perth" "$work/australia.html"; then ready=1; break; fi
+  sleep 10
+done
+test "$ready" = "1" || fail "The home page or the Australia page did not answer with its content"
+
+echo "== Public routes answer 200"
+for path in /reviews /free-trial /locations/united-kingdom /locations/united-states /locations/canada /locations/australia /locations/united-arab-emirates /robots.txt /sitemap.xml; do
+  status=$(curl -sS --retry 6 --retry-delay 10 -o "$work/response" -w '%{http_code}' "$base$path")
+  test "$status" = "200" || fail "$path returned $status"
+done
+
+echo "== A city guide, its table and the Maghrib times are server-rendered"
+page /locations/united-states/chicago "$work/city.html"
+for text in 'aria-label="Local guide for Chicago"' 'Maghrib begins at sunset' 'class="article-table-scroll"'; do
+  grep -Fq "$text" "$work/city.html" || fail "Missing on the Chicago page: $text"
+done
+table_count=$(grep -o '<table' "$work/city.html" | wc -l)
+test "$table_count" -ge 2 || fail "Expected the sunset table and the table in the guide, found $table_count"
+
+echo "== Old pricing address, canonical and course links"
+pricing_redirect=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/pricing/")
+test "$pricing_redirect" = "308 $base/pricing" || fail "/pricing/ -> $pricing_redirect"
+page /pricing "$work/pricing.html"
+grep -Fq "rel=\"canonical\" href=\"$base/pricing\"" "$work/pricing.html" || fail "The pricing page lost its canonical address"
+page /courses/noorani-qaida "$work/course.html"
+grep -Fq 'href="/locations/united-arab-emirates"' "$work/course.html" || fail "The course page lost its country links"
+
+echo "== Review short links lead to the review page"
+for path in /review /copoloit; do
+  result=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base$path")
+  case "$result" in
+    "308 $base/reviews"|"307 $base/reviews") ;;
+    *) fail "Unexpected redirect for $path: $result" ;;
+  esac
+done
+rm -rf "$work"
+echo "All live checks passed"

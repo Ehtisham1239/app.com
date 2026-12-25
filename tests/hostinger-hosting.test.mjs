@@ -43,8 +43,7 @@ test("Supabase works without env vars, using only the public publishable key", (
   assert.doesNotMatch(config, /sb_secret_|service_role/);
 });
 
-test("Vercel Speed Insights loads only on Vercel builds", () => {
-  const layout = read("src/app/(site)/layout.jsx");
-  assert.match(layout, /process\.env\.VERCEL === "1" && <SpeedInsights \/>/);
-  assert.doesNotMatch(layout, /^\s*<SpeedInsights \/>/m);
+test("pages carry no script that only works on another host", () => {
+  assert.doesNotMatch(read("src/app/(site)/layout.jsx"), /SpeedInsights|_vercel\//);
+  assert.equal(JSON.parse(read("package.json")).dependencies["@vercel/speed-insights"], undefined);
 });

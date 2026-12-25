@@ -9,8 +9,11 @@ sources:
   - code: scripts/lib/page-schema.mjs
   - code: scripts/keyword-coverage.mjs
   - code: src/lib/search-intent.js
+  - code: scripts/production-smoke.sh
+  - code: scripts/live-site-reachable.sh
+  - code: scripts/lib/analytics-guard.mjs
   - code: .github/workflows/oqc-quality-checks.yml
-verified_at: ff1c388
+verified_at: 9711dd3
 ---
 
 # Live site audit
@@ -30,7 +33,12 @@ Topic coverage takes each page's main phrase from `src/lib/search-intent.js` and
 > ⚠️ The `heading` in `search-intent.js` is not what country pages show: their H1 is the CMS title. Only `intro` is visible there.
 
 > ⚠️ `production-smoke` looks for exact words on named live pages. When the text of such a page is replaced, change the words in
-> `.github/workflows/oqc-quality-checks.yml` in the same pull request, or the job fails after the merge although the page is fine.
+> `scripts/production-smoke.sh` in the same pull request, or the job fails after the merge although the page is fine.
+> By hand: `bash scripts/production-smoke.sh` (read-only, about 15 seconds).
 
-> ⚠️ GitHub's machines sometimes cannot open a connection to the site for minutes while it is up for everyone else. The first
-> `production-smoke` step now keeps trying for ten minutes. Run a job again before treating "Could not connect" as an outage.
+> ⚠️ Some GitHub machines (seen on Amazon us-west-2, 25 Dec 2026) cannot open a connection to the host while the site is up for
+> everyone else. `scripts/live-site-reachable.sh` runs first in the three live jobs: on such a machine the checks are skipped with
+> a warning and `production-smoke-second-machine` repeats the smoke test elsewhere. If that one fails too, treat it as an outage.
+
+> ⚠️ Checks that open the live site in a browser must go through `scripts/lib/analytics-guard.mjs`, or every run is counted as
+> visitors. Direct visits without any engagement on the days of many merges are the sign that a check slipped through.

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getLocation, locationLocale } from '../src/lib/locations.js';
-import { schedulePreview, schedulingLocations } from '../src/lib/location-schedule.js';
+import { schedulePreview } from '../src/lib/lesson-time.js';
+import { schedulingLocations } from '../src/lib/location-schedule.js';
 
 test('western Canada future bookings use the 2026 provincial rules and preserve historical dates', () => {
   assert.equal(schedulePreview('2026-11-10', '18:00', 'America/Vancouver').utc, '2026-11-11T01:00:00.000Z');
