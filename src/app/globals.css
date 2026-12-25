@@ -331,8 +331,9 @@
   }
   .article-table-scroll :where(th, td), .prose-oqc :where(th, td) {
     min-width: 8rem;
-    padding: clamp(.5rem, 2vw, .75rem);
-    border: 1px solid var(--color-line);
+    padding: clamp(.6rem, 2vw, .85rem) clamp(.6rem, 2.2vw, 1.1rem);
+    border: 0 solid var(--color-leaf-100);
+    border-block-start-width: 1px;
     vertical-align: top;
     text-align: start;
   }
@@ -341,8 +342,13 @@
     color: var(--color-mushaf-900);
     font-weight: 600;
   }
+  .article-table-scroll :where(thead th) {
+    background: var(--color-mushaf-900);
+    color: #fff;
+    line-height: 1.35;
+  }
   .article-table-scroll :where(tbody tr:nth-child(even) td) {
-    background: var(--color-paper);
+    background: var(--color-leaf-50);
   }
 
   /* The CMS editor uses the same table proportions and header treatment as public content. */
@@ -352,8 +358,20 @@
   .rich-content :where(th) { background: var(--color-leaf-50); font-weight: 600; }
   /* Arabic letters and Quran words are the lesson in a Tajweed article, so they are larger than the English around them.
      Amiri Quran is already loaded for the verse at the top of the page; the general Arabic faces would add up to 270 KB. */
-  .prose-oqc span[lang="ar"] { font-family: var(--font-amiri-quran), var(--font-arabic); font-weight: 400; font-size: 1.3em; line-height: 1.5; }
-  .prose-oqc td span[lang="ar"] { line-height: 2; }
+  .prose-oqc span[lang="ar"] { font-family: var(--font-amiri-quran), var(--font-arabic); font-weight: 400; font-size: 1.3em; line-height: 1.2; }
+  .prose-oqc td span[lang="ar"] { font-size: 1.55em; line-height: 1.75; }
+  .article-table-scroll tr:has(> td > span[lang="ar"]) > td { vertical-align: middle; }
+  /* The colours of the Tajweed guides, one for each rule (src/lib/tajweed-html.js). They follow the printed
+     colour-coded copies: green for a nasal sound, blue for qalqalah, red for a long vowel, grey for a letter that is not heard. */
+  .tj-nasal { --tj: #187a0b; }
+  .tj-echo { --tj: #1a69b4; }
+  .tj-heavy { --tj: #1f3b82; }
+  .tj-stretch { --tj: #b5302a; }
+  .tj-merged { --tj: #68716c; }
+  .tj-clear, .tj-light, .tj-stop { --tj: #946200; }
+  [class^="tj-"] { color: var(--tj); }
+  .prose-oqc .tajweed-key { padding: .8rem 1rem; border-radius: .9rem; background: var(--color-gold-50); font-size: .96em; }
+  .tajweed-swatch { padding: .1em .55em .15em; border-radius: .45em; background: var(--tj); color: #fff; font-weight: 600; }
   .prose-oqc :where(h2, h3, h4) { scroll-margin-top: 6rem; }
   .prose-oqc :where(> :first-child) { margin-top: 0; }
 

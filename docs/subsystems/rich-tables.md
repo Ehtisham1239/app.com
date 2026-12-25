@@ -22,7 +22,10 @@ keep their natural width and scroll inside the wrapper.
 Links in CMS text that point to our own site, full or relative, are rendered as plain internal links: same tab, no `rel`. A trailing slash (`/pricing/`) is dropped, because that address answers with a redirect first.
 Links to other sites open in a new tab with `noopener noreferrer`. `tidyLinks` moves a space or an underline tag that was pasted inside a link out of it, and drops links with no words in them.
 
-Arabic in article text belongs in `<span lang="ar" dir="rtl">`. The stylesheet shows it larger than the English around it.
+Table headers are deep green with white text. Cells an editor coloured in the CMS keep their own colour.
+
+Arabic in article text belongs in `<span lang="ar" dir="rtl">`. `markArabic` adds the span when an editor typed the letters
+straight into the text ([[tajweed-colours]]). The stylesheet shows Arabic larger than the English around it.
 It uses Amiri Quran, which the verse at the top of the page already loads, and Latin letters such as ḥ and ṣ come from a
 7 KB file (`public/fonts/oqc-inter-translit-v1.woff2`, made by `scripts/subset-latin-fonts.py`).
 
@@ -36,4 +39,4 @@ It uses Amiri Quran, which the verse at the top of the page already loads, and L
 
 > ⚠️ A table that needs the last column on a phone (the makharij chart keeps its letters there) must stay at four columns or fewer. With five, the last column starts off screen.
 
-> ⚠️ The logo badge on hero pictures hides whatever is in the bottom right corner. Images with `"kind": "chart"` in `image-manifest.json` are shown without it, and their article gets no second photo.
+> ⚠️ The logo badge on hero pictures hides whatever is in the bottom right corner. Images with `"kind": "chart"` in `image-manifest.json` are shown without it. Articles show one picture, their cover; the second, general photo was removed on 25 December 2026.

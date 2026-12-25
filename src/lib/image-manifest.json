@@ -11938,254 +11938,1952 @@
     "kind": "photo"
   },
   {
-    "name": "blog-qalqalah-letters",
-    "url": "/images/learning/blog-qalqalah-letters-r1-1200.webp",
+    "name": "plate-fatihah-page",
+    "url": "/images/plates/fatihah-page-v1-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Chart of the five qalqalah letters in Arabic: qaf, ta, ba, jim and dal, with the memory phrase qutbu jadd",
+    "alt": "Surah Al-Fatihah on a page with Tajweed colours: red for long vowels, navy for heavy letters and gold for a clear noon",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/learning/blog-qalqalah-letters-r1-400.webp",
+        "url": "/images/plates/fatihah-page-v1-400.webp",
         "width": 400,
-        "bytes": 7994
+        "bytes": 22350
       },
       {
-        "url": "/images/learning/blog-qalqalah-letters-r1-800.webp",
+        "url": "/images/plates/fatihah-page-v1-800.webp",
         "width": 800,
-        "bytes": 17136
+        "bytes": 57400
       },
       {
-        "url": "/images/learning/blog-qalqalah-letters-r1-1200.webp",
+        "url": "/images/plates/fatihah-page-v1-1200.webp",
         "width": 1200,
-        "bytes": 27380
+        "bytes": 93632
       }
     ],
     "avif": [
       {
-        "url": "/images/learning/blog-qalqalah-letters-r1-400.avif",
+        "url": "/images/plates/fatihah-page-v1-400.avif",
         "width": 400,
-        "bytes": 5971
+        "bytes": 14901
       },
       {
-        "url": "/images/learning/blog-qalqalah-letters-r1-800.avif",
+        "url": "/images/plates/fatihah-page-v1-800.avif",
         "width": 800,
-        "bytes": 12471
+        "bytes": 37268
       },
       {
-        "url": "/images/learning/blog-qalqalah-letters-r1-1200.avif",
+        "url": "/images/plates/fatihah-page-v1-1200.avif",
         "width": 1200,
-        "bytes": 14850
+        "bytes": 45406
       }
     ]
   },
   {
-    "name": "blog-noon-sakinah-rules",
-    "url": "/images/learning/blog-noon-sakinah-rules-r1-1200.webp",
+    "name": "plate-tajweed-line",
+    "url": "/images/plates/tajweed-line-v1-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Chart of the four noon sakinah and tanween rules, izhar, idgham, iqlab and ikhfa, with the Arabic letters for each",
+    "alt": "The words min sharri ma khalaq (Quran 113:2) with a teacher's notes: hide the noon, a heavy kha and an echo on the qaf",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/learning/blog-noon-sakinah-rules-r1-400.webp",
+        "url": "/images/plates/tajweed-line-v1-400.webp",
         "width": 400,
-        "bytes": 11072
+        "bytes": 15762
       },
       {
-        "url": "/images/learning/blog-noon-sakinah-rules-r1-800.webp",
+        "url": "/images/plates/tajweed-line-v1-800.webp",
         "width": 800,
-        "bytes": 24280
+        "bytes": 40850
       },
       {
-        "url": "/images/learning/blog-noon-sakinah-rules-r1-1200.webp",
+        "url": "/images/plates/tajweed-line-v1-1200.webp",
         "width": 1200,
-        "bytes": 37646
+        "bytes": 67154
       }
     ],
     "avif": [
       {
-        "url": "/images/learning/blog-noon-sakinah-rules-r1-400.avif",
+        "url": "/images/plates/tajweed-line-v1-400.avif",
         "width": 400,
-        "bytes": 7363
+        "bytes": 10484
       },
       {
-        "url": "/images/learning/blog-noon-sakinah-rules-r1-800.avif",
+        "url": "/images/plates/tajweed-line-v1-800.avif",
         "width": 800,
-        "bytes": 15586
+        "bytes": 25321
       },
       {
-        "url": "/images/learning/blog-noon-sakinah-rules-r1-1200.avif",
+        "url": "/images/plates/tajweed-line-v1-1200.avif",
         "width": 1200,
-        "bytes": 20150
+        "bytes": 26637
       }
     ]
   },
   {
-    "name": "blog-ikhfa-letters",
-    "url": "/images/learning/blog-ikhfa-letters-r1-1200.webp",
+    "name": "plate-hifz-lines",
+    "url": "/images/plates/hifz-lines-v1-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Chart of the 15 ikhfa letters in Arabic, arranged in three rows of five",
+    "alt": "The first ayah of Surah Al-Kawthar written three times with one more word missing each time, then a blank line to say from memory",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/learning/blog-ikhfa-letters-r1-400.webp",
+        "url": "/images/plates/hifz-lines-v1-400.webp",
         "width": 400,
-        "bytes": 10088
+        "bytes": 15492
       },
       {
-        "url": "/images/learning/blog-ikhfa-letters-r1-800.webp",
+        "url": "/images/plates/hifz-lines-v1-800.webp",
         "width": 800,
-        "bytes": 21476
+        "bytes": 40518
       },
       {
-        "url": "/images/learning/blog-ikhfa-letters-r1-1200.webp",
+        "url": "/images/plates/hifz-lines-v1-1200.webp",
         "width": 1200,
-        "bytes": 33324
+        "bytes": 65558
       }
     ],
     "avif": [
       {
-        "url": "/images/learning/blog-ikhfa-letters-r1-400.avif",
+        "url": "/images/plates/hifz-lines-v1-400.avif",
         "width": 400,
-        "bytes": 7421
+        "bytes": 10534
       },
       {
-        "url": "/images/learning/blog-ikhfa-letters-r1-800.avif",
+        "url": "/images/plates/hifz-lines-v1-800.avif",
         "width": 800,
+        "bytes": 25725
+      },
+      {
+        "url": "/images/plates/hifz-lines-v1-1200.avif",
+        "width": 1200,
+        "bytes": 27139
+      }
+    ]
+  },
+  {
+    "name": "plate-word-by-word",
+    "url": "/images/plates/word-by-word-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Quran 1:2 written word by word with the meaning under each word: all praise, is for Allah, Lord, of the worlds",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/word-by-word-v1-400.webp",
+        "width": 400,
+        "bytes": 14260
+      },
+      {
+        "url": "/images/plates/word-by-word-v1-800.webp",
+        "width": 800,
+        "bytes": 38284
+      },
+      {
+        "url": "/images/plates/word-by-word-v1-1200.webp",
+        "width": 1200,
+        "bytes": 62812
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/word-by-word-v1-400.avif",
+        "width": 400,
+        "bytes": 9934
+      },
+      {
+        "url": "/images/plates/word-by-word-v1-800.avif",
+        "width": 800,
+        "bytes": 24263
+      },
+      {
+        "url": "/images/plates/word-by-word-v1-1200.avif",
+        "width": 1200,
+        "bytes": 25303
+      }
+    ]
+  },
+  {
+    "name": "plate-tartil",
+    "url": "/images/plates/tartil-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Quran 73:4 in Arabic with its meaning: recite the Quran slowly and clearly",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/tartil-v1-400.webp",
+        "width": 400,
+        "bytes": 14926
+      },
+      {
+        "url": "/images/plates/tartil-v1-800.webp",
+        "width": 800,
+        "bytes": 39670
+      },
+      {
+        "url": "/images/plates/tartil-v1-1200.webp",
+        "width": 1200,
+        "bytes": 63676
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/tartil-v1-400.avif",
+        "width": 400,
+        "bytes": 10152
+      },
+      {
+        "url": "/images/plates/tartil-v1-800.avif",
+        "width": 800,
+        "bytes": 24752
+      },
+      {
+        "url": "/images/plates/tartil-v1-1200.avif",
+        "width": 1200,
+        "bytes": 25573
+      }
+    ]
+  },
+  {
+    "name": "plate-hadith-intentions",
+    "url": "/images/plates/hadith-intentions-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The hadith Actions are judged by intentions in Arabic, Sahih al-Bukhari 1",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/hadith-intentions-v1-400.webp",
+        "width": 400,
+        "bytes": 14914
+      },
+      {
+        "url": "/images/plates/hadith-intentions-v1-800.webp",
+        "width": 800,
+        "bytes": 39482
+      },
+      {
+        "url": "/images/plates/hadith-intentions-v1-1200.webp",
+        "width": 1200,
+        "bytes": 63228
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/hadith-intentions-v1-400.avif",
+        "width": 400,
+        "bytes": 9864
+      },
+      {
+        "url": "/images/plates/hadith-intentions-v1-800.avif",
+        "width": 800,
+        "bytes": 24274
+      },
+      {
+        "url": "/images/plates/hadith-intentions-v1-1200.avif",
+        "width": 1200,
+        "bytes": 25345
+      }
+    ]
+  },
+  {
+    "name": "plate-hadith-best",
+    "url": "/images/plates/hadith-best-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The hadith The best of you are those who learn the Quran and teach it in Arabic, Sahih al-Bukhari 5027",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/hadith-best-v1-400.webp",
+        "width": 400,
+        "bytes": 16030
+      },
+      {
+        "url": "/images/plates/hadith-best-v1-800.webp",
+        "width": 800,
+        "bytes": 42770
+      },
+      {
+        "url": "/images/plates/hadith-best-v1-1200.webp",
+        "width": 1200,
+        "bytes": 68456
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/hadith-best-v1-400.avif",
+        "width": 400,
+        "bytes": 11156
+      },
+      {
+        "url": "/images/plates/hadith-best-v1-800.avif",
+        "width": 800,
+        "bytes": 27187
+      },
+      {
+        "url": "/images/plates/hadith-best-v1-1200.avif",
+        "width": 1200,
+        "bytes": 28268
+      }
+    ]
+  },
+  {
+    "name": "plate-qaida-letters",
+    "url": "/images/plates/qaida-letters-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Arabic alphabet written on a green board, with the letter ba picked out in gold",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/qaida-letters-v1-400.webp",
+        "width": 400,
+        "bytes": 9748
+      },
+      {
+        "url": "/images/plates/qaida-letters-v1-800.webp",
+        "width": 800,
+        "bytes": 25458
+      },
+      {
+        "url": "/images/plates/qaida-letters-v1-1200.webp",
+        "width": 1200,
+        "bytes": 42966
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/qaida-letters-v1-400.avif",
+        "width": 400,
+        "bytes": 8583
+      },
+      {
+        "url": "/images/plates/qaida-letters-v1-800.avif",
+        "width": 800,
+        "bytes": 20883
+      },
+      {
+        "url": "/images/plates/qaida-letters-v1-1200.avif",
+        "width": 1200,
+        "bytes": 28247
+      }
+    ]
+  },
+  {
+    "name": "plate-harakat",
+    "url": "/images/plates/harakat-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The letter ba with its three short vowels, read ba, bi and bu",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/harakat-v1-400.webp",
+        "width": 400,
+        "bytes": 5724
+      },
+      {
+        "url": "/images/plates/harakat-v1-800.webp",
+        "width": 800,
+        "bytes": 17706
+      },
+      {
+        "url": "/images/plates/harakat-v1-1200.webp",
+        "width": 1200,
+        "bytes": 30630
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/harakat-v1-400.avif",
+        "width": 400,
+        "bytes": 5395
+      },
+      {
+        "url": "/images/plates/harakat-v1-800.avif",
+        "width": 800,
+        "bytes": 13678
+      },
+      {
+        "url": "/images/plates/harakat-v1-1200.avif",
+        "width": 1200,
+        "bytes": 20747
+      }
+    ]
+  },
+  {
+    "name": "plate-joining",
+    "url": "/images/plates/joining-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The letters ba, ya and ta joined into the Arabic word bayt, a house",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/joining-v1-400.webp",
+        "width": 400,
+        "bytes": 6600
+      },
+      {
+        "url": "/images/plates/joining-v1-800.webp",
+        "width": 800,
+        "bytes": 19808
+      },
+      {
+        "url": "/images/plates/joining-v1-1200.webp",
+        "width": 1200,
+        "bytes": 34542
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/joining-v1-400.avif",
+        "width": 400,
+        "bytes": 5299
+      },
+      {
+        "url": "/images/plates/joining-v1-800.avif",
+        "width": 800,
+        "bytes": 14739
+      },
+      {
+        "url": "/images/plates/joining-v1-1200.avif",
+        "width": 1200,
+        "bytes": 21853
+      }
+    ]
+  },
+  {
+    "name": "plate-sound-pairs",
+    "url": "/images/plates/sound-pairs-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Four pairs of Arabic letters that learners mix up: sin and sad, ta and heavy ta, ha and deep ha, kaf and qaf",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/sound-pairs-v1-400.webp",
+        "width": 400,
+        "bytes": 7842
+      },
+      {
+        "url": "/images/plates/sound-pairs-v1-800.webp",
+        "width": 800,
+        "bytes": 21968
+      },
+      {
+        "url": "/images/plates/sound-pairs-v1-1200.webp",
+        "width": 1200,
+        "bytes": 36750
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/sound-pairs-v1-400.avif",
+        "width": 400,
+        "bytes": 6435
+      },
+      {
+        "url": "/images/plates/sound-pairs-v1-800.avif",
+        "width": 800,
+        "bytes": 17834
+      },
+      {
+        "url": "/images/plates/sound-pairs-v1-1200.avif",
+        "width": 1200,
+        "bytes": 24721
+      }
+    ]
+  },
+  {
+    "name": "plate-iqra",
+    "url": "/images/plates/iqra-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The word iqra, Read, the first word of Surah Al-Alaq, 96:1",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/iqra-v1-400.webp",
+        "width": 400,
+        "bytes": 5516
+      },
+      {
+        "url": "/images/plates/iqra-v1-800.webp",
+        "width": 800,
+        "bytes": 17338
+      },
+      {
+        "url": "/images/plates/iqra-v1-1200.webp",
+        "width": 1200,
+        "bytes": 30724
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/iqra-v1-400.avif",
+        "width": 400,
+        "bytes": 4376
+      },
+      {
+        "url": "/images/plates/iqra-v1-800.avif",
+        "width": 800,
+        "bytes": 13676
+      },
+      {
+        "url": "/images/plates/iqra-v1-1200.avif",
+        "width": 1200,
+        "bytes": 20049
+      }
+    ]
+  },
+  {
+    "name": "plate-zidni-ilma",
+    "url": "/images/plates/zidni-ilma-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The dua My Lord, increase me in knowledge in Arabic, Quran 20:114",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/zidni-ilma-v1-400.webp",
+        "width": 400,
+        "bytes": 7838
+      },
+      {
+        "url": "/images/plates/zidni-ilma-v1-800.webp",
+        "width": 800,
+        "bytes": 23428
+      },
+      {
+        "url": "/images/plates/zidni-ilma-v1-1200.webp",
+        "width": 1200,
+        "bytes": 40536
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/zidni-ilma-v1-400.avif",
+        "width": 400,
+        "bytes": 5809
+      },
+      {
+        "url": "/images/plates/zidni-ilma-v1-800.avif",
+        "width": 800,
+        "bytes": 17034
+      },
+      {
+        "url": "/images/plates/zidni-ilma-v1-1200.avif",
+        "width": 1200,
+        "bytes": 24468
+      }
+    ]
+  },
+  {
+    "name": "plate-salam",
+    "url": "/images/plates/salam-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The greeting As-salamu alaykum, peace be upon you, in Arabic",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/salam-v1-400.webp",
+        "width": 400,
+        "bytes": 7590
+      },
+      {
+        "url": "/images/plates/salam-v1-800.webp",
+        "width": 800,
+        "bytes": 21844
+      },
+      {
+        "url": "/images/plates/salam-v1-1200.webp",
+        "width": 1200,
+        "bytes": 37896
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/salam-v1-400.avif",
+        "width": 400,
+        "bytes": 5692
+      },
+      {
+        "url": "/images/plates/salam-v1-800.avif",
+        "width": 800,
+        "bytes": 16843
+      },
+      {
+        "url": "/images/plates/salam-v1-1200.avif",
+        "width": 1200,
+        "bytes": 23736
+      }
+    ]
+  },
+  {
+    "name": "plate-letters-to-ayah",
+    "url": "/images/plates/letters-to-ayah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Bismillah built up in four steps: the letter ba, the first word, two words and the whole line",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/letters-to-ayah-v1-400.webp",
+        "width": 400,
+        "bytes": 6390
+      },
+      {
+        "url": "/images/plates/letters-to-ayah-v1-800.webp",
+        "width": 800,
+        "bytes": 19734
+      },
+      {
+        "url": "/images/plates/letters-to-ayah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 34246
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/letters-to-ayah-v1-400.avif",
+        "width": 400,
+        "bytes": 5266
+      },
+      {
+        "url": "/images/plates/letters-to-ayah-v1-800.avif",
+        "width": 800,
+        "bytes": 15286
+      },
+      {
+        "url": "/images/plates/letters-to-ayah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 22312
+      }
+    ]
+  },
+  {
+    "name": "plate-juz-amma",
+    "url": "/images/plates/juz-amma-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The last ten surahs of the Quran in a memorisation list, from An-Nas to Al-Fil, with the first four ticked",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/juz-amma-v1-400.webp",
+        "width": 400,
+        "bytes": 11252
+      },
+      {
+        "url": "/images/plates/juz-amma-v1-800.webp",
+        "width": 800,
+        "bytes": 30262
+      },
+      {
+        "url": "/images/plates/juz-amma-v1-1200.webp",
+        "width": 1200,
+        "bytes": 51222
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/juz-amma-v1-400.avif",
+        "width": 400,
+        "bytes": 8602
+      },
+      {
+        "url": "/images/plates/juz-amma-v1-800.avif",
+        "width": 800,
+        "bytes": 22230
+      },
+      {
+        "url": "/images/plates/juz-amma-v1-1200.avif",
+        "width": 1200,
+        "bytes": 31128
+      }
+    ]
+  },
+  {
+    "name": "plate-arabic-root",
+    "url": "/images/plates/arabic-root-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Arabic root k-t-b and four words made from it: book, writer, desk and library",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/arabic-root-v1-400.webp",
+        "width": 400,
+        "bytes": 9068
+      },
+      {
+        "url": "/images/plates/arabic-root-v1-800.webp",
+        "width": 800,
+        "bytes": 19306
+      },
+      {
+        "url": "/images/plates/arabic-root-v1-1200.webp",
+        "width": 1200,
+        "bytes": 30912
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/arabic-root-v1-400.avif",
+        "width": 400,
+        "bytes": 5437
+      },
+      {
+        "url": "/images/plates/arabic-root-v1-800.avif",
+        "width": 800,
+        "bytes": 10656
+      },
+      {
+        "url": "/images/plates/arabic-root-v1-1200.avif",
+        "width": 1200,
+        "bytes": 15545
+      }
+    ]
+  },
+  {
+    "name": "plate-root-knowledge",
+    "url": "/images/plates/root-knowledge-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Arabic root ayn-lam-mim and four words made from it: knowledge, scholar, teacher and known",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/root-knowledge-v1-400.webp",
+        "width": 400,
+        "bytes": 8574
+      },
+      {
+        "url": "/images/plates/root-knowledge-v1-800.webp",
+        "width": 800,
+        "bytes": 18148
+      },
+      {
+        "url": "/images/plates/root-knowledge-v1-1200.webp",
+        "width": 1200,
+        "bytes": 29832
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/root-knowledge-v1-400.avif",
+        "width": 400,
+        "bytes": 5410
+      },
+      {
+        "url": "/images/plates/root-knowledge-v1-800.avif",
+        "width": 800,
+        "bytes": 10376
+      },
+      {
+        "url": "/images/plates/root-knowledge-v1-1200.avif",
+        "width": 1200,
         "bytes": 15056
-      },
-      {
-        "url": "/images/learning/blog-ikhfa-letters-r1-1200.avif",
-        "width": 1200,
-        "bytes": 19281
       }
     ]
   },
   {
-    "name": "blog-quran-stop-signs",
-    "url": "/images/learning/blog-quran-stop-signs-r1-1200.webp",
+    "name": "plate-root-mercy",
+    "url": "/images/plates/root-mercy-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Arabic root ra-ha-mim and three words made from it: mercy, merciful and relatives",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/root-mercy-v1-400.webp",
+        "width": 400,
+        "bytes": 7304
+      },
+      {
+        "url": "/images/plates/root-mercy-v1-800.webp",
+        "width": 800,
+        "bytes": 14956
+      },
+      {
+        "url": "/images/plates/root-mercy-v1-1200.webp",
+        "width": 1200,
+        "bytes": 24770
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/root-mercy-v1-400.avif",
+        "width": 400,
+        "bytes": 4531
+      },
+      {
+        "url": "/images/plates/root-mercy-v1-800.avif",
+        "width": 800,
+        "bytes": 8686
+      },
+      {
+        "url": "/images/plates/root-mercy-v1-1200.avif",
+        "width": 1200,
+        "bytes": 12231
+      }
+    ]
+  },
+  {
+    "name": "plate-week-plan",
+    "url": "/images/plates/week-plan-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten practice week: lessons on Monday, Wednesday and Friday, ten minutes of practice between them, revision on Saturday and rest on Sunday",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/week-plan-v1-400.webp",
+        "width": 400,
+        "bytes": 12728
+      },
+      {
+        "url": "/images/plates/week-plan-v1-800.webp",
+        "width": 800,
+        "bytes": 30318
+      },
+      {
+        "url": "/images/plates/week-plan-v1-1200.webp",
+        "width": 1200,
+        "bytes": 49802
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/week-plan-v1-400.avif",
+        "width": 400,
+        "bytes": 7950
+      },
+      {
+        "url": "/images/plates/week-plan-v1-800.avif",
+        "width": 800,
+        "bytes": 17590
+      },
+      {
+        "url": "/images/plates/week-plan-v1-1200.avif",
+        "width": 1200,
+        "bytes": 23936
+      }
+    ]
+  },
+  {
+    "name": "plate-siblings",
+    "url": "/images/plates/siblings-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten timetable for two children: letters at 5:00, a ten-minute gap at 5:30 and a short passage at 5:40",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/siblings-v1-400.webp",
+        "width": 400,
+        "bytes": 8284
+      },
+      {
+        "url": "/images/plates/siblings-v1-800.webp",
+        "width": 800,
+        "bytes": 18880
+      },
+      {
+        "url": "/images/plates/siblings-v1-1200.webp",
+        "width": 1200,
+        "bytes": 31132
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/siblings-v1-400.avif",
+        "width": 400,
+        "bytes": 5841
+      },
+      {
+        "url": "/images/plates/siblings-v1-800.avif",
+        "width": 800,
+        "bytes": 12285
+      },
+      {
+        "url": "/images/plates/siblings-v1-1200.avif",
+        "width": 1200,
+        "bytes": 14075
+      }
+    ]
+  },
+  {
+    "name": "plate-trial-questions",
+    "url": "/images/plates/trial-questions-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten list of questions for a first Quran lesson: where to start, which rule comes first, what to practise and which days suit",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/trial-questions-v1-400.webp",
+        "width": 400,
+        "bytes": 10090
+      },
+      {
+        "url": "/images/plates/trial-questions-v1-800.webp",
+        "width": 800,
+        "bytes": 24142
+      },
+      {
+        "url": "/images/plates/trial-questions-v1-1200.webp",
+        "width": 1200,
+        "bytes": 39728
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/trial-questions-v1-400.avif",
+        "width": 400,
+        "bytes": 6166
+      },
+      {
+        "url": "/images/plates/trial-questions-v1-800.avif",
+        "width": 800,
+        "bytes": 13463
+      },
+      {
+        "url": "/images/plates/trial-questions-v1-1200.avif",
+        "width": 1200,
+        "bytes": 18087
+      }
+    ]
+  },
+  {
+    "name": "plate-teacher-questions",
+    "url": "/images/plates/teacher-questions-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten list of questions for a Quran teacher: ages taught, language, how mistakes are corrected and free times",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/teacher-questions-v1-400.webp",
+        "width": 400,
+        "bytes": 10500
+      },
+      {
+        "url": "/images/plates/teacher-questions-v1-800.webp",
+        "width": 800,
+        "bytes": 25208
+      },
+      {
+        "url": "/images/plates/teacher-questions-v1-1200.webp",
+        "width": 1200,
+        "bytes": 41512
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/teacher-questions-v1-400.avif",
+        "width": 400,
+        "bytes": 6348
+      },
+      {
+        "url": "/images/plates/teacher-questions-v1-800.avif",
+        "width": 800,
+        "bytes": 14170
+      },
+      {
+        "url": "/images/plates/teacher-questions-v1-1200.avif",
+        "width": 1200,
+        "bytes": 19083
+      }
+    ]
+  },
+  {
+    "name": "plate-fees-list",
+    "url": "/images/plates/fees-list-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten list for comparing Quran class fees: lessons a week, minutes a lesson, price a month and sibling discount",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/fees-list-v1-400.webp",
+        "width": 400,
+        "bytes": 7308
+      },
+      {
+        "url": "/images/plates/fees-list-v1-800.webp",
+        "width": 800,
+        "bytes": 17402
+      },
+      {
+        "url": "/images/plates/fees-list-v1-1200.webp",
+        "width": 1200,
+        "bytes": 28854
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/fees-list-v1-400.avif",
+        "width": 400,
+        "bytes": 4481
+      },
+      {
+        "url": "/images/plates/fees-list-v1-800.avif",
+        "width": 800,
+        "bytes": 9691
+      },
+      {
+        "url": "/images/plates/fees-list-v1-1200.avif",
+        "width": 1200,
+        "bytes": 12332
+      }
+    ]
+  },
+  {
+    "name": "plate-progress-report",
+    "url": "/images/plates/progress-report-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten progress note: letters the child reads alone, two letters that get mixed up and what to practise this week",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/progress-report-v1-400.webp",
+        "width": 400,
+        "bytes": 8126
+      },
+      {
+        "url": "/images/plates/progress-report-v1-800.webp",
+        "width": 800,
+        "bytes": 18066
+      },
+      {
+        "url": "/images/plates/progress-report-v1-1200.webp",
+        "width": 1200,
+        "bytes": 30598
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/progress-report-v1-400.avif",
+        "width": 400,
+        "bytes": 5146
+      },
+      {
+        "url": "/images/plates/progress-report-v1-800.avif",
+        "width": 800,
+        "bytes": 10789
+      },
+      {
+        "url": "/images/plates/progress-report-v1-1200.avif",
+        "width": 1200,
+        "bytes": 12838
+      }
+    ]
+  },
+  {
+    "name": "plate-lesson-setup",
+    "url": "/images/plates/lesson-setup-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten checklist for an online Quran lesson: test the microphone, charge the device, open the lesson link and keep the Qaida beside you",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/lesson-setup-v1-400.webp",
+        "width": 400,
+        "bytes": 9026
+      },
+      {
+        "url": "/images/plates/lesson-setup-v1-800.webp",
+        "width": 800,
+        "bytes": 21852
+      },
+      {
+        "url": "/images/plates/lesson-setup-v1-1200.webp",
+        "width": 1200,
+        "bytes": 35968
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/lesson-setup-v1-400.avif",
+        "width": 400,
+        "bytes": 5516
+      },
+      {
+        "url": "/images/plates/lesson-setup-v1-800.avif",
+        "width": 800,
+        "bytes": 12166
+      },
+      {
+        "url": "/images/plates/lesson-setup-v1-1200.avif",
+        "width": 1200,
+        "bytes": 16377
+      }
+    ]
+  },
+  {
+    "name": "plate-feedback-slip",
+    "url": "/images/plates/feedback-slip-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A teacher's correction beside Quran 108:1: hold the noon with shaddah for two counts, then read the line again",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/feedback-slip-v1-400.webp",
+        "width": 400,
+        "bytes": 10180
+      },
+      {
+        "url": "/images/plates/feedback-slip-v1-800.webp",
+        "width": 800,
+        "bytes": 22856
+      },
+      {
+        "url": "/images/plates/feedback-slip-v1-1200.webp",
+        "width": 1200,
+        "bytes": 37626
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/feedback-slip-v1-400.avif",
+        "width": 400,
+        "bytes": 6472
+      },
+      {
+        "url": "/images/plates/feedback-slip-v1-800.avif",
+        "width": 800,
+        "bytes": 14087
+      },
+      {
+        "url": "/images/plates/feedback-slip-v1-1200.avif",
+        "width": 1200,
+        "bytes": 18254
+      }
+    ]
+  },
+  {
+    "name": "plate-kids-letters",
+    "url": "/images/plates/kids-letters-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Letter cards for children with the first six Arabic letters",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/kids-letters-v1-400.webp",
+        "width": 400,
+        "bytes": 7886
+      },
+      {
+        "url": "/images/plates/kids-letters-v1-800.webp",
+        "width": 800,
+        "bytes": 17172
+      },
+      {
+        "url": "/images/plates/kids-letters-v1-1200.webp",
+        "width": 1200,
+        "bytes": 26886
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/kids-letters-v1-400.avif",
+        "width": 400,
+        "bytes": 4951
+      },
+      {
+        "url": "/images/plates/kids-letters-v1-800.avif",
+        "width": 800,
+        "bytes": 10345
+      },
+      {
+        "url": "/images/plates/kids-letters-v1-1200.avif",
+        "width": 1200,
+        "bytes": 14600
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-usa",
+    "url": "/images/plates/clock-usa-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Four clocks with Arabic numerals showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-usa-v1-400.webp",
+        "width": 400,
+        "bytes": 13094
+      },
+      {
+        "url": "/images/plates/clock-usa-v1-800.webp",
+        "width": 800,
+        "bytes": 35806
+      },
+      {
+        "url": "/images/plates/clock-usa-v1-1200.webp",
+        "width": 1200,
+        "bytes": 62330
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-usa-v1-400.avif",
+        "width": 400,
+        "bytes": 8980
+      },
+      {
+        "url": "/images/plates/clock-usa-v1-800.avif",
+        "width": 800,
+        "bytes": 23388
+      },
+      {
+        "url": "/images/plates/clock-usa-v1-1200.avif",
+        "width": 1200,
+        "bytes": 34727
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-canada",
+    "url": "/images/plates/clock-canada-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Four clocks with Arabic numerals showing the same moment in Halifax, Toronto, Calgary and Vancouver: 6, 5, 3 and 2 pm",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-canada-v1-400.webp",
+        "width": 400,
+        "bytes": 12960
+      },
+      {
+        "url": "/images/plates/clock-canada-v1-800.webp",
+        "width": 800,
+        "bytes": 35722
+      },
+      {
+        "url": "/images/plates/clock-canada-v1-1200.webp",
+        "width": 1200,
+        "bytes": 61896
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-canada-v1-400.avif",
+        "width": 400,
+        "bytes": 8879
+      },
+      {
+        "url": "/images/plates/clock-canada-v1-800.avif",
+        "width": 800,
+        "bytes": 23155
+      },
+      {
+        "url": "/images/plates/clock-canada-v1-1200.avif",
+        "width": 1200,
+        "bytes": 34246
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-australia",
+    "url": "/images/plates/clock-australia-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Four clocks with Arabic numerals showing the same moment in January in Sydney, Adelaide, Brisbane and Perth: 5, 4:30, 4 and 2 pm",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-australia-v1-400.webp",
+        "width": 400,
+        "bytes": 12976
+      },
+      {
+        "url": "/images/plates/clock-australia-v1-800.webp",
+        "width": 800,
+        "bytes": 35716
+      },
+      {
+        "url": "/images/plates/clock-australia-v1-1200.webp",
+        "width": 1200,
+        "bytes": 62700
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-australia-v1-400.avif",
+        "width": 400,
+        "bytes": 9134
+      },
+      {
+        "url": "/images/plates/clock-australia-v1-800.avif",
+        "width": 800,
+        "bytes": 23578
+      },
+      {
+        "url": "/images/plates/clock-australia-v1-1200.avif",
+        "width": 1200,
+        "bytes": 34501
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-europe",
+    "url": "/images/plates/clock-europe-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Three clocks with Arabic numerals showing the same moment in London, Paris and Athens: 4, 5 and 6 pm",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-europe-v1-400.webp",
+        "width": 400,
+        "bytes": 10430
+      },
+      {
+        "url": "/images/plates/clock-europe-v1-800.webp",
+        "width": 800,
+        "bytes": 30220
+      },
+      {
+        "url": "/images/plates/clock-europe-v1-1200.webp",
+        "width": 1200,
+        "bytes": 51940
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-europe-v1-400.avif",
+        "width": 400,
+        "bytes": 7749
+      },
+      {
+        "url": "/images/plates/clock-europe-v1-800.avif",
+        "width": 800,
+        "bytes": 20312
+      },
+      {
+        "url": "/images/plates/clock-europe-v1-1200.avif",
+        "width": 1200,
+        "bytes": 29945
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-uk",
+    "url": "/images/plates/clock-uk-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A clock with Arabic numerals showing 5 pm in London",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-uk-v1-400.webp",
+        "width": 400,
+        "bytes": 6518
+      },
+      {
+        "url": "/images/plates/clock-uk-v1-800.webp",
+        "width": 800,
+        "bytes": 19858
+      },
+      {
+        "url": "/images/plates/clock-uk-v1-1200.webp",
+        "width": 1200,
+        "bytes": 34820
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-uk-v1-400.avif",
+        "width": 400,
+        "bytes": 4818
+      },
+      {
+        "url": "/images/plates/clock-uk-v1-800.avif",
+        "width": 800,
+        "bytes": 13793
+      },
+      {
+        "url": "/images/plates/clock-uk-v1-1200.avif",
+        "width": 1200,
+        "bytes": 20782
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-uae",
+    "url": "/images/plates/clock-uae-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A clock with Arabic numerals showing 5 pm in Dubai",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-uae-v1-400.webp",
+        "width": 400,
+        "bytes": 6462
+      },
+      {
+        "url": "/images/plates/clock-uae-v1-800.webp",
+        "width": 800,
+        "bytes": 19726
+      },
+      {
+        "url": "/images/plates/clock-uae-v1-1200.webp",
+        "width": 1200,
+        "bytes": 34594
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-uae-v1-400.avif",
+        "width": 400,
+        "bytes": 4790
+      },
+      {
+        "url": "/images/plates/clock-uae-v1-800.avif",
+        "width": 800,
+        "bytes": 13734
+      },
+      {
+        "url": "/images/plates/clock-uae-v1-1200.avif",
+        "width": 1200,
+        "bytes": 20569
+      }
+    ]
+  },
+  {
+    "name": "plate-clock-newzealand",
+    "url": "/images/plates/clock-newzealand-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A clock with Arabic numerals showing 5 pm in Auckland",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/clock-newzealand-v1-400.webp",
+        "width": 400,
+        "bytes": 6684
+      },
+      {
+        "url": "/images/plates/clock-newzealand-v1-800.webp",
+        "width": 800,
+        "bytes": 20230
+      },
+      {
+        "url": "/images/plates/clock-newzealand-v1-1200.webp",
+        "width": 1200,
+        "bytes": 35380
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/clock-newzealand-v1-400.avif",
+        "width": 400,
+        "bytes": 4833
+      },
+      {
+        "url": "/images/plates/clock-newzealand-v1-800.avif",
+        "width": 800,
+        "bytes": 14169
+      },
+      {
+        "url": "/images/plates/clock-newzealand-v1-1200.avif",
+        "width": 1200,
+        "bytes": 21079
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-qalqalah",
+    "url": "/images/plates/chart-qalqalah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the five qalqalah letters in blue: qaf, ta, ba, jim and dal, with the phrase qutbu jadd",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-qalqalah-v1-400.webp",
+        "width": 400,
+        "bytes": 14444
+      },
+      {
+        "url": "/images/plates/chart-qalqalah-v1-800.webp",
+        "width": 800,
+        "bytes": 37884
+      },
+      {
+        "url": "/images/plates/chart-qalqalah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 60022
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-qalqalah-v1-400.avif",
+        "width": 400,
+        "bytes": 9791
+      },
+      {
+        "url": "/images/plates/chart-qalqalah-v1-800.avif",
+        "width": 800,
+        "bytes": 23476
+      },
+      {
+        "url": "/images/plates/chart-qalqalah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 23219
+      }
+    ],
+    "previous_urls": [
+      "/images/learning/blog-qalqalah-letters-r1-1200.webp"
+    ]
+  },
+  {
+    "name": "plate-chart-noon",
+    "url": "/images/plates/chart-noon-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the four noon sakinah and tanween rules in colour, izhar, idgham, iqlab and ikhfa, with the Arabic letters for each",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-noon-v1-400.webp",
+        "width": 400,
+        "bytes": 17646
+      },
+      {
+        "url": "/images/plates/chart-noon-v1-800.webp",
+        "width": 800,
+        "bytes": 45194
+      },
+      {
+        "url": "/images/plates/chart-noon-v1-1200.webp",
+        "width": 1200,
+        "bytes": 71322
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-noon-v1-400.avif",
+        "width": 400,
+        "bytes": 10818
+      },
+      {
+        "url": "/images/plates/chart-noon-v1-800.avif",
+        "width": 800,
+        "bytes": 24408
+      },
+      {
+        "url": "/images/plates/chart-noon-v1-1200.avif",
+        "width": 1200,
+        "bytes": 29674
+      }
+    ],
+    "previous_urls": [
+      "/images/learning/blog-noon-sakinah-rules-r1-1200.webp"
+    ]
+  },
+  {
+    "name": "plate-chart-ikhfa",
+    "url": "/images/plates/chart-ikhfa-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the 15 ikhfa letters in green, in three rows of five",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-ikhfa-v1-400.webp",
+        "width": 400,
+        "bytes": 15628
+      },
+      {
+        "url": "/images/plates/chart-ikhfa-v1-800.webp",
+        "width": 800,
+        "bytes": 39402
+      },
+      {
+        "url": "/images/plates/chart-ikhfa-v1-1200.webp",
+        "width": 1200,
+        "bytes": 63024
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-ikhfa-v1-400.avif",
+        "width": 400,
+        "bytes": 10485
+      },
+      {
+        "url": "/images/plates/chart-ikhfa-v1-800.avif",
+        "width": 800,
+        "bytes": 24824
+      },
+      {
+        "url": "/images/plates/chart-ikhfa-v1-1200.avif",
+        "width": 1200,
+        "bytes": 24914
+      }
+    ],
+    "previous_urls": [
+      "/images/learning/blog-ikhfa-letters-r1-1200.webp"
+    ]
+  },
+  {
+    "name": "plate-chart-heavy",
+    "url": "/images/plates/chart-heavy-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the seven heavy letters in navy, kha, sad, dad, ghayn, ta, qaf and za, with ra and lam, which change",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-heavy-v1-400.webp",
+        "width": 400,
+        "bytes": 15456
+      },
+      {
+        "url": "/images/plates/chart-heavy-v1-800.webp",
+        "width": 800,
+        "bytes": 40446
+      },
+      {
+        "url": "/images/plates/chart-heavy-v1-1200.webp",
+        "width": 1200,
+        "bytes": 63936
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-heavy-v1-400.avif",
+        "width": 400,
+        "bytes": 9896
+      },
+      {
+        "url": "/images/plates/chart-heavy-v1-800.avif",
+        "width": 800,
+        "bytes": 25657
+      },
+      {
+        "url": "/images/plates/chart-heavy-v1-1200.avif",
+        "width": 1200,
+        "bytes": 25698
+      }
+    ],
+    "previous_urls": [
+      "/images/learning/blog-heavy-letters-r1-1200.webp"
+    ]
+  },
+  {
+    "name": "plate-chart-stops",
+    "url": "/images/plates/chart-stops-v1-1200.webp",
     "width": 1200,
     "height": 800,
     "alt": "Chart of six Quran stop signs with their meanings: stop, do not stop, stop or continue, better to continue, better to stop, and three dots",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/learning/blog-quran-stop-signs-r1-400.webp",
+        "url": "/images/plates/chart-stops-v1-400.webp",
         "width": 400,
-        "bytes": 9252
+        "bytes": 15008
       },
       {
-        "url": "/images/learning/blog-quran-stop-signs-r1-800.webp",
+        "url": "/images/plates/chart-stops-v1-800.webp",
         "width": 800,
-        "bytes": 21468
+        "bytes": 39178
       },
       {
-        "url": "/images/learning/blog-quran-stop-signs-r1-1200.webp",
+        "url": "/images/plates/chart-stops-v1-1200.webp",
         "width": 1200,
-        "bytes": 34276
+        "bytes": 62982
       }
     ],
     "avif": [
       {
-        "url": "/images/learning/blog-quran-stop-signs-r1-400.avif",
+        "url": "/images/plates/chart-stops-v1-400.avif",
         "width": 400,
-        "bytes": 6827
+        "bytes": 10417
       },
       {
-        "url": "/images/learning/blog-quran-stop-signs-r1-800.avif",
+        "url": "/images/plates/chart-stops-v1-800.avif",
         "width": 800,
-        "bytes": 15167
+        "bytes": 25264
       },
       {
-        "url": "/images/learning/blog-quran-stop-signs-r1-1200.avif",
+        "url": "/images/plates/chart-stops-v1-1200.avif",
         "width": 1200,
-        "bytes": 18614
+        "bytes": 24429
+      }
+    ],
+    "previous_urls": [
+      "/images/learning/blog-quran-stop-signs-r1-1200.webp"
+    ]
+  },
+  {
+    "name": "plate-chart-juz",
+    "url": "/images/plates/chart-juz-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Grid of the 30 juz of the Quran, numbered from 1 to 30, with 114 surahs, 60 hizb and 604 pages noted below",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-juz-v1-400.webp",
+        "width": 400,
+        "bytes": 20764
+      },
+      {
+        "url": "/images/plates/chart-juz-v1-800.webp",
+        "width": 800,
+        "bytes": 50262
+      },
+      {
+        "url": "/images/plates/chart-juz-v1-1200.webp",
+        "width": 1200,
+        "bytes": 76638
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-juz-v1-400.avif",
+        "width": 400,
+        "bytes": 13410
+      },
+      {
+        "url": "/images/plates/chart-juz-v1-800.avif",
+        "width": 800,
+        "bytes": 27762
+      },
+      {
+        "url": "/images/plates/chart-juz-v1-1200.avif",
+        "width": 1200,
+        "bytes": 34309
+      }
+    ],
+    "previous_urls": [
+      "/images/learning/blog-thirty-juz-r1-1200.webp"
+    ]
+  },
+  {
+    "name": "plate-chart-five-rules",
+    "url": "/images/plates/chart-five-rules-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of five first Tajweed rules with a coloured example of each: noon sakinah, meem sakinah, qalqalah, ghunnah and madd",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-five-rules-v1-400.webp",
+        "width": 400,
+        "bytes": 15996
+      },
+      {
+        "url": "/images/plates/chart-five-rules-v1-800.webp",
+        "width": 800,
+        "bytes": 41422
+      },
+      {
+        "url": "/images/plates/chart-five-rules-v1-1200.webp",
+        "width": 1200,
+        "bytes": 65218
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-five-rules-v1-400.avif",
+        "width": 400,
+        "bytes": 10497
+      },
+      {
+        "url": "/images/plates/chart-five-rules-v1-800.avif",
+        "width": 800,
+        "bytes": 26070
+      },
+      {
+        "url": "/images/plates/chart-five-rules-v1-1200.avif",
+        "width": 1200,
+        "bytes": 26915
       }
     ]
   },
   {
-    "name": "blog-heavy-letters",
-    "url": "/images/learning/blog-heavy-letters-r1-1200.webp",
+    "name": "plate-chart-makharij",
+    "url": "/images/plates/chart-makharij-v1-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Chart of the seven heavy letters in Arabic, kha, sad, dad, ghayn, ta, qaf and za, plus ra and lam, which change",
+    "alt": "Chart of where Arabic letters are formed: throat, tongue, lips, the open mouth and the nose, with the letters of each",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/learning/blog-heavy-letters-r1-400.webp",
+        "url": "/images/plates/chart-makharij-v1-400.webp",
         "width": 400,
-        "bytes": 10560
+        "bytes": 17786
       },
       {
-        "url": "/images/learning/blog-heavy-letters-r1-800.webp",
+        "url": "/images/plates/chart-makharij-v1-800.webp",
         "width": 800,
-        "bytes": 23762
+        "bytes": 45150
       },
       {
-        "url": "/images/learning/blog-heavy-letters-r1-1200.webp",
+        "url": "/images/plates/chart-makharij-v1-1200.webp",
         "width": 1200,
-        "bytes": 37342
+        "bytes": 71220
       }
     ],
     "avif": [
       {
-        "url": "/images/learning/blog-heavy-letters-r1-400.avif",
+        "url": "/images/plates/chart-makharij-v1-400.avif",
         "width": 400,
-        "bytes": 7603
+        "bytes": 11069
       },
       {
-        "url": "/images/learning/blog-heavy-letters-r1-800.avif",
+        "url": "/images/plates/chart-makharij-v1-800.avif",
         "width": 800,
-        "bytes": 16556
+        "bytes": 24639
       },
       {
-        "url": "/images/learning/blog-heavy-letters-r1-1200.avif",
+        "url": "/images/plates/chart-makharij-v1-1200.avif",
         "width": 1200,
-        "bytes": 20459
+        "bytes": 29170
       }
     ]
   },
   {
-    "name": "blog-thirty-juz",
-    "url": "/images/learning/blog-thirty-juz-r1-1200.webp",
+    "name": "plate-chart-hifz-parts",
+    "url": "/images/plates/chart-hifz-parts-v1-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Grid numbered 1 to 30 showing the thirty juz of the Quran, with 114 surahs, 60 hizb and 604 pages noted below",
+    "alt": "Chart of the three daily parts of Hifz: sabaq, today's new lines, sabqi, the recent pages, and manzil, everything before them",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/learning/blog-thirty-juz-r1-400.webp",
+        "url": "/images/plates/chart-hifz-parts-v1-400.webp",
         "width": 400,
-        "bytes": 12984
+        "bytes": 17800
       },
       {
-        "url": "/images/learning/blog-thirty-juz-r1-800.webp",
+        "url": "/images/plates/chart-hifz-parts-v1-800.webp",
         "width": 800,
-        "bytes": 28154
+        "bytes": 43920
       },
       {
-        "url": "/images/learning/blog-thirty-juz-r1-1200.webp",
+        "url": "/images/plates/chart-hifz-parts-v1-1200.webp",
         "width": 1200,
-        "bytes": 42190
+        "bytes": 68430
       }
     ],
     "avif": [
       {
-        "url": "/images/learning/blog-thirty-juz-r1-400.avif",
+        "url": "/images/plates/chart-hifz-parts-v1-400.avif",
         "width": 400,
-        "bytes": 9360
+        "bytes": 10738
       },
       {
-        "url": "/images/learning/blog-thirty-juz-r1-800.avif",
+        "url": "/images/plates/chart-hifz-parts-v1-800.avif",
         "width": 800,
-        "bytes": 18808
+        "bytes": 23977
       },
       {
-        "url": "/images/learning/blog-thirty-juz-r1-1200.avif",
+        "url": "/images/plates/chart-hifz-parts-v1-1200.avif",
         "width": 1200,
-        "bytes": 23293
+        "bytes": 27542
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-hifz-time",
+    "url": "/images/plates/chart-hifz-time-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of how long memorising the Quran takes with new lines five days a week: 3 lines a day about 11 and a half years, 5 lines about 7, half a page about 4 and a half, one page about 2 years and 4 months",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-hifz-time-v1-400.webp",
+        "width": 400,
+        "bytes": 16844
+      },
+      {
+        "url": "/images/plates/chart-hifz-time-v1-800.webp",
+        "width": 800,
+        "bytes": 43120
+      },
+      {
+        "url": "/images/plates/chart-hifz-time-v1-1200.webp",
+        "width": 1200,
+        "bytes": 68646
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-hifz-time-v1-400.avif",
+        "width": 400,
+        "bytes": 10613
+      },
+      {
+        "url": "/images/plates/chart-hifz-time-v1-800.avif",
+        "width": 800,
+        "bytes": 27672
+      },
+      {
+        "url": "/images/plates/chart-hifz-time-v1-1200.avif",
+        "width": 1200,
+        "bytes": 29483
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-ramadan",
+    "url": "/images/plates/chart-ramadan-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart for finishing the Quran in Ramadan: four pages after each of the five prayers make twenty pages, one juz a day",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-ramadan-v1-400.webp",
+        "width": 400,
+        "bytes": 19388
+      },
+      {
+        "url": "/images/plates/chart-ramadan-v1-800.webp",
+        "width": 800,
+        "bytes": 48312
+      },
+      {
+        "url": "/images/plates/chart-ramadan-v1-1200.webp",
+        "width": 1200,
+        "bytes": 77056
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-ramadan-v1-400.avif",
+        "width": 400,
+        "bytes": 11769
+      },
+      {
+        "url": "/images/plates/chart-ramadan-v1-800.avif",
+        "width": 800,
+        "bytes": 26533
+      },
+      {
+        "url": "/images/plates/chart-ramadan-v1-1200.avif",
+        "width": 1200,
+        "bytes": 32473
       }
     ]
   }
