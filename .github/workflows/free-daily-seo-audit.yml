@@ -9,21 +9,36 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    steps:
+    outputs:
+      reachable: ${{ steps.reach.outputs.reachable }}
+    steps: &steps
       - uses: actions/checkout@v4
+      - name: Check that this machine can reach the site
+        id: reach
+        run: bash scripts/live-site-reachable.sh
       - uses: actions/setup-node@v4
+        if: steps.reach.outputs.reachable == 'yes'
         with:
           node-version: '22'
       - name: Crawl public site (max 500 URLs)
+        if: steps.reach.outputs.reachable == 'yes'
         run: node scripts/free-seo-audit.mjs
       - name: Publish audit summary
-        if: always()
+        if: always() && steps.reach.outputs.reachable == 'yes'
         run: |
           if [ -f seo-reports/summary.md ]; then cat seo-reports/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Upload reports
-        if: always()
+        if: always() && steps.reach.outputs.reachable == 'yes'
         uses: actions/upload-artifact@v4
         with:
           name: daily-seo-report
           path: seo-reports/
           retention-days: 14
+
+  # Some GitHub machines cannot connect to the host at all. Another one runs the same steps, and fails if it cannot either.
+  audit-second-machine:
+    needs: audit
+    if: needs.audit.outputs.reachable == 'no'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps: *steps

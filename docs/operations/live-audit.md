@@ -13,6 +13,7 @@ sources:
   - code: scripts/live-site-reachable.sh
   - code: scripts/lib/analytics-guard.mjs
   - code: .github/workflows/oqc-quality-checks.yml
+  - code: .github/workflows/seo-daily-readonly.yml
 verified_at: 9711dd3
 ---
 
@@ -38,7 +39,8 @@ Topic coverage takes each page's main phrase from `src/lib/search-intent.js` and
 
 > ⚠️ Some GitHub machines (seen on Amazon us-west-2, 25 Dec 2026) cannot open a connection to the host while the site is up for
 > everyone else. `scripts/live-site-reachable.sh` runs first in the three live jobs: on such a machine the checks are skipped with
-> a warning and `production-smoke-second-machine` repeats the smoke test elsewhere. If that one fails too, treat it as an outage.
+> a warning and `production-smoke-second-machine` repeats the smoke test elsewhere. The daily, weekly and monthly audits and the
+> IndexNow notice do the same (`<job>-second-machine`). If the second machine fails too, treat it as an outage.
 
 > ⚠️ Checks that open the live site in a browser must go through `scripts/lib/analytics-guard.mjs`, or every run is counted as
 > visitors. Direct visits without any engagement on the days of many merges are the sign that a check slipped through.

@@ -23,21 +23,37 @@ jobs:
     name: Audit live pages
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    steps:
+    outputs:
+      reachable: ${{ steps.reach.outputs.reachable }}
+    steps: &steps
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Check that this machine can reach the site
+        id: reach
+        run: bash scripts/live-site-reachable.sh
       - name: Set up Node.js
+        if: steps.reach.outputs.reachable == 'yes'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Run audit
+        if: steps.reach.outputs.reachable == 'yes'
         run: node scripts/bing-seo-audit.mjs https://www.onlinequrancollege.com
       - name: Upload report
-        if: always()
+        if: always() && steps.reach.outputs.reachable == 'yes'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bing-seo-audit
           path: artifacts/bing-seo-audit
           retention-days: 90
+
+  # Some GitHub machines cannot connect to the host at all. Another one runs the same steps, and fails if it cannot either.
+  audit-second-machine:
+    needs: audit
+    if: needs.audit.outputs.reachable == 'no'
+    name: Audit from a second machine
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps: *steps

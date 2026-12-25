@@ -12,4 +12,8 @@ for attempt in 1 2 3; do
   sleep "${RETRY_DELAY:-10}"
 done
 echo "reachable=no" >> "${GITHUB_OUTPUT:-/dev/stdout}"
-echo "::warning title=This machine cannot connect to the live site::The checks of this job were not run here. production-smoke repeats on another machine and fails if that one cannot connect either."
+if [[ "${GITHUB_JOB:-}" == *-second-machine ]]; then
+  echo "::error title=The live site cannot be reached::Two machines could not connect. Treat this as an outage until the site opens for you."
+  exit 1
+fi
+echo "::warning title=This machine cannot connect to the live site::The checks of this job were not run here. production-smoke and the scheduled audits repeat on a second machine, which fails if it cannot connect either."
