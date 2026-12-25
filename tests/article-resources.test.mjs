@@ -63,3 +63,18 @@ test('FAQ markup comes only from visible question headings and the paragraph und
   assert.ok(articleQuestionAnswers(long)[0].answer.length <= 321);
   assert.deepEqual(articleQuestionAnswers(''), []);
 });
+
+test('questions written in bold are read too, but a single call to action is not', async () => {
+  const { articleQuestionAnswers } = await import('../src/lib/article-answers.js');
+  const list = '<h2 id="section-common-questions">Common questions</h2>'
+    + '<p><strong>Do I need to know Arabic before my first lesson?</strong> No. Beginners start with the letters and sounds.</p>'
+    + '<p><strong>Can I pick a female teacher?</strong> Yes, ask when you book, &amp; the coordinator matches you: <a href="/free-trial">request a trial</a>.</p>'
+    + '<h2>Start</h2><p><strong>Ready to begin?</strong> Request a free trial and the coordinator will suggest a time that suits your week.</p>';
+  assert.deepEqual(articleQuestionAnswers(list), [
+    { question: 'Do I need to know Arabic before my first lesson?', answer: 'No. Beginners start with the letters and sounds.' },
+    { question: 'Can I pick a female teacher?', answer: 'Yes, ask when you book, & the coordinator matches you: request a trial.' },
+  ]);
+  const both = '<h2>Is online Hifz possible alongside school?</h2><p>Yes. Short daily lessons at a fixed time can be arranged around school.</p>' + list;
+  assert.equal(articleQuestionAnswers(both).length, 3);
+  assert.equal(articleQuestionAnswers(both, 2).length, 2);
+});

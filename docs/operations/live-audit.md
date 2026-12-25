@@ -10,7 +10,7 @@ sources:
   - code: scripts/keyword-coverage.mjs
   - code: src/lib/search-intent.js
   - code: .github/workflows/oqc-quality-checks.yml
-verified_at: acb8d38
+verified_at: ff1c388
 ---
 
 # Live site audit
@@ -31,3 +31,6 @@ Topic coverage takes each page's main phrase from `src/lib/search-intent.js` and
 
 > ⚠️ `production-smoke` looks for exact words on named live pages. When the text of such a page is replaced, change the words in
 > `.github/workflows/oqc-quality-checks.yml` in the same pull request, or the job fails after the merge although the page is fine.
+
+> ⚠️ GitHub's machines sometimes cannot open a connection to the site for minutes while it is up for everyone else. The first
+> `production-smoke` step now keeps trying for ten minutes. Run a job again before treating "Could not connect" as an outage.
