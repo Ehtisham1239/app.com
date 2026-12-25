@@ -6,8 +6,9 @@ updated: 2026-12-25
 sources:
   - code: src/app/globals.css
   - code: src/lib/sanitize.js
+  - code: src/components/site/content-image.jsx
   - code: scripts/responsive-audit.mjs
-verified_at: 2e70d81
+verified_at: 0e628a0
 ---
 
 # CMS tables on public pages
@@ -25,3 +26,7 @@ Arabic in article text belongs in `<span lang="ar" dir="rtl">`. The stylesheet s
 > ⚠️ The CMS editor saves a pixel `width` on tables. It beats `width:100%`, so the cap needs `max-width: 100% !important`.
 
 > ⚠️ `scripts/responsive-audit.mjs` pins the row and column counts of the live Dallas page tables. A CMS edit that adds an empty row fails the audit.
+
+> ⚠️ A table that needs the last column on a phone (the makharij chart keeps its letters there) must stay at four columns or fewer. With five, the last column starts off screen.
+
+> ⚠️ The logo badge on hero pictures hides whatever is in the bottom right corner. Images with `"kind": "chart"` in `image-manifest.json` are shown without it, and their article gets no second photo.
