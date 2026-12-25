@@ -15,7 +15,8 @@ sources:
   - code: supabase/migrations/20261225210000_plain_copy.sql
   - code: supabase/migrations/20261225230000_article_rewrites.sql
   - code: tests/article-rewrites-migration.test.mjs
-verified_at: c503870
+  - code: src/lib/constants.js
+verified_at: b406cfa
 ---
 
 # How the site's words are written, and where they live
@@ -46,6 +47,9 @@ a new page aloud before publishing it.
 - Eight categories (`ARTICLE_CATEGORIES` in `src/lib/constants.js`; the editor offers only these) and at most three short tags.
 - Titles in sentence case that say what the reader gets. A search title of its own only when the title is too long.
 - An article that carries a teacher's name is shown to that teacher after a rewrite.
+
+> ⚠️ The first blog page holds 13 articles and later pages 12 (`getPostPage`), because one wide card and twelve small ones
+> leave no gap in rows of two or three. Another number brings the gap back.
 
 On 25 December 2026, 55 long articles of that month were written again (20261225230000), because they said the same things in
 the same order. The database keeps the older versions in `content_revisions`; the panel has no button for them, so bringing one
