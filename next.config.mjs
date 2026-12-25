@@ -49,6 +49,10 @@ const nextConfig = {
       { source: "/images/cms/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/images/islamic/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/icons/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Static US landing pages (public/usa-quran-classes) answered with max-age=0 and no shared-cache lifetime, so every
+      // paid-click visit waited ~1 s for the origin (measured 25 Dec 2026). Let the edge keep them for an hour; browsers still revalidate.
+      { source: "/usa-quran-classes", headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }] },
+      { source: "/usa-quran-classes/states", headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }] },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store, max-age=0" }] },
       // The production alias (appcom-online-quran-college.vercel.app) serves the same pages as
       // www.onlinequrancollege.com. Keep every *.vercel.app host out of search indexes so only the
@@ -156,10 +160,8 @@ const nextConfig = {
       { source: "/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child", destination: "/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia", permanent: true },
       // Site crawl 21 Dec 2026: four blog slugs linked from published articles were never published.
       // Bodies corrected by migration 20261222050000; keep any old copy of those links working.
-      // (The fourth slug, what-to-look-for-in-one-to-one-online-tajweed-lessons, became a published article on 23 Dec 2026, so it has no redirect.)
-      { source: "/blog/female-quran-teachers-for-online-reading-and-tajweed-lessons", destination: "/blog/female-quran-teacher-online-for-women-and-girls", permanent: true },
+      // (Three of the four slugs became published articles on 23 Dec 2026 - what-to-look-for-in-one-to-one-online-tajweed-lessons, female-quran-teachers-for-online-reading-and-tajweed-lessons and online-quran-recitation-classes-with-personalised-feedback - so they have no redirect.)
       { source: "/blog/online-quran-learning-for-adults-returning-after-a-long-break", destination: "/blog/returning-to-quran-study-adults", permanent: true },
-      { source: "/blog/online-quran-recitation-classes-with-personalised-feedback", destination: "/blog/tajweed-practice-with-feedback", permanent: true },
       ...courses.map((slug) => ({ source: `/${slug}`, destination: `/courses/${slug}`, permanent: true })),
       { source: "/hifz-ul-quran-course", destination: "/courses/hifz-quran", permanent: true },
       // Duplicate course (17 Nov 2026, owner): "Quran Recitation" repeated the Nazara course's
