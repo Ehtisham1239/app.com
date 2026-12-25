@@ -26,6 +26,8 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[academic-subjects]] -- academic tuition category, its page and what it must not claim
 - [[assistant-facts]] -- /llms-full.txt facts file that trains the Hatchium chatbot
 - [[rich-tables]] -- tables, links and Arabic inside CMS text, and how they fit a phone
+- [[tajweed-colours]] -- how the Quran examples in the Tajweed guides get their colours, and how the rules were checked
+- [[lesson-plates]] -- the drawn charts and covers, and how to change or add one
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
 - [[location-pages]] -- which city and state pages search engines may show, the Maghrib table and the local guides
 - [[markdown-copies]] -- the Markdown version of public pages that AI assistants can ask for
