@@ -15,3 +15,12 @@ const freeTrialPage = readFileSync(new URL('../src/app/(site)/free-trial/page.js
 test('free-trial visible copy contains its curated high-intent topic', () => {
   assert.ok(freeTrialPage.includes(SEARCH_INTENTS['/free-trial'].phrase));
 });
+
+// 25 Dec 2026: the UK hub lost its main phrase when its long text was replaced, and nothing noticed until a live crawl.
+test('every country hub says its main topic in the introduction visitors read first', () => {
+  for (const slug of ['united-states', 'united-kingdom', 'canada', 'australia', 'united-arab-emirates']) {
+    const { phrase, intro } = SEARCH_INTENTS[`/locations/${slug}`];
+    assert.ok(intro.toLowerCase().includes(phrase.toLowerCase()), slug);
+    assert.ok(intro.length < 300, `${slug}: ${intro.length} characters`);
+  }
+});

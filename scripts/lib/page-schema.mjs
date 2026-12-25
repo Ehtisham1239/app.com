@@ -22,3 +22,20 @@ export function isWebPageIdentity(node, canonicalUrl) {
     return false;
   }
 }
+
+// Courses sold in several plans carry an AggregateOffer (lowPrice/highPrice); a single price stays an Offer.
+function hasPricedOffer(offer) {
+  if (!offer?.priceCurrency) return false;
+  if (offer["@type"] !== "AggregateOffer") return offer.price != null;
+  const low = Number(offer.lowPrice), high = Number(offer.highPrice);
+  return offer.lowPrice != null && offer.highPrice != null && low > 0 && low <= high;
+}
+
+export function isCompleteCourse(node) {
+  return Boolean(
+    node?.name && node.description && node.provider
+    && node.hasCourseInstance?.courseMode === "Online"
+    && !node.startDate
+    && (!node.offers || hasPricedOffer(node.offers)),
+  );
+}

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 // landing page (CEO, 5 Nov 2026), indexable since 18 Nov 2026.
 const FORM_HERO_PAGES=new Set(["/usa-quran-classes"]);
 import {mkdirSync,writeFileSync} from "node:fs";
-import { isWebPageIdentity } from "./lib/page-schema.mjs";
+import { isCompleteCourse, isWebPageIdentity } from "./lib/page-schema.mjs";
 const base=(process.argv[2]||"http://localhost:3012").replace(/\/$/,"");
 const out=process.argv[3]||"artifacts/page-quality";mkdirSync(out,{recursive:true});
 const decode=s=>String(s||"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#x([0-9a-f]+);/gi,(_,v)=>String.fromCodePoint(parseInt(v,16))).replace(/&#(\d+);/g,(_,v)=>String.fromCodePoint(+v));
@@ -25,7 +25,7 @@ await Promise.all(Array.from({length:3},async()=>{while(cursor<urls.length){cons
  const validVideo=Boolean(video?.name&&video.description&&video.uploadDate&&video.thumbnailUrl?.[0]&&player&&+player.width>0&&+player.height>0);
  if(validVideo){const thumbnail=new URL(video.thumbnailUrl[0]);if(thumbnail.origin===canonicalOrigin)images.add(thumbnail.pathname);}
  const og=metas.find(m=>m.property==="og:title")?.content,ogDesc=metas.find(m=>m.property==="og:description")?.content;
- for(const [condition,reason]of [[status===200,"status"],[Boolean(title&&description),"title/description"],[Boolean(canonical&&new URL(canonical).href===url.href),"canonical"],[(body.match(/<h1[\s>]/g)||[]).length===1,"one H1"],[Boolean(web&&new URL(web.url).href===url.href),"WebPage identity"],[Boolean(org),"shared organisation"],[heroImages.length>0||validVideo||FORM_HERO_PAGES.has(path),"top visual"],[!video||validVideo,"video metadata and matching player"],[heroImages.every(x=>x.alt?.trim()&&+x.width>0&&+x.height>0),"image alt/dimensions"],[Boolean(og&&ogDesc),"social metadata"],[graph.every(x=>x["@type"]!=="Course"||(x.hasCourseInstance?.courseMode==="Online"&&!x.startDate&&(!x.offers||(x.offers.price!=null&&x.offers.priceCurrency))&&x.provider&&x.name&&x.description)),"course fields"]])if(!condition)failures.push({path,reason});
+ for(const [condition,reason]of [[status===200,"status"],[Boolean(title&&description),"title/description"],[Boolean(canonical&&new URL(canonical).href===url.href),"canonical"],[(body.match(/<h1[\s>]/g)||[]).length===1,"one H1"],[Boolean(web&&new URL(web.url).href===url.href),"WebPage identity"],[Boolean(org),"shared organisation"],[heroImages.length>0||validVideo||FORM_HERO_PAGES.has(path),"top visual"],[!video||validVideo,"video metadata and matching player"],[heroImages.every(x=>x.alt?.trim()&&+x.width>0&&+x.height>0),"image alt/dimensions"],[Boolean(og&&ogDesc),"social metadata"],[graph.every(x=>x["@type"]!=="Course"||isCompleteCourse(x)),"course fields"]])if(!condition)failures.push({path,reason});
  for(const image of heroImages)if(image.src?.startsWith("/"))images.add(image.src);
  rows.push({path,status,title,description,canonical,heroImages:heroImages.map(x=>x.src),schemas:graph.map(x=>x["@type"])});
 }catch(error){failures.push({path,reason:error.message});}}}));

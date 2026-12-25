@@ -6,9 +6,10 @@ import { restoreLegacyParagraphTables } from "./legacy-table-markup.js";
 const ownSite = /^https?:\/\/(?:www\.)?onlinequrancollege\.com(?=[/?#]|$)/i;
 
 // "/blog/x" for a link to one of our own pages, null for everything else.
+// "/blog/x/" would answer with a redirect first, so the last slash is dropped here.
 function ownPath(href = "") {
   const path = ownSite.test(href) ? href.replace(ownSite, "").replace(/^(?!\/)/, "/") : href;
-  return /^\/(?!\/)/.test(path) ? path : null;
+  return /^\/(?!\/)/.test(path) ? path.replace(/^(\/[^?#]*?)\/+(?=[?#]|$)/, "$1") : null;
 }
 
 // Admin-written HTML is cleaned before it is rendered on the public site.

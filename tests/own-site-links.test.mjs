@@ -11,6 +11,10 @@ test("full links to our own pages become ordinary internal links", () => {
     ["https://onlinequrancollege.com", "/"],
     ["https://www.onlinequrancollege.com?x=1", "/?x=1"],
     ["/pricing", "/pricing"],
+    ["/pricing/", "/pricing"],
+    ["https://www.onlinequrancollege.com/blog/x/?a=1#b", "/blog/x?a=1#b"],
+    ["/blog/x#top/", "/blog/x#top/"],
+    ["/", "/"],
   ]) assert.equal(link(href), `<a href="${path}">x</a>`, href);
 });
 
