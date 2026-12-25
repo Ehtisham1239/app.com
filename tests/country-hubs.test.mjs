@@ -39,8 +39,8 @@ test("contact page states its primary topic in visible main content", () => {
 
 test("USA landing page clearly explains trial packages and provides a direct phone CTA", () => {
   const page = read("src/components/site/location-page.jsx");
-  assert.match(page, /3-day free trial with Package 1, Package 2, Package 3, Package 4 and Leisure/);
-  assert.match(page, /Weekend does not include a free trial/);
+  assert.match(page, /3-day free trial with Packages 1 to 4 and Leisure, and no card is needed\. Only the Weekend plan is excluded\./);
+  assert.match(page, /A 3-day free trial is available with Package 1, Package 2, Package 3, Package 4 and Leisure\. The Weekend plan does not include a free trial/);
   assert.match(page, /Which USA packages include a 3-day free trial/);
   assert.match(page, /17869645678/);
   assert.match(page, /Call our US team/);

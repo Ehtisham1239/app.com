@@ -59,6 +59,13 @@ test('an article about one country leads to its own country before another one (
   assert.deepEqual(relatedArticles(general, [canada, general], 1), [canada], 'a general article may still lead to a country');
 });
 
+test('the cards under an article do not show the same picture twice while another good one exists (26 Dec 2026)', () => {
+  const mk = (slug, cover_url) => ({ slug, category: 'Hifz', tags: ['Hifz'], cover_url });
+  const [current, a, b, c] = [mk('a-current', '/x.webp'), mk('b-one', '/lines.webp'), mk('c-two', '/lines.webp'), mk('d-three', '/amma.webp')];
+  assert.deepEqual(relatedArticles(current, [current, a, b, c], 2), [a, c]);
+  assert.deepEqual(relatedArticles(current, [current, a, b], 2), [a, b], 'with no other choice the same picture may repeat');
+});
+
 test('FAQ markup comes only from visible question headings and the paragraph under them (AEO, 19 Nov 2026)', async () => {
   const { articleQuestionAnswers } = await import('../src/lib/article-answers.js');
   const html = '<p>Intro</p><h2>The short comparison</h2><p>Not a question so it is skipped entirely here.</p>'

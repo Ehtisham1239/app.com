@@ -112,7 +112,7 @@ export default async function CoursesPage() {
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
               <h2 id="academic-subjects-teaser" className="text-2xl sm:text-3xl">Academic tuition for school and college subjects</h2>
-              <p className="mt-2 max-w-2xl text-ink-soft">Live one-to-one online tutoring in {academic.length} school and college subjects. Admissions confirms tutor availability, fees and trial eligibility before lessons begin.</p>
+              <p className="mt-2 max-w-2xl text-ink-soft">Live one-to-one online tutoring in {academic.length} school and college subjects. Before lessons begin, Admissions tells you which tutor is free, what it costs and whether there is a trial.</p>
             </div>
             <Link href="/academic-subjects" className="btn btn-outline">View academic subjects</Link>
           </div>

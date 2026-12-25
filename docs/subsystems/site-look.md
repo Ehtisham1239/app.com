@@ -2,7 +2,7 @@
 title: How the site looks, and where its pictures come from
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - code: src/app/globals.css
   - code: src/lib/covers.js
@@ -46,6 +46,9 @@ data and the sitemap always name the same picture.
 The scenes an image generator made in October 2026 (`/images/learning`, `/images/islamic`, `/images/blog-20261028`,
 `media/regenerated/2026-10`) count as no picture. Their files stay on the server, because search engines and
 old links still ask for them.
+
+Several articles share a plate. The three cards under an article stand side by side, so `relatedArticles` in
+`src/lib/article-resources.js` takes the next fitting article when the picture would come twice.
 
 A teacher without a photograph is shown by the first letter of the name.
 

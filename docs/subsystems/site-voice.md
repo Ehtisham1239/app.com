@@ -2,7 +2,7 @@
 title: How the site's words are written, and where they live
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - code: src/lib/search-intent.js
   - code: src/lib/market-guides.js
@@ -18,6 +18,9 @@ sources:
   - code: tests/article-rewrites-migration.test.mjs
   - code: src/lib/constants.js
   - code: src/components/site/blog-index.jsx
+  - code: src/lib/australia-regions.js
+  - code: public/usa-quran-classes/states/index.html
+  - code: supabase/migrations/20261226010000_teachers_and_course_lengths.sql
   - code: src/app/llms.txt/route.js
 verified_at: f0d6cad
 ---
@@ -64,6 +67,9 @@ older versions in `content_revisions`; the panel has no button for them, so brin
 "Keep reading" under an article prefers the reader's own country and puts other countries last. It knows the country from the
 article's tags (`COUNTRY_TAGS` in `src/lib/article-resources.js`), so an article about one country needs that country as a tag.
 
+> ⚠️ A length of time is stated in two places: on the course and in an article with the arithmetic (Hifz, Noorani Qaida). Until 26
+> December 2026 the Hifz course said "two to four years" and the article "about seven" for five lines a day. Change both.
+
 Two places in the code describe single articles in a few words: the topic lists above the cards on `/blog`
 (`src/components/site/blog-index.jsx`) and `/llms.txt`. When an article gets another subject, change its line there too.
 
@@ -74,6 +80,9 @@ Two places in the code describe single articles in a few words: the topic lists 
 | Introductions of courses, learning guides and the five countries | `src/lib/search-intent.js` |
 | Country guides, steps and questions | `market-guides.js`, `country-hubs.js`, `us-hub.js`, `uk-hub.js` in `src/lib` |
 | Text shared by all country and city pages | `location-page.jsx`; see [[location-pages]] |
+| Clock and advice for the Australian states | `src/lib/australia-regions.js` |
+| The US page and the list of US states | plain HTML in `public/usa-quran-classes`; the headings behind `?v=` belong to Google Ads groups |
+| Teacher profiles, length of a course | CMS; last rewritten by `20261226010000_teachers_and_course_lengths.sql` |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
 | Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql` |

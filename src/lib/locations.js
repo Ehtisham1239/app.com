@@ -944,11 +944,8 @@ export function locationBreadcrumbs(country, city) {
 }
 
 export function locationSearchIntro(country, city) {
-  const place = city ? `${city.name}, ${country.name}` : country.name;
   if (arabicFirst(country, city)) return `Online Arabic classes in ${countryInName(country)}, live and one-to-one, for kids and adults. Start with the Arabic letters or with the Arabic of the Quran, and try 3 days free.`;
-  return city
-    ? `Online Quran and Arabic classes in ${place}, live and one-to-one, for kids and adults. Noorani Qaida, Tajweed, Hifz and Quranic Arabic, at an hour on your own clock.`
-    : `Online Quran and Arabic classes in ${countryInName(country)}, live and one-to-one, for kids and adults. Noorani Qaida, Tajweed, Hifz and Quranic Arabic, at an hour on your own clock.`;
+  return `Online Quran and Arabic classes in ${city?.name || countryInName(country)} for kids and adults, live and one-to-one: Noorani Qaida, Tajweed, Hifz and Quranic Arabic, ${city ? `on ${city.name} time` : "at an hour on your own clock"}.`;
 }
 
 // Pathway decision (26–28 Oct 2026): only the country hubs for approved markets

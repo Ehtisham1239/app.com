@@ -7,7 +7,7 @@ export const DEFAULT_SETTINGS = {
     tagline: "Live one-to-one Quran lessons for children and adults, wherever you live.",
     established: "",
     description:
-      "Live one-to-one online Quran, Tajweed, Hifz, Arabic and Islamic studies classes for children and adults, with teacher preferences and flexible timings. Teacher availability is confirmed before enrolment.",
+      "Live one-to-one online classes in Quran reading, Tajweed, Hifz, Arabic and Islamic studies, for children and adults. You can ask for a female teacher and choose an hour on your own clock.",
   },
   "site.contact": {
     email: "info@onlinequrancollege.com",
