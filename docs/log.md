@@ -29,4 +29,4 @@ Append-only. Newest entries at the bottom.
 
 - 2026-12-25: added [[location-pages]] (sixteen city guides, Maghrib tables, eight state pages hidden) and [[semrush-export-triage]] (from the unmerged #516); [[public-links]], [[rich-tables]] and [[academic-subjects]] updated
 
-- 2026-12-25: added [[package-updates]] (Next.js 16.5.3 security update); [[live-audit]] updated (the smoke check names page text directly)
+- 2026-12-25: added [[package-updates]] (Next.js 16.5.3 security update) and [[markdown-copies]]; [[live-audit]] updated (the smoke check names page text directly)
