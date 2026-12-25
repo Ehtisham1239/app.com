@@ -1,6 +1,6 @@
 import { SEARCH_INTENTS } from "@/lib/search-intent";
 import { isAcademicCourse } from "@/lib/academic";
-import { COURSE_SUPPORT, supplementalCourseFaqs } from "@/lib/course-support";
+import { supplementalCourseFaqs } from "@/lib/course-support";
 import { ContentImage } from "@/components/site/content-image";
 import { SITE_URL } from "@/lib/config";
 import { safeJsonLd, faqSchema, breadcrumbSchema } from "@/lib/seo";
@@ -63,19 +63,17 @@ export default async function CoursePage({ params }) {
 
       <div className="page-wrap grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
-          {intent && <section className="mb-8 border-l-4 border-gold-400 pl-5"><h2 className="text-2xl">{intent.heading}</h2><p className="mt-3 text-ink-soft">{intent.intro}</p></section>}
+          {intent && <h2 className="mb-5 text-2xl sm:text-3xl">{intent.heading}</h2>}
           {course.description_html && <div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(course.description_html) }} />}
-
-          {!course.description_html?.includes("oqc-course-support-20261029") && COURSE_SUPPORT[course.slug]?.length > 0 && <section className="prose-oqc mt-10" aria-labelledby="course-preparation"><h2 id="course-preparation">Prepare for this learning path</h2><ul>{COURSE_SUPPORT[course.slug].map(([path, label, detail]) => <li key={path}><Link href={path}>{label}</Link>. {detail}</li>)}</ul><p>Compare the <Link href="/learn#course-comparison">course starting points and learning goals</Link>, then discuss a suitable plan with the coordinator.</p></section>}
 
           {courseReading(course.slug).length > 0 && <nav aria-labelledby="course-reading" className="mt-10"><h2 id="course-reading" className="text-2xl">Further reading</h2><ul className="mt-4 grid gap-x-8 sm:grid-cols-2">{courseReading(course.slug).map(({ label, href }) => <li key={href}><Link href={href} className="flex min-h-11 items-center border-t border-line-strong py-2 font-semibold text-leaf-700">{label}</Link></li>)}</ul></nav>}
           {course.slug === "arabic-language" && (
             <p className="mt-8 text-ink-soft">Already reading the Quran aloud? Try the first vocabulary exercise in our <Link href="/blog/arabic-for-quran-readers" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">guide to getting started with Quranic Arabic</Link> before choosing where to begin.</p>
           )}
-          {!academic && <section className="surface mt-10 space-y-3 p-6"><h2 className="text-2xl">Plan lessons around your family</h2><p>Explore local scheduling and fee guidance before requesting a trial.</p><div className="flex flex-wrap gap-3"><Link href="/locations/united-states" className="btn btn-outline">USA families</Link><Link href="/locations/united-kingdom" className="btn btn-outline">UK families</Link><Link href="/locations/canada" className="btn btn-outline">Canadian families</Link><Link href="/locations/australia" className="btn btn-outline">Australian families</Link><Link href="/locations/united-arab-emirates" className="btn btn-outline">UAE families</Link><Link href="/learn" className="btn btn-outline">Learning guides</Link></div></section>}
+          {!academic && <section className="surface mt-10 space-y-3 p-6"><h2 className="text-2xl">Lesson hours where you live</h2><p>Each page shows the hours on your own clock and what the fees look like there.</p><div className="flex flex-wrap gap-3"><Link href="/locations/united-states" className="btn btn-outline">USA families</Link><Link href="/locations/united-kingdom" className="btn btn-outline">UK families</Link><Link href="/locations/canada" className="btn btn-outline">Canadian families</Link><Link href="/locations/australia" className="btn btn-outline">Australian families</Link><Link href="/locations/united-arab-emirates" className="btn btn-outline">UAE families</Link><Link href="/learn" className="btn btn-outline">Learning guides</Link></div></section>}
           {course.outcomes?.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-[1.9rem] text-mushaf-900">Learning goals</h2>
+              <h2 className="text-[1.9rem] text-mushaf-900">What you will learn</h2>
               <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
                 {course.outcomes.map((o) => (
                   <li key={o} className="flex gap-3 border-t border-line-strong py-3 text-ink">
@@ -129,7 +127,7 @@ export default async function CoursePage({ params }) {
           <div className="surface overflow-hidden">
             <div className="board px-6 py-5">
               <p className="text-lg font-semibold text-gold-300">At a glance</p>
-              {fromPrice === null && <p className="mt-2 text-sm text-white/80">Request the approved fee for this course before enrolling.</p>}
+              {fromPrice === null && <p className="mt-2 text-sm text-white/80">{academic ? "Admissions confirms the fee for this subject before lessons begin." : "The fee depends on how many lessons you take a week."}</p>}
               {fromPrice !== null && (
                 <p className="mt-2 text-white/80">
                   From <span className="font-display text-3xl text-white">{formatMoney(fromPrice, "USD")}</span> /month
@@ -150,7 +148,7 @@ export default async function CoursePage({ params }) {
               </Link>
               {!academic && (
                 <Link href="/pricing" className="btn btn-ghost w-full">
-                  Compare packages
+                  See the fees
                 </Link>
               )}
               {academic && <Link href="/academic-subjects" className="btn btn-ghost w-full">All academic subjects</Link>}

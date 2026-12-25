@@ -14,11 +14,11 @@ export const revalidate = 3600;
 export const metadata = contentMetadata({ title: "Online Quran Courses: Noorani Qaida, Tajweed & Hifz", seo_noindex: false }, { path: "/courses", description: "Find the right live Quran course for your level. Start with Arabic letters, practise recitation with Tajweed or compare Hifz and revision options." });
 
 const internationalGuides = [
-  ["/blog/online-quran-class-fees-uk-comparison", "the UK", "Compare online Quran lesson fees and what packages cover."],
-  ["/blog/online-quran-lessons-usa-time-zones", "the USA", "Plan a lesson around your time zone and weekly routine."],
-  ["/blog/online-quran-lessons-canada-time-zones", "Canada", "Check the proposed lesson date and time against your local school schedule."],
-  ["/blog/quran-lessons-australia-time-zones", "Australia", "Plan around local school hours and daylight-saving differences."],
-  ["/blog/online-quran-lessons-uae-families", "the UAE", "Prepare your course, language and scheduling questions for Admissions."],
+  ["/blog/online-quran-class-fees-uk-comparison", "the UK", "What a month costs, and what to compare before you pay."],
+  ["/blog/online-quran-lessons-usa-time-zones", "the USA", "Six US time zones, and what daylight saving does to a lesson."],
+  ["/blog/online-quran-lessons-canada-time-zones", "Canada", "Lesson times from Halifax to Vancouver, and the clock changes in 2027."],
+  ["/blog/quran-lessons-australia-time-zones", "Australia", "Why Sydney and Brisbane are an hour apart in summer."],
+  ["/blog/online-quran-lessons-uae-families", "the UAE", "One clock all year, your own school week and a quote in dirhams."],
 ];
 
 const learningGoals = [
@@ -28,11 +28,11 @@ const learningGoals = [
 ];
 
 const startingPoints = [
-  { slug: "noorani-qaida", label: "Start with Arabic letters", detail: "Practise recognising letters, short vowels and the way letters join." },
-  { slug: "quran-nazara", label: "Read with confidence", detail: "Read a short passage aloud and get feedback on pronunciation and fluency." },
+  { slug: "noorani-qaida", label: "Start with Arabic letters", detail: "Learn the letters, the short vowels and how letters join into words." },
+  { slug: "quran-nazara", label: "Read the Quran aloud", detail: "Read a few lines to a teacher and put each mistake right as you go." },
   // A learning page, not a CMS course record, so it is always available.
   { slug: "tajweed", always: true, label: "Correct your Tajweed", detail: "Recite to a teacher who listens for letters, stretching and stops." },
-  { slug: "hifz-quran", label: "Work on memorisation", detail: "Make room for both new verses and revision of what you already know." },
+  { slug: "hifz-quran", label: "Memorise the Quran", detail: "Learn new verses and keep the old ones, with revision every day." },
 ];
 
 export default async function CoursesPage() {
@@ -52,7 +52,7 @@ export default async function CoursesPage() {
       {courses.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(courseListSchema(courses, SITE_URL)) }} />}
       <PageHero path="/courses" modified={STATIC_PAGES_REVIEWED}
         title="Online Quran courses for every age and level"
-        intro="Still learning the Arabic letters? Start with Noorani Qaida. Already reading? Explore Tajweed or Hifz. A trial helps you and the teacher find the right pace."
+        intro="Still learning the Arabic letters? Start with Noorani Qaida. Already reading? Go to Tajweed or Hifz. If you are somewhere in between, a teacher will hear you read in the trial and tell you."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#all-courses" className="btn btn-gold">
@@ -86,15 +86,15 @@ export default async function CoursesPage() {
       <section className="page-wrap pb-12" aria-labelledby="choose-course">
         <div className="max-w-3xl space-y-4">
           <h2 id="choose-course" className="text-2xl sm:text-3xl">How to choose your starting course</h2>
-          <p>If the learner is still recognising Arabic letters or joining sounds, ask about Noorani Qaida. If they can read words but need help with accuracy and recitation rules, look at our <Link href="/courses/tajweed" className="text-leaf-700 underline">online Tajweed classes</Link>. Memorisation, Arabic and translation have different aims; explain what you want to learn before choosing a course. Explore our <Link href="/free-quran-learning-resources" className="text-leaf-700 underline">free Quran learning resources</Link> for practice between lessons.</p>
-          <p>Use the <Link href="/learn/quran-for-kids" className="text-leaf-700 underline">guide to Quran classes for kids</Link> to prepare for a child’s first lesson, or read the <Link href="/learn/quran-for-adults" className="text-leaf-700 underline">Quran guide for adult beginners</Link> if you are starting from the alphabet or returning to study. If you have a teacher preference, see how to <Link href="/learn/female-quran-teacher" className="text-leaf-700 underline">request a female Quran teacher</Link>.</p>
-          <p>Before regular lessons begin, confirm the class length, days, local time zone, teacher preference and approved fee with the coordinator. Read the <Link href="/pricing" className="text-leaf-700 underline">package details</Link> and <Link href="/refund-policy" className="text-leaf-700 underline">refund policy</Link>, and use the <Link href="/contact" className="text-leaf-700 underline">contact form</Link> for questions about your circumstances.</p>
+          <p>If you are still learning the letters, or join them slowly, start with Noorani Qaida. If you can read words but are not sure of the rules, look at our <Link href="/courses/tajweed" className="text-leaf-700 underline">online Tajweed classes</Link>. Hifz is for people who already read well. Arabic and translation are about understanding, so you can take them at any reading level. In the meantime, there are <Link href="/free-quran-learning-resources" className="text-leaf-700 underline">free Quran learning resources</Link> to practise with at home.</p>
+          <p>For a child’s first lesson, read the <Link href="/learn/quran-for-kids" className="text-leaf-700 underline">guide to Quran classes for kids</Link>. If you are an adult starting from the alphabet, or coming back after years away, there is a <Link href="/learn/quran-for-adults" className="text-leaf-700 underline">Quran guide for adult beginners</Link>. You can also <Link href="/learn/female-quran-teacher" className="text-leaf-700 underline">request a female Quran teacher</Link>.</p>
+          <p>Before regular lessons begin, the coordinator agrees the days, the time on your clock, the teacher and the fee with you. The <Link href="/pricing" className="text-leaf-700 underline">package details</Link> and the <Link href="/refund-policy" className="text-leaf-700 underline">refund policy</Link> are there to read first. For anything else, use the <Link href="/contact" className="text-leaf-700 underline">contact form</Link>.</p>
         </div>
       </section>
       <section className="border-y border-gold-300 bg-cream py-12 sm:py-14" aria-labelledby="international-quran-classes">
         <div className="page-wrap space-y-4">
           <h2 id="international-quran-classes" className="text-2xl sm:text-3xl">Online Quran classes for families abroad</h2>
-          <p className="max-w-3xl">Children and adults can join live one-to-one Quran lessons online. When you request a trial, share your local time zone, a preferred date and time, and what the learner can already read. Admissions checks teacher availability and confirms the lesson time before you enrol.</p>
+          <p className="max-w-3xl">You join from home, wherever that is. Tell us your city, a day and an hour that suit you, and what the learner can read now. We look for a teacher who is free at that hour and agree the time with you before you enrol.</p>
           <ul aria-label="Planning guides by market" className="grid list-none gap-x-10 gap-y-5 py-2 sm:grid-cols-2 lg:grid-cols-3">
             {internationalGuides.map(([href, market, detail]) => (
               <li key={href} className="border-t border-gold-400 pt-2">
@@ -104,7 +104,7 @@ export default async function CoursesPage() {
             ))}
           </ul>
           <p>Country lesson guides: <Link href="/locations/united-kingdom" className="text-leaf-700 underline">UK</Link>, <Link href="/locations/united-states" className="text-leaf-700 underline">USA</Link>, <Link href="/locations/canada" className="text-leaf-700 underline">Canada</Link>, <Link href="/locations/australia" className="text-leaf-700 underline">Australia</Link> and <Link href="/locations/united-arab-emirates" className="text-leaf-700 underline">UAE</Link>.</p>
-          <p className="max-w-3xl">Compare <Link href="/pricing" className="text-leaf-700 underline">fees and packages</Link> or <Link href="/free-trial" className="text-leaf-700 underline">request a trial in your time zone</Link>. Admissions confirms teacher availability, lesson language, currency and fees before enrolment.</p>
+          <p className="max-w-3xl">Compare <Link href="/pricing" className="text-leaf-700 underline">fees and packages</Link> or <Link href="/free-trial" className="text-leaf-700 underline">request a trial in your time zone</Link>.</p>
         </div>
       </section>
       {academic.length > 0 && (
@@ -120,7 +120,7 @@ export default async function CoursesPage() {
       )}
       <CtaBand
         title="Not sure where to start?"
-        text="Tell us the learner’s age and current level. A coordinator will recommend a course and arrange a free assessment class."
+        text="Tell us the learner’s age and what they can read now. A coordinator will suggest a course and arrange a free trial."
         whatsappHref={wa}
       />
     </>

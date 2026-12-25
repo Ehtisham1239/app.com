@@ -15,7 +15,7 @@ sources:
   - code: src/lib/place-search.js
   - code: public/usa-quran-classes/index.html
   - code: public/usa-state-pages/state-pages.css
-verified_at: 31d0df1
+verified_at: db2c328
 ---
 
 # How the site looks, and where its pictures come from
@@ -30,6 +30,9 @@ The look comes from a Quran lesson: paper with a faint star lattice, a green wri
 | Lists and steps | a gold rule above each entry; `.step-mark` is an eight-pointed star and is only for real sequences |
 | Cards that open a page | `.editorial-card` with a plate on top |
 | Clocks on place pages | `PlaceClock`, set by `lessonClocks` in `src/lib/lesson-time.js` |
+
+No small label stands above a page heading, apart from "Policy", "Blog" and an article's category. The words themselves are
+covered in [[site-voice]].
 
 ## Which picture a page shows
 

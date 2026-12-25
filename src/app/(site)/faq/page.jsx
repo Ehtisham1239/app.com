@@ -12,10 +12,10 @@ export const revalidate = 3600;
 export const metadata = contentMetadata({ title: "Questions About Online Quran Classes", seo_noindex: false }, { path: "/faq", description: "Answers about free trials, female teachers, class timings, fees, rescheduling and certificates at Online Quran College, plus what you need for online classes." });
 
 const START_HERE = [
-  { question: "Where should a beginner start?", answer: "Start with Noorani Qaida if you are still learning Arabic letters and short vowels. If you can already read simple words, ask about Quran reading with Tajweed.", href: "/courses", label: "Compare courses by starting level" },
-  { question: "How does the free trial work?", answer: "Eligible plans include a 3-day free trial with no card required. The Weekend plan is excluded. After you send a request, Admissions confirms a teacher and lesson time.", href: "/free-trial", label: "Check trial details and request a lesson" },
-  { question: "How much are online Quran classes?", answer: "Fees depend on the package and weekly lesson frequency. Check the published monthly options and ask Admissions to confirm your final fee and payment currency.", href: "/pricing", label: "Compare monthly fees and plans" },
-  { question: "Can I book in my local time zone?", answer: "Yes. Choose a city and date in the lesson planner so it can account for seasonal clock changes. Admissions confirms the time before the lesson.", href: "/locations", label: "Find your country and lesson planner" },
+  { question: "Where should a beginner start?", answer: "With Noorani Qaida, if you are still learning the Arabic letters and short vowels. If you can already read simple words, go to Quran reading with Tajweed.", href: "/courses", label: "Find your starting point" },
+  { question: "How does the free trial work?", answer: "Send the form, and Admissions finds a teacher and agrees a time with you. You get 3 days of free lessons and no card is needed. Only the Weekend plan has no trial.", href: "/free-trial", label: "Register for the free trial" },
+  { question: "How much are online Quran classes?", answer: "It depends on how many lessons you take a week. The monthly fee of each plan is on the fees page, and you can see it in your own currency.", href: "/pricing", label: "See the monthly fees" },
+  { question: "Can I book in my local time zone?", answer: "Yes, we book every lesson on the clock where you live. Choose your city and a date in the lesson planner and it takes the summer and winter clock changes into account.", href: "/locations", label: "Find your country" },
 ];
 
 export default async function FaqPage() {
@@ -36,14 +36,14 @@ export default async function FaqPage() {
   return (
     <>
       {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />}
-      <PageHero board path="/faq" modified={STATIC_PAGES_REVIEWED} title="Questions about online Quran classes" intro="Find out what happens after you request a trial, how to ask for a teacher, and what to check before paying. Choose a topic to jump straight to its questions.">
+      <PageHero board path="/faq" modified={STATIC_PAGES_REVIEWED} title="Questions about online Quran classes" intro="What happens in a lesson, how the trial works, what it costs and what to do when you have to miss a class.">
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#faq-topics" className="btn btn-gold">Browse questions</a>
           <Link href="/contact" prefetch={false} className="btn btn-outline-light">Ask admissions</Link>
         </div>
       </PageHero>
       <section aria-labelledby="faq-start-here" className="page-wrap pt-10 sm:pt-14">
-        <h2 id="faq-start-here" className="text-2xl text-mushaf-900">Course, trial, fee and scheduling answers</h2>
+        <h2 id="faq-start-here" className="text-2xl text-mushaf-900">What most people ask first</h2>
         <div className="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2">
           {START_HERE.map(({ question, answer, href, label }) => (
             <article key={question} className="border-t-2 border-gold-400 pt-4">

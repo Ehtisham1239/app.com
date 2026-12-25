@@ -197,7 +197,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
       <div ref={topRef} className="surface scroll-mt-28 p-7 text-center shadow-[var(--shadow-lift)] sm:p-9" role="status">
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-leaf-50 text-leaf-700 ring-1 ring-leaf-100"><CheckCircle2 className="size-8" aria-hidden="true" /></span>
         <h2 ref={successHeading} tabIndex={-1} className="mt-4 text-[1.8rem] text-mushaf-900">Request received</h2>
-        <p className="mx-auto mt-2 max-w-md text-ink-soft">{(eligible && successText) || "A coordinator will contact you by WhatsApp or email, usually within 24 hours, to discuss your request."}</p>
+        <p className="mx-auto mt-2 max-w-md text-ink-soft">{(eligible && successText) || "A coordinator will write to you on WhatsApp or by email."}</p>
         {showRef && <p className="mt-4 inline-flex rounded-full bg-gold-50 px-4 py-1.5 font-mono text-sm font-semibold text-gold-700 ring-1 ring-gold-100">Reference: {state.reference}</p>}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {whatsappHref && <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><MessageCircle className="size-5" aria-hidden="true" /> Message us on WhatsApp</a>}
@@ -214,7 +214,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
       <div className="border-b border-line pb-5">
         <h2 className="text-2xl leading-tight text-mushaf-900">{eligible ? "Register for a 3-day free trial" : subject ? `Request ${subject.title}` : `Ask about ${selectedPlan.name}`}</h2>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-          {eligible ? "Tell us who’ll be learning and how to reach you. A coordinator will be in touch to find a time that suits you. No payment card needed." : subject ? "A coordinator will be in touch to confirm the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "A coordinator will be in touch to discuss lesson times and fees. The Weekend plan is excluded from the free trial."}
+          {eligible ? "Tell us who’ll be learning and how to reach you. A coordinator will be in touch to find a time that suits you. No payment card needed." : subject ? "A coordinator will be in touch to confirm the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "A coordinator will be in touch about lesson times and fees. This plan has no free trial."}
         </p>
       </div>
       {(selectedPlan || initialPreferenceNotes) && <div className="rounded-xl border border-leaf-100 bg-leaf-50 p-4 text-sm text-ink-soft" role="group" aria-label="Your enquiry preferences">{selectedPlan && <p>Selected package: <strong>{selectedPlan.name}</strong></p>}{initialPreferenceNotes && <p className="mt-1 whitespace-pre-line">{initialPreferenceNotes}</p>}</div>}

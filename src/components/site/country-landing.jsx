@@ -15,7 +15,7 @@ export function CountryLanding({ hub, fee, teachers = [], trialHref, trustpilotP
           <h2 id="hub-fee" className="text-2xl sm:text-3xl">{fee.question}</h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink">{fee.answer}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link className="btn btn-primary" href={`/pricing?currency=${hub.currency || "USD"}`}>See all packages</Link>
+            <Link className="btn btn-primary" href={`/pricing?currency=${hub.currency || "USD"}`}>See all plans</Link>
             <Link className="btn btn-outline" href={trialHref}>Register for free</Link>
           </div>
         </section>
@@ -44,7 +44,7 @@ export function CountryLanding({ hub, fee, teachers = [], trialHref, trustpilotP
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 id="hub-teachers" className="text-2xl sm:text-3xl">Meet some of our teachers</h2>
-              <p className="mt-2 max-w-2xl text-ink-soft">Each profile lists the teacher’s specialism, qualifications and languages. Tell the coordinator if you have a teacher preference; availability is confirmed before enrolment.</p>
+              <p className="mt-2 max-w-2xl text-ink-soft">Each profile says what the teacher specialises in and which languages they teach in. If you would like one of them, or a female teacher, tell the coordinator; availability is confirmed before enrolment.</p>
             </div>
             <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/teachers">All teachers</Link>
           </div>
@@ -63,7 +63,7 @@ export function CountryLanding({ hub, fee, teachers = [], trialHref, trustpilotP
         <div className="flex flex-wrap items-center justify-between gap-5 border-t border-gold-300 pt-6">
           <div className="max-w-2xl">
             {testimonials.length > 0 ? <h3 className="text-xl font-bold text-mushaf-900">Independent reviews</h3> : <h2 id="hub-reviews" className="text-2xl">Independent reviews</h2>}
-            <p className="mt-2 text-ink-soft">Read what families say on Trustpilot. If you already learn with us, every honest review helps other families choose.</p>
+            <p className="mt-2 text-ink-soft">You can also read our reviews on Trustpilot. If you already learn with us, an honest review of your own helps the next family choose.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-outline" href={trustpilotProfile} target="_blank" rel="noopener noreferrer">Read reviews on Trustpilot</a>

@@ -30,8 +30,8 @@ export function feeAnswer(plans, fx, localCurrency = "GBP", place = "the UK", fa
   const sentences = [
     `Monthly fees at Online Quran College range from ${fmtRange(usd, "USD")}${lessons}.`,
     ...(local ? [`In ${place} that is ${approximate ? "about " : ""}${fmtRange(local, localCurrency)} a month${approximate ? " at the latest available exchange rate" : ""}.`] : []),
-    "Eligible plans start with a free 3-day trial (the Weekend plan is excluded).",
-    ...(familyDiscount?.enabled && Number(familyDiscount.percent) > 0 ? ["Families with more than one learner can receive " + Number(familyDiscount.percent) + "% off each additional child monthly fee through the sibling discount."] : []),
+    "Every plan except the Weekend plan starts with a free 3-day trial.",
+    ...(familyDiscount?.enabled && Number(familyDiscount.percent) > 0 ? [`Each additional child from the same family gets ${Number(familyDiscount.percent)}% off.`] : []),
     "The coordinator confirms the exact fee and payment currency before you enrol.",
   ];
   return { question: FEE_QUESTION, answer: sentences.join(" "), usd, local, localCurrency, approximate };

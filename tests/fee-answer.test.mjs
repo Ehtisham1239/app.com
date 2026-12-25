@@ -17,8 +17,8 @@ test("answer gives the published USD range and an approximate pounds range", () 
   assert.equal(result.approximate, true);
   assert.match(result.answer, /US\$30 to US\$50 for 2 to 4 live one-to-one 30-minute classes a week/);
   assert.match(result.answer, /about £23 to £38 a month at the latest available exchange rate/);
-  assert.match(result.answer, /Weekend plan is excluded/);
-  assert.doesNotMatch(result.answer, /sibling discount|family discount|15% off/i);
+  assert.match(result.answer, /Every plan except the Weekend plan starts with a free 3-day trial/);
+  assert.doesNotMatch(result.answer, /additional child|family discount|15% off/i);
 });
 
 test("approved pounds prices win and are not called approximate", () => {
@@ -42,7 +42,7 @@ test("no published prices means no answer block", () => {
 
 test("fee answer uses the configured sibling discount from backend settings", () => {
   const result = feeAnswer(plans, fx, "GBP", "the UK", { enabled: true, percent: 15 });
-  assert.match(result.answer, /15% off each additional child/);
+  assert.match(result.answer, /Each additional child from the same family gets 15% off/);
   const disabled = feeAnswer(plans, fx, "GBP", "the UK", { enabled: false, percent: 15 });
-  assert.doesNotMatch(disabled.answer, /sibling discount/i);
+  assert.doesNotMatch(disabled.answer, /additional child|15%/i);
 });

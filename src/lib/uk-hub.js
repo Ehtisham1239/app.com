@@ -13,7 +13,7 @@ export function ukHubFaqs() {
   return [
     {
       question: "Can adults learn Quran online in the UK as complete beginners?",
-      answer: "Yes. Adults start at their current level, which can be the Arabic letters with Noorani Qaida, and then move on to Quran reading with Tajweed feedback. Lessons are one-to-one and live online, so you agree a weekly time around work and family in UK time. The coordinator confirms teacher availability before lessons begin.",
+      answer: "Yes. You start with the Arabic letters and Noorani Qaida, and go on to Quran reading with Tajweed when you are ready. Lessons are live and one-to-one, so only your teacher hears your first attempts, and you choose a weekly hour in UK time that fits around work and family.",
     },
   ];
 }

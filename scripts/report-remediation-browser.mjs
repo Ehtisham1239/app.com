@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { auditPage, launchAuditBrowser } from './lib/browser-audit.mjs';
-import { COURSE_SUPPORT } from '../src/lib/course-support.js';
+import { COURSE_READING } from '../src/lib/course-reading.js';
 const base = process.argv[2] || 'http://127.0.0.1:3033';
 const out = process.argv[3] || 'artifacts/report-remediation';
 mkdirSync(out, { recursive: true });
@@ -17,8 +17,7 @@ try {
       for (const course of seed.courses) {
         const response = await page.goto(`${base}/courses/${course.slug}`, { waitUntil: 'load' });
         assert.equal(response.status(), 200);
-        assert.equal(await page.getByRole('heading', { name: 'Prepare for this learning path', exact: true }).count(), 1, 'no duplicate CMS/template support');
-        for (const [path] of COURSE_SUPPORT[course.slug]) assert.ok(await page.locator(`.prose-oqc a[href="${path}"]`).count());
+        for (const [, path] of COURSE_READING[course.slug] || []) assert.ok(await page.locator(`main a[href="${path}"]`).count(), path);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
         report.cases.push({ width, course: course.slug, contextualLinks: true, overflow: false });
       }

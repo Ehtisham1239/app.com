@@ -19,7 +19,7 @@ test("public pricing integrates the approved sibling discount from backend setti
   assert.ok(compare.includes("familyDiscount?.eligible_plan_ids"));
   assert.ok(compare.includes("Apply sibling discount"));
   assert.ok(compare.includes("familyMonthlyEstimate(selectedRow.price.amount_minor, learners, appliedPercent"));
-  assert.ok(answer.includes("familyDiscount.percent") && answer.includes("each additional child"));
+  assert.ok(answer.includes("familyDiscount.percent") && answer.includes("Each additional child from the same family"));
   assert.ok(siteData.includes("return rows;"));
 });
 
@@ -62,7 +62,7 @@ test("pricing metadata covers all priority markets and states the eligible trial
 
 test("homepage clarifies that its package cards are displayed in USD and points visitors to local fee guidance", () => {
   const home = read("src/app/(site)/page.jsx");
-  assert.match(home, /Homepage package prices are shown in US dollars/);
-  assert.match(home, /your country guide for local fee guidance/);
-  assert.match(home, /Admissions confirms the final fee and payment currency/);
+  assert.match(home, /Prices here are in US dollars/);
+  assert.match(home, /The fees page shows them in pounds, Australian dollars and dirhams as well/);
+  assert.match(home, /Admissions confirms your fee before you enrol/);
 });

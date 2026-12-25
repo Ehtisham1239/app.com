@@ -71,15 +71,15 @@ export async function CmsPage({ page }) {
       {(watch || landing) && <CmsPageSchema path={`/${page.slug}`} />}
       {watch && <div className="page-wrap pt-10"><h1>{page.title}</h1></div>}
       {watch && <PageVideo video={video} path={`/${page.slug}`} structured={shouldIncludeInSitemap(page, `/${page.slug}`, SITE_URL)} />}
-      {!watch && page.template !== "landing" && <PageHero path={`/${page.slug}`} modified={page.updated_at} published={page.published_at} eyebrow={isPolicy ? "Policy" : undefined} title={page.title} intro={page.excerpt} board={isAbout} visual={page.cover_url ? <ContentImage src={page.cover_url} alt={page.cover_alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" /> : undefined}>{isAbout && <div className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-gold" href="/courses">Explore our courses</Link><Link className="btn btn-outline-light" href="/teachers">Meet our teachers</Link></div>}</PageHero>}
+      {!watch && page.template !== "landing" && <PageHero path={`/${page.slug}`} modified={page.updated_at} published={page.published_at} eyebrow={isPolicy ? "Policy" : undefined} title={page.title} intro={page.excerpt} board={isAbout} visual={page.cover_url ? <ContentImage src={page.cover_url} alt={page.cover_alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" /> : undefined}>{isAbout && <div className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-gold" href="/courses">See our courses</Link><Link className="btn btn-outline-light" href="/teachers">Meet our teachers</Link></div>}</PageHero>}
       {isAbout && (
         <section className="page-wrap pt-12 sm:pt-16" aria-labelledby="about-learning-heading">
           <h2 id="about-learning-heading" className="text-3xl text-mushaf-900">How learning with us works</h2>
           <div className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-3">
             {[
-              { href: "/courses", title: "Choose a starting point", detail: "Compare Noorani Qaida, Tajweed and Hifz by the learner’s current level." },
-              { href: "/teachers", title: "Discuss teacher preferences", detail: "Explore teacher profiles and tell admissions what works for your family." },
-              { href: "/free-trial", title: "Arrange a 3-day free trial", detail: "Share your time zone and availability so admissions can discuss class times." },
+              { href: "/courses", title: "Find your level", detail: "Noorani Qaida for the letters, then reading with Tajweed, then Hifz." },
+              { href: "/teachers", title: "Look at the teachers", detail: "Read their profiles, and tell us if you would like a female teacher." },
+              { href: "/free-trial", title: "Try three days free", detail: "Tell us where you live and which hours suit you. No card is needed." },
             ].map(({ href, title, detail }) => (
               <div key={href} className="border-t-2 border-gold-400 pt-3">
                 <h3 className="text-[1.15rem] font-bold"><Link href={href} prefetch={false} className="inline-flex min-h-11 items-center text-mushaf-900 underline decoration-gold-400 decoration-2 underline-offset-4">{title}</Link></h3>
@@ -124,7 +124,7 @@ export async function CmsPage({ page }) {
       {video && !watch && <PageVideo video={{ ...video, primary: false }} />}
       <PageSections sections={sections} data={{ courses, plans, faqs, teachers, testimonials, whatsappHref: wa, heroImage: page.cover_url ? { src: page.cover_url, alt: page.cover_alt } : null }} />
       {!isPolicy && !needs.has("cta") && (
-        <CtaBand title="Learn the Quran with a teacher who cares" text="Request a free 3-day trial on eligible plans; the Weekend plan is excluded. Admissions will confirm a suitable time and teacher availability." whatsappHref={wa} />
+        <CtaBand title="Read a page with a teacher" text="Three days of live lessons, free and without a card. Only the Weekend plan is excluded. Admissions finds a teacher who is free at your hour and agrees the time with you." whatsappHref={wa} />
       )}
     </>
   );

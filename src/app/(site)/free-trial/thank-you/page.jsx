@@ -21,7 +21,7 @@ export default async function TrialThankYouPage({ searchParams }) {
         </span>
         <p className="eyebrow mt-5">JazakAllahu khayran</p>
         <h1 className="mt-2 text-3xl text-mushaf-900">Your trial request has been received</h1>
-        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink-soft">Our admissions coordinator will contact you by WhatsApp or email to confirm your learning needs, teacher preference and a suitable class time. Your lessons begin only after the schedule is agreed.</p>
+        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink-soft">Our coordinator will write to you on WhatsApp or by email to agree the course, the teacher and the time. Lessons begin only once you have agreed the hour.</p>
         {reference && <p className="mt-5 inline-flex rounded-full bg-gold-50 px-4 py-2 font-mono text-sm font-semibold text-gold-700 ring-1 ring-gold-100">Reference: {reference}</p>}
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href="/courses" className="btn btn-primary">Explore courses</Link>

@@ -87,7 +87,7 @@ test("academic detail pages carry no generic Quran FAQs, trial wording or packag
   const page = read("src/app/(site)/courses/[slug]/page.jsx");
   assert.match(page, /const generalFaqs = academic \? \[\] : faqs\.filter/);
   assert.match(page, /\{academic \? "Send a request" : "Register for free"\}/);
-  assert.match(page, /\{!academic && <section className="surface mt-10 space-y-3 p-6"><h2 className="text-2xl">Plan lessons around your family/);
+  assert.match(page, /\{!academic && <section className="surface mt-10 space-y-3 p-6"><h2 className="text-2xl">Lesson hours where you live/);
   assert.match(page, /\{!academic && \(\s*<Link href="\/pricing"/);
 });
 

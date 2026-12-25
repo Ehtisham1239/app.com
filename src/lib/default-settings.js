@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS = {
     phone: "+44 7864 710821",
     whatsapp: "447864710821",
     location: "United Kingdom",
-    hours: "Send enquiries anytime; coordinators confirm response times and available class slots",
+    hours: "We agree the hour with you. Write to us at any time.",
   },
   "site.social": {
     facebook: "https://www.facebook.com/OnlineQuranCollegeLtdUK",
@@ -25,11 +25,11 @@ export const DEFAULT_SETTINGS = {
     trustpilot: "",
   },
   "site.hero": {
-    title: "Learn the Quran online with live one-to-one classes",
+    title: "Learn Quran online with live one-to-one classes",
     subtitle: "One teacher, one learner. Start with the Arabic letters, read with Tajweed or begin memorising, at an hour that suits your family.",
     primary_label: "Register for free",
     secondary_label: "Explore courses",
-    badges: ["3-day free trial on eligible plans", "No card needed on eligible plans", "Teacher preference discussed", "Class times confirmed with admissions"],
+    badges: ["3 days free on every plan except Weekend", "No card needed"],
   },
   "site.benefits": [
     { title: "Ask for a female teacher", text: "Say so on the trial form. Admissions tells you who is free at your hour before anything is arranged." },
@@ -44,7 +44,7 @@ export const DEFAULT_SETTINGS = {
     { title: "Meet a teacher", text: "Admissions agrees a time with you and sends the class link. The Weekend plan has no free trial; every other plan does." },
     { title: "Pick a plan", text: "Choose the days and the number of lessons a week, and confirm the fee with the coordinator." },
   ],
-  "site.announcement": { enabled: true, text: "3-day free trial on eligible plans. Weekend plan excluded. No card needed on eligible plans.", link_label: "Request a trial", link: "/free-trial" },
+  "site.announcement": { enabled: true, text: "Three days of free lessons on every plan except Weekend. No card needed.", link_label: "Request a trial", link: "/free-trial" },
   "site.family_discount": {
     enabled: true,
     name: "Sibling Discount",
@@ -74,6 +74,6 @@ export const DEFAULT_SETTINGS = {
   "site.seo": {
     title: "Online Quran College — Live 1-on-1 Online Quran Classes",
     description:
-      "Learn Quran online with live one-to-one classes for children and adults. Explore Noorani Qaida, Tajweed, Hifz and Arabic, and request a 3-day trial on eligible plans.",
+      "Learn Quran online with live one-to-one classes for children and adults. Noorani Qaida, Tajweed, Hifz and Arabic, with 3 days free on every plan except Weekend.",
   },
 };

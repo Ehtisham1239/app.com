@@ -42,3 +42,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-25: added [[tajweed-colours]] (the rules behind the coloured examples, checked against the whole Quran) and [[lesson-plates]] (drawn charts and covers); [[rich-tables]] updated (green table headers, Arabic marked up when the page is built, no second photo in any article)
 
 - 2026-12-25: added [[site-look]] and `docs/brain/ADR-007` (drawn lesson pictures, board and paper instead of generated scenes); [[lesson-plates]] and [[location-pages]] updated (cover list, share picture, clocks, city search)
+
+- 2026-12-25: added [[site-voice]] (plain words, where each text lives, the topic check before a merge); [[site-look]] and [[location-pages]] updated (no labels above headings, the repeated paragraph on hidden places removed)

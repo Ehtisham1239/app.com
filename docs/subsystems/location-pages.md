@@ -18,7 +18,8 @@ sources:
   - code: src/lib/locations.js
   - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
   - code: supabase/migrations/20261225150000_city_local_guides.sql
-verified_at: 31d0df1
+  - code: supabase/migrations/20261225210000_plain_copy.sql
+verified_at: db2c328
 ---
 
 # City, state and country pages
@@ -26,10 +27,12 @@ verified_at: 31d0df1
 Every page under `/locations` is live. Search engines may show only some of them, and the CMS row decides which
 (`pages.seo_noindex`): the five country hubs, sixteen cities with a guide of their own, Maryland and Massachusetts.
 `locationIndexRecord` in `src/lib/locations.js` feeds the robots tag and the sitemap from the same value. The owner's
-rules are in `AGENTS.md`.
+rules are in `AGENTS.md`. Maryland and Massachusetts carry their own school dates and sunset times since 25 December 2026;
+their questions must stay under a heading that begins "Questions about", or the page loses its question list and the markup.
 
 What a city page shows, in this order: time planner, lesson times with the Maghrib table, the local guide (the CMS text,
-only when `seo_noindex` is false), courses, fees, questions, nearby places. A hidden city shows its CMS text lower down.
+only when `seo_noindex` is false), courses, fees, questions, nearby places. A hidden place has no text of its own: the same
+paragraph stood on 143 of them and named currencies the college does not quote, so it was removed on 25 December 2026.
 
 | Part | Where it comes from |
 | --- | --- |

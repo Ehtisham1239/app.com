@@ -21,7 +21,7 @@ const roles = [
     title: "Admissions and Learner Support Coordinator",
     qualification: "Experience in admissions, customer support or education operations.",
     skills: "Clear written English, scheduling across time zones and accurate CRM recordkeeping.",
-    responsibilities: "Follow up on enquiries, match learners with suitable courses and teachers, and coordinate trial bookings.",
+    responsibilities: "Follow up on enquiries, find the right course and teacher for each learner, and arrange the trials.",
     success: "Timely first replies, accurate booking records and clear handovers after trials.",
   },
   {
@@ -38,10 +38,10 @@ export default async function CareersPage() {
   const consent = forms.careers_consent?.trim() || "I agree that Online Quran College Limited may contact me about my careers enquiry.";
   return (
     <>
-      <PageHero board path="/careers" title="Careers & Opportunities" intro="Register your interest in teaching or supporting live online Quran education." />
+      <PageHero board path="/careers" title="Careers & Opportunities" intro="Teach the Quran online with us, or help to run the college." />
       <section aria-labelledby="role-profiles" className="page-wrap pt-12 sm:pt-16">
         <h2 id="role-profiles" className="text-2xl sm:text-3xl">Role profiles</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">Use these profiles to decide where your experience fits. The hiring team confirms current openings and next steps.</p>
+        <p className="mt-3 max-w-2xl text-ink-soft">See which of these is closest to what you do. The hiring team tells you what is open now.</p>
         <div className="mt-8">
           {roles.map((role) => (
             <article key={role.title} className="grid gap-x-12 gap-y-5 border-t border-gold-300 py-8 lg:grid-cols-[17rem_1fr]">
@@ -59,8 +59,8 @@ export default async function CareersPage() {
       <section className="page-wrap grid items-start gap-10 pt-8 sm:pt-10 lg:grid-cols-2">
         <div className="space-y-5">
           <h2 className="text-2xl sm:text-3xl">Work with an e-learning provider</h2>
-          <p>Online Quran College Limited provides live online Quran education. We welcome enquiries from Quran and Arabic teachers, e-learning support professionals and education partners.</p>
-          <p>Tell us which role interests you, your relevant experience, the languages you work in and your availability, including your time zone. We’ll contact you if there is a suitable opening. Please keep identity documents and certificates for a later stage.</p>
+          <p>Online Quran College Limited teaches the Quran live and online. We are glad to hear from Quran and Arabic teachers, from people who have supported online lessons, and from education partners.</p>
+          <p>Tell us which role you have in mind, what you have done so far, which languages you work in and when you are free, with your time zone. We write back if there is an opening that fits. Please don’t send identity documents or certificates yet.</p>
           <Link href="https://www.linkedin.com/company/online-quran-college-ltd/" className="btn btn-outline">Find us on LinkedIn</Link>
         </div>
         {forms.careers_form_hidden === true ? (

@@ -82,11 +82,11 @@ test("teacher availability and fallback copy do not promise unverified options",
   const landing = read("src/components/site/country-landing.jsx");
   const defaults = read("src/lib/default-settings.js");
   assert.doesNotMatch(hubs + landing + defaults, /female or male teacher|male and female teachers|Female & male teachers/i);
-  assert.match(hubs, /records any teacher preference and confirms who is available/);
+  assert.match(hubs, /checks who is available for your course, including a female teacher if you asked for one/);
   assert.match(landing, /availability is confirmed before enrolment/);
   assert.doesNotMatch(defaults, /15% discount|other languages|within one working day|3 days of free classes/i);
-  assert.match(defaults, /Teacher preference discussed/);
-  assert.match(defaults, /No card needed on eligible plans/);
+  assert.match(defaults, /3 days free on every plan except Weekend/);
+  assert.match(defaults, /No card needed/);
 });
 
 test("the reviews button is icon-only on phones and keeps its accessible text", () => {

@@ -1,0 +1,58 @@
+---
+title: How the site's words are written, and where they live
+type: subsystem
+created: 2026-12-25
+updated: 2026-12-25
+sources:
+  - code: src/lib/search-intent.js
+  - code: src/lib/market-guides.js
+  - code: src/lib/country-hubs.js
+  - code: src/lib/course-support.js
+  - code: src/lib/article-resources.js
+  - code: src/components/site/location-page.jsx
+  - code: tests/plain-words.test.mjs
+  - code: scripts/keyword-coverage.mjs
+  - code: supabase/migrations/20261225210000_plain_copy.sql
+verified_at: db2c328
+---
+
+# How the site's words are written, and where they live
+
+The owner asked on 25 December 2026 for a site that reads as if people wrote it. The look is in [[site-look]]; this page is
+about the words. The old texts told a parent to "discuss a suitable starting point" on nearly every page and seldom said what
+happens in a lesson.
+
+## How to write for the site
+
+- Say what happens: "The teacher hears you read and tells you where to start", not "discuss a suitable starting point".
+- Name who does it. A coordinator finds the teacher and agrees the time. The teacher listens and corrects.
+- Write to the parent or the learner as "you". Short words, whole sentences, no slogans.
+- One place for each fact. The trial, the sibling discount and the make-up rule are not repeated under every heading.
+- Nothing invented: no numbers, promises, reviews or teacher claims that the college has not given.
+- A teacher preference is a request. Admissions checks who is available and says so before anything is arranged.
+- Every plan starts with the 3-day trial except the Weekend plan.
+
+`tests/plain-words.test.mjs` fails when one of the old phrases returns to the site's own code. It cannot see the CMS, so read
+a new page aloud before publishing it.
+
+## Where the words are
+
+| Words | Where |
+| --- | --- |
+| Introductions of courses, learning guides and the five countries | `src/lib/search-intent.js` |
+| Country guides, steps and questions | `market-guides.js`, `country-hubs.js`, `us-hub.js`, `uk-hub.js` in `src/lib` |
+| Text shared by all country and city pages | `location-page.jsx`; see [[location-pages]] |
+| Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
+| Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
+| Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
+| US advertising page | `public/usa-quran-classes/index.html` |
+
+> ⚠️ Every page has a topic that must stay in its visible text. When the home page subtitle was shortened, "learn Quran online"
+> disappeared with it, and only the audit after the merge noticed ([[live-audit]]). Before merging a change of wording, run
+> `node scripts/keyword-coverage.mjs http://127.0.0.1:3333 /tmp/kw` against a local build.
+
+> ⚠️ A course introduction appears once, in the hero. The heading below it opens the course text.
+
+> ⚠️ A new article needs a line in `articleTopics`. Without one it gets the general links, as 52 December articles did.
+
+> ⚠️ The words under the trial video repeat what the video says, so they are the one place the test skips.

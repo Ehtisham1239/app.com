@@ -31,7 +31,7 @@ try {
     for (const path of ['/pricing', '/free-trial']) {
       const response = await fetch(base + path);
       const html = await response.text();
-      if (response.status !== 200 || !html.includes('The Weekend plan is excluded') || html.includes('Every package includes')) throw Error(`Trial eligibility copy failed: ${path}`);
+      if (response.status !== 200 || !/except the Weekend plan|Weekend plan (?:is excluded|starts without a trial)/.test(html) || html.includes('Every package includes')) throw Error(`Trial eligibility copy failed: ${path}`);
       pages.push({ path, status: response.status, weekendExclusion: true });
     }
     writeFileSync(`${reportRoot}/trial-copy.json`, JSON.stringify(pages, null, 2));

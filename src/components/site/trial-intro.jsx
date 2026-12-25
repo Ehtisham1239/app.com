@@ -5,10 +5,10 @@ import { CalendarCheck2, Clock3, HeartHandshake, ShieldCheck } from "@/component
 import { isTrialEligible } from "@/lib/trial-eligibility";
 
 const PROMISES = [
-  { icon: Clock3, title: "Admissions follow-up", text: "A coordinator contacts you by WhatsApp or email to discuss a suitable time." },
-  { icon: HeartHandshake, title: "Share your teacher preference", text: "Share any teacher preference. Admissions confirms teacher availability and the teaching language." },
-  { icon: CalendarCheck2, title: "3 days free on eligible plans", text: "No card needed for the free Quran trial classes. The Weekend plan is excluded." },
-  { icon: ShieldCheck, title: "How we use your details", text: <>Read our <Link href="/privacy-policy" className="font-semibold underline underline-offset-2">privacy policy</Link> to see how we collect and use enquiry details.</> },
+  { icon: Clock3, title: "We contact you", text: "A coordinator writes to you on WhatsApp or by email and agrees a time." },
+  { icon: HeartHandshake, title: "Ask for a female teacher", text: "Choose it on the form. Admissions checks who is free at your hour and in your language." },
+  { trial: true, icon: CalendarCheck2, title: "3 days free", text: "No card needed. Only the Weekend plan starts without a trial." },
+  { icon: ShieldCheck, title: "How we use your details", text: <>Read our <Link href="/privacy-policy" className="font-semibold underline underline-offset-2">privacy policy</Link> for what we keep and why.</> },
 ];
 
 // The selected package (?plan=) is read in the browser so /free-trial stays a cached,
@@ -50,7 +50,7 @@ export function TrialHeadingView({ eligible = true, planName, subjectName }) {
     <>
       {!eligible && <p className="eyebrow">{subjectName ? "Subject request" : "Package enquiry"}</p>}
       <h1 id="trial-title" className="mt-2 text-[clamp(1.9rem,4.6vw,3rem)] leading-[1.1] text-mushaf-900">{eligible ? "Book a free 3-day trial" : `Enquire about ${subjectName || planName}`}</h1>
-      <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-mushaf-900/85">{eligible ? "Tell us what you or your child can read and when you’re free. After you send the form, a coordinator will contact you to agree on a time for your live one-to-one lessons." : subjectName ? "Send a request for this subject. Admissions confirms the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "This package is not eligible for a free trial. Ask the coordinator about its schedule and terms before enrolling."}</p>
+      <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-mushaf-900/85">{eligible ? "Tell us what you or your child can read and when you’re free. A coordinator will then agree a time with you for your live one-to-one lessons." : subjectName ? "Send a request for this subject. Admissions confirms the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "This package has no free trial. Ask the coordinator about its times and terms before you enrol."}</p>
     </>
   );
 }
@@ -62,5 +62,5 @@ export function TrialPromises({ plans = [], academic = [], className }) {
 }
 
 export function TrialPromisesView({ eligible = true, className }) {
-  return <PromiseList className={className} promises={eligible ? PROMISES : PROMISES.filter((p) => p.title !== "3 days free on eligible plans")} />;
+  return <PromiseList className={className} promises={eligible ? PROMISES : PROMISES.filter((p) => !p.trial)} />;
 }

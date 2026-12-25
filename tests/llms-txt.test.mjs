@@ -75,7 +75,7 @@ test("llms-full.txt is linked from llms.txt, built from the shared facts and ser
 
 test("the at-a-glance page reads the same facts and claims no local office", () => {
   const page = read("src/app/(site)/at-a-glance/page.jsx");
-  assert.match(page, /organizationFacts/); assert.match(page, /not local offices/);
+  assert.match(page, /organizationFacts/); assert.match(page, /We have no local offices/);
   assert.match(page, /seo_noindex: false/);
 });
 test("llms-full.txt gives a chat assistant prices, enrolled-family help and answering rules", () => {

@@ -13,7 +13,7 @@ const HERO_SIZES = "(max-width: 471px) calc(100vw - 48px), (min-width: 768px) an
 const HERO_AVIF = "/images/plates/falaq-page-v1-320.avif 320w, /images/plates/falaq-page-v1-440.avif 440w, /images/plates/falaq-page-v1-640.avif 640w, /images/plates/falaq-page-v1-960.avif 960w";
 const HERO_WEBP = "/images/plates/falaq-page-v1-320.webp 320w, /images/plates/falaq-page-v1-440.webp 440w, /images/plates/falaq-page-v1-640.webp 640w, /images/plates/falaq-page-v1-960.webp 960w";
 const DEFAULT_HERO = {
-  title: "Learn the Quran online with live one-to-one classes",
+  title: "Learn Quran online with live one-to-one classes",
   subtitle: "Live Quran lessons for children and adults. Choose your course and a time that suits your family.",
   primary_label: "Register for free", secondary_label: "Explore courses", badges: [],
 };

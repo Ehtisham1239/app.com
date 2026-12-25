@@ -13,29 +13,29 @@ const SHARED_READING = [
 ];
 
 const PATHS = (place) => [
-  { title: "Quran classes for kids", text: "Children start with Noorani Qaida or Quran reading at their level. A parent sets up the lesson and can sit nearby.", href: "/learn/quran-for-kids", link: "Online Quran classes for kids" },
-  { title: `Online Quran classes for adults in ${place}`, text: "Begin from the Arabic letters or return after a break, at a pace that fits work and family.", href: "/learn/quran-for-adults", link: "Adult beginner guide" },
-  { title: "Quran classes for new Muslims", text: "Start from the first letters, study meaning in a language you understand and ask questions freely.", href: "/learn/quran-for-reverts", link: "Guide for reverts" },
-  { title: "Learning with a female teacher", text: "Sisters, girls and young children can ask for a female teacher when booking.", href: "/learn/female-quran-teacher", link: "Female teacher guide" },
+  { title: "Quran classes for kids", text: "Children start with Noorani Qaida, or go straight to reading if they know the letters. A parent sets up the lesson and can sit beside them.", href: "/learn/quran-for-kids", link: "Online Quran classes for kids" },
+  { title: `Online Quran classes for adults in ${place}`, text: "Start with the alphabet, or pick it up again after years away. You choose the hours, around work and family.", href: "/learn/quran-for-adults", link: "Adult beginner guide" },
+  { title: "Quran classes for new Muslims", text: "Learn the letters from the beginning, study the meaning in a language you understand and ask whatever you like.", href: "/learn/quran-for-reverts", link: "Guide for reverts" },
+  { title: "Learning with a female teacher", text: "Sisters, girls and young children can ask for a female teacher on the trial form.", href: "/learn/female-quran-teacher", link: "Female teacher guide" },
 ];
 
 const STEPS = (zone) => [
-  { title: "Tell us the learner and the time", text: `Request a free trial with the learner's age, current reading level and the days that suit you in ${zone}.` },
-  { title: "Meet the teacher online", text: "A coordinator agrees the class time, records any teacher preference and confirms who is available for your course. Lessons are live and one-to-one, so the teacher hears every letter." },
-  { title: "Choose a monthly package", text: "After the 3-day trial on an eligible plan (the Weekend plan is excluded), pick the number of classes a week that fits school and work." },
+  { title: "Send the trial form", text: `Tell us the learner’s age, what they can read now and the days and hours that suit you in ${zone}.` },
+  { title: "Meet the teacher online", text: "A coordinator checks who is available for your course, including a female teacher if you asked for one, and agrees the time with you. Lessons are live and one-to-one, so the teacher hears every letter." },
+  { title: "Choose a monthly plan", text: "After the 3-day free trial, pick the number of lessons a week that fits around school and work. Only the Weekend plan is excluded from the trial." },
 ];
 
 const FAQS = (place, languages) => () => [
-  { question: `Are lessons taught in ${languages}?`, answer: `Teachers explain in English, and some also teach in Arabic or Urdu. Tell the coordinator which language helps the learner understand, and the teacher's language is confirmed before lessons begin.` },
-  { question: `Can new Muslims in ${place} start from the beginning?`, answer: "Yes. Reverts usually start with Noorani Qaida to learn the Arabic letters and sounds, and can add Quran translation lessons to study meaning. Questions are welcome in every one-to-one lesson." },
-  { question: `Do you offer online Tafseer classes in ${place}?`, answer: "Yes. The Quran translation and Tafseer course explains the meaning and context of the verses. Ask the coordinator which surahs you would start with and which Tafseer works the teacher uses." },
+  { question: `Are lessons taught in ${languages}?`, answer: `Teachers explain in English, and some also teach in Arabic or Urdu. Say which language the learner follows best, and the coordinator tells you who teaches in it before lessons begin.` },
+  { question: `Can new Muslims in ${place} start from the beginning?`, answer: "Yes. Reverts usually start with Noorani Qaida, which teaches the Arabic letters and their sounds, and can add Quran translation lessons for the meaning. Ask as many questions as you like: it is only you and the teacher." },
+  { question: `Do you offer online Tafseer classes in ${place}?`, answer: "Yes. In the Quran translation and Tafseer course you go through the meaning and background of the verses with a teacher, using translations such as The Clear Quran and the Tafseer of Ibn Kathir. Tell us which surahs you would like to begin with." },
 ];
 
 // Kids and Hifz answers for the main markets (3 Nov 2026). Competitor country pages in AU and the
 // USA lead with children's classes and memorisation; these say only what OQC offers today.
 export const KIDS_HIFZ_FAQS = (place) => [
-  { question: `Are online Quran classes suitable for kids in ${place}?`, answer: "Yes. Children usually start with Noorani Qaida or Quran reading at their level in short one-to-one lessons. A parent books the class, can sit nearby, and can ask for a female teacher." },
-  { question: `Do you offer online Hifz classes in ${place}?`, answer: "Yes. The Hifz course covers new memorisation with daily revision, planned around school. The teacher sets the pace from the learner's reading level, and the coordinator confirms a teacher and time before lessons begin." },
+  { question: `Are online Quran classes suitable for kids in ${place}?`, answer: "Yes. Children usually start with Noorani Qaida, from about 4½ to 5 years old. Lessons are one-to-one and last 30 minutes. A parent books the class, can sit beside the child and can ask for a female teacher." },
+  { question: `Do you offer online Hifz classes in ${place}?`, answer: "Yes. The Hifz course puts new verses and daily revision of the old ones into one plan, made around school. How fast it goes depends on how well the learner already reads, so the teacher listens first." },
 ];
 
 function hub(slug, { place, currency, zone, languages = "English" }) {

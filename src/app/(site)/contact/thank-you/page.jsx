@@ -21,7 +21,7 @@ export default async function ContactThankYouPage({ searchParams }) {
         </span>
         <p className="eyebrow mt-5">Thank you for contacting us</p>
         <h1 className="mt-2 text-3xl text-mushaf-900">{isCareers ? "Your careers enquiry has been received" : "Your message has been received"}</h1>
-        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink-soft">{isCareers ? "Our team will review your experience and availability. We’ll email you if there is a suitable opportunity." : "A member of our team will review your enquiry and reply using the contact details you provided. If your question is about starting classes, you can also explore our learning paths."}</p>
+        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink-soft">{isCareers ? "Our team will read about your experience and availability, and will email you if there is an opening that fits." : "Someone from our team will read your message and reply to the contact details you gave. If you were asking about starting classes, have a look at the courses in the meantime."}</p>
         {reference && <p className="mt-5 inline-flex rounded-full bg-gold-50 px-4 py-2 font-mono text-sm font-semibold text-gold-700 ring-1 ring-gold-100">Reference: {reference}</p>}
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href={isCareers ? "/careers" : "/courses"} className="btn btn-primary">{isCareers ? "Back to Careers & Opportunities" : "Explore courses"}</Link>
