@@ -136,30 +136,14 @@ export default async function CoursePage({ params }) {
                 </p>
               )}
             </div>
+            {/* A list group may hold only its term and description, so the icon sits inside the term. */}
             <dl className="divide-y divide-line px-6 text-[0.95rem]">
-              <div className="flex items-center gap-3 py-4">
-                <Users className="size-5 text-gold-600" aria-hidden="true" />
-                <div>
-                  <dt className="text-xs uppercase tracking-wider text-ink-faint">Who it is for</dt>
-                  <dd className="font-semibold text-ink">{course.age_group}</dd>
+              {[[Users, "Who it is for", course.age_group], [GraduationCap, "Level", course.level], ...(course.duration_text ? [[CalendarClock, "Typical duration", course.duration_text]] : [])].map(([Icon, term, detail]) => (
+                <div key={term} className="relative py-4 pl-8">
+                  <dt className="text-xs uppercase tracking-wider text-ink-faint"><Icon className="absolute left-0 top-1/2 size-5 -translate-y-1/2 text-gold-600" aria-hidden="true" />{term}</dt>
+                  <dd className="font-semibold text-ink">{detail}</dd>
                 </div>
-              </div>
-              <div className="flex items-center gap-3 py-4">
-                <GraduationCap className="size-5 text-gold-600" aria-hidden="true" />
-                <div>
-                  <dt className="text-xs uppercase tracking-wider text-ink-faint">Level</dt>
-                  <dd className="font-semibold text-ink">{course.level}</dd>
-                </div>
-              </div>
-              {course.duration_text && (
-                <div className="flex items-center gap-3 py-4">
-                  <CalendarClock className="size-5 text-gold-600" aria-hidden="true" />
-                  <div>
-                    <dt className="text-xs uppercase tracking-wider text-ink-faint">Typical duration</dt>
-                    <dd className="font-semibold text-ink">{course.duration_text}</dd>
-                  </div>
-                </div>
-              )}
+              ))}
             </dl>
             <div className="space-y-2 p-6 pt-2">
               <Link href={`/free-trial?course=${course.id}`} className="btn btn-primary w-full">
@@ -170,6 +154,7 @@ export default async function CoursePage({ params }) {
                   Compare packages
                 </Link>
               )}
+              {academic && <Link href="/academic-subjects" className="btn btn-ghost w-full">All academic subjects</Link>}
             </div>
           </div>
         </aside>

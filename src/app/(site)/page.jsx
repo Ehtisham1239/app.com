@@ -55,7 +55,7 @@ export default async function HomePage() {
       {/* One compact jump row, in the same order as the sections below. Scrolls sideways on phones instead of wrapping into several rows. */}
       <nav aria-label="On this page" className="page-wrap py-3 sm:py-5">
         <ul className="home-jump-row flex gap-2 overflow-x-auto px-1.5 py-2 sm:flex-wrap sm:justify-center sm:overflow-visible">
-          {[["#courses", "Courses"], ["#how-it-works", "How it works"], ...(homePlans.length ? [["#fees", "Fees"]] : []), ...(testimonials.length ? [["#reviews", "Reviews"]] : []), ["#countries", "Your country"], ["#us-states", "US states"], ...(faqs.length ? [["#questions", "Questions"]] : []), ["#contact", "Contact"]].map(([href, label]) => <li key={href} className="shrink-0"><a href={href} className="home-jump inline-flex min-h-11 items-center rounded-xl border border-leaf-100 bg-white px-4 text-sm font-semibold text-leaf-700 hover:bg-leaf-50">{label}</a></li>)}
+          {[["#courses", "Courses"], ["#how-it-works", "How it works"], ...(homePlans.length ? [["#fees", "Fees"]] : []), ...(testimonials.length ? [["#reviews", "Reviews"]] : []), ["#countries", "Your country"], ["#us-states", "US cities"], ...(faqs.length ? [["#questions", "Questions"]] : []), ["#contact", "Contact"]].map(([href, label]) => <li key={href} className="shrink-0"><a href={href} className="home-jump inline-flex min-h-11 items-center rounded-xl border border-leaf-100 bg-white px-4 text-sm font-semibold text-leaf-700 hover:bg-leaf-50">{label}</a></li>)}
         </ul>
       </nav>
 
@@ -201,21 +201,20 @@ export default async function HomePage() {
         <div className="page-wrap">
           <SectionHeading
             eyebrow="USA learning guide"
-            title={<span id="us-states-heading">Explore Quran classes by US state</span>}
-            intro="Find state-specific course information, nearby city examples and local scheduling guidance for live one-to-one online Quran lessons."
+            title={<span id="us-states-heading">Quran classes by US city and state</span>}
+            intro="The city pages list school holidays, Ramadan 2027 dates and sunset times, so you can choose a lesson hour that lasts. Every lesson is live, online and one-to-one."
           />
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
+              // Pages with their own local text. The other state pages stay one click away in the directory (25 Dec 2026).
+              ["New York", "/locations/united-states/new-york"],
+              ["Chicago", "/locations/united-states/chicago"],
+              ["Houston", "/locations/united-states/houston"],
+              ["Dallas", "/locations/united-states/dallas"],
+              ["Los Angeles", "/locations/united-states/los-angeles"],
               ["Maryland", "/locations/united-states/maryland"],
               ["Massachusetts", "/locations/united-states/massachusetts"],
-              ["North Carolina", "/locations/united-states/north-carolina"],
-              ["Minnesota", "/locations/united-states/minnesota"],
-              ["Arizona", "/locations/united-states/arizona"],
-              ["Wisconsin", "/locations/united-states/wisconsin"],
-              ["Missouri", "/locations/united-states/missouri"],
-              ["Connecticut", "/locations/united-states/connecticut"],
-              ["Indiana", "/locations/united-states/indiana"],
-              ["Tennessee", "/locations/united-states/tennessee"],
+              ["More US states", "/usa-quran-classes/states"],
             ].map(([name, href]) => (
               <Link key={href} href={href} prefetch={false} className="group flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-leaf-100 bg-white px-4 py-3 font-semibold text-mushaf-900 shadow-sm transition hover:-translate-y-0.5 hover:border-leaf-300 hover:bg-leaf-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-700">
                 <span>{name}</span>

@@ -1,0 +1,19 @@
+---
+id: ADR-006
+type: decision
+date: 2026-12-25
+status: accepted
+---
+# ADR-006 A city page is opened only with a guide of its own
+
+Hub: [[000-OQC-SEO-Hub]] · evidence: [[EVD-004-gsc-ga4-2026-12-25]] · builds on [[ADR-001-location-link-ring]]
+
+Context (Observed): nine open city pages carried one text with the city name changed. Seven hidden city pages had brought visitors until they were hidden. Eight of ten state pages were near copies.
+
+Options: open every city again (rejected on 20 Nov, thin pages); keep all closed (loses the visitors who already found us); **write a real guide first, then open. Chosen.**
+
+A guide counts as real when it would be wrong for any other city: school dates, sunset, languages at home, the reading a community uses, what people there search for.
+
+Not done: UAE cities. They wait for the owner's written approval.
+
+Consequence: sixteen guides to keep up to date each year. The dates are for 2027.

@@ -28,3 +28,10 @@ test("a path that would leave the site is not treated as our own", () => {
   assert.match(link("//example.org/a"), /target="_blank"/);
   assert.match(link("https://www.onlinequrancollege.com//example.org"), /href="https:\/\/www\.onlinequrancollege\.com\/\/example\.org"/);
 });
+
+test("spaces and stray underline tags move out of links, and empty links go", () => {
+  assert.equal(cleanHtml('<p>See<a href="/blog/x"><u> our&nbsp;<strong>guide</strong> </u></a>now</p>'), '<p>See <a href="/blog/x">our\u00a0<strong>guide</strong></a> now</p>');
+  assert.equal(cleanHtml('<p>A<a href="/x"> </a>B</p>'), "<p>A B</p>");
+  assert.equal(cleanHtml('<p><u>kept</u> <a href="/x">plain</a></p>'), '<p><u>kept</u> <a href="/x">plain</a></p>');
+  assert.match(cleanHtml('<a href="/x"><img src="https://example.org/a.png" alt="Chart"></a>'), /^<a href="\/x"><img [^>]+alt="Chart"[^>]*\/><\/a>$/);
+});

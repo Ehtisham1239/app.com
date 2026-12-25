@@ -956,7 +956,7 @@ export function locationSearchIntro(country, city) {
 // unless the CMS row explicitly says otherwise (after local proof is added).
 // Last substantive change to the shared location-page template (guides, FAQs, intros,
 // schema). Update when that code changes so sitemap lastmod reflects the visible page.
-export const LOCATION_TEMPLATE_UPDATED = "2026-11-28";
+export const LOCATION_TEMPLATE_UPDATED = "2026-12-25";
 export const locationLastModified = (page, guideUpdatedAt) => [page?.updated_at, LOCATION_TEMPLATE_UPDATED, guideUpdatedAt].filter(Boolean).map((d) => new Date(d)).filter((d) => !Number.isNaN(d.getTime())).sort((a, b) => b - a)[0].toISOString();
 export const INDEXED_MARKETS = ["united-kingdom", "united-states", "australia", "canada", "united-arab-emirates"];
 // hreflang for the five country hubs: same service, one English page per market, so
@@ -995,7 +995,10 @@ export const locationIndexRecord = (page, country, city) => ({
 // Internal links between live location pages so none depends on a single inbound link: the parent country,
 // the live cities of the same country, and the next three pages in the sorted restored list (a ring, so
 // every restored page receives at least three extra links). Hubs link to their live cities only.
-export function relatedLocationLinks(country, city) {
+// City pages open to search (`ring: false`, 25 Dec 2026) leave the ring out: it sent New York readers to Vatican City
+// and Albania. In Europe they link to the other cities that have their own guide.
+const EUROPE_CITY_GUIDES = ["ireland/dublin", "belgium/brussels", "belgium/antwerp", "austria/vienna", "sweden/stockholm", "spain/barcelona"];
+export function relatedLocationLinks(country, city, { ring = true } = {}) {
   const self = `${country.slug}${city ? `/${city.slug}` : ""}`;
   const toLink = (path) => {
     const [cs, ci] = path.split("/");
@@ -1006,7 +1009,8 @@ export function relatedLocationLinks(country, city) {
   const paths = [];
   if (city && live(country, null)) paths.push(country.slug);
   paths.push(...RESTORED_LOCATION_PATHS.filter((p) => p.startsWith(`${country.slug}/`) && p !== self));
-  if (isRestoredLocation(country, city)) {
+  if (!ring && EUROPE_CITY_GUIDES.includes(self)) paths.push(...EUROPE_CITY_GUIDES);
+  if (ring && isRestoredLocation(country, city)) {
     const i = RESTORED_LOCATION_PATHS.indexOf(self);
     for (let k = 1; k <= 3; k++) paths.push(RESTORED_LOCATION_PATHS[(i + k) % RESTORED_LOCATION_PATHS.length]);
   }

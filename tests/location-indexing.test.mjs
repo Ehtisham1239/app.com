@@ -102,9 +102,21 @@ test("approved country hubs remain indexable unless CMS explicitly sets noindex"
   }
 });
 
-test("a city page shows its own CMS guidance open when substantive local content is published", () => {
+test("a city page shows its CMS text openly, and near the top once it is approved for search", () => {
   const src = readFileSync(new URL("../src/components/site/location-page.jsx", import.meta.url), "utf8");
   assert.match(src, /<details className="surface p-6" open=\{Boolean\(city\)\}>/);
+  assert.match(src, /const localGuide = city && cms\?\.seo_noindex === false \? cms\.body_html : null;/);
+  assert.ok(src.indexOf("{localGuide && <section") < src.indexOf('aria-labelledby="local-courses"'), "the local guide comes before the shared course list");
+  assert.match(src, /\{!localGuide && cms\?\.body_html/, "the text is shown once");
+});
+
+test("pages open to search link to nearby places instead of the ring of hidden pages", async () => {
+  const { relatedLocationLinks, getLocation } = await import("../src/lib/locations.js");
+  const links = (country, city) => relatedLocationLinks(getLocation(country), getLocation(country).cities.find((c) => c.slug === city), { ring: false }).map((l) => l.path);
+  assert.deepEqual(links("united-states", "new-york"), ["/locations/united-states", ...["chicago", "dallas", "houston", "los-angeles"].map((c) => `/locations/united-states/${c}`)]);
+  const vienna = links("austria", "vienna");
+  for (const path of ["/locations/austria", "/locations/ireland/dublin", "/locations/belgium/brussels", "/locations/belgium/antwerp", "/locations/sweden/stockholm", "/locations/spain/barcelona"]) assert.ok(vienna.includes(path), path);
+  assert.equal(vienna.includes("/locations/austria/vienna"), false);
 });
 
 test("city-state headings do not repeat the place name", async () => {

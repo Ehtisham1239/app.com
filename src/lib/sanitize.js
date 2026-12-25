@@ -110,7 +110,17 @@ function addResponsiveTableRegions(html) {
   return result + html.slice(copiedUntil);
 }
 
+// Text pasted into the editor often carries the space beside a link inside it, or an underline tag around its words.
+// Both show as an underline that runs past the words, so the space moves outside and the extra tag goes.
+// A link with nothing in it is dropped: keyboard and screen-reader users would land on an empty stop.
+function tidyLinks(html) {
+  return html.replace(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g, (_, open, inner) => {
+    const [, before, words, after] = inner.replace(/<\/?u>/g, "").match(/^((?:\s|&nbsp;)*)([\s\S]*?)((?:\s|&nbsp;)*)$/);
+    return words ? `${before}${open}${words}</a>${after}` : before;
+  });
+}
+
 export function cleanHtml(html = "") {
-  const safeHtml = sanitizeHtml(html || "", options);
+  const safeHtml = tidyLinks(sanitizeHtml(html || "", options));
   return addResponsiveTableRegions(restoreLegacyParagraphTables(safeHtml));
 }

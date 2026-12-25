@@ -2,7 +2,7 @@
 title: Academic subjects (school and college tuition)
 type: subsystem
 created: 2026-11-24
-updated: 2026-12-24
+updated: 2026-12-25
 sources:
   - code: src/lib/academic.js
   - code: src/lib/site-data.js
@@ -15,7 +15,7 @@ sources:
   - code: src/components/site/quick-trial-form.jsx
   - code: src/app/(site)/free-trial/page.jsx
   - code: tests/academic-subjects.test.mjs
-verified_at: 5ae2a8d
+verified_at: 6154564
 ---
 
 # Academic subjects
@@ -66,3 +66,5 @@ Real booking and tutor availability (the availability tables are empty), pricing
 courses. See the plan.
 
 > ⚠️ Quran course JSON-LD carries an `AggregateOffer` built by `courseOffers()` from real published public monthly USD plan prices (never invented, never for academic subjects, never without price and currency: Semrush issue 45). `courseSchedule.repeatCount` is deliberately not set because classes per week vary by plan. Every JSON-LD `provider` needs `name` and `url`, not just an `@id`.
+
+Each academic detail page links back to `/academic-subjects` ("All academic subjects") where Quran courses show "Compare packages".

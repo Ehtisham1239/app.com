@@ -7,7 +7,10 @@ sources:
   - code: src/components/site/navigation-link.jsx
   - code: src/app/(site)/courses/page.jsx
   - code: supabase/migrations/20261225120000_footer_tajweed_link.sql
-verified_at: 77ef0cc
+  - code: supabase/migrations/20261225160000_article_internal_links.sql
+  - code: src/components/site/location-schedule.jsx
+  - code: src/app/(site)/page.jsx
+verified_at: 6154564
 ---
 
 # Links on public pages
@@ -25,3 +28,13 @@ Every page also has a plain `/free-trial` link, which stays followable.
 
 `/courses/tajweed` is a learning page, not a CMS course record, so lists built from courses leave it out. The footer
 menu (`menu_items`) and the starting points on `/courses` link it by hand.
+
+Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone
+out from the country and city.
+
+The home page links to the US pages that are open to search (see [[location-pages]]) and to the state directory, not to
+all ten states.
+
+Articles link to each other inside sentences. Every published article has a link from at least one other article, and
+all but four from two or more. Check a new article the same way: two or three places in older articles where a reader
+would want it next, with the topic as the link text.

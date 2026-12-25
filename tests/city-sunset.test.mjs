@@ -1,0 +1,56 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { LOCATIONS, locationTimeZone } from "../src/lib/locations.js";
+import { CITY_COORDINATES } from "../src/lib/city-coordinates.js";
+import { sunsetAt, sunsetMinutes, clockLabel, citySunset } from "../src/lib/sunset.js";
+
+const at = (city, zone, date) => clockLabel(sunsetMinutes(CITY_COORDINATES[city], zone, ...date.split("-").map(Number)));
+
+test("every city page has coordinates and a full table", () => {
+  const cities = LOCATIONS.flatMap((country) => country.cities.map((city) => [country, city]));
+  assert.equal(Object.keys(CITY_COORDINATES).length, cities.length, "one entry per city, none left over");
+  for (const [country, city] of cities) {
+    const sunset = citySunset(country.slug, city.slug, locationTimeZone(country, city));
+    assert.equal(sunset?.rows.length, 6, `${country.slug}/${city.slug}`);
+    assert.ok(sunset.earliest.minutes < sunset.latest.minutes, city.slug);
+  }
+  assert.equal(citySunset("nowhere", "none", "UTC"), null);
+});
+
+// The widely published solstice times for three cities. The code was also compared with the Python "astral" library
+// on 25 Dec 2026: 1,230 city and date pairs, all but one within two minutes.
+test("sunsets match the published solstice times to within three minutes", () => {
+  for (const [city, date, expected] of [
+    ["united-kingdom/london", [2027, 6, 21], "2027-06-21T20:21:00Z"],
+    ["united-kingdom/london", [2027, 12, 21], "2027-12-21T15:53:00Z"],
+    ["united-states/new-york", [2027, 6, 21], "2027-06-22T00:30:00Z"],
+    ["united-states/new-york", [2027, 12, 21], "2027-12-21T21:32:00Z"],
+    ["australia/sydney", [2027, 12, 21], "2027-12-21T09:05:00Z"],
+  ]) assert.ok(Math.abs(sunsetAt(CITY_COORDINATES[city], ...date) - Date.parse(expected)) <= 180000, `${city} ${date}: ${sunsetAt(CITY_COORDINATES[city], ...date).toISOString()}`);
+});
+
+test("times follow local clock changes, late northern evenings and the page's date style", () => {
+  assert.equal(at("austria/vienna", "Europe/Vienna", "2027-03-27"), "6:15 pm");
+  assert.equal(at("austria/vienna", "Europe/Vienna", "2027-03-28"), "7:20 pm");
+  assert.equal(at("iceland/reykjavik", "Atlantic/Reykjavik", "2027-06-21"), "12:05 am");
+  assert.equal(citySunset("united-states", "chicago", "America/Chicago", "en-US").rows[1].date, "February 8");
+  assert.equal(citySunset("australia", "perth", "Australia/Perth", "en-AU").rows[1].date, "8 February");
+});
+
+test("the year-round sentence never promises an hour that touches Maghrib", () => {
+  for (const country of LOCATIONS) for (const city of country.cities) {
+    const { yearRound, earliest, latest } = citySunset(country.slug, city.slug, locationTimeZone(country, city));
+    if (/4 pm ends before Maghrib/.test(yearRound)) assert.ok(earliest.minutes >= 995, city.slug);
+    else assert.ok(earliest.minutes < 995, city.slug);
+    const late = yearRound.match(/at (\d+)(?::(\d+))? pm starts after/);
+    if (late) assert.ok((Number(late[1]) + 12) * 60 + Number(late[2] || 0) >= latest.minutes + 10, city.slug);
+  }
+});
+
+test("city pages show the Maghrib table and keep the country comparison for countries", () => {
+  const src = readFileSync(new URL("../src/components/site/location-time-facts.jsx", import.meta.url), "utf8");
+  assert.match(src, /city \? citySunset\(/);
+  assert.match(src, /follow your local mosque’s timetable/);
+  assert.doesNotMatch(src, /other dates, differs/);
+});
