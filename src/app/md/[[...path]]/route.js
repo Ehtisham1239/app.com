@@ -12,7 +12,7 @@ const MAX_HTML_BYTES = 3 * 1024 * 1024;
 
 export async function GET(_request, { params }) {
   const { path = [] } = await params;
-  // For "/" the rewrite (destination "/md") hands over ["md"] (observed on Next 16.4.6); a direct hit on /md gives [] and
+  // For "/" the rewrite (destination "/md") hands over ["md"] (observed on Next 16.4.6, home page checked again on 16.5.3); a direct hit on /md gives [] and
   // /md/index gives ["index"]. None of "md" and "index" is a real public page, so a lone one of them means the home page.
   const segments = path.filter(Boolean);
   const home = segments.length === 0 || (segments.length === 1 && (segments[0] === "md" || segments[0] === "index"));

@@ -41,6 +41,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 
 - [[mcp-servers]] -- free project MCP server (Chrome DevTools) for the SEO agent, and why paid ones are left out
 - [[meta-description-audit]] -- Bing title/description length audit and where each kind of description is fixed
+- [[package-updates]] -- how to take a security update safely, and what looks broken but is not
 - [[live-audit]] -- the read-only audit of the live site after each merge, and why a red run needs reading
 - [[semrush-export-triage]] -- which Semrush issues are real on this site, which are owner decisions, and the bare-domain redirect
 

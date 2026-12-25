@@ -9,7 +9,8 @@ sources:
   - code: scripts/lib/page-schema.mjs
   - code: scripts/keyword-coverage.mjs
   - code: src/lib/search-intent.js
-verified_at: 77ef0cc
+  - code: .github/workflows/oqc-quality-checks.yml
+verified_at: acb8d38
 ---
 
 # Live site audit
@@ -27,3 +28,6 @@ Topic coverage takes each page's main phrase from `src/lib/search-intent.js` and
 > ⚠️ On a pull request the audit still reads the live site, not the branch. Pages the branch adds are reported missing until it is deployed.
 
 > ⚠️ The `heading` in `search-intent.js` is not what country pages show: their H1 is the CMS title. Only `intro` is visible there.
+
+> ⚠️ `production-smoke` looks for exact words on named live pages. When the text of such a page is replaced, change the words in
+> `.github/workflows/oqc-quality-checks.yml` in the same pull request, or the job fails after the merge although the page is fine.
