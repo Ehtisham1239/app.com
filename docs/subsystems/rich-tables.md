@@ -8,7 +8,7 @@ sources:
   - code: src/lib/sanitize.js
   - code: src/components/site/content-image.jsx
   - code: scripts/responsive-audit.mjs
-verified_at: 8e3bb7d
+verified_at: 77ef0cc
 ---
 
 # CMS tables on public pages
