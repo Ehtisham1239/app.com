@@ -13,7 +13,7 @@ sources:
   - code: tests/plain-words.test.mjs
   - code: scripts/keyword-coverage.mjs
   - code: supabase/migrations/20261225210000_plain_copy.sql
-verified_at: bc1732c
+verified_at: db2c328
 ---
 
 # How the site's words are written, and where they live
