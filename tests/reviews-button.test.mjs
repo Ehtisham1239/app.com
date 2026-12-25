@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { reviewOpening, splitReview } from "../src/lib/review-topics.js";
 import { DEFAULT_INVITE_MESSAGE, REVIEW_LIMITS, REVIEW_MEDIA_TYPES, REVIEWS_BUTTON_DEFAULTS, reviewInviteError, reviewInviteMessage, reviewShortPath, googleReviewUrl, reviewFileError, reviewFormErrors, reviewMediaPath, reviewsButtonConfig, reviewsButtonError, trustpilotUrl } from "../src/lib/reviews-button.js";
 import { DEFAULT_SETTINGS } from "../src/lib/default-settings.js";
 
@@ -113,7 +114,7 @@ test("the form is one short screen that keeps a draft, guides the reviewer and s
   assert.doesNotMatch(source, /STEP_FIELDS|Step 1 of 2/, "no multi-step flow");
   assert.match(source, /const errs = reviewFormErrors\(form\);/, "one submit validates every field");
   assert.match(source, /export function ReviewForm\(\{ open, config, consentText, onClose, inline = false \}\)/);
-  assert.match(source, /const STARTERS = \[/, "one-tap topic chips");
+  assert.match(source, /REVIEW_TOPICS\.map\(/, "one-tap topic chips");
   assert.match(source, /COMMENT_PROMPTS\[form\.rating\]/);
   assert.match(read("src/components/site/reviews-button.jsx"), /document\.documentElement\.style\.overflow = open \? "hidden" : ""/);
   assert.match(source, /e\.key === "ArrowRight"/);
@@ -184,4 +185,20 @@ test("staff review invitations are neutral, carry the link and are offered for e
   assert.match(invite, /mailto:\?subject=/);
   assert.match(read("src/app/admin/(panel)/reviews/page.jsx"), /<ReviewInvite \/>/);
   assert.match(read("src/app/admin/(panel)/settings/page.jsx"), /invite_message/);
+});
+
+test("tapped topics are never shown as something a parent said", () => {
+  assert.deepEqual(splitReview("Our teacher, Progress"), { topics: ["Our teacher", "Progress"], words: "" });
+  assert.deepEqual(splitReview("Tajweed, Our teacher. My son reads better now."), { topics: ["Tajweed", "Our teacher"], words: "My son reads better now." });
+  assert.deepEqual(splitReview("Progress has been steady since June."), { topics: [], words: "Progress has been steady since June." }, "a sentence that starts with a topic stays whole");
+  assert.deepEqual(splitReview("Hifz, hifz, "), { topics: ["Hifz"], words: "" });
+  assert.deepEqual(splitReview(), { topics: [], words: "" });
+});
+
+test("a long review opens with whole sentences and keeps every word", () => {
+  const long = `${"The teacher is patient and explains each letter. ".repeat(12)}Thank you.`, [start, rest] = reviewOpening(long);
+  assert.ok(start.length > 90 && start.length <= 281 && start.endsWith("."), start);
+  assert.equal(`${start} ${rest}`, long);
+  assert.deepEqual(reviewOpening("Masha Allah she is very good"), ["Masha Allah she is very good", ""]);
+  assert.equal(reviewOpening("word ".repeat(200))[1], "", "no sentence end, no cut");
 });

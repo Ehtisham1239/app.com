@@ -1,8 +1,8 @@
 import { contentMetadata } from "@/lib/seo-metadata";
-import { locationImage } from "@/lib/location-image";
+import { placeVisual } from "@/lib/covers";
 import { notFound } from "next/navigation";
 import { LocationPage } from "@/components/site/location-page";
-import { UsStatePage, US_STATE_IMAGE } from "@/components/site/us-state-page";
+import { UsStatePage } from "@/components/site/us-state-page";
 import { US_STATES, getUsState, usStatePlace } from "@/lib/us-states";
 import { getLocation, locationPath, locationCmsSlug, locationSearchTitle, locationLocale, locationSearchIntro, locationIndexRecord, locationHeading, isLiveLocation, RESTORED_LOCATION_PATHS } from "@/lib/locations";
 import { getPage } from "@/lib/site-data";
@@ -22,9 +22,9 @@ async function resolve(params) {
 export async function generateMetadata({ params }) {
   const { country, city, state } = await resolve(params);
   const page = await getPage(locationCmsSlug(country, city));
-  if (state) return contentMetadata({ ...locationIndexRecord(page, country, city), cover_url: page?.cover_url || US_STATE_IMAGE.url, cover_alt: page?.cover_url ? page.cover_alt : US_STATE_IMAGE.alt, seo_title: page?.seo_title || state.seoTitle }, { path: locationPath(country, city), locale: "en_US", title: page?.title || state.title, description: page?.seo_description || state.seoDescription });
-  const image = locationImage(country, city);
-  return contentMetadata({ ...locationIndexRecord(page, country, city), cover_url: page?.cover_url || image.url, cover_alt: page?.cover_url ? page.cover_alt : image.alt, seo_title: page?.seo_title || locationSearchTitle(country, city) }, { path: locationPath(country, city), locale: locationLocale(country), title: locationHeading(country, city, page?.title), description: page?.seo_description || SEARCH_INTENTS[locationPath(country, city)]?.description || locationSearchIntro(country, city) });
+  const image = placeVisual(country), cover = { cover_url: page?.cover_url || image.src, cover_alt: page?.cover_url ? page.cover_alt : image.alt };
+  if (state) return contentMetadata({ ...locationIndexRecord(page, country, city), ...cover, seo_title: page?.seo_title || state.seoTitle }, { path: locationPath(country, city), locale: "en_US", title: page?.title || state.title, description: page?.seo_description || state.seoDescription });
+  return contentMetadata({ ...locationIndexRecord(page, country, city), ...cover, seo_title: page?.seo_title || locationSearchTitle(country, city) }, { path: locationPath(country, city), locale: locationLocale(country), title: locationHeading(country, city, page?.title), description: page?.seo_description || SEARCH_INTENTS[locationPath(country, city)]?.description || locationSearchIntro(country, city) });
 }
 export default async function Page({ params }) {
   const { country, city, state } = await resolve(params);

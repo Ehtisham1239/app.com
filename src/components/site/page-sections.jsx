@@ -1,5 +1,4 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
-import { ArrowRight } from "@/components/site/icons";
 import { SectionHeading } from "@/components/site/chrome";
 import { ContentImage } from "@/components/site/content-image";
 import { Benefits, CoursesGrid, CtaBand, FaqList, PricingCards, Steps, TeacherCard, Testimonials } from "@/components/site/sections";
@@ -38,20 +37,19 @@ function Block({ section, data }) {
       // landing page opens with a visual (public-page-quality "top visual").
       const heroImage = d.image_url ? { src: d.image_url, alt: d.image_alt } : data.heroImage?.src ? data.heroImage : null;
       return (
-        <section className="relative overflow-hidden bg-mushaf-950 text-white">
-          <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+        <section className="board">
           <div className="page-wrap relative grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
             <div>
-              {d.eyebrow && <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-300">{d.eyebrow}</p>}
+              {d.eyebrow && <p className="eyebrow">{d.eyebrow}</p>}
               {d.title && <h1 className="mt-3 text-[2.5rem] text-white sm:text-[3.4rem]">{d.title}</h1>}
-              {d.text && <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/75">{d.text}</p>}
+              {d.text && <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/85">{d.text}</p>}
               <div className="mt-8">
                 <Link href={d.button_href || "/free-trial"} className="btn btn-gold btn-lg">
-                  {d.button_label || "Register for free"} <ArrowRight className="size-5" aria-hidden="true" />
+                  {d.button_label || "Register for free"}
                 </Link>
               </div>
             </div>
-            {heroImage && <div data-hero-visual><ContentImage src={heroImage.src} alt={heroImage.alt || ""} sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1599px) 42vw, 42rem" priority className="aspect-[4/3] w-full rounded-[1.5rem] object-cover ring-4 ring-gold-400/30" /></div>}
+            {heroImage && <div data-hero-visual><ContentImage src={heroImage.src} alt={heroImage.alt || ""} sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1599px) 42vw, 42rem" priority className="aspect-[4/3] w-full rounded-2xl object-cover" /></div>}
           </div>
         </section>
       );
@@ -72,10 +70,10 @@ function Block({ section, data }) {
 
     case "features":
       return (
-        <section className="border-y border-line bg-white/60 py-16 sm:py-20">
+        <section className="border-y border-gold-300 bg-cream py-14 sm:py-16">
           <div className="page-wrap">
             <Heading d={d} />
-            <div className={d.title ? "mt-12" : ""}>
+            <div className={d.title ? "mt-9" : ""}>
               <Benefits items={d.items} />
             </div>
           </div>
@@ -84,11 +82,10 @@ function Block({ section, data }) {
 
     case "steps":
       return (
-        <section className="relative overflow-hidden bg-mushaf-950 py-16 sm:py-20">
-          <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
+        <section className="board py-14 sm:py-16">
           <div className="page-wrap relative">
             <Heading d={d} tone="dark" />
-            <div className={d.title ? "mt-14" : ""}>
+            <div className={d.title ? "mt-10" : ""}>
               <Steps steps={d.items} />
             </div>
           </div>
@@ -102,11 +99,11 @@ function Block({ section, data }) {
         <section className="page-wrap py-12">
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {items.slice(0, 8).map((s, i) => (
-              <div key={`${s.label}-${i}`} className="rounded-[var(--radius-card)] border border-line bg-white px-5 py-6 text-center">
+              <div key={`${s.label}-${i}`} className="border-t-2 border-gold-400 pt-4">
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
                   <span className="block font-display text-[2.2rem] leading-none text-mushaf-900">{s.value}</span>
-                  <span className="mt-2 block text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink-faint">{s.label}</span>
+                  <span className="mt-1.5 block text-ink-soft">{s.label}</span>
                 </dd>
               </div>
             ))}
@@ -117,9 +114,9 @@ function Block({ section, data }) {
 
     case "courses":
       return (
-        <section className="page-wrap py-16 sm:py-20">
+        <section className="page-wrap py-14 sm:py-16">
           <Heading d={d} />
-          <div className={d.title ? "mt-12" : ""}>
+          <div className={d.title ? "mt-9" : ""}>
             <CoursesGrid courses={limit(data.courses, d.limit)} />
           </div>
         </section>
@@ -128,9 +125,9 @@ function Block({ section, data }) {
     case "pricing":
       if (!data.plans?.length) return null;
       return (
-        <section className="page-wrap py-16 sm:py-20">
+        <section className="page-wrap py-14 sm:py-16">
           <Heading d={d} />
-          <div className={d.title ? "mt-12" : ""}>
+          <div className={d.title ? "mt-9" : ""}>
             <PricingCards plans={data.plans} />
           </div>
         </section>
@@ -140,10 +137,10 @@ function Block({ section, data }) {
       const teachers = limit(data.teachers, d.limit);
       if (!teachers.length) return null;
       return (
-        <section className="border-t border-line bg-white/60 py-16 sm:py-20">
+        <section className="border-t border-gold-300 py-14 sm:py-16">
           <div className="page-wrap">
             <Heading d={d} />
-            <div className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-4 ${d.title ? "mt-12" : ""}`}>
+            <div className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-4 ${d.title ? "mt-9" : ""}`}>
               {teachers.map((t) => (
                 <TeacherCard key={t.id} teacher={t} />
               ))}
@@ -157,9 +154,9 @@ function Block({ section, data }) {
       const items = limit(data.testimonials, d.limit || 6);
       if (!items.length) return null;
       return (
-        <section className="page-wrap py-16 sm:py-20">
+        <section className="page-wrap py-14 sm:py-16">
           <Heading d={d} />
-          <div className={d.title ? "mt-12" : ""}>
+          <div className={d.title ? "mt-9" : ""}>
             <Testimonials items={items} />
           </div>
         </section>
@@ -171,9 +168,9 @@ function Block({ section, data }) {
       const faqs = d.category ? all.filter((f) => (f.category || "").toLowerCase() === String(d.category).toLowerCase()) : all;
       if (!faqs.length) return null;
       return (
-        <section className="page-wrap py-16 sm:py-20">
+        <section className="page-wrap py-14 sm:py-16">
           <Heading d={d} />
-          <div className={`mx-auto max-w-3xl ${d.title ? "mt-10" : ""}`}>
+          <div className={`max-w-3xl ${d.title ? "mt-6" : ""}`}>
             <FaqList faqs={faqs} defaultOpen={-1} />
           </div>
         </section>
@@ -197,19 +194,19 @@ function Block({ section, data }) {
         <section className="page-wrap py-16 sm:py-20">
           <div className={`grid items-center gap-10 lg:grid-cols-2 ${d.reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
             {d.image_url ? (
-              <ContentImage src={d.image_url} alt={d.image_alt || ""} sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1599px) 42vw, 42rem" className="aspect-[4/3] w-full rounded-[1.5rem] object-cover" />
+              <ContentImage src={d.image_url} alt={d.image_alt || ""} sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1599px) 42vw, 42rem" className="aspect-[4/3] w-full rounded-2xl object-cover" />
             ) : (
-              <div className="pattern-girih flex aspect-[4/3] items-center justify-center rounded-[1.5rem] bg-mushaf-900">
+              <div className="board flex aspect-[4/3] items-center justify-center rounded-2xl">
                 <span className="brand-mark block size-28 text-gold-400 opacity-80" aria-hidden="true" />
               </div>
             )}
             <div>
-              {d.eyebrow && <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-700">{d.eyebrow}</p>}
+              {d.eyebrow && <p className="eyebrow">{d.eyebrow}</p>}
               {d.title && <h2 className="mt-3 text-[2rem] text-mushaf-900 sm:text-[2.4rem]">{d.title}</h2>}
               {html && <div className="prose-oqc mt-5 text-[1.02rem]" dangerouslySetInnerHTML={{ __html: html }} />}
               {d.button_href && (
                 <Link href={d.button_href} className="btn btn-primary mt-6">
-                  {d.button_label || "Learn more"} <ArrowRight className="size-4" aria-hidden="true" />
+                  {d.button_label || "Learn more"}
                 </Link>
               )}
             </div>

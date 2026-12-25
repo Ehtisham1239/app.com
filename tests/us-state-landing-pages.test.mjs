@@ -118,8 +118,9 @@ test("the eight near-duplicate state pages are hidden through the CMS and nothin
   assert.match(sql, /set seo_noindex = true/);
 });
 
-test("featured state directory keeps the light hero and motion guards", () => {
-  const css = read("public/usa-state-pages/state-pages.css");
+test("featured state directory keeps the light hero, the clocks and the reduced-motion guard", () => {
+  const css = read("public/usa-state-pages/state-pages.css"), html = read("public/usa-quran-classes/states/index.html");
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.match(read("public/usa-state-pages/state-pages.js"), /pointer: fine/);
+  assert.match(html, /\/images\/plates\/clock-usa-v1-1200\.webp/);
+  assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/, "the directory needs no script");
 });

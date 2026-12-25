@@ -45,7 +45,7 @@ export function FeeCompare({ plans, fx = null, defaultCurrency = "USD", explicit
             <p className="border-b border-line px-5 py-2 text-xs text-ink-soft lg:hidden">Scroll the table to see all plan details.</p>
             <div className="mx-1 overflow-x-auto overscroll-x-contain focus-visible:outline-offset-[-3px]" role="region" aria-label="Plan comparison" tabIndex={0}>
               <table className="w-full min-w-[34rem] text-left text-sm">
-                <thead className="text-xs uppercase tracking-wide text-ink-soft">
+                <thead className="text-ink-soft">
                   <tr>
                     <th scope="col" className="px-5 py-3 font-semibold">Plan</th>
                     <th scope="col" className="px-3 py-3 font-semibold">Lessons</th>
@@ -59,7 +59,7 @@ export function FeeCompare({ plans, fx = null, defaultCurrency = "USD", explicit
                     <tr key={row.plan.id} className={`border-t border-line ${row.plan.is_featured ? "bg-gold-50/60" : ""}`}>
                       <th scope="row" className="px-5 py-3.5 font-semibold text-mushaf-900">
                         {row.plan.name}
-                        {row.plan.is_featured && <>{" "}<span className="ml-2 rounded-full bg-leaf-700 px-2 py-0.5 text-[0.68rem] font-bold uppercase tracking-wide text-white">Popular</span></>}
+                        {row.plan.is_featured && <>{" "}<span className="ml-2 rounded-full bg-leaf-700 px-2 py-0.5 text-[0.8rem] font-bold text-white">Popular</span></>}
                         {row.plan.course_type && <span className="block text-xs font-normal text-ink-soft">{row.plan.course_type}</span>}
                       </th>
                       <td className="px-3 py-3.5 text-ink">{row.plan.classes_per_week} × {row.plan.duration_min} min / week</td>

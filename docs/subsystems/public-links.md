@@ -10,7 +10,7 @@ sources:
   - code: supabase/migrations/20261225160000_article_internal_links.sql
   - code: src/components/site/location-schedule.jsx
   - code: src/app/(site)/page.jsx
-verified_at: 9711dd3
+verified_at: 31d0df1
 ---
 
 # Links on public pages

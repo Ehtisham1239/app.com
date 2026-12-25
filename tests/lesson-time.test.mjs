@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DateTime } from "luxon";
-import { schedulePreview } from "../src/lib/lesson-time.js";
+import { clockAt, clockPlaces, lessonClocks, schedulePreview } from "../src/lib/lesson-time.js";
 import { LOCATIONS } from "../src/lib/locations.js";
 import { schedulingLocations } from "../src/lib/location-schedule.js";
 
@@ -49,4 +49,15 @@ test("location pages stay light: the planner brings in neither the date library 
   assert.doesNotMatch(read("src/lib/lesson-time.js"), /^\s*import\b/m);
   const imports = [...read("src/components/site/location-schedule.jsx").matchAll(/from "([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(imports, ["@/components/site/navigation-link", "react", "@/lib/lesson-time"]);
+});
+
+test("the drawn clocks show one lesson at 5 pm in the first place and the same moment elsewhere", () => {
+  const cities = [["Toronto", "America/Toronto"], ["Vancouver", "America/Vancouver"], ["Calgary", "America/Edmonton"], ["Montreal", "America/Toronto"], ["Halifax", "America/Halifax"]].map(([name, timezone]) => ({ name, timezone }));
+  const shown = (day) => Object.fromEntries(lessonClocks(cities, new Date(day)).map(({ name, hour, minute }) => [name, `${hour}:${String(minute).padStart(2, "0")}`]));
+  assert.deepEqual(shown("2026-07-10T09:00:00Z"), { Toronto: "17:00", Vancouver: "14:00", Calgary: "15:00", Montreal: "17:00", Halifax: "18:00" });
+  // British Columbia and Alberta keep summer time all year from November 2026, so the gaps change in winter.
+  assert.deepEqual(shown("2027-01-10T09:00:00Z"), { Toronto: "17:00", Vancouver: "15:00", Calgary: "16:00", Montreal: "17:00", Halifax: "18:00" });
+  assert.deepEqual(clockAt(Date.parse("2026-12-25T11:30:00Z"), "Australia/Adelaide"), { hour: 22, minute: 0 });
+  assert.deepEqual(clockPlaces(cities).map(({ name }) => name), ["Halifax", "Toronto", "Calgary", "Vancouver"], "one clock for each time, latest first");
+  assert.equal(clockPlaces(cities, 2).length, 2);
 });

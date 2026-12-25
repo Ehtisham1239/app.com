@@ -4,7 +4,7 @@ export const DEFAULT_SETTINGS = {
   "site.identity": {
     name: "Online Quran College",
     legal_name: "Online Quran College LTD",
-    tagline: "Unlock the wisdom of the Quran with our online Quran college. Explore, learn, and grow with us.",
+    tagline: "Live one-to-one Quran lessons for children and adults, wherever you live.",
     established: "",
     description:
       "Live one-to-one online Quran, Tajweed, Hifz, Arabic and Islamic studies classes for children and adults, with teacher preferences and flexible timings. Teacher availability is confirmed before enrolment.",
@@ -25,32 +25,24 @@ export const DEFAULT_SETTINGS = {
     trustpilot: "",
   },
   "site.hero": {
-    eyebrow: "Live 1-on-1 online Quran classes",
-    title: "Live one-to-one online Quran classes for children and adults",
-    subtitle:
-      "Personal Quran lessons for children and adults, including Noorani Qaida, Tajweed, Hifz and Arabic. Discuss teacher availability and class times with our admissions team.",
+    title: "Learn the Quran online with live one-to-one classes",
+    subtitle: "One teacher, one learner. Start with the Arabic letters, read with Tajweed or begin memorising, at an hour that suits your family.",
     primary_label: "Register for free",
     secondary_label: "Explore courses",
     badges: ["3-day free trial on eligible plans", "No card needed on eligible plans", "Teacher preference discussed", "Class times confirmed with admissions"],
   },
-  "site.stats": [
-    { value: "Online", label: "Learn from home" },
-    { value: "All ages", label: "Children & adults" },
-    { value: "1-on-1", label: "Live classes" },
-    { value: "AM & PM", label: "Class slots" },
-  ],
   "site.benefits": [
-    { icon: "badge-percent", title: "Clear monthly packages", text: "Compare published monthly packages by lesson frequency and duration before enrolling." },
-    { icon: "heart-handshake", title: "Female tutors available", text: "Female teachers for children and sisters, for comfort and privacy." },
-    { icon: "languages", title: "Teaching languages", text: "English and Arabic are listed on public teacher profiles; Urdu is available with selected teachers. Confirm language fit before booking." },
-    { icon: "calendar-clock", title: "Your schedule, your pace", text: "Choose class length, days and focus — pacing adjusted to each student." },
-    { icon: "award", title: "Certificates", text: "Formal certificates after final assessments." },
-    { icon: "headset", title: "Coordinator support", text: "Coordinators help with rescheduling and make-up classes." },
+    { title: "Ask for a female teacher", text: "Say so on the trial form. Admissions tells you who is free at your hour before anything is arranged." },
+    { title: "Lessons in English or Arabic", text: "Some teachers also teach in Urdu. Check the language with Admissions before you book." },
+    { title: "Nothing to buy", text: "The Qaida or the mushaf is on your screen, and the teacher shares PDF copies for practice at home." },
+    { title: "When a class has to move", text: "Tell us at least 4 hours before it starts and we arrange a make-up class within 30 days." },
+    { title: "Brothers and sisters", text: "Ask about the sibling discount: each additional child pays less." },
+    { title: "A certificate at the end", text: "Students receive one after finishing a course and its final assessment." },
   ],
   "site.steps": [
-    { title: "Request a free trial", text: "Fill in the short form, choose a course and tell us when you are free. A coordinator contacts you to arrange your trial." },
-    { title: "Choose your plan", text: "After the trial, a coordinator agrees timings, teacher preference and a monthly package with you." },
-    { title: "Start regular classes", text: "Meet your teacher live online on your chosen days and track progress every month." },
+    { title: "Send the trial form", text: "Tell us the learner’s level, your city and the times that suit you." },
+    { title: "Meet a teacher", text: "Admissions agrees a time with you and sends the class link. The Weekend plan has no free trial; every other plan does." },
+    { title: "Pick a plan", text: "Choose the days and the number of lessons a week, and confirm the fee with the coordinator." },
   ],
   "site.announcement": { enabled: true, text: "3-day free trial on eligible plans. Weekend plan excluded. No card needed on eligible plans.", link_label: "Request a trial", link: "/free-trial" },
   "site.family_discount": {

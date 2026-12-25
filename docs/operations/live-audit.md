@@ -14,13 +14,13 @@ sources:
   - code: scripts/lib/analytics-guard.mjs
   - code: .github/workflows/oqc-quality-checks.yml
   - code: .github/workflows/seo-daily-readonly.yml
-verified_at: 9711dd3
+verified_at: 31d0df1
 ---
 
 # Live site audit
 
 `npm run seo:agent -- https://www.onlinequrancollege.com <folder>` reads every sitemap page (GET only) in three steps:
-technical checks, page quality (metadata, JSON-LD, top image) and topic coverage. CI runs it after each merge as the
+technical checks, page quality (metadata, JSON-LD, alt texts and sizes of the top images; a page may have no picture) and topic coverage. CI runs it after each merge as the
 `live-performance-audit` job, together with Lighthouse. The job is report-only: a red result does not block a merge.
 
 Topic coverage takes each page's main phrase from `src/lib/search-intent.js` and looks for it in the text visitors see.

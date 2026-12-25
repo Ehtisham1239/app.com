@@ -182,15 +182,23 @@ test("USA campaign copy has no duplicated trial or card wording", () => {
   assert.doesNotMatch(landing, /A A 3-day|no card on eligible plans needed/i);
 });
 
-test("hero and final call-to-action use real photos under a brand-green overlay", () => {
+// Owner, 25 Dec 2026: the site should look less like AI. The page wears the paper, board and star lattice of the lesson plates
+// instead of generated scenes of families at laptops.
+test("the US page shows no generated scene and keeps the brand greens", () => {
   const css = landing.slice(landing.indexOf("<style"), landing.indexOf("</style>"));
-  assert.match(css, /\.hero \{[^}]*linear-gradient\([^)]*rgba\(13, 74, 28/, "hero overlay uses deep green #0D4A1C");
-  assert.match(css, /\.hero \{[^}]*\/images\/learning\/usa-online-quran-learning-r2-800\.avif/, "hero photo");
-  assert.match(css, /\.final-card \{[^}]*\/images\/hero\/online-lesson-child-v1-800\.avif/, "final CTA photo");
-  for (const img of ["learning/usa-online-quran-learning-r2-800", "learning/usa-online-quran-learning-r2-1200", "hero/online-lesson-child-v1-800", "hero/online-lesson-child-v1-1200"]) {
-    for (const ext of ["avif", "webp"]) assert.ok(readFileSync(new URL(`../public/images/${img}.${ext}`, import.meta.url)).length > 0, `${img}.${ext} exists`);
-  }
-  assert.match(css, /\.hero h1, \.hero \.verse, \.hero \.verse-note strong \{ color: var\(--white\); \}/, "hero text is white on the photo");
+  assert.doesNotMatch(landing, /\/images\/(?:learning|hero|islamic)\//);
+  assert.match(css, /--lattice: url\("data:image\/svg\+xml/);
+  assert.match(css, /#0D4A1C/i, "deep green");
+});
+
+// 25 Dec 2026: after a missing answer was corrected, the first press on the trial button did nothing. The message under the
+// field went away while the mouse was down, the button moved up 28 px, and the browser saw no click.
+test("correcting an answer never moves the trial button while it is being pressed", () => {
+  const checks = landing.slice(landing.indexOf("function recheck(e)"), landing.indexOf("/* ---------- submission ---------- */"));
+  assert.match(checks, /form\.addEventListener\('input', recheck\)/, "a flagged answer is checked while the parent types");
+  const leaving = checks.slice(checks.indexOf("addEventListener('focusout'"));
+  assert.match(leaving, /setTimeout\(function \(\) \{[^}]*validateField\(n\)/, "the check on leaving a field waits until the click is over");
+  assert.equal(leaving.match(/validateField\(/g).length, 1, "nothing is checked at once when a field is left");
 });
 
 // Semrush "structured data with markup errors" (12 Dec 2026): the course carousel listed embedded

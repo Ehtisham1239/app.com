@@ -4,7 +4,6 @@ import { PageHero } from "@/components/site/chrome";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Award, Languages, Sparkles } from "@/components/site/icons";
 import { getPublishedSlugs, getTeacher, getTeachers } from "@/lib/site-data";
 import { teacherCourses } from "@/lib/teacher-courses";
 import { truncate } from "@/lib/format";
@@ -41,9 +40,9 @@ export default async function TeacherPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Teachers", path: "/teachers" }, { name: t.display_name, path: `/teachers/${t.slug}` }], SITE_URL)) }} />
       {person && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ "@context": "https://schema.org", ...person }) }} />}
-      <PageHero path={`/teachers/${t.slug}`} art="teachers" eyebrow="Meet your teacher" title={t.display_name} intro={t.headline}>
-        <Link href="/teachers" className="mt-5 inline-block text-sm text-leaf-700 underline">All teachers</Link>
-        <div className="mt-5 flex items-center gap-4">{t.photo_url ? <span className="teacher-profile-portrait block size-20 shrink-0 overflow-hidden border-4 border-white"><ContentImage src={t.photo_url} alt={t.display_name} sizes="80px" className="block size-full object-cover object-[50%_30%]" /></span> : <span className="teacher-profile-portrait grid size-20 shrink-0 place-items-center overflow-hidden border-4 border-white bg-white font-serif text-2xl font-bold text-leaf-700" aria-hidden="true">{teacherInitial(t.display_name)}</span>}<div className="flex flex-wrap gap-2 text-sm">{t.years_experience ? <span>{t.years_experience}+ years teaching</span> : null}{t.languages?.map(l => <span key={l} className="rounded-full bg-white px-3 py-1">{l}</span>)}</div></div>
+      <PageHero path={`/teachers/${t.slug}`} art="teachers" title={t.display_name} intro={t.headline}>
+        <Link href="/teachers" className="mt-4 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">All teachers</Link>
+        <div className="mt-4 flex items-center gap-5">{t.photo_url ? <span className="teacher-profile-portrait block size-28 shrink-0 overflow-hidden"><ContentImage src={t.photo_url} alt={t.display_name} sizes="112px" className="block size-full object-cover object-[50%_30%]" /></span> : <span className="teacher-profile-portrait grid size-28 shrink-0 place-items-center overflow-hidden bg-white font-display text-5xl font-bold text-leaf-700" aria-hidden="true">{teacherInitial(t.display_name)}</span>}<p className="leading-relaxed text-ink">{t.years_experience ? <span className="block">{t.years_experience}+ years of teaching</span> : null}{t.languages?.length ? <span className="block">Teaches in {t.languages.join(", ").replace(/,([^,]*)$/, " and$1")}</span> : null}</p></div>
       </PageHero>
       <div className="page-wrap grid gap-10 py-16 lg:grid-cols-[1fr_18rem]">
         <div className="prose-oqc">
@@ -70,10 +69,8 @@ export default async function TeacherPage({ params }) {
         <aside className="space-y-4">
           {t.specialties?.length > 0 && (
             <div className="surface p-6">
-              <h2 className="flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-wider text-gold-700">
-                <Sparkles className="size-4" aria-hidden="true" /> Specialties
-              </h2>
-              <ul className="mt-3 space-y-1.5 text-[0.95rem] text-ink">
+              <h2 className="text-xl font-bold text-mushaf-900">Specialties</h2>
+              <ul className="mt-3 space-y-1.5 text-ink">
                 {t.specialties.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -81,20 +78,18 @@ export default async function TeacherPage({ params }) {
             </div>
           )}
           <div className="surface p-6">
-            <h2 className="flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-wider text-gold-700">
-              {t.languages?.length ? <Languages className="size-4" aria-hidden="true" /> : <Award className="size-4" aria-hidden="true" />} Learn with {t.display_name.split(" ").slice(-1)[0]}
-            </h2>
-            <p className="mt-2 text-[0.93rem] text-ink-soft">Request this teacher in your free-trial booking notes.</p>
+            <h2 className="text-xl font-bold text-mushaf-900">Learn with {first}</h2>
+            <p className="mt-2 text-ink-soft">Request this teacher in your free-trial booking notes.</p>
             <Link href="/free-trial" className="btn btn-primary mt-4 w-full">
-              Register for free <ArrowRight className="size-4" aria-hidden="true" />
+              Register for free
             </Link>
             <Link href="/trial-video" className="mt-3 block text-center text-sm text-leaf-700 underline">Watch the 15-second trial guide</Link>
           </div>
           {others.length > 0 && (
             <nav className="surface p-6" aria-labelledby="other-teachers">
-              <h2 id="other-teachers" className="font-sans text-sm font-bold uppercase tracking-wider text-gold-700">Other teachers</h2>
-              <ul className="mt-3 space-y-1.5 text-[0.95rem]">
-                {others.map((o) => <li key={o.slug}><Link href={`/teachers/${o.slug}`} className="text-leaf-700 underline-offset-2 hover:underline">{o.display_name}</Link>{o.headline ? <span className="text-ink-soft"> · {o.headline.trim()}</span> : null}</li>)}
+              <h2 id="other-teachers" className="text-xl font-bold text-mushaf-900">Other teachers</h2>
+              <ul className="mt-3 space-y-3">
+                {others.map((o) => <li key={o.slug}><Link href={`/teachers/${o.slug}`} className="font-semibold text-leaf-700 underline underline-offset-4">{o.display_name}</Link>{o.headline ? <span className="block text-[0.95rem] text-ink-soft">{o.headline.trim()}</span> : null}</li>)}
               </ul>
             </nav>
           )}

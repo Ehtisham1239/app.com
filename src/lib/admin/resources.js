@@ -3,11 +3,9 @@ import { pageVideo, isVideoPageSlug } from "@/lib/page-video";
 import { guideForSlug } from "@/lib/learning-guides";
 import { locationPath, locationFromCmsSlug } from "@/lib/locations";
 // Website content managed with the generic list/edit screens in the admin panel.
-// Field types: text, slug, textarea, rich, number, bool, select, relation, tags, datetime, image, icon, status.
+// Field types: text, slug, textarea, rich, number, bool, select, relation, tags, datetime, image, status.
 import { CONTENT_STATUSES } from "@/lib/constants";
-import { CONTENT_ICONS } from "@/components/icon";
 
-const iconOptions = Object.keys(CONTENT_ICONS).map((k) => ({ value: k, label: k.replace(/-/g, " ") }));
 const seo = [
   { name: "seo_focus_keyword", label: "Focus phrase (editor guidance)", type: "text", group: "Search engines", hint: "Helps you review the content. It is not a meta-keywords tag or a ranking guarantee." },
   { name: "seo_title", label: "Search title", type: "text", group: "Search engines", hint: "Shown in Google results. Leave empty to use the title." },
@@ -91,7 +89,6 @@ export const RESOURCES = {
         { value: "academic", label: "Academic subject" },
       ] },
       { name: "duration_text", label: "Typical duration", type: "text", half: true },
-      { name: "icon", label: "Icon", type: "icon", options: iconOptions, half: true },
       { name: "cover_url", label: "Cover image", type: "image" },
       { name: "cover_alt", label: "Cover image description (alt text)", type: "text", help: "Describe the visible scene for accessibility. Avoid keyword lists." },
       { name: "is_featured", label: "Feature on the home page", type: "bool", half: true },

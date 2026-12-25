@@ -3,7 +3,7 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, ShieldCheck, X } from "@/components/site/icons";
+import { ChevronDown, Menu, ShieldCheck, X } from "@/components/site/icons";
 import { clsx } from "clsx";
 
 function isActive(pathname, href) {
@@ -145,7 +145,6 @@ function HeaderForPath({ menu, courses, brandName, pathname }) {
                       className="mt-1 flex items-center justify-between rounded-xl bg-mushaf-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-mushaf-800"
                     >
                       Compare all courses
-                      <ArrowRight className="size-4 text-gold-400" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>}
@@ -174,7 +173,6 @@ function HeaderForPath({ menu, courses, brandName, pathname }) {
           <a href="/admin" rel="nofollow" className="btn portal-button header-portal whitespace-nowrap px-3 text-xs sm:px-5 sm:text-sm"><ShieldCheck className="size-4" aria-hidden="true" />Portal</a>
           <Link href="/free-trial" className="btn btn-primary hidden sm:inline-flex">
             Register for free
-            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
           <button
             type="button"

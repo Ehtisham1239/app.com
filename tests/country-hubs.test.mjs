@@ -69,6 +69,7 @@ test("teacher cards without a photo use a compact initial, skipping honorifics",
   assert.equal(teacherInitial("Ustadha Maryam"), "M");
   assert.equal(teacherInitial("Ustadh Bilal"), "B");
   assert.equal(teacherInitial("Qari Ahmed"), "A");
+  assert.equal(teacherInitial("Teacher Aisha"), "A");
   assert.equal(teacherInitial("Zainab"), "Z");
   assert.equal(teacherInitial(""), "O");
   const card = read("src/components/site/sections.jsx");

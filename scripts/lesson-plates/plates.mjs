@@ -1,10 +1,12 @@
 // Every lesson plate: what is written on it and where the teacher's notes point.
 // Quran text is written with its surah and ayah; the letters are coloured by src/lib/tajweed.js.
+import { readFileSync } from "node:fs";
 import { quran, ayahEnd } from "./theme.mjs";
 
 const AL_FALAQ = ["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ", "مِن شَرِّ مَا خَلَقَ", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"];
 const AL_FATIHAH = ["بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "مَٰلِكِ يَوْمِ ٱلدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"];
 
+const file = (path, type) => `data:image/${type};base64,${readFileSync(new URL(`../../public/${path}`, import.meta.url)).toString("base64")}`;
 const page = (inner) => `<div class="plate page"><div class="leaf"></div>${inner}</div>`;
 const board = (inner) => `<div class="plate board">${inner}</div>`;
 const sheet = (inner) => `<div class="plate sheet">${inner}</div>`;
@@ -44,6 +46,15 @@ export const PLATES = {
       { on: "#t .tj-echo", nth: -1, text: "echo", x: 262, y: 1032, bend: 0.14 },
     ],
   },
+  // The picture other sites and chat apps show for the home page (src/app/opengraph-image.jsx).
+  "share-home": {
+    width: 1200, height: 630, share: true,
+    html: board(`<div style="position:absolute;left:70px;top:0;bottom:0;width:510px;display:grid;align-content:center;justify-items:start;gap:26px">
+      <img src="${file("brand/oqc-logo-v3-320.png", "png")}" style="width:112px;height:112px;border-radius:18px;background:#fff;padding:8px">
+      <div style="font:700 60px/1.08 Outfit;letter-spacing:-1.5px;color:#fff">Learn the Quran online, one&#8209;to&#8209;one</div>
+      <div style="font:400 27px/1.45 Inter;color:#f5eacb">Live lessons with a teacher,<br>for children and adults</div>
+    </div><img src="${file("images/plates/falaq-page-v1-960.webp", "webp")}" style="position:absolute;right:64px;top:37px;height:556px;border-radius:10px;box-shadow:0 30px 60px -24px #000">`),
+  },
   "fatihah-page": {
     alt: "Surah Al-Fatihah on a page with Tajweed colours: red for long vowels, navy for heavy letters and gold for a clear noon",
     html: page(`${cartouche("سُورَةُ ٱلْفَاتِحَةِ", { top: 96, side: 290, height: 82, size: 42 })}<div class="q" style="position:absolute;top:192px;left:100px;right:100px;font-size:57px;line-height:1.8;text-align:justify;text-align-last:center">${ayahs(AL_FATIHAH, ["stretch", "heavy", "noon"])}</div>`),
@@ -80,6 +91,16 @@ export const PLATES = {
   "letters-to-ayah": { alt: "Bismillah built up in four steps: the letter ba, the first word, two words and the whole line", html: board(`<div style="position:absolute;inset:-14px 60px 104px;display:grid;align-content:space-between;justify-items:center">${[["ب", 128], ["بِسْمِ", 92], ["بِسْمِ ٱللَّهِ", 90], ["بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", 96]].map(([t, s], i) => `<div class="q" style="font-size:${s}px;line-height:1.55;white-space:nowrap;color:${["var(--sun)", "#f3e3b4", "#f8efd5", "var(--cream)"][i]}">${t}</div>`).join("")}</div>`) },
   "juz-amma": { alt: "The last ten surahs of the Quran in a memorisation list, from An-Nas to Al-Fil, with the first four ticked", html: board(`<div style="position:absolute;inset:56px 60px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);grid-auto-flow:column;direction:rtl;column-gap:56px">${["ٱلنَّاس", "ٱلْفَلَق", "ٱلْإِخْلَاص", "ٱلْمَسَد", "ٱلنَّصْر", "ٱلْكَافِرُون", "ٱلْكَوْثَر", "ٱلْمَاعُون", "قُرَيْش", "ٱلْفِيل"].map((n, i) => `<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgb(232 207 134/.4)"><span style="display:flex;align-items:center;gap:26px"><i class="box${i < 4 ? " done" : ""}" style="margin:0"></i><span class="q" style="font-size:66px;line-height:1.5">${n}</span></span><span style="font-family:Outfit;font-weight:600;font-size:40px;color:var(--sun)">${114 - i}</span></div>`).join("")}</div>`) },
 
+  // For the school-subject pages, which carry no Quran text.
+  "school-board": {
+    alt: "A green board with school work in chalk: a quadratic in brackets, a right-angled triangle, a water molecule and a sentence with its parts named",
+    html: board(`<div class="hand" style="position:absolute;left:92px;top:104px;font-size:70px;line-height:1.5">x² + 5x + 6<br><span style="color:var(--sun)">= (x + 2)(x + 3)</span></div>
+<svg style="position:absolute;inset:0" viewBox="0 0 1200 800" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M770 92V300H1090Z"/><path d="M770 266H804V300" stroke="#e8cf86" stroke-width="4"/><circle cx="250" cy="548" r="66"/><circle cx="166" cy="610" r="37" stroke="#e8cf86"/><circle cx="334" cy="610" r="37" stroke="#e8cf86"/></svg>
+${[["a", 712, 166, 46], ["b", 912, 306, 46], ["c", 946, 142, 46], ["H", 153, 584, 42], ["H", 321, 584, 42]].map(([t, x, y, size]) => `<div class="hand" style="position:absolute;left:${x}px;top:${y}px;font-size:${size}px;color:var(--sun)">${t}</div>`).join("")}
+<div class="hand" style="position:absolute;left:230px;top:512px;font-size:62px">O</div><div class="hand" style="position:absolute;left:428px;top:534px;font-size:66px">H<span style="font-size:40px;vertical-align:-14px">2</span>O</div>
+<div class="hand" style="position:absolute;left:660px;top:492px;display:flex;gap:30px;font-size:70px">${[["Birds", "noun"], ["fly", "verb"], ["south", "adverb"]].map(([w, part]) => `<span style="text-align:center"><span style="display:block;padding:0 6px 4px;border-bottom:6px solid var(--sun)">${w}</span><span style="display:block;margin-top:14px;font-size:40px;color:var(--sun)">${part}</span></span>`).join("")}</div>`),
+  },
+
   // Notebook pages
   "arabic-root": { alt: "The Arabic root k-t-b and four words made from it: book, writer, desk and library", html: rootSheet("كتب", [["كِتَاب", "book"], ["كَاتِب", "writer"], ["مَكْتَب", "desk"], ["مَكْتَبَة", "library"]]) },
   "root-knowledge": { alt: "The Arabic root ayn-lam-mim and four words made from it: knowledge, scholar, teacher and known", html: rootSheet("علم", [["عِلْم", "knowledge"], ["عَالِم", "scholar"], ["مُعَلِّم", "teacher"], ["مَعْلُوم", "known"]]) },
@@ -90,6 +111,7 @@ export const PLATES = {
   "teacher-questions": { alt: "A handwritten list of questions for a Quran teacher: ages taught, language, how mistakes are corrected and free times", html: written([`<b>Questions for the teacher</b>`, "", `${box(1)}Which ages do you teach?`, `${box(1)}Can you explain in English?`, `${box()}How do you correct a mistake?`, `${box()}Which times are free?`]) },
   "fees-list": { alt: "A handwritten list for comparing Quran class fees: lessons a week, minutes a lesson, price a month and sibling discount", html: written([`<b>Compare before you pay</b>`, "", ...["lessons a week", "minutes a lesson", "price a month", "sibling discount"].map((t) => `<span style="display:inline-block;width:480px">${t}</span><span style="display:inline-block;width:330px;border-bottom:4px solid var(--gold);transform:translateY(-14px)"></span>`)]) },
   "progress-report": { alt: "A handwritten progress note: letters the child reads alone, two letters that get mixed up and what to practise this week", html: written([`<b>Progress this month</b>`, "", `Reads alone: &nbsp;<span class="a" style="font-size:80px;color:#187a0b">ب ت ث ج</span>`, "", `Mixes up: &nbsp;<span class="a" style="font-size:80px;color:#b5302a">س ص</span>`, "", `Practise: one line, slowly, each day`]) },
+  "tafseer-notebook": { alt: "A handwritten Tafseer note on Quran 112:2: the new word as-samad, its meaning with Ibn Kathir named as the source, and a question for the next lesson", html: written(["", `<b>Al-Ikhlas 112:2</b><span class="q" style="font-size:88px;line-height:0;margin-left:80px;color:#17231a">ٱللَّهُ ٱلصَّمَدُ</span>`, `New word:<span class="q" style="font-size:80px;line-height:0;margin-left:150px;color:#187a0b">ٱلصَّمَدُ</span>`, "the One all creation turns to", `<span style="font-size:48px;color:#7a5e16">from Ibn Kathir on this ayah</span>`, "", `${box()}Ask: what other meanings are given?`]) },
   "lesson-setup": { alt: "A handwritten checklist for an online Quran lesson: test the microphone, charge the device, open the lesson link and keep the Qaida beside you", html: written([`<b>Before the first lesson</b>`, "", `${box(1)}test the microphone`, `${box(1)}charge the device`, `${box()}open the lesson link`, `${box()}keep the Qaida beside you`]) },
   "feedback-slip": {
     alt: "A teacher's correction beside Quran 108:1: hold the noon with shaddah for two counts, then read the line again",
@@ -100,7 +122,8 @@ export const PLATES = {
 
   // Clocks: the same moment in different places
   "clock-usa": { alt: "Four clocks with Arabic numerals showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm", html: clocks([["New York", 5], ["Chicago", 4], ["Denver", 3], ["Los Angeles", 2]], "one lesson, four time zones") },
-  "clock-canada": { alt: "Four clocks with Arabic numerals showing the same moment in Halifax, Toronto, Calgary and Vancouver: 6, 5, 3 and 2 pm", html: clocks([["Halifax", 6], ["Toronto", 5], ["Calgary", 3], ["Vancouver", 2]], "one lesson, four time zones") },
+  // Alberta and British Columbia stopped changing their clocks in November 2026, so the gap to Toronto differs in winter and summer.
+  "clock-canada": { version: "v2", replaces: "/images/plates/clock-canada-v1-1200.webp", alt: "Four clocks with Arabic numerals showing the same moment in January in Halifax, Toronto, Calgary and Vancouver: 6, 5, 4 and 3 pm", html: clocks([["Halifax", 6], ["Toronto", 5], ["Calgary", 4], ["Vancouver", 3]], "the same moment in January") },
   "clock-australia": { alt: "Four clocks with Arabic numerals showing the same moment in January in Sydney, Adelaide, Brisbane and Perth: 5, 4:30, 4 and 2 pm", html: clocks([["Sydney", 5], ["Adelaide", 4, 30], ["Brisbane", 4], ["Perth", 2]], "the same moment in January") },
   "clock-europe": { alt: "Three clocks with Arabic numerals showing the same moment in London, Paris and Athens: 4, 5 and 6 pm", html: clocks([["London", 4], ["Paris", 5], ["Athens", 6]], "the same lesson, three clocks") },
   "clock-uk": { alt: "A clock with Arabic numerals showing 5 pm in London", html: clocks([["London", 5]]) },

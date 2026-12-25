@@ -1,11 +1,8 @@
 import { PRACTICE_GUIDES } from "@/lib/article-resources";
-import { contentVisual } from "@/lib/content-visual";
-import { cardTone } from "@/lib/card-presentation";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { ContentImage } from "@/components/site/content-image";
 import { notFound } from "next/navigation";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
-import { ArrowRight } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { ALL_POSTS_LIMIT, getPostPage, getPosts } from "@/lib/site-data";
 import { blogUrl } from "@/lib/blog-seo";
@@ -33,25 +30,19 @@ export function blogIndexMetadata(filters) {
 
 function PostCard({ post, large = false }) {
   const titleId = `blog-card-${post.slug}`;
-  const visual = contentVisual(post);
   return (
     <Link
       aria-labelledby={titleId}
-      data-card-tone={cardTone(post.slug)}
       href={`/blog/${post.slug}`}
-      className={`article-preview editorial-card card-tinted group flex h-full flex-col ${large ? "md:col-span-2 md:flex-row lg:col-span-3" : ""}`}
+      className={`article-preview editorial-card flex h-full flex-col ${large ? "md:col-span-2 md:flex-row lg:col-span-3" : ""}`}
     >
-      <div className={`relative m-2 shrink-0 overflow-hidden rounded-[1.15rem] bg-leaf-50 ${large ? "aspect-[3/2] md:aspect-[3/2] md:w-[46%] lg:w-[44%]" : "aspect-[3/2]"}`}>
-        <ContentImage src={visual.src} alt={visual.alt} sizes={large ? "auto, (max-width: 767px) calc(100vw - 2rem), 520px" : "auto, (max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) 50vw, 400px"} className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+      <div className={`aspect-[3/2] shrink-0 overflow-hidden ${large ? "md:w-[46%] lg:w-[44%]" : ""}`}>
+        <ContentImage src={post.cover_url} alt={post.cover_alt} sizes={large ? "auto, (max-width: 767px) calc(100vw - 2rem), 520px" : "auto, (max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) 50vw, 400px"} className="size-full object-cover" />
       </div>
-      <div className={`flex min-w-0 flex-1 flex-col px-6 pb-6 pt-4 ${large ? "md:py-7" : ""}`}>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.7rem] font-semibold uppercase tracking-wider text-leaf-700">
-          {post.category}
-        </p>
-        <h3 id={titleId} className={`mt-3 font-sans font-bold leading-snug text-mushaf-900 ${large ? "text-[1.6rem]" : "text-[1.2rem]"}`}>{post.title}</h3>
-        <p className="mt-3 flex-1 text-[0.97rem] leading-relaxed text-ink-soft">{truncate(post.excerpt || "", large ? 165 : 120)}</p>
-        {post.published_at && <time dateTime={post.published_at} className="mt-4 text-xs text-ink-faint">{formatDate(post.published_at)}</time>}
-        <span className="card-action mt-5">Read article <span className="card-arrow"><ArrowRight className="size-4" aria-hidden="true" /></span></span>
+      <div className={`flex min-w-0 flex-1 flex-col ${large ? "justify-center p-6 md:p-9" : "p-5"}`}>
+        <h3 id={titleId} className={`font-bold leading-snug text-mushaf-900 ${large ? "text-[1.6rem]" : "text-[1.2rem]"}`}>{post.title}</h3>
+        <p className={`mt-2 leading-relaxed text-ink-soft ${large ? "" : "flex-1"}`}>{truncate(post.excerpt || "", large ? 165 : 120)}</p>
+        {post.published_at && <time dateTime={post.published_at} className="mt-4 text-[0.9rem] text-ink-soft">{formatDate(post.published_at)}</time>}
       </div>
     </Link>
   );
@@ -69,17 +60,17 @@ export async function BlogIndex({ filters }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collection) }} />
-      <PageHero path={blogUrl(page)} eyebrow="Blog" title={`Quran learning articles for learners and parents${page > 1 ? ` · Page ${page}` : ""}`} arabic="عِلْم" intro="Preparing for a first lesson or trying to make practice more consistent? Find advice on Quran reading, Tajweed and Hifz that you can use at home." />
+      <PageHero path={blogUrl(page)} eyebrow="Blog" title={`Quran learning articles for learners and parents${page > 1 ? `, page ${page}` : ""}`} intro="Preparing for a first lesson or trying to make practice more consistent? Find advice on Quran reading, Tajweed and Hifz that you can use at home." />
       {page === 1 && (
         <nav aria-labelledby="blog-topics-heading" className="page-wrap pt-10">
           <h2 id="blog-topics-heading" className="text-2xl text-mushaf-900">Find Quran learning guides by topic</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {BLOG_TOPICS.map(({ title, articles }) => (
-              <li key={title} className="rounded-2xl border border-leaf-100 bg-white p-4">
-                <h3 className="font-semibold text-mushaf-900">{title}</h3>
-                <ul className="mt-2 space-y-1">
+              <li key={title} className="border-t-2 border-gold-400 pt-3">
+                <h3 className="text-[1.1rem] font-bold text-mushaf-900">{title}</h3>
+                <ul className="mt-1">
                   {articles.map(([label, href]) => (
-                    <li key={href}><Link prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-leaf-700 underline underline-offset-4" href={href}>{label}</Link></li>
+                    <li key={href}><Link prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href={href}>{label}</Link></li>
                   ))}
                 </ul>
               </li>
@@ -98,13 +89,13 @@ export async function BlogIndex({ filters }) {
             ))}
           </div>
         )}
-        {(page > 1 || hasNext) && <nav aria-label="Article pages" className="mt-10 grid grid-cols-[1fr_auto_1fr] items-center gap-3">{page > 1 ? <Link rel="prev" className="btn btn-outline whitespace-normal text-center" href={blogUrl(page-1)}>Previous articles</Link> : <span />}<span aria-current="page" className="text-sm">Page {page}</span>{hasNext ? <Link rel="next" className="btn btn-primary whitespace-normal text-center" href={blogUrl(page+1)}>Next articles</Link> : <span />}</nav>}
+        {(page > 1 || hasNext) && <nav aria-label="Article pages" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">{page > 1 ? <Link rel="prev" className="btn btn-outline whitespace-normal text-center" href={blogUrl(page-1)}>Previous articles</Link> : null}<span aria-current="page">Page {page}</span>{hasNext ? <Link rel="next" className="btn btn-primary whitespace-normal text-center" href={blogUrl(page+1)}>Next articles</Link> : null}</nav>}
         {allArticles.length > 0 && (
           <nav aria-labelledby="blog-all-articles" data-blog-all-articles className="mt-14 border-t border-line pt-10">
             <h2 id="blog-all-articles" className="text-2xl text-mushaf-900">All Quran learning articles, A to Z</h2>
             <ul className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
               {allArticles.map(post => (
-                <li key={post.slug}><Link prefetch={false} className="inline-flex min-h-11 items-center text-sm text-leaf-700 underline underline-offset-4" href={`/blog/${post.slug}`}>{post.title}</Link></li>
+                <li key={post.slug}><Link prefetch={false} className="inline-flex min-h-11 items-center text-[0.97rem] text-leaf-700 underline underline-offset-4" href={`/blog/${post.slug}`}>{post.title}</Link></li>
               ))}
             </ul>
           </nav>
