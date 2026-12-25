@@ -15,7 +15,7 @@ sources:
   - code: src/components/site/quick-trial-form.jsx
   - code: src/app/(site)/free-trial/page.jsx
   - code: tests/academic-subjects.test.mjs
-verified_at: 6154564
+verified_at: 017d0ec
 ---
 
 # Academic subjects

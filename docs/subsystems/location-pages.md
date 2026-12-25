@@ -13,7 +13,7 @@ sources:
   - code: src/lib/locations.js
   - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
   - code: supabase/migrations/20261225150000_city_local_guides.sql
-verified_at: 6154564
+verified_at: 017d0ec
 ---
 
 # City, state and country pages

@@ -10,7 +10,7 @@ sources:
   - code: src/app/(site)/reviews/page.jsx
   - code: src/app/(site)/verify-certificate/page.jsx
   - code: supabase/migrations/20261121060000_seo_aeo_session_fixes.sql
-verified_at: 6154564
+verified_at: 017d0ec
 ---
 
 # Meta description length audit

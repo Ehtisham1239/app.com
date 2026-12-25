@@ -9,7 +9,7 @@ sources:
   - code: src/components/site/content-image.jsx
   - code: scripts/subset-latin-fonts.py
   - code: scripts/responsive-audit.mjs
-verified_at: 6154564
+verified_at: 017d0ec
 ---
 
 # CMS tables on public pages
