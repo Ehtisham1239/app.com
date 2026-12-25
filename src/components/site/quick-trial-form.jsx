@@ -1,6 +1,6 @@
 "use client";
 import { requestLeadNotification } from "@/lib/request-lead-notification";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { clsx } from "clsx";

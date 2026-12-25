@@ -1,6 +1,6 @@
 import { SEARCH_INTENTS } from "@/lib/search-intent";
 import { ContentImage } from "@/components/site/content-image";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { PageHero } from "./chrome";
 import { getCourse, getPage } from "@/lib/site-data";

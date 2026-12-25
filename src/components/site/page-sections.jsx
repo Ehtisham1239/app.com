@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowRight } from "@/components/site/icons";
 import { SectionHeading } from "@/components/site/chrome";
 import { ContentImage } from "@/components/site/content-image";

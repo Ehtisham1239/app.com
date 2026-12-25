@@ -1,6 +1,6 @@
 import { SEARCH_INTENTS } from "@/lib/search-intent";
 import { contentMetadata } from "@/lib/seo-metadata";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowRight, BadgeCheck, HeartHandshake, Languages, ShieldCheck } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { CtaBand, FaqList, TeacherCard } from "@/components/site/sections";

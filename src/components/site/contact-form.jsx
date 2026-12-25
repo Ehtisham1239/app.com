@@ -2,7 +2,7 @@
 import { requestLeadNotification } from "@/lib/request-lead-notification";
 import { announceLeadSaved } from "@/lib/conversion-events";
 
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useRouter } from "next/navigation";
 import { captureAttribution } from "@/lib/attribution";
 import { useEffect, useRef, useState } from "react";

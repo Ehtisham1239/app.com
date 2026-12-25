@@ -16,7 +16,7 @@
    Matched to the college logo: Islamic green (#249C0C / #0C6C0C), deep green and soft gold.
    ------------------------------------------------------------------ */
 @theme {
-  --font-sans: var(--font-inter), var(--font-inter-latin), var(--font-inter-extended), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), var(--font-inter-latin), var(--font-inter-translit), var(--font-inter-extended), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-outfit), var(--font-outfit-latin), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-arabic: var(--font-amiri-display), var(--font-amiri), "Noto Naskh Arabic", "Traditional Arabic", serif;
 
@@ -350,8 +350,9 @@
   .rich-content :where(table) { display: table; width: max-content; min-width: 100%; border-collapse: collapse; margin-block: 1rem; }
   .rich-content :where(th, td) { min-width: 9rem; padding: .65rem; border: 1px solid var(--color-line); vertical-align: top; text-align: start; }
   .rich-content :where(th) { background: var(--color-leaf-50); font-weight: 600; }
-  /* Arabic letters and Quran words are the lesson in a Tajweed article, so they are larger than the English around them. */
-  .prose-oqc span[lang="ar"] { font-size: 1.3em; line-height: 1.5; }
+  /* Arabic letters and Quran words are the lesson in a Tajweed article, so they are larger than the English around them.
+     Amiri Quran is already loaded for the verse at the top of the page; the general Arabic faces would add up to 270 KB. */
+  .prose-oqc span[lang="ar"] { font-family: var(--font-amiri-quran), var(--font-arabic); font-weight: 400; font-size: 1.3em; line-height: 1.5; }
   .prose-oqc td span[lang="ar"] { line-height: 2; }
   .prose-oqc :where(h2, h3, h4) { scroll-margin-top: 6rem; }
   .prose-oqc :where(> :first-child) { margin-top: 0; }

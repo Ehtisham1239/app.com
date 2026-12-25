@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { PageHero } from "@/components/site/chrome";
 import { CtaBand, FaqList } from "@/components/site/sections";

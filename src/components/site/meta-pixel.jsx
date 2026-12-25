@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { isAnalyticsHost } from "@/lib/analytics";
 import { createMetaPixelController, readMetaPixelConsent, saveMetaPixelConsent } from "@/lib/meta-pixel";
 

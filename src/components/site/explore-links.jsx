@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { usePathname } from "next/navigation";
 
 // One consistent "keep exploring" strip so every public page links to the other key pages

@@ -8,7 +8,7 @@ import { contentMetadata, publicImageUrl } from "@/lib/seo-metadata";
 import { courseSchema, courseOffers } from "@/lib/course-schema";
 import { courseHeading } from "@/lib/course-heading";
 import { courseReading } from "@/lib/course-reading";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarClock, CheckCircle2, GraduationCap, MessageCircle, Users } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";

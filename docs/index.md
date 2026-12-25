@@ -26,6 +26,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[academic-subjects]] -- academic tuition category, its page and what it must not claim
 - [[assistant-facts]] -- /llms-full.txt facts file that trains the Hatchium chatbot
 - [[rich-tables]] -- tables, links and Arabic inside CMS text, and how they fit a phone
+- [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
 
 ## decisions
 

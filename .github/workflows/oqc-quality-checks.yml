@@ -183,7 +183,7 @@ jobs:
       - name: Lighthouse lab audit of key pages (E-31)
         env:
           OQC_QA_OUTPUT: artifacts/performance
-          OQC_PERF_PATHS: /,/pricing,/free-trial,/locations/united-kingdom,/locations/united-states
+          OQC_PERF_PATHS: /,/pricing,/free-trial,/locations/united-kingdom,/locations/united-states,/blog/makharij-explained-for-beginners
         run: npm run audit:performance -- https://www.onlinequrancollege.com
       - name: Read-only SEO crawl of the sitemap (E-16)
         env:

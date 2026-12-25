@@ -4,7 +4,7 @@
 // Every reviewer, whatever their rating, is offered the public Trustpilot/Google links:
 // inviting only happy reviewers ("review gating") breaks Google and Trustpilot rules.
 import { requestLeadNotification } from "@/lib/request-lead-notification";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Loader2, Plus, Send, Star, Video, X } from "@/components/site/icons";
 import { REVIEW_LIMITS, reviewFileError, reviewFormErrors, reviewMediaPath } from "@/lib/reviews-button";

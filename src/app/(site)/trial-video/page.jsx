@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageVideo } from "@/components/site/page-video";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { pageVideo } from "@/lib/page-video";

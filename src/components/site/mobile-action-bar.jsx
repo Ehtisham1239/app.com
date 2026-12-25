@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { usePathname } from "next/navigation";
 
 const HIDDEN_ON = ["/free-trial", "/contact"];
