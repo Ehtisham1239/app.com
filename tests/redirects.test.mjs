@@ -131,9 +131,7 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
     '/blog/how-parents-can-monitor-their-childs-online-quran-learning-progress':'/blog/how-can-parents-monitor-their-child-s-online-quran-learning-progress',
     '/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child':'/blog/how-to-choose-a-qualified-online-quran-teacher-for-your-child-in-australia',
     // Never-published slugs found by the 21 Dec 2026 site crawl.
-    '/blog/female-quran-teachers-for-online-reading-and-tajweed-lessons':'/blog/female-quran-teacher-online-for-women-and-girls',
     '/blog/online-quran-learning-for-adults-returning-after-a-long-break':'/blog/returning-to-quran-study-adults',
-    '/blog/online-quran-recitation-classes-with-personalised-feedback':'/blog/tajweed-practice-with-feedback',
   };
   for(const [source,destination] of Object.entries(expected)){
     const rule=bySource.get(source);
@@ -141,7 +139,21 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
     assert.equal(rule.permanent,true);
     assert.equal(bySource.has(destination),false,destination+' must not redirect again');
   }
-  // Published as articles (17 and 23 Dec 2026): a redirect would hide them.
+  // Published as articles (17 and 23 Dec 2026): a redirect would hide them and the sitemap would list a redirecting URL.
+  for(const slug of ['female-quran-teachers-for-online-reading-and-tajweed-lessons','online-quran-recitation-classes-with-personalised-feedback']) assert.equal(bySource.has('/blog/'+slug),false,slug);
   assert.equal(bySource.has('/blog/what-to-look-for-in-one-to-one-online-tajweed-lessons'),false);
   assert.equal(bySource.has('/blog/how-to-keep-children-engaged-during-online-quran-lessons'),false);
+});
+
+test('static US landing pages are cacheable at the edge but revalidated by browsers',async()=>{
+  const {default:config}=await import('../next.config.mjs');
+  const rules=await config.headers();
+  for(const source of ['/usa-quran-classes','/usa-quran-classes/states']){
+    const rule=rules.find((r)=>r.source===source);
+    const value=rule?.headers.find((h)=>h.key==='Cache-Control')?.value||'';
+    assert.match(value,/max-age=0/,source);
+    assert.match(value,/s-maxage=3600/,source);
+  }
+  // The thank-you page is per visitor/lead and stays uncached.
+  assert.equal(rules.some((r)=>r.source==='/usa-quran-classes/thank-you'),false);
 });
