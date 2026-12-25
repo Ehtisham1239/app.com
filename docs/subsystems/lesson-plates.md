@@ -12,7 +12,7 @@ sources:
   - code: src/lib/legacy-image-redirects.js
   - code: src/lib/plates.js
   - code: src/app/opengraph-image.jsx
-verified_at: 42cda0b
+verified_at: 31d0df1
 ---
 
 # Lesson plates, the drawn pictures

@@ -15,7 +15,7 @@ sources:
   - code: src/lib/place-search.js
   - code: public/usa-quran-classes/index.html
   - code: public/usa-state-pages/state-pages.css
-verified_at: 42cda0b
+verified_at: 31d0df1
 ---
 
 # How the site looks, and where its pictures come from

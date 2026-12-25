@@ -15,14 +15,14 @@ sources:
   - code: src/components/site/quick-trial-form.jsx
   - code: src/app/(site)/free-trial/page.jsx
   - code: tests/academic-subjects.test.mjs
-verified_at: 017d0ec
+verified_at: 31d0df1
 ---
 
 # Academic subjects
 
 Owner decision (24 Nov 2026, in chat): publish academic subjects (Mathematics, English, sciences and the
 other school and college subjects). They are CMS courses with category `academic`, shown on
-`/academic-subjects`, one card per subject with its own **Book Now** (`/free-trial?course=<id>`). Quran
+`/academic-subjects`, one line per subject: its name opens the subject page, **Book Now** opens the form (`/free-trial?course=<id>`). Quran
 and Islamic courses are unchanged. Programming and exam-preparation categories were not approved and are
 not published. Background: [[ai-admissions-audit-and-plan]].
 
@@ -46,8 +46,8 @@ published.
 > adds it once a subject is published). They are thin pages, and the Quran pages are the site's topical
 > focus. Turn `seo_noindex` off for one subject only when it has real content and an approved offer.
 
-> ⚠️ Academic pages use `ACADEMIC_HERO`, a neutral laptop-and-book scene. Every other hero image shows a
-> Quran lesson and its alt text says so.
+> ⚠️ Academic pages use `ACADEMIC_HERO`, a drawn board with school work on it and no Quran text. The other
+> plates show Quran text or letters ([[lesson-plates]]).
 
 ## Live state (24 Nov 2026)
 
