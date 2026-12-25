@@ -50,6 +50,15 @@ test('related articles give every post at least one inbound link and stay determ
   assert.ok(relatedArticles(posts[0], posts).every(x => /hifz|memoriz|sabaq/.test(x.slug)), 'stays on topic');
 });
 
+test('an article about one country leads to its own country before another one (25 Dec 2026)', () => {
+  const mk = (slug, country) => ({ slug, category: 'Parents & children', tags: country ? ['Children', country] : ['Children'] });
+  const canada = mk('online-quran-classes-for-kids-canada', 'Canada'), general = mk('parent-teacher-quran-progress-review');
+  const australia = mk('online-quran-classes-for-teenagers-in-australia', 'Australia'), own = mk('canadian-guide', 'Canada');
+  assert.deepEqual(relatedArticles(canada, [australia, canada, general], 1), [general]);
+  assert.deepEqual(relatedArticles(canada, [australia, canada, own], 1), [own]);
+  assert.deepEqual(relatedArticles(general, [canada, general], 1), [canada], 'a general article may still lead to a country');
+});
+
 test('FAQ markup comes only from visible question headings and the paragraph under them (AEO, 19 Nov 2026)', async () => {
   const { articleQuestionAnswers } = await import('../src/lib/article-answers.js');
   const html = '<p>Intro</p><h2>The short comparison</h2><p>Not a question so it is skipped entirely here.</p>'

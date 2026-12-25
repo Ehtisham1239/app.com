@@ -14,6 +14,7 @@ sources:
   - code: scripts/keyword-coverage.mjs
   - code: supabase/migrations/20261225210000_plain_copy.sql
   - code: supabase/migrations/20261225230000_article_rewrites.sql
+  - code: supabase/migrations/20261225234500_older_articles.sql
   - code: tests/article-rewrites-migration.test.mjs
   - code: src/lib/constants.js
 verified_at: b406cfa
@@ -51,9 +52,15 @@ a new page aloud before publishing it.
 > ⚠️ The first blog page holds 13 articles and later pages 12 (`getPostPage`), because one wide card and twelve small ones
 > leave no gap in rows of two or three. Another number brings the gap back.
 
-On 25 December 2026, 55 long articles of that month were written again (20261225230000), because they said the same things in
-the same order. The database keeps the older versions in `content_revisions`; the panel has no button for them, so bringing one
-back takes an SQL update.
+On 25 December 2026, 92 of the 110 articles were written again: 55 long ones of that month (20261225230000) and 37 older ones
+(20261225234500), many of which shared whole sections with each other under different country names. The database keeps the
+older versions in `content_revisions`; the panel has no button for them, so bringing one back takes an SQL update.
+
+> ⚠️ `PRACTICE_GUIDES` in `src/lib/article-resources.js` links to headings inside three articles from the home page and the blog.
+> Renaming such a heading breaks the jump without an error. `tests/article-rewrites-migration.test.mjs` checks two of them.
+
+"Keep reading" under an article prefers the reader's own country and puts other countries last. It knows the country from the
+article's tags (`COUNTRY_TAGS` in `src/lib/article-resources.js`), so an article about one country needs that country as a tag.
 
 ## Where the words are
 
@@ -64,7 +71,7 @@ back takes an SQL update.
 | Text shared by all country and city pages | `location-page.jsx`; see [[location-pages]] |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
-| Articles | CMS; 55 last rewritten by `20261225230000_article_rewrites.sql` |
+| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql` |
 | Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
 | US advertising page | `public/usa-quran-classes/index.html` |
 

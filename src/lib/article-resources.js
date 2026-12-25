@@ -1,6 +1,6 @@
 export const PRACTICE_GUIDES = {
-  vocabulary: { label: "Try a Quranic Arabic vocabulary exercise", href: "/blog/arabic-for-quran-readers#section-try-a-vocabulary-exercise-with-al-fatihah" },
-  siblings: { label: "See a sample timetable for siblings", href: "/blog/family-quran-learning-multiple-children#section-a-sample-timetable-when-siblings-share-one-device" },
+  vocabulary: { label: "Learn eighteen small words of the Quran", href: "/blog/arabic-for-quran-readers#section-eighteen-words-you-will-meet-again-and-again" },
+  siblings: { label: "See a sample timetable for siblings", href: "/blog/family-quran-learning-multiple-children#section-a-timetable-with-one-laptop" },
   pronunciation: { label: "Practise two similar Arabic sounds", href: "/blog/makharij-explained-for-beginners#section-what-to-do-when-and-sound-alike" },
 };
 
@@ -138,10 +138,17 @@ export function articleResources(post) {
   return { label: topic.label, links: [topic.guide, topic.course].map(([label, href]) => ({ label, href })) };
 }
 
+// The country of an article is one of its tags. A parent in Canada has no use for Australian school
+// terms, so an article about another country comes last (25 Dec 2026).
+const COUNTRY_TAGS = new Set(["Australia", "Canada", "Europe", "New Zealand", "UAE", "UK", "USA"]);
+const countryOf = post => (post.tags || []).find(tag => COUNTRY_TAGS.has(tag));
+
 function relatedScore(post, candidate) {
+  const country = countryOf(post), other = countryOf(candidate);
   return (articleTopics[post.slug] && articleTopics[candidate.slug] === articleTopics[post.slug] ? 5 : 0)
     + (candidate.category && candidate.category === post.category ? 3 : 0)
-    + (candidate.tags || []).filter(tag => post.tags?.includes(tag)).length;
+    + (candidate.tags || []).filter(tag => post.tags?.includes(tag)).length
+    + (country && other ? (country === other ? 4 : -4) : 0);
 }
 
 // Related links are planned for all posts together so every article receives some: posts are
