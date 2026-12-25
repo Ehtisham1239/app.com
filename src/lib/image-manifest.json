@@ -11936,5 +11936,257 @@
       }
     ],
     "kind": "photo"
+  },
+  {
+    "name": "blog-qalqalah-letters",
+    "url": "/images/learning/blog-qalqalah-letters-r1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the five qalqalah letters in Arabic: qaf, ta, ba, jim and dal, with the memory phrase qutbu jadd",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/learning/blog-qalqalah-letters-r1-400.webp",
+        "width": 400,
+        "bytes": 7994
+      },
+      {
+        "url": "/images/learning/blog-qalqalah-letters-r1-800.webp",
+        "width": 800,
+        "bytes": 17136
+      },
+      {
+        "url": "/images/learning/blog-qalqalah-letters-r1-1200.webp",
+        "width": 1200,
+        "bytes": 27380
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/learning/blog-qalqalah-letters-r1-400.avif",
+        "width": 400,
+        "bytes": 5971
+      },
+      {
+        "url": "/images/learning/blog-qalqalah-letters-r1-800.avif",
+        "width": 800,
+        "bytes": 12471
+      },
+      {
+        "url": "/images/learning/blog-qalqalah-letters-r1-1200.avif",
+        "width": 1200,
+        "bytes": 14850
+      }
+    ]
+  },
+  {
+    "name": "blog-noon-sakinah-rules",
+    "url": "/images/learning/blog-noon-sakinah-rules-r1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the four noon sakinah and tanween rules, izhar, idgham, iqlab and ikhfa, with the Arabic letters for each",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/learning/blog-noon-sakinah-rules-r1-400.webp",
+        "width": 400,
+        "bytes": 11072
+      },
+      {
+        "url": "/images/learning/blog-noon-sakinah-rules-r1-800.webp",
+        "width": 800,
+        "bytes": 24280
+      },
+      {
+        "url": "/images/learning/blog-noon-sakinah-rules-r1-1200.webp",
+        "width": 1200,
+        "bytes": 37646
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/learning/blog-noon-sakinah-rules-r1-400.avif",
+        "width": 400,
+        "bytes": 7363
+      },
+      {
+        "url": "/images/learning/blog-noon-sakinah-rules-r1-800.avif",
+        "width": 800,
+        "bytes": 15586
+      },
+      {
+        "url": "/images/learning/blog-noon-sakinah-rules-r1-1200.avif",
+        "width": 1200,
+        "bytes": 20150
+      }
+    ]
+  },
+  {
+    "name": "blog-ikhfa-letters",
+    "url": "/images/learning/blog-ikhfa-letters-r1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the 15 ikhfa letters in Arabic, arranged in three rows of five",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/learning/blog-ikhfa-letters-r1-400.webp",
+        "width": 400,
+        "bytes": 10088
+      },
+      {
+        "url": "/images/learning/blog-ikhfa-letters-r1-800.webp",
+        "width": 800,
+        "bytes": 21476
+      },
+      {
+        "url": "/images/learning/blog-ikhfa-letters-r1-1200.webp",
+        "width": 1200,
+        "bytes": 33324
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/learning/blog-ikhfa-letters-r1-400.avif",
+        "width": 400,
+        "bytes": 7421
+      },
+      {
+        "url": "/images/learning/blog-ikhfa-letters-r1-800.avif",
+        "width": 800,
+        "bytes": 15056
+      },
+      {
+        "url": "/images/learning/blog-ikhfa-letters-r1-1200.avif",
+        "width": 1200,
+        "bytes": 19281
+      }
+    ]
+  },
+  {
+    "name": "blog-quran-stop-signs",
+    "url": "/images/learning/blog-quran-stop-signs-r1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of six Quran stop signs with their meanings: stop, do not stop, stop or continue, better to continue, better to stop, and three dots",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/learning/blog-quran-stop-signs-r1-400.webp",
+        "width": 400,
+        "bytes": 9252
+      },
+      {
+        "url": "/images/learning/blog-quran-stop-signs-r1-800.webp",
+        "width": 800,
+        "bytes": 21468
+      },
+      {
+        "url": "/images/learning/blog-quran-stop-signs-r1-1200.webp",
+        "width": 1200,
+        "bytes": 34276
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/learning/blog-quran-stop-signs-r1-400.avif",
+        "width": 400,
+        "bytes": 6827
+      },
+      {
+        "url": "/images/learning/blog-quran-stop-signs-r1-800.avif",
+        "width": 800,
+        "bytes": 15167
+      },
+      {
+        "url": "/images/learning/blog-quran-stop-signs-r1-1200.avif",
+        "width": 1200,
+        "bytes": 18614
+      }
+    ]
+  },
+  {
+    "name": "blog-heavy-letters",
+    "url": "/images/learning/blog-heavy-letters-r1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the seven heavy letters in Arabic, kha, sad, dad, ghayn, ta, qaf and za, plus ra and lam, which change",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/learning/blog-heavy-letters-r1-400.webp",
+        "width": 400,
+        "bytes": 10560
+      },
+      {
+        "url": "/images/learning/blog-heavy-letters-r1-800.webp",
+        "width": 800,
+        "bytes": 23762
+      },
+      {
+        "url": "/images/learning/blog-heavy-letters-r1-1200.webp",
+        "width": 1200,
+        "bytes": 37342
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/learning/blog-heavy-letters-r1-400.avif",
+        "width": 400,
+        "bytes": 7603
+      },
+      {
+        "url": "/images/learning/blog-heavy-letters-r1-800.avif",
+        "width": 800,
+        "bytes": 16556
+      },
+      {
+        "url": "/images/learning/blog-heavy-letters-r1-1200.avif",
+        "width": 1200,
+        "bytes": 20459
+      }
+    ]
+  },
+  {
+    "name": "blog-thirty-juz",
+    "url": "/images/learning/blog-thirty-juz-r1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Grid numbered 1 to 30 showing the thirty juz of the Quran, with 114 surahs, 60 hizb and 604 pages noted below",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/learning/blog-thirty-juz-r1-400.webp",
+        "width": 400,
+        "bytes": 12984
+      },
+      {
+        "url": "/images/learning/blog-thirty-juz-r1-800.webp",
+        "width": 800,
+        "bytes": 28154
+      },
+      {
+        "url": "/images/learning/blog-thirty-juz-r1-1200.webp",
+        "width": 1200,
+        "bytes": 42190
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/learning/blog-thirty-juz-r1-400.avif",
+        "width": 400,
+        "bytes": 9360
+      },
+      {
+        "url": "/images/learning/blog-thirty-juz-r1-800.avif",
+        "width": 800,
+        "bytes": 18808
+      },
+      {
+        "url": "/images/learning/blog-thirty-juz-r1-1200.avif",
+        "width": 1200,
+        "bytes": 23293
+      }
+    ]
   }
 ]

@@ -52,7 +52,7 @@ export const SEARCH_INTENTS = {
   },
   "/teachers": {
     "phrase": "female Quran teacher online",
-    "heading": "Meet our Quran teachers",
+    "heading": "Meet our online Quran teachers",
     "intro": "Read the profiles to see what each teacher teaches and which languages they use. If you’d prefer a female Quran teacher online, let Admissions know so they can check availability for your course and time."
   },
   "/locations/united-arab-emirates": {
@@ -85,7 +85,7 @@ export const SEARCH_INTENTS = {
     "intro": "Find online Quran classes in the USA with live one-to-one lessons from home. Compare monthly fees in USD, then check a time after school or work in Eastern, Central, Mountain or Pacific time."
   },
   "/courses/hadith-translation": {"phrase": "online Hadith translation classes", "heading": "Online Hadith translation classes", "intro": "Explore Hadith meanings with teacher guidance. Ask about the texts, teaching language and reading level covered by the available course."},
-  "/courses/tajweed": {"phrase": "learn Tajweed online", "heading": "Learn Tajweed online", "intro": "Understand how listening, pronunciation feedback and supported Quran reading work together. Discuss the most suitable reading course with the coordinator."},
+  "/courses/tajweed": {"phrase": "learn Tajweed online", "heading": "Learn Tajweed online, one correction at a time", "intro": "Lessons are live and one-to-one. In the 3-day free trial on an eligible plan, a teacher hears you recite and suggests where to start. The Weekend plan is excluded."},
   "/learn/islamic-studies-for-kids": {"phrase": "Islamic studies for kids", "heading": "Islamic studies for kids", "intro": "Explore age-appropriate Islamic learning with parental support. Ask which topics are included in the college’s current courses before choosing a programme."},
   "/courses": {"phrase": "online Quran courses", "heading": "Online Quran courses for children and adults", "intro": "Compare reading foundations, Quran recitation, memorisation, Arabic and translation. Choose a course around the learner’s current level and goals."},
   "/learn": {"phrase": "Quran learning guides", "heading": "Quran learning guides for families and adults", "intro": "Find a practical starting point for first letters, children’s lessons, adult study or Tajweed practice."},

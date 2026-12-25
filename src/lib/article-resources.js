@@ -57,6 +57,12 @@ const articleTopics = {
   "sabaq-sabqi-manzil-explained": "hifz",
   "makharij-explained-for-beginners": "tajweed",
   "common-tajweed-mistakes": "tajweed",
+  "qalqalah-letters": "tajweed",
+  "noon-sakinah-and-tanween-rules": "tajweed",
+  "ikhfa-letters": "tajweed",
+  "quran-stop-signs": "tajweed",
+  "heavy-letters-in-arabic": "tajweed",
+  "how-many-juz-in-the-quran": "hifz",
   "ramadan-quran-plan-for-families": "parents",
   "what-age-start-online-quran-classes": "parents",
   // 19 Nov 2026: these posts had no topic, so four of them got no related-article links at all.

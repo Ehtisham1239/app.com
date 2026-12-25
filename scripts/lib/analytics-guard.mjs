@@ -21,6 +21,8 @@ export function isAnalyticsRequest(rawUrl) {
   try { url = new URL(rawUrl); } catch { return false; }
   const host = url.hostname.toLowerCase();
   if (ANALYTICS_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return true;
+  // Google's fallback collectors: when google-analytics.com is blocked, gtag resends the same hit to www.google.com.
+  if (/(^|\.)google\.[a-z.]+$/.test(host) && /^\/(g\/collect|ccm\/|pagead\/)/.test(url.pathname)) return true;
   // The Meta Pixel beacon (www.facebook.com/tr); other facebook.com pages are links, not beacons.
   return (host === "facebook.com" || host.endsWith(".facebook.com")) && (url.pathname === "/tr" || url.pathname.startsWith("/tr/"));
 }
@@ -34,8 +36,14 @@ export async function blockAnalytics(context) {
 // Remote Lighthouse measures the real cost of the tag scripts (gtm.js and gtag.js keep
 // loading), so only the hit endpoints are blocked: the page does the same work, but no
 // page view, event or conversion is recorded.
+// www.google.com/g/collect is gtag's fallback: with only google-analytics.com blocked it resent every
+// audit page view there, and GA4 kept counting Lighthouse as "Direct" visitors (found 25 Dec 2026).
 export const LIGHTHOUSE_ANALYTICS_BEACONS = [
   "*google-analytics.com/g/collect*",
+  "*google.com/g/collect*",
+  "*google.com/ccm/*",
+  "*google.com/pagead/*",
+  "*googlesyndication.com/ccm/*",
   "*google-analytics.com/collect*",
   "*google-analytics.com/j/collect*",
   "*analytics.google.com/g/collect*",

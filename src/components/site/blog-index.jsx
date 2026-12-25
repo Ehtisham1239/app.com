@@ -14,9 +14,9 @@ import { SITE_URL } from "@/lib/config";
 import { formatDate, truncate } from "@/lib/format";
 
 const BLOG_TOPICS = [
-  { title: "Start reading the Quran", articles: [["How to learn Quran online as a beginner", "/blog/how-to-learn-quran-online-beginners-guide"], ["Noorani Qaida or Quran reading?", "/blog/noorani-qaida-or-quran-reading"]] },
-  { title: "Help children learn", articles: [["Choose online Quran classes for kids", "/blog/choose-online-quran-classes-kids"], [PRACTICE_GUIDES.siblings.label, PRACTICE_GUIDES.siblings.href]] },
-  { title: "Practise Tajweed", articles: [["Tajweed rules for beginners", "/blog/tajweed-rules-for-beginners"], [PRACTICE_GUIDES.pronunciation.label, PRACTICE_GUIDES.pronunciation.href]] },
+  { title: "Start reading the Quran", articles: [["How to learn Quran online as a beginner", "/blog/how-to-learn-quran-online-beginners-guide"], ["Noorani Qaida or Quran reading?", "/blog/noorani-qaida-or-quran-reading"], ["The 30 juz and their pages", "/blog/how-many-juz-in-the-quran"], ["What the Quran stop signs mean", "/blog/quran-stop-signs"]] },
+  { title: "Help children learn", articles: [["Choose online Quran classes for kids", "/blog/choose-online-quran-classes-kids"], [PRACTICE_GUIDES.siblings.label, PRACTICE_GUIDES.siblings.href], ["Keep children engaged in lessons", "/blog/how-to-keep-children-engaged-during-online-quran-lessons"], ["Print a weekly practice planner", "/blog/printable-weekly-quran-practice-planner"]] },
+  { title: "Practise Tajweed", articles: [["Tajweed rules for beginners", "/blog/tajweed-rules-for-beginners"], ["Makharij chart: 17 points", "/blog/makharij-explained-for-beginners"], ["Noon sakinah and tanween rules", "/blog/noon-sakinah-and-tanween-rules"], ["Qalqalah letters", "/blog/qalqalah-letters"], ["Heavy letters in Arabic", "/blog/heavy-letters-in-arabic"]] },
   { title: "Memorise and revise", articles: [["How long does Hifz take?", "/blog/how-long-does-hifz-take-online"], ["Plan Sabaq, Sabqi and Manzil revision", "/blog/sabaq-sabqi-manzil-explained"]] },
   { title: "Understand the Quran", articles: [[PRACTICE_GUIDES.vocabulary.label, PRACTICE_GUIDES.vocabulary.href], ["What do online Tafseer classes cover?", "/blog/online-tafseer-classes-what-you-learn"]] },
   { title: "Compare fees and times", articles: [["Compare online Quran class fees", "/pricing"], ["Check lesson times by country", "/locations"]] },

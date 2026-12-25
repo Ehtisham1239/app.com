@@ -26,7 +26,7 @@ before(async () => {
 });
 after(async () => { await db.close(); });
 test("all location pages seeded, RLS enabled on leads", async () => {
-  assert.equal((await db.query("select count(*)::int as n from public.pages where slug like 'locations-%' and status='published'")).rows[0].n, 165);
+  assert.equal((await db.query("select count(*)::int as n from public.pages where slug like 'locations-%' and status='published'")).rows[0].n, 166, "165 seeded pages and the UAE hub (25 Dec 2026)");
   const rows = (await db.query("select relrowsecurity from pg_class where relname in ('trial_applications','contact_messages')")).rows;
   assert.equal(rows.length, 2); assert.ok(rows.every((r) => r.relrowsecurity));
 });

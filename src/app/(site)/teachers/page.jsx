@@ -12,7 +12,8 @@ import { SITE_URL } from "@/lib/config";
 
 export const revalidate = 3600;
 
-export const metadata = contentMetadata({ title: "Our Teachers", seo_noindex: false }, { path: "/teachers", description: "Explore current public Quran teacher profiles and share any preference with Admissions. Suitability, language and availability are confirmed before enrolment." });
+// Searches that reach this page (28 days to 22 Dec 2026): "online quran teachers", "online quran teacher female".
+export const metadata = contentMetadata({ title: "Online Quran Teachers: Female & Male Tutors", seo_noindex: false }, { path: "/teachers", description: "Meet our online Quran teachers, female and male. See what each one teaches, their qualifications and languages, and ask for the teacher you prefer." });
 
 const STANDARDS = [
   { icon: BadgeCheck, title: "Discuss teacher qualifications", text: "Before enrolment, ask Admissions to confirm the proposed teacher’s relevant qualifications, experience and suitability for your learner." },

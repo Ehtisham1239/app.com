@@ -1,3 +1,4 @@
+import imageManifest from "@/lib/image-manifest.json";
 import { contentVisual } from "@/lib/content-visual";
 import { cardTone } from "@/lib/card-presentation";
 import { PageHero } from "@/components/site/chrome";
@@ -81,8 +82,11 @@ const supportingImages = {
   ]
 };
 
+// A chart cover already shows the lesson, so a second, general photo would only push the answer down.
+const isChart = (src) => imageManifest.some((image) => image.kind === "chart" && image.url === src);
+
 function supportingImage(slug, cover, html) {
-  if (/<img\b/i.test(html)) return null;
+  if (/<img\b/i.test(html) || isChart(cover)) return null;
   const topics = [
     [/fees|enrolment|choose-online/, ["blog-enrolment-questions", "blog-parent-progress"]],
     [/time-zones|weekly-routine|ramadan|uae-families/, ["blog-australia-schedule", "blog-accessible-setup"]],
