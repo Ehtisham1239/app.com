@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import {useState} from "react";
 const ContactForm=dynamic(()=>import("./contact-form").then(m=>m.ContactForm),{ssr:false,loading:()=> <p role="status">Loading enquiry form…</p>});
 export function HomeContact(props){

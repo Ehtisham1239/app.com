@@ -10,7 +10,7 @@ import { CountryLanding } from "./country-landing";
 import { cardTone, courseVisual } from "@/lib/card-presentation";
 import { SEARCH_INTENTS } from "@/lib/search-intent";
 import { ContentImage } from "@/components/site/content-image";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { LocationSchedule } from "./location-schedule";
 import { LocationTimeFacts } from "./location-time-facts";
 import { LocationRelated } from "./location-related";

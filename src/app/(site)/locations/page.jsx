@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { locationImage } from "@/lib/location-image";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { LocationDirectory } from "@/components/site/location-directory";

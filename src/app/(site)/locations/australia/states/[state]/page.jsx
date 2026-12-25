@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { AustraliaWhatsApp } from "@/components/site/australia-contact";
 import { PageHero } from "@/components/site/chrome";

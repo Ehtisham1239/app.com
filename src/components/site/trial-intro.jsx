@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useSearchParams } from "next/navigation";
 import { CalendarCheck2, Clock3, HeartHandshake, ShieldCheck } from "@/components/site/icons";
 import { isTrialEligible } from "@/lib/trial-eligibility";

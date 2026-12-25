@@ -7,6 +7,7 @@ sources:
   - code: src/app/globals.css
   - code: src/lib/sanitize.js
   - code: src/components/site/content-image.jsx
+  - code: scripts/subset-latin-fonts.py
   - code: scripts/responsive-audit.mjs
 verified_at: 77ef0cc
 ---
@@ -22,6 +23,12 @@ Links in CMS text that point to our own site, full or relative, are rendered as 
 Links to other sites open in a new tab with `noopener noreferrer`.
 
 Arabic in article text belongs in `<span lang="ar" dir="rtl">`. The stylesheet shows it larger than the English around it.
+It uses Amiri Quran, which the verse at the top of the page already loads, and Latin letters such as ḥ and ṣ come from a
+7 KB file (`public/fonts/oqc-inter-translit-v1.woff2`, made by `scripts/subset-latin-fonts.py`).
+
+> ⚠️ Amiri Quran holds the letters and marks of the Quran only. Urdu or Persian letters (پ, چ, گ) fall back to the general
+> Arabic faces, 100 KB each. A new Latin letter with a mark under or over it needs adding to the script and to the
+> `unicode-range` in `src/app/layout.jsx`, or the article downloads the 85 KB extended file.
 
 > ⚠️ The CMS editor saves a pixel `width` on tables. It beats `width:100%`, so the cap needs `max-width: 100% !important`.
 

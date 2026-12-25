@@ -1,6 +1,6 @@
 import { contentMetadata } from "@/lib/seo-metadata";
-import Link from "next/link";
-import { ArrowRight, BookA, BookMarked, BookOpen } from "@/components/site/icons";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
+import { ArrowRight, BookA, BookMarked, BookOpen, Headset } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import CourseFinder from "@/components/site/course-finder";
 import { CourseCard, CoursesGrid, CtaBand } from "@/components/site/sections";
@@ -31,13 +31,15 @@ const learningGoals = [
 const startingPoints = [
   { slug: "noorani-qaida", label: "Start with Arabic letters", detail: "Practise recognising letters, short vowels and the way letters join.", Icon: BookA, tone: 1 },
   { slug: "quran-nazara", label: "Read with confidence", detail: "Read a short passage aloud and get feedback on pronunciation and fluency.", Icon: BookOpen, tone: 2 },
+  // A learning page, not a CMS course record, so it is always available.
+  { slug: "tajweed", always: true, label: "Correct your Tajweed", detail: "Recite to a teacher who listens for letters, stretching and stops.", Icon: Headset, tone: 4 },
   { slug: "hifz-quran", label: "Work on memorisation", detail: "Make room for both new verses and revision of what you already know.", Icon: BookMarked, tone: 3 },
 ];
 
 export default async function CoursesPage() {
   const [courses, academic, settings] = await Promise.all([getQuranCourses(), getAcademicCourses(), getSettings()]);
   const courseSlugs = new Set(courses.map(({ slug }) => slug));
-  const availableStartingPoints = startingPoints.filter(({ slug }) => courseSlugs.has(slug));
+  const availableStartingPoints = startingPoints.filter(({ slug, always }) => always || courseSlugs.has(slug));
   const goals = learningGoals.filter(({ slugs }) => slugs.some((slug) => courseSlugs.has(slug)))
     .map(({ id, label }) => ({ id, label }));
   const entries = courses.map((course) => ({
@@ -74,7 +76,7 @@ export default async function CoursesPage() {
       {availableStartingPoints.length > 0 && <section className="border-b border-line bg-paper" aria-labelledby="starting-point">
         <div className="page-wrap py-9 sm:py-12">
           <h2 id="starting-point" className="text-2xl text-mushaf-900 sm:text-3xl">Find your starting point</h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {availableStartingPoints.map(({ slug, label, detail, Icon, tone }) => (
               <li key={slug}>
                 <Link href={`/courses/${slug}`} data-card-tone={tone} className="editorial-card card-tinted flex h-full items-start gap-3 p-4">
@@ -97,7 +99,7 @@ export default async function CoursesPage() {
       <section className="page-wrap pb-12" aria-labelledby="choose-course">
         <div className="surface space-y-4 p-6 sm:p-8">
           <h2 id="choose-course" className="text-2xl">How to choose your starting course</h2>
-          <p>If the learner is still recognising Arabic letters or joining sounds, ask about Noorani Qaida. If they can read words but need help with accuracy and recitation rules, discuss Quran reading and Tajweed. Memorisation, Arabic and translation have different aims; explain what you want to learn before choosing a course. Explore our <Link href="/free-quran-learning-resources" className="text-leaf-700 underline">free Quran learning resources</Link> for practice between lessons.</p>
+          <p>If the learner is still recognising Arabic letters or joining sounds, ask about Noorani Qaida. If they can read words but need help with accuracy and recitation rules, look at our <Link href="/courses/tajweed" className="text-leaf-700 underline">online Tajweed classes</Link>. Memorisation, Arabic and translation have different aims; explain what you want to learn before choosing a course. Explore our <Link href="/free-quran-learning-resources" className="text-leaf-700 underline">free Quran learning resources</Link> for practice between lessons.</p>
           <p>Use the <Link href="/learn/quran-for-kids" className="text-leaf-700 underline">guide to Quran classes for kids</Link> to prepare for a child’s first lesson, or read the <Link href="/learn/quran-for-adults" className="text-leaf-700 underline">Quran guide for adult beginners</Link> if you are starting from the alphabet or returning to study. If you have a teacher preference, see how to <Link href="/learn/female-quran-teacher" className="text-leaf-700 underline">request a female Quran teacher</Link>.</p>
           <p>Before regular lessons begin, confirm the class length, days, local time zone, teacher preference and approved fee with the coordinator. Read the <Link href="/pricing" className="text-leaf-700 underline">package details</Link> and <Link href="/refund-policy" className="text-leaf-700 underline">refund policy</Link>, and use the <Link href="/contact" className="text-leaf-700 underline">contact form</Link> for questions about your circumstances.</p>
         </div>

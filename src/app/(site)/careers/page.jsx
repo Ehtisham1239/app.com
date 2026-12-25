@@ -1,5 +1,5 @@
 import { contentMetadata } from "@/lib/seo-metadata";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageHero } from "@/components/site/chrome";
 import { getSettings } from "@/lib/site-data";
 import { ContactForm } from "@/components/site/contact-form";

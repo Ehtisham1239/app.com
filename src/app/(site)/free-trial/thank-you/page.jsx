@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { AustraliaWhatsApp } from "@/components/site/australia-contact";
 import { CmsPageSchema } from "@/components/site/custom-code";
 

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { formatMoney } from "@/lib/format";
 import { isTrialEligible } from "@/lib/trial-eligibility";
 import { familyMonthlyEstimate, WEEKS_PER_MONTH } from "@/lib/fee-estimate";

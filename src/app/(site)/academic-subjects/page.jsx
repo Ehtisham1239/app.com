@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";

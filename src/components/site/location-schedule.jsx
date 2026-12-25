@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useState } from "react";
 import { schedulePreview } from "@/lib/location-schedule";
 

@@ -2,7 +2,7 @@ import { ContentImage } from "@/components/site/content-image";
 import { teacherInitial } from "@/components/site/teacher-initial";
 import { PageHero } from "@/components/site/chrome";
 import { contentMetadata } from "@/lib/seo-metadata";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Award, Languages, Sparkles } from "@/components/site/icons";
 import { getPublishedSlugs, getTeacher, getTeachers } from "@/lib/site-data";

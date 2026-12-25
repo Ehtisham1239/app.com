@@ -11,7 +11,7 @@ import { articleNavigation } from "@/lib/article-navigation";
 import { articleResources, relatedArticles } from "@/lib/article-resources";
 import { ArticleTools } from "@/components/site/article-tools";
 import { articleDates, articleAuthor, blogPosting } from "@/lib/blog-seo";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock3 } from "@/components/site/icons";
 import { CtaBand } from "@/components/site/sections";

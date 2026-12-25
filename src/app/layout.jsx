@@ -27,6 +27,17 @@ const interLatin = localFont({
   adjustFontFallback: false,
 });
 
+// The letters that spell Arabic sounds in English text (ā, ḥ, ṣ, ṭ, ʿ …), 7 KB. Without this face
+// a Tajweed article downloads the complete 85 KB extended file below for eight letters.
+const interTranslit = localFont({
+  src: [{ path: "../../public/fonts/oqc-inter-translit-v1.woff2", weight: "300 900", style: "normal" }],
+  variable: "--font-inter-translit",
+  display: "swap",
+  preload: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-0101, U+0112-0113, U+0120-0121, U+012A-012B, U+014C-014D, U+0160-0161, U+016A-016B, U+02BE-02BF, U+1E0C-1E0F, U+1E24-1E25, U+1E2A-1E2B, U+1E62-1E63, U+1E6C-1E6F, U+1E92-1E93" }],
+  adjustFontFallback: false,
+});
+
 // Keep extended Latin available for international names without preloading an
 // 85KB subset on every English page. Missing glyphs select this family on demand.
 const interExtended = localFont({
@@ -112,7 +123,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth" className={`${inter.variable} ${interLatin.variable} ${interExtended.variable} ${outfit.variable} ${outfitLatin.variable} ${amiri.variable} ${amiriDisplay.variable} ${amiriQuran.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={`${inter.variable} ${interLatin.variable} ${interTranslit.variable} ${interExtended.variable} ${outfit.variable} ${outfitLatin.variable} ${amiri.variable} ${amiriDisplay.variable} ${amiriQuran.variable}`} suppressHydrationWarning>
       <head>
         <script id="oqc-clarity" dangerouslySetInnerHTML={{ __html: `
           (function(c,l,a,r,i){

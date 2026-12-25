@@ -1,7 +1,7 @@
 import { contentVisual } from "@/lib/content-visual";
 import { cardTone } from "@/lib/card-presentation";
 import { contentMetadata } from "@/lib/seo-metadata";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowRight } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { ContentImage } from "@/components/site/content-image";

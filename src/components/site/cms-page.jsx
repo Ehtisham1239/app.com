@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/config";
 import { cardTone } from "@/lib/card-presentation";
 import { pageVideo } from "@/lib/page-video";
 import { ContentImage } from "@/components/site/content-image";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowRight, BookOpen, Heart, Compass, Users } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { CtaBand } from "@/components/site/sections";

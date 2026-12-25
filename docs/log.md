@@ -24,3 +24,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-25: [[rich-tables]] updated (trailing slash dropped from own links). The live audit had stopped at a false "course fields" finding since the plan-price offers were added, so its topic check never ran; both are fixed and the UK, Canada and Australia hub introductions name their main topic again
 
 - 2026-12-25: added [[live-audit]] (what the audit after each merge checks, and the traps that hid a finding)
+
+- 2026-12-25: added [[public-links]] (no preloads until a visitor points at a link, nofollow on prefilled trial links, footer link to the Tajweed page); [[rich-tables]] now covers the fonts used in articles

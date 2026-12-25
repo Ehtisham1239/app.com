@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowRight, ArrowUpRight, CalendarCheck2, GraduationCap, Users } from "@/components/site/icons";
 import { TeacherCard, Testimonials } from "@/components/site/sections";
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { relatedLocationLinks } from "@/lib/locations";
 
 export function LocationRelated({ country, city }) {

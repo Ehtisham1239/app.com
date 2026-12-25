@@ -1,7 +1,7 @@
 "use client";
 import { cardTone } from "@/lib/card-presentation";
 import { useDeferredValue, useMemo, useState } from "react";
-import Link from "next/link";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ArrowUpRight, Globe2, Search } from "@/components/site/icons";
 
 const aliases = { 'united-kingdom': 'uk britain england scotland wales', 'united-states': 'usa us america', australia: 'aus' };
