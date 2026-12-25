@@ -155,15 +155,22 @@ function relatedScore(post, candidate) {
 // visited in slug order and each picks the most relevant candidates, minus 2 points for every
 // link a candidate already has (19 Nov 2026: plain top-3 by relevance left 4 articles with none).
 // Deterministic for the same post list, so a page's links do not change between renders.
+const SAME_PICTURE = 4;
 export function relatedArticles(post, posts, limit = 3) {
   const all = posts.some(p => p.slug === post.slug) ? posts : [...posts, post];
   const inbound = new Map(all.map(p => [p.slug, 0]));
   let mine = [];
   for (const source of [...all].sort((a, b) => a.slug.localeCompare(b.slug))) {
-    const picks = all.filter(c => c.slug !== source.slug)
+    const rest = all.filter(c => c.slug !== source.slug)
       .map((c, i) => ({ c, i, key: relatedScore(source, c) - 2 * inbound.get(c.slug) }))
-      .sort((a, b) => b.key - a.key || a.i - b.i)
-      .slice(0, limit).map(x => x.c);
+      .sort((a, b) => b.key - a.key || a.i - b.i);
+    const picks = [];
+    while (picks.length < limit && rest.length) {
+      // The cards stand side by side, so the same picture should not come twice (26 Dec 2026).
+      const value = ({ c, key }) => key - (picks.some(p => p.cover_url && p.cover_url === c.cover_url) ? SAME_PICTURE : 0);
+      const best = rest.reduce((a, b) => (value(b) > value(a) ? b : a));
+      picks.push(rest.splice(rest.indexOf(best), 1)[0].c);
+    }
     picks.forEach(c => inbound.set(c.slug, inbound.get(c.slug) + 1));
     if (source.slug === post.slug) mine = picks;
   }

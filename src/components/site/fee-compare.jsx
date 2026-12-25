@@ -75,8 +75,8 @@ export function FeeCompare({ plans, fx = null, defaultCurrency = "USD", explicit
           </div>
 
           <div className="surface p-5 sm:p-6">
-            <h3 className="font-sans text-lg font-bold text-mushaf-900">Multi-learner fee estimator</h3>
-            <p className="mt-1 text-sm text-ink-soft">Estimate your family’s combined monthly fee. The first learner pays the published fee; eligible additional siblings receive the published discount.</p>
+            <h3 className="font-sans text-lg font-bold text-mushaf-900">The fee for more than one learner</h3>
+            <p className="mt-1 text-sm text-ink-soft">Choose a plan and how many of you will learn. The first pays the full fee, and every further child in the family gets the sibling discount.</p>
             <label htmlFor="fee-plan" className="field-label mt-5">Plan</label>
             <select id="fee-plan" className="input" value={selectedRow.plan.id} onChange={(e) => setPlanId(e.target.value)}>
               {priced.map((row) => <option key={row.plan.id} value={row.plan.id}>{row.plan.name} — {money(row.price, row.price.amount_minor)} / month</option>)}
@@ -102,12 +102,12 @@ export function FeeCompare({ plans, fx = null, defaultCurrency = "USD", explicit
               <p className="text-sm text-ink-soft">Estimated monthly total</p>
               <p className="mt-1 font-display text-3xl font-bold text-mushaf-900">{money(selectedRow.price, estimate?.total)}</p>
               {estimate?.saving > 0 && <p className="mt-1 text-sm font-semibold text-leaf-700">You save {money(selectedRow.price, estimate.saving)} per month with the sibling discount</p>}
-              {learners > 1 && discountEnabled && !planEligible && <p className="mt-1 text-xs text-ink-soft">This discount is not configured for the selected plan.</p>}
+              {learners > 1 && discountEnabled && !planEligible && <p className="mt-1 text-xs text-ink-soft">The sibling discount does not apply to this plan.</p>}
             </div>
             <Link href={`/free-trial?${new URLSearchParams({ plan: selectedRow.plan.id, currency })}`} className="btn btn-primary mt-5 w-full">
               {isTrialEligible(selectedRow.plan) ? "Register for free" : "Ask about this plan"}
             </Link>
-            <p className="mt-3 text-xs text-ink-soft">An estimate, not a quote. Confirm the plan, currency and total with the coordinator before enrolling.</p>
+            <p className="mt-3 text-xs text-ink-soft">This is an estimate. The coordinator confirms the plan, the currency and the total before you enrol.</p>
           </div>
         </div>
       )}

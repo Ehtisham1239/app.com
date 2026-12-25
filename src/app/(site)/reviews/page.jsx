@@ -38,10 +38,9 @@ export default async function ReviewsPage() {
           <div className="flex flex-col items-center gap-5 lg:flex-row lg:items-center">
             <div data-hero-visual className="shrink-0"><img src="/brand/mark-v2-128.png" alt="Online Quran College" width={88} height={88} className="size-[4.5rem] shrink-0 rounded-[1.4rem] bg-white p-2 shadow-[0_10px_30px_rgb(13_74_28/0.2)] sm:size-[5.5rem]" /></div>
             <div>
-              <p className="eyebrow">After your parent–teacher meeting</p>
-              <h1 className="mt-1 text-3xl leading-tight text-white sm:text-[2.6rem]">How are the classes going?</h1>
+              <h1 className="text-3xl leading-tight text-white sm:text-[2.6rem]">How are the classes going?</h1>
               <p className="mx-auto mt-3 max-w-xl text-[1.05rem] leading-relaxed text-white/85 lg:mx-0">
-                Two minutes of honest feedback helps your child’s teacher and our whole team. Tell us privately below, or post a public review on Trustpilot.
+                If you have just had a parent–teacher meeting, tell us how it went. Two minutes of honest feedback help your child’s teacher and our whole team. Write to us privately below, or post a public review on Trustpilot.
               </p>
             </div>
           </div>

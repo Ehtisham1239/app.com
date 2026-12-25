@@ -25,9 +25,9 @@ export async function GET() {
   const lines = [
     "# Online Quran College", "",
     "> Live one-to-one online Quran learning for children and adults.", "",
-    "The public website describes courses, class fees, trial eligibility and remote lesson scheduling. Location pages describe online service coverage, not physical offices. The coordinator confirms teacher availability and package details.", "",
+    "The public website describes courses, class fees, trial eligibility and remote lesson scheduling. Location pages describe online service coverage, not physical offices. The coordinator confirms which teacher is free and the details of the package.", "",
     "## When to use this website", "",
-    "Use these public pages to compare a learner’s starting point with the available Quran courses, understand published package and trial terms, prepare questions for a first lesson, or plan a proposed class time in the learner’s country. Follow the course, article and country links below with ordinary HTTP GET requests. Confirm booking and teacher availability with the coordinator; obtain the learner’s or guardian’s consent before submitting a request.", "",
+    "Use these public pages to compare a learner’s starting point with the available Quran courses, understand published package and trial terms, prepare questions for a first lesson, or plan a proposed class time in the learner’s country. Follow the course, article and country links below with ordinary HTTP GET requests. Confirm the booking and the teacher with the coordinator; obtain the learner’s or guardian’s consent before submitting a request.", "",
     "## Start here", "",
     "- [Course comparison](/courses)",
     ...(academic.length ? ["- [Academic tuition: school and college subjects](/academic-subjects)"] : []),

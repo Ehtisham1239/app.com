@@ -48,3 +48,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-25: [[site-voice]] updated (how articles are written, eight categories, 55 articles written again); new checkpoint `docs/brain/CHK-014`
 
 - 2026-12-25: [[site-voice]] and `docs/brain/CHK-014` updated (37 older articles written again, links to headings inside articles are tested)
+
+- 2026-12-26: [[site-look]] and [[site-voice]] updated (no repeated picture under an article; the last stiff lines, teacher profiles and the length of a Hifz course), `docs/brain/CHK-014` continued
