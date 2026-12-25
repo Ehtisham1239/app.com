@@ -41,72 +41,29 @@ jobs:
     needs: test-and-lint
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      reachable: ${{ steps.reach.outputs.reachable }}
     steps:
-      - name: Wait for the current Australia hub content to reach production
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="https://www.onlinequrancollege.com"
-          ready=0
-          for attempt in $(seq 1 60); do
-            # A connection that fails or hangs is another reason to wait, not to stop the job (25 Dec 2026).
-            home_status=$(curl -sS --connect-timeout 10 --max-time 30 -o /tmp/oqc-home.html -w '%{http_code}' "$base/" || true)
-            australia_status=$(curl -sS --connect-timeout 10 --max-time 30 -o /tmp/oqc-australia.html -w '%{http_code}' "$base/locations/australia" || true)
-            if [ "$home_status" = "200" ] && [ "$australia_status" = "200" ] \
-              && grep -Fq "Arrange online Quran classes from Perth" /tmp/oqc-australia.html \
-              && grep -Fq "city=Perth" /tmp/oqc-australia.html; then
-              ready=1
-              break
-            fi
-            sleep 10
-          done
-          test "$ready" = "1" || { echo "Production did not serve the Perth-specific Australia hub content after the main deployment"; exit 1; }
-      - name: Smoke-test public routes
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="https://www.onlinequrancollege.com"
-          for path in /reviews /free-trial /locations/united-kingdom /locations/united-states /locations/canada /locations/australia /locations/united-arab-emirates /robots.txt /sitemap.xml; do
-            status=$(curl -sS --retry 6 --retry-delay 10 -o /tmp/oqc-response -w '%{http_code}' "$base$path")
-            test "$status" = "200" || { echo "$path returned $status"; exit 1; }
-          done
-      - name: Verify a city guide, its table and the Maghrib times are server-rendered
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="https://www.onlinequrancollege.com"
-          curl -fsS "$base/locations/united-states/chicago" -o /tmp/oqc-city.html
-          for text in 'aria-label="Local guide for Chicago"' 'Maghrib begins at sunset' 'class="article-table-scroll"'; do
-            grep -Fq "$text" /tmp/oqc-city.html || { echo "Missing on the Chicago page: $text"; exit 1; }
-          done
-          table_count=$(grep -o '<table' /tmp/oqc-city.html | wc -l)
-          test "$table_count" -ge 2 || { echo "Expected the sunset table and the table in the guide, found $table_count"; exit 1; }
-      - name: Verify legacy pricing slash and course market links
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="https://www.onlinequrancollege.com"
-          pricing_redirect=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base/pricing/")
-          echo "/pricing/ -> $pricing_redirect"
-          test "$pricing_redirect" = "308 $base/pricing"
-          curl -fsS "$base/pricing" -o /tmp/oqc-pricing.html
-          grep -Fq "rel=\"canonical\" href=\"$base/pricing\"" /tmp/oqc-pricing.html
-          curl -fsS "$base/courses/noorani-qaida" -o /tmp/oqc-course.html
-          grep -Fq 'href="/locations/united-arab-emirates"' /tmp/oqc-course.html
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Check that this machine can reach the site
+        id: reach
+        run: bash scripts/live-site-reachable.sh
+      - name: Smoke-test the live site
+        if: steps.reach.outputs.reachable == 'yes'
+        run: bash scripts/production-smoke.sh
 
-      - name: Verify review short links redirect to the canonical page
-        shell: bash
-        run: |
-          set -euo pipefail
-          base="https://www.onlinequrancollege.com"
-          for path in /review /copoloit; do
-            result=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base$path")
-            echo "$path -> $result"
-            case "$result" in
-              "308 $base/reviews"|"307 $base/reviews") ;;
-              *) echo "Unexpected redirect for $path"; exit 1 ;;
-            esac
-          done
+  # Runs only when the machine above could not connect. It has no such excuse: a site that is really down fails here.
+  production-smoke-second-machine:
+    if: needs.production-smoke.outputs.reachable == 'no'
+    needs: production-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Smoke-test the live site
+        run: bash scripts/production-smoke.sh
 
   # Opens the live public pages at 320–1440px and fails if any page scrolls
   # sideways; also checks the country-hub hreflang cluster and city-page indexing.
@@ -134,7 +91,11 @@ jobs:
       - name: Wait for the production deployment of this commit
         if: github.event_name == 'push'
         run: sleep 120
+      - name: Check that this machine can reach the site
+        id: reach
+        run: bash scripts/live-site-reachable.sh
       - name: Responsive audit of the live site
+        if: steps.reach.outputs.reachable == 'yes'
         env:
           RESPONSIVE_SHOTS_DIR: responsive-shots
         run: npm run audit:responsive
@@ -171,7 +132,11 @@ jobs:
       - name: Wait for the production deployment of this commit
         if: github.event_name == 'push'
         run: sleep 120
+      - name: Check that this machine can reach the site
+        id: reach
+        run: bash scripts/live-site-reachable.sh
       - name: Duplicate-host noindex header (E-02)
+        if: steps.reach.outputs.reachable == 'yes'
         shell: bash
         run: |
           set -uo pipefail
@@ -180,11 +145,13 @@ jobs:
             curl -sSI "$host/" | grep -i -E '^HTTP|^x-robots-tag' || true
           done
       - name: Lighthouse lab audit of key pages (E-31)
+        if: steps.reach.outputs.reachable == 'yes'
         env:
           OQC_QA_OUTPUT: artifacts/performance
           OQC_PERF_PATHS: /,/pricing,/free-trial,/locations/united-kingdom,/locations/united-states,/blog/makharij-explained-for-beginners
         run: npm run audit:performance -- https://www.onlinequrancollege.com
       - name: Read-only SEO crawl of the sitemap (E-16)
+        if: steps.reach.outputs.reachable == 'yes'
         env:
           OQC_KEYWORD_COVERAGE_REPORT_ONLY: ${{ github.event_name == 'pull_request' && '1' || '0' }}
         run: npm run seo:agent -- https://www.onlinequrancollege.com artifacts/seo-agent/ci

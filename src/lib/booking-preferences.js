@@ -1,5 +1,5 @@
 import {LOCATIONS} from './locations.js';
-import {schedulePreview} from './location-schedule.js';
+import {schedulePreview} from './lesson-time.js';
 
 export function quoteCurrencies(plans = []) {
   return [...new Set([...LOCATIONS.map(country => country.currency), ...plans.flatMap(plan => (plan.prices || []).map(price => price.currency))])].filter(code => /^[A-Z]{3}$/.test(code));

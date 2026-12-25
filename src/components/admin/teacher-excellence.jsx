@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { db, notifyError } from "@/lib/admin/db";
+import { useMemo, useState } from "react";
+import { db, notifyError, useLoad } from "@/lib/admin/db";
 import { useAccess } from "@/lib/admin/access";
 import { Card, EmptyState, ErrorState, Loading, PageHeader, Badge } from "@/components/admin/ui";
 
@@ -75,12 +75,12 @@ function SectionTitle({ title, note }) {
   return <div className="mb-3"><h2 className="font-display text-lg font-bold text-mushaf-950">{title}</h2>{note && <p className="mt-1 text-sm text-ink-faint">{note}</p>}</div>;
 }
 
+// In the order of the queries below.
+const NO_RECORDS = { teachers: [], roles: [], subjects: [], assessments: [], issues: [], modules: [], records: [], plans: [] };
+
 export function TeacherExcellence() {
   const { access, can } = useAccess();
   const [tab, setTab] = useState("Overview");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [data, setData] = useState({ teachers: [], roles: [], subjects: [], assessments: [], issues: [], modules: [], records: [], plans: [] });
   const [busy, setBusy] = useState(false);
   const [roleForm, setRoleForm] = useState({ teacher_id: "", role_title: "", responsibilities: "" });
   const [subjectForm, setSubjectForm] = useState({ teacher_id: "", subject_name: "", teaching_level: "All levels" });
@@ -94,33 +94,24 @@ export function TeacherExcellence() {
   const canWrite = can("teacher_excellence:create") || can("teacher_excellence:update");
   const canUpdate = can("teacher_excellence:update");
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const queries = [
-        db().from("teachers").select("id,display_name,gender,is_active").is("deleted_at", null).order("display_name"),
-        db().from("teacher_role_assignments").select("id,teacher_id,role_title,responsibilities,is_active,teachers(display_name)").order("created_at", { ascending: false }).limit(100),
-        db().from("teacher_subject_assignments").select("id,teacher_id,subject_name,teaching_level,rubric,is_active,teachers(display_name)").order("created_at", { ascending: false }).limit(200),
-        db().from("teacher_assessments").select("id,teacher_id,subject_assignment_id,assessment_date,overall_score,critical_quran_accuracy_issue,status,evidence_notes,teachers(display_name),teacher_subject_assignments(subject_name)").order("assessment_date", { ascending: false }).limit(100),
-        db().from("teacher_issues").select("id,teacher_id,subject_assignment_id,category,priority,title,status,due_date,teachers(display_name)").order("created_at", { ascending: false }).limit(100),
-        db().from("teacher_training_modules").select("id,title,category,description,practical_task,is_active").eq("is_active", true).order("sequence_no"),
-        db().from("teacher_training_records").select("id,teacher_id,module_id,status,score,teachers(display_name),teacher_training_modules(title)").order("assigned_at", { ascending: false }).limit(150),
-        db().from("teacher_weekly_plans").select("id,teacher_id,week_start,focus,status,teachers(display_name)").order("week_start", { ascending: false }).limit(100),
-      ];
-      const results = await Promise.all(queries);
-      const failed = results.find(x => x.error);
-      if (failed) throw failed.error;
-      const keys = ["teachers", "roles", "subjects", "assessments", "issues", "modules", "records", "plans"];
-      setData(Object.fromEntries(keys.map((k, i) => [k, results[i].data || []])));
-    } catch (e) {
-      setError(e);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { if (canRead) void load(); }, [canRead, load]);
+  const { data: loaded, loading, error, reload: load } = useLoad(async () => {
+    if (!canRead) return null;
+    const queries = [
+      db().from("teachers").select("id,display_name,gender,is_active").is("deleted_at", null).order("display_name"),
+      db().from("teacher_role_assignments").select("id,teacher_id,role_title,responsibilities,is_active,teachers(display_name)").order("created_at", { ascending: false }).limit(100),
+      db().from("teacher_subject_assignments").select("id,teacher_id,subject_name,teaching_level,rubric,is_active,teachers(display_name)").order("created_at", { ascending: false }).limit(200),
+      db().from("teacher_assessments").select("id,teacher_id,subject_assignment_id,assessment_date,overall_score,critical_quran_accuracy_issue,status,evidence_notes,teachers(display_name),teacher_subject_assignments(subject_name)").order("assessment_date", { ascending: false }).limit(100),
+      db().from("teacher_issues").select("id,teacher_id,subject_assignment_id,category,priority,title,status,due_date,teachers(display_name)").order("created_at", { ascending: false }).limit(100),
+      db().from("teacher_training_modules").select("id,title,category,description,practical_task,is_active").eq("is_active", true).order("sequence_no"),
+      db().from("teacher_training_records").select("id,teacher_id,module_id,status,score,teachers(display_name),teacher_training_modules(title)").order("assigned_at", { ascending: false }).limit(150),
+      db().from("teacher_weekly_plans").select("id,teacher_id,week_start,focus,status,teachers(display_name)").order("week_start", { ascending: false }).limit(100),
+    ];
+    const results = await Promise.all(queries);
+    const failed = results.find(x => x.error);
+    if (failed) throw failed.error;
+    return Object.fromEntries(Object.keys(NO_RECORDS).map((key, i) => [key, results[i].data || []]));
+  }, [canRead]);
+  const data = loaded || NO_RECORDS;
 
   const subjectMap = useMemo(() => Object.fromEntries(data.subjects.map(s => [s.id, s])), [data.subjects]);
   const selectedAssessmentSubject = subjectMap[assessmentForm.subject_assignment_id];

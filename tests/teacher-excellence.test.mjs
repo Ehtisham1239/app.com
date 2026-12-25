@@ -82,3 +82,35 @@ test("every teacher self-read policy compares the row's own teacher_id, not prof
   }
   assert.doesNotMatch(migration, /p\.teacher_id = teacher_id\)/);
 });
+
+test("training, weekly plans and the teacher's own profile stay private to that teacher", async () => {
+  await role("authenticated", trainerId);
+  const { a, b } = globalThis.__teacherIds;
+  const modules = (await db.query("select id from public.teacher_training_modules order by sequence_no limit 2")).rows.map((r) => r.id);
+  await db.query("insert into public.teacher_training_records(teacher_id,module_id) values ($1,$2),($3,$4)", [a, modules[0], b, modules[1]]);
+  await db.query("insert into public.teacher_weekly_plans(teacher_id,week_start,focus) values ($1,'2027-01-04','Trainer plan'),($2,'2027-01-04','Teacher plan')", [a, b]);
+  const seen = async () => ({
+    records: (await db.query("select teacher_id from public.teacher_training_records")).rows.map((r) => r.teacher_id),
+    modules: (await db.query("select id from public.teacher_training_modules")).rows.map((r) => r.id),
+    plans: (await db.query("select focus from public.teacher_weekly_plans")).rows.map((r) => r.focus),
+    teachers: (await db.query("select id from public.teachers")).rows.map((r) => r.id),
+  });
+  await role("authenticated", teacherUserId);
+  assert.deepEqual(await seen(), { records: [b], modules: [modules[1]], plans: ["Teacher plan"], teachers: [b] });
+  await role();
+  await db.query("update public.profiles set is_active=false where id=$1", [teacherUserId]);
+  await role("authenticated", teacherUserId);
+  assert.deepEqual(await seen(), { records: [], modules: [], plans: [], teachers: [] }, "a disabled login reads nothing");
+  await role();
+  await db.query("update public.profiles set is_active=true where id=$1", [teacherUserId]);
+});
+
+test("teacher tables look the signed-in user up once per query and have an index on every foreign key", async () => {
+  await role();
+  const policies = (await db.query("select tablename, policyname, qual from pg_policies where schemaname='public' and (tablename='teachers' or tablename like 'teacher\\_%') and qual like '%auth.uid()%'")).rows;
+  assert.equal(policies.length, 6);
+  for (const p of policies) assert.match(p.qual, /\( SELECT auth\.uid\(\) AS uid\)/, `${p.tablename}: ${p.policyname}`);
+  const missing = (await db.query(`select conname from pg_constraint c where contype='f' and conrelid::regclass::text like 'teacher\\_%'
+    and not exists (select 1 from pg_index i where i.indrelid=c.conrelid and i.indkey[0]=c.conkey[1])`)).rows;
+  assert.deepEqual(missing, []);
+});

@@ -7,13 +7,16 @@ sources:
   - code: src/components/site/location-page.jsx
   - code: src/components/site/location-time-facts.jsx
   - code: src/components/site/location-related.jsx
+  - code: src/components/site/location-schedule.jsx
+  - code: src/lib/lesson-time.js
+  - code: src/lib/location-schedule.js
   - code: src/lib/sunset.js
   - code: src/lib/city-coordinates.js
   - code: src/lib/location-time-facts.js
   - code: src/lib/locations.js
   - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
   - code: supabase/migrations/20261225150000_city_local_guides.sql
-verified_at: 017d0ec
+verified_at: 04876eb
 ---
 
 # City, state and country pages
@@ -28,6 +31,7 @@ only when `seo_noindex` is false), courses, fees, questions, nearby places. A hi
 
 | Part | Where it comes from |
 | --- | --- |
+| Time planner | `schedulingLocations` picks the places on the server; `schedulePreview` in `src/lib/lesson-time.js` converts the time in the browser |
 | Maghrib table and the "all year" sentence | `citySunset` in `src/lib/sunset.js`, from `CITY_COORDINATES` and the clock rules of the server's time-zone data |
 | Local guide | `pages.body_html`; school dates were read on the school authorities' own sites on 25 Dec 2026 |
 | Nearby places | `relatedLocationLinks`; pages open to search leave out the ring described in [[ADR-001-location-link-ring]] |
@@ -40,6 +44,11 @@ only when `seo_noindex` is false), courses, fees, questions, nearby places. A hi
 
 > ⚠️ Do not open a city by copying a guide and changing the name. That is how nine city pages came to say the same thing.
 > `tests/city-local-guides-migration.test.mjs` fails when two guides share more than 8% of their six-word phrases.
+
+> ⚠️ `src/lib/lesson-time.js` runs in the browser on every location page, so it imports nothing: the date library and the full
+> list of places it once brought along were the largest avoidable part of these pages. `tests/lesson-time.test.mjs` checks its
+> results against Luxon around every clock change and fails when an import comes back. A time the clocks skip gives no result,
+> and a time that happens twice is marked, so a lesson is never moved without the visitor knowing.
 
 > ⚠️ Vancouver, Calgary and Winnipeg stopped changing their clocks in 2026. A server with older time-zone data would show
 > their winter sunsets an hour early. Production was checked on 25 Dec 2026 and is up to date.
