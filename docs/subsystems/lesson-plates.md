@@ -10,7 +10,9 @@ sources:
   - code: scripts/lesson-plates/export.mjs
   - code: src/lib/image-manifest.json
   - code: src/lib/legacy-image-redirects.js
-verified_at: 8635e34
+  - code: src/lib/plates.js
+  - code: src/app/opengraph-image.jsx
+verified_at: 42cda0b
 ---
 
 # Lesson plates, the drawn pictures
@@ -31,8 +33,13 @@ node scripts/lesson-plates/export.mjs OUTDIR [name...]
 `render.mjs` draws PNG files into OUTDIR. Look at them before going on. `export.mjs` writes AVIF and WebP in three widths and
 puts the plate in `src/lib/image-manifest.json` with its alt text and `"kind": "chart"`, which keeps the logo badge off the letters.
 
-> ⚠️ Browsers keep these files for a long time. When a published plate changes, raise `VERSION` in `export.mjs` and give the
-> plate `replaces: "/images/plates/old-name-1200.webp"`. Old addresses then redirect to the new picture.
+A plate that stands in for a cover ([[site-look]]) is also listed in `src/lib/plates.js`, which the browser can afford to load;
+`tests/covers.test.mjs` fails when that list and the manifest disagree. `share-home` is the picture chat apps show for the home
+page. It is a JPEG, and `src/app/opengraph-image.jsx` sends it.
+
+> ⚠️ Browsers keep these files for a long time. When a published plate changes, give it a `version` of its own in `plates.mjs`
+> and the same one in `REDRAWN` in `src/lib/plates.js`. When a plate takes the place of an older picture, give it
+> `replaces: "/images/plates/old-name-1200.webp"`; the old address then redirects to it.
 
 > ⚠️ Text on a plate is checked by eye only. Quran words must match the Uthmani text letter by letter, and a hadith needs its
 > collection and number on the plate.

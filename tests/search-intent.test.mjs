@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync} from 'node:fs';
-import {SEARCH_INTENTS} from '../src/lib/search-intent.js';import {courseVisual} from '../src/lib/card-presentation.js';
+import {SEARCH_INTENTS} from '../src/lib/search-intent.js';import {courseVisual} from '../src/lib/covers.js';
 const seed=JSON.parse(readFileSync(new URL('../src/lib/seed-content.json',import.meta.url)));
 test('site-wide search themes have separate principal routes and qualified evidence',()=>{
  const rows=Object.entries(SEARCH_INTENTS);assert.equal(rows.length,27);assert.equal(new Set(rows.map(([,r])=>r.phrase)).size,27);

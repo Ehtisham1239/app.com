@@ -4,6 +4,7 @@ import { seedFallback } from "@/lib/seed-fallback";
 import { cache } from "react";
 import { publicDb } from "@/lib/supabase/public";
 import { readContentQuery } from "@/lib/content-query";
+import { contentVisual, courseVisual, pageVisual, withCover } from "@/lib/covers";
 
 // Successful queries, including empty/unpublished results, are authoritative.
 // During a backend outage ISR retains its last successful page; do not cache a
@@ -76,11 +77,11 @@ const COURSE_FIELDS =
   "id, slug, title, arabic_title, summary, age_group, level, duration_text, category, icon, cover_url, cover_alt, is_featured, sort_order";
 
 export const getCourses = cache(async () =>
-  safe(() =>
+  (await safe(() =>
     publicDb.from("courses").select(COURSE_FIELDS).eq("status", "published").is("deleted_at", null).order("sort_order"),
     [],
     "courses",
-  ),
+  )).map((course) => withCover(course, courseVisual)),
 );
 
 // Quran and Islamic courses vs academic tuition; the public pages never mix the two.
@@ -100,7 +101,7 @@ export const getCourse = cache(async (slug) => {
     `course ${slug}`,
   );
   if (course?.course_modules) course.course_modules.sort((a, b) => a.sort_order - b.sort_order);
-  return course;
+  return withCover(course, courseVisual);
 });
 
 export const getPlans = cache(async () => {
@@ -170,11 +171,11 @@ export const getPosts = cache(async (limit = 50) => {
     limit,
   );
   // Keep explicitly noindexed drafts/review articles out of public discovery surfaces.
-  return posts.filter(post => !post.seo_noindex);
+  return posts.filter(post => !post.seo_noindex).map((post) => withCover(post, contentVisual));
 });
 
 export const getPost = cache(async (slug) =>
-  safe(() =>
+  withCover(await safe(() =>
     publicDb
       .from("blog_posts")
       .select(`${POST_FIELDS}, body_html, seo_title, seo_description, seo_noindex, seo_focus_keyword, canonical_url`)
@@ -184,11 +185,11 @@ export const getPost = cache(async (slug) =>
       .maybeSingle(),
     null,
     `post ${slug}`,
-  ),
+  ), contentVisual),
 );
 
 export const getPage = cache(async (slug) =>
-  safe(() =>
+  withCover(await safe(() =>
     publicDb
       .from("pages")
       .select("id, slug, title, excerpt, template, body_html, cover_url, cover_alt, seo_title, seo_description, canonical_url, seo_noindex, seo_focus_keyword, published_at, updated_at, page_sections(id, type, data, sort_order)")
@@ -199,7 +200,7 @@ export const getPage = cache(async (slug) =>
       .maybeSingle(),
     null,
     `page ${slug}`,
-  ),
+  ), pageVisual),
 );
 
 // Keep the optional video column from affecting existing page reads before migration.
@@ -226,7 +227,12 @@ export const getPublishedSlugs = cache(async () => {
     safe(() => publicDb.from("pages").select("slug, updated_at, seo_noindex, canonical_url, cover_url").eq("status", "published").is("deleted_at", null), [], "slugs pages"),
     safe(() => publicDb.from("teachers").select("slug, updated_at").eq("is_public", true).eq("is_active", true).is("deleted_at", null), [], "slugs teachers"),
   ]);
-  return { courses, posts, pages, teachers };
+  return {
+    courses: courses.map((course) => withCover(course, courseVisual)),
+    posts: posts.map((post) => withCover(post, contentVisual)),
+    pages: pages.map((page) => withCover(page, pageVisual)),
+    teachers,
+  };
 });
 
 export const getRedirect = cache(async (path) =>
@@ -240,7 +246,7 @@ export const getPostPage = cache(async (page = 1) => {
     const all = seedFallback("posts", [])
       .filter((p) => !p.seo_noindex)
       .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
-    return { posts: all.slice(offset, offset + size), hasNext: all.length > offset + size };
+    return { posts: all.slice(offset, offset + size).map((post) => withCover(post, contentVisual)), hasNext: all.length > offset + size };
   };
   if (!publicDb) return fallback();
   try {
@@ -249,6 +255,6 @@ export const getPostPage = cache(async (page = 1) => {
       .order("published_at", { ascending: false }).order("id").range(offset, offset + size);
     const { data, error } = await q;
     if (error) { if (error.code === "PGRST205") return fallback(); throw error; }
-    return { posts: (data || []).slice(0, size), hasNext: (data || []).length > size };
+    return { posts: (data || []).slice(0, size).map((post) => withCover(post, contentVisual)), hasNext: (data || []).length > size };
   } catch (error) { console.error("[site-data] blog page:", error.message); return { posts: [], hasNext: false }; }
 });

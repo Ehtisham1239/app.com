@@ -12,17 +12,6 @@ try {
     const session = await auditPage(browser, base, report, { viewport: { width, height: 900 }, deviceScaleFactor });
     try {
       const { page } = session;
-      await page.addInitScript(() => {
-        const NativeObserver = window.IntersectionObserver;
-        window.IntersectionObserver = class extends NativeObserver {
-          constructor(callback, options) {
-            super((entries, observer) => {
-              if (entries.some(entry => entry.target.closest('#courses'))) window.__oqcObservedCourses = true;
-              callback(entries, observer);
-            }, options);
-          }
-        };
-      });
       const response = await page.goto(base, { waitUntil: 'load' });
       assert.match(response.headers()['content-security-policy'], /script-src-attr 'none'/);
       const mark = page.locator('header img').first();
@@ -61,17 +50,10 @@ try {
         assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
         assert.equal(await trigger.evaluate(button => document.activeElement === button), true);
       }
-      assert.equal(await page.locator('.home-hero .home-reveal').count(), 0);
-      await page.waitForFunction(() => window.__oqcObservedCourses);
-      await page.locator('#courses h2').scrollIntoViewIfNeeded();
-      await page.waitForFunction(() => document.querySelector('#courses .home-reveal'));
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.waitForFunction(() => document.querySelectorAll('.home-reveal').length === 0);
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: `${out}/home-${width}.png` });
-      report.checks.push({ width, deviceScaleFactor, markWidth: expectedMark, eventHandlerBlocked: true, reducedMotion: true, revealOnScroll: true, overflow: false });
+      report.checks.push({ width, deviceScaleFactor, markWidth: expectedMark, eventHandlerBlocked: true, overflow: false });
     } finally { await session.close(); }
   }
   assert.deepEqual(report.errors, []);

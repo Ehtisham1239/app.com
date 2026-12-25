@@ -6,13 +6,13 @@
 import { requestLeadNotification } from "@/lib/request-lead-notification";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { useEffect, useRef, useState } from "react";
+import { REVIEW_TOPICS } from "@/lib/review-topics";
 import { ArrowUpRight, CheckCircle2, Loader2, Plus, Send, Star, Video, X } from "@/components/site/icons";
 import { REVIEW_LIMITS, reviewFileError, reviewFormErrors, reviewMediaPath } from "@/lib/reviews-button";
 
 const EMPTY = { name: "", email: "", relation: "Parent", rating: 0, comment: "", consent: false, publish_consent: false, website: "" };
 const RATING_WORDS = ["Tap a star to rate", "Poor", "Fair", "Good", "Very good", "Excellent"];
-// One-tap starters; visitors can edit the text afterwards. Neutral wording for every rating.
-const STARTERS = ["Our teacher", "Progress", "Class timings", "Communication", "Tajweed", "Hifz"];
+// The one-tap words under the question (REVIEW_TOPICS) are neutral for every rating; visitors can edit the text afterwards.
 const COMMENT_PROMPTS = ["Tell us about your experience", "What went wrong?", "What could we do better?", "What could we do better?", "What did you like most?", "What did you like most?"];
 
 function StarRating({ value, onChange, invalid }) {
@@ -146,7 +146,7 @@ export function ReviewForm({ open, config, consentText, onClose, inline = false 
   const commentLength = form.comment.trim().length;
 
   const title = state.done ? "Review received" : "Rate your experience";
-  const subtitle = "Takes under a minute · every rating is welcome";
+  const subtitle = "Takes under a minute. Every rating is welcome.";
   // In the pop-up the header carries the OQC mark so the form is clearly ours; on /reviews
   // the page hero already does, so the inline header stays light.
   const header = inline ? (
@@ -155,8 +155,7 @@ export function ReviewForm({ open, config, consentText, onClose, inline = false 
       {!state.done && <p className="mt-0.5 text-[0.82rem] text-ink-soft">{subtitle}</p>}
     </div>
   ) : (
-    <div className="review-dialog-head relative flex shrink-0 items-center gap-3 overflow-hidden bg-mushaf-900 px-5 py-4 text-white">
-      <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+    <div className="review-dialog-head board flex shrink-0 items-center gap-3 px-5 py-4">
       <img src="/brand/oqc-contact-logo.webp" alt="" width={240} height={240} className="relative size-12 shrink-0 rounded-xl bg-white shadow-sm" />
       <div className="relative min-w-0 flex-1">
         <p className="text-[0.72rem] font-semibold text-gold-300">Online Quran College</p>
@@ -221,7 +220,7 @@ export function ReviewForm({ open, config, consentText, onClose, inline = false 
         <div>
           <label htmlFor="rv-comment" className="field-label">{COMMENT_PROMPTS[form.rating] ?? COMMENT_PROMPTS[0]}</label>
           <div className="mb-2 flex flex-wrap gap-1.5" aria-label="Quick topics">
-            {STARTERS.map((word) => (
+            {REVIEW_TOPICS.map((word) => (
               <button key={word} type="button" onClick={() => addStarter(word)} className="min-h-8 rounded-full bg-leaf-50 px-3 text-xs font-semibold text-leaf-800 ring-1 ring-leaf-100 hover:bg-leaf-100">
                 + {word}
               </button>

@@ -12,7 +12,6 @@ import { useAccess } from "@/lib/admin/access";
 import { db, fromLocalInput, notifyError, refreshSite, toLocalInput, useLoad } from "@/lib/admin/db";
 import { CONTENT_STATUSES, CURRENCIES } from "@/lib/constants";
 import { fromMinor, slugify, toMinor, validPriceAmount } from "@/lib/format";
-import { ContentIcon } from "@/components/icon";
 import { RichText } from "@/components/admin/rich-text";
 import { PageVideoField } from "@/components/admin/page-video-field";
 import { ImageField } from "@/components/admin/media";
@@ -78,21 +77,6 @@ function Input({ id, field, value, onChange, form, setSlugTouched, canPublish, u
             </option>
           ))}
         </select>
-      );
-    case "icon":
-      return (
-        <div className="flex items-center gap-2">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-mushaf-900 text-gold-300">
-            <ContentIcon name={value} className="size-5" />
-          </span>
-          <select id={id} className="adm-input" value={value || ""} onChange={(e) => onChange(e.target.value)}>
-            {field.options.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
       );
     case "relation":
       return <RelationSelect id={id} table={field.table} labelField={field.labelField} value={value} onChange={onChange} />;

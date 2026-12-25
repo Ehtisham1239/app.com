@@ -1,6 +1,5 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { breadcrumbSchema, safeJsonLd } from "@/lib/seo";
@@ -24,29 +23,23 @@ export default async function AcademicSubjectsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Academic subjects", path: "/academic-subjects" }], SITE_URL)) }} />
-      <PageHero path="/academic-subjects" imageOverride={ACADEMIC_HERO} eyebrow="Academic tuition" title="Online tuition for school and college subjects"
+      <PageHero path="/academic-subjects" imageOverride={ACADEMIC_HERO} title="Online tuition for school and college subjects"
         intro="Live one-to-one online lessons with a tutor, alongside our Quran and Islamic courses. Choose a subject, then send a request. Admissions confirms tutor availability, fees and whether a trial class is available before lessons begin." />
       <section className="page-wrap py-11 sm:py-16" aria-labelledby="subjects-title">
-        <h2 id="subjects-title" className="mb-6 text-2xl text-mushaf-900 sm:text-3xl">Choose a subject</h2>
-        <ul className="grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 id="subjects-title" className="text-2xl sm:text-3xl">Choose a subject</h2>
+        <p className="mt-2 max-w-2xl text-ink-soft">Every subject is taught live, one tutor to one student. Open a subject to read more, or send your request straight away.</p>
+        <ul className="mt-7 grid gap-x-12 sm:grid-cols-2">
           {subjects.map((course) => (
-            <li key={course.id}>
-              <article className="surface flex h-full flex-col p-6">
-                <h3 className="text-xl text-mushaf-900">{course.title}</h3>
-                <p className="mt-2 text-sm text-ink-soft">{course.summary}</p>
-                <p className="mt-3 text-xs text-ink-faint">{[course.level, course.age_group].filter(Boolean).join(" · ")}</p>
-                <div className="mt-auto flex flex-wrap gap-3 pt-5">
-                  <Link href={`/free-trial?course=${course.id}`} className="btn btn-primary" aria-label={`Book Now: ${course.title}`}>Book Now</Link>
-                  <Link href={`/courses/${course.slug}`} className="btn btn-outline" aria-label={`View details: ${course.title}`}>View details</Link>
-                </div>
-              </article>
+            <li key={course.id} className="flex items-center justify-between gap-4 border-t border-line-strong py-2">
+              <h3 className="font-sans text-[1.1rem] tracking-normal"><Link href={`/courses/${course.slug}`} className="inline-flex min-h-11 items-center underline decoration-gold-400 underline-offset-4 hover:text-leaf-700">{course.title}</Link></h3>
+              <Link href={`/free-trial?course=${course.id}`} className="btn btn-outline btn-sm shrink-0" aria-label={`Book Now: ${course.title}`}>Book Now</Link>
             </li>
           ))}
         </ul>
       </section>
       <section className="page-wrap pb-12" aria-labelledby="how-academic-booking-works">
-        <div className="surface space-y-4 p-6 sm:p-8">
-          <h2 id="how-academic-booking-works" className="text-2xl">How booking works</h2>
+        <div className="max-w-3xl space-y-4">
+          <h2 id="how-academic-booking-works" className="text-2xl sm:text-3xl">How booking works</h2>
           <ol className="list-decimal space-y-2 pl-5 text-ink-soft">
             <li>Press Book Now on the subject you need. The form opens with that subject selected.</li>
             <li>Tell us the learner’s level, time zone and preferred times. For a child, a parent or guardian should complete the request.</li>
@@ -54,7 +47,7 @@ export default async function AcademicSubjectsPage() {
           </ol>
           <p className="text-ink-soft">Looking for Quran, Tajweed, Hifz or Arabic instead? See the <Link href="/courses" className="font-semibold text-leaf-700 underline">Quran courses</Link>.</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/free-trial" className="btn btn-gold">Send a request <ArrowRight className="size-4" aria-hidden="true" /></Link>
+            <Link href="/free-trial" className="btn btn-gold">Send a request</Link>
             {wa && <a href={wa} className="btn btn-outline" rel="noopener noreferrer">Ask on WhatsApp</a>}
           </div>
         </div>

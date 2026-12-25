@@ -99,42 +99,41 @@ export function VerifyCertificate() {
       )}
 
       {r && (
-        <div className="relative overflow-hidden rounded-[var(--radius-card)] border border-gold-300 bg-white shadow-[var(--shadow-lift)]" role="status">
-          <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden="true" />
-          <div className="relative flex items-center gap-3 border-b border-gold-100 bg-leaf-50 px-6 py-4">
+        <div className="overflow-hidden rounded-2xl border border-gold-300 bg-white" role="status">
+          <div className="flex items-center gap-3 border-b border-gold-100 bg-leaf-50 px-6 py-4">
             <BadgeCheck className="size-7 text-leaf-600" aria-hidden="true" />
             <div>
               <p className="font-bold text-leaf-800">Verified certificate</p>
               <p className="text-[0.85rem] text-ink-soft">Issued by Online Quran College</p>
             </div>
           </div>
-          <dl className="relative grid gap-5 px-6 py-6 sm:grid-cols-2">
+          <dl className="grid gap-5 px-6 py-6 sm:grid-cols-2">
             <div className="sm:col-span-2 rounded-xl bg-leaf-50 px-4 py-3">
-              <dt className="text-xs font-bold uppercase tracking-[0.16em] text-ink-faint">Learner identity</dt>
+              <dt className="text-ink-soft">Learner identity</dt>
               <dd className="mt-1 font-semibold text-mushaf-900">Withheld for privacy</dd>
               <p className="mt-1 text-sm text-ink-soft">The certificate number confirms issuance without displaying the learner’s personal details.</p>
             </div>
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.16em] text-ink-faint">Certificate</dt>
+              <dt className="text-ink-soft">Certificate</dt>
               <dd className="mt-1 font-semibold text-ink">{r.title}</dd>
             </div>
             {r.course && (
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.16em] text-ink-faint">Course</dt>
+                <dt className="text-ink-soft">Course</dt>
                 <dd className="mt-1 font-semibold text-ink">{r.course}</dd>
               </div>
             )}
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.16em] text-ink-faint">Issued on</dt>
+              <dt className="text-ink-soft">Issued on</dt>
               <dd className="mt-1 font-semibold text-ink">{formatDate(r.issued_on)}</dd>
             </div>
             <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.16em] text-ink-faint">Number</dt>
+              <dt className="text-ink-soft">Number</dt>
               <dd className="mt-1 font-mono font-semibold text-ink">{r.number}</dd>
             </div>
             {r.signed_by && (
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.16em] text-ink-faint">Signed by</dt>
+                <dt className="text-ink-soft">Signed by</dt>
                 <dd className="mt-1 font-semibold text-ink">{r.signed_by}</dd>
               </div>
             )}

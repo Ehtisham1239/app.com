@@ -13157,44 +13157,47 @@
   },
   {
     "name": "plate-clock-canada",
-    "url": "/images/plates/clock-canada-v1-1200.webp",
+    "url": "/images/plates/clock-canada-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Four clocks with Arabic numerals showing the same moment in Halifax, Toronto, Calgary and Vancouver: 6, 5, 3 and 2 pm",
+    "alt": "Four clocks with Arabic numerals showing the same moment in January in Halifax, Toronto, Calgary and Vancouver: 6, 5, 4 and 3 pm",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-canada-v1-400.webp",
+        "url": "/images/plates/clock-canada-v2-400.webp",
         "width": 400,
-        "bytes": 12960
+        "bytes": 12982
       },
       {
-        "url": "/images/plates/clock-canada-v1-800.webp",
+        "url": "/images/plates/clock-canada-v2-800.webp",
         "width": 800,
-        "bytes": 35722
+        "bytes": 36024
       },
       {
-        "url": "/images/plates/clock-canada-v1-1200.webp",
+        "url": "/images/plates/clock-canada-v2-1200.webp",
         "width": 1200,
-        "bytes": 61896
+        "bytes": 62620
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-canada-v1-400.avif",
+        "url": "/images/plates/clock-canada-v2-400.avif",
         "width": 400,
-        "bytes": 8879
+        "bytes": 9023
       },
       {
-        "url": "/images/plates/clock-canada-v1-800.avif",
+        "url": "/images/plates/clock-canada-v2-800.avif",
         "width": 800,
-        "bytes": 23155
+        "bytes": 23568
       },
       {
-        "url": "/images/plates/clock-canada-v1-1200.avif",
+        "url": "/images/plates/clock-canada-v2-1200.avif",
         "width": 1200,
-        "bytes": 34246
+        "bytes": 34468
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-canada-v1-1200.webp"
     ]
   },
   {
@@ -13884,6 +13887,90 @@
         "url": "/images/plates/chart-ramadan-v1-1200.avif",
         "width": 1200,
         "bytes": 32473
+      }
+    ]
+  },
+  {
+    "name": "plate-school-board",
+    "url": "/images/plates/school-board-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A green board with school work in chalk: a quadratic in brackets, a right-angled triangle, a water molecule and a sentence with its parts named",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/school-board-v1-400.webp",
+        "width": 400,
+        "bytes": 9438
+      },
+      {
+        "url": "/images/plates/school-board-v1-800.webp",
+        "width": 800,
+        "bytes": 26522
+      },
+      {
+        "url": "/images/plates/school-board-v1-1200.webp",
+        "width": 1200,
+        "bytes": 46202
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/school-board-v1-400.avif",
+        "width": 400,
+        "bytes": 8116
+      },
+      {
+        "url": "/images/plates/school-board-v1-800.avif",
+        "width": 800,
+        "bytes": 19018
+      },
+      {
+        "url": "/images/plates/school-board-v1-1200.avif",
+        "width": 1200,
+        "bytes": 27995
+      }
+    ]
+  },
+  {
+    "name": "plate-tafseer-notebook",
+    "url": "/images/plates/tafseer-notebook-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten Tafseer note on Quran 112:2: the new word as-samad, its meaning with Ibn Kathir named as the source, and a question for the next lesson",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/tafseer-notebook-v1-400.webp",
+        "width": 400,
+        "bytes": 10756
+      },
+      {
+        "url": "/images/plates/tafseer-notebook-v1-800.webp",
+        "width": 800,
+        "bytes": 25298
+      },
+      {
+        "url": "/images/plates/tafseer-notebook-v1-1200.webp",
+        "width": 1200,
+        "bytes": 41064
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/tafseer-notebook-v1-400.avif",
+        "width": 400,
+        "bytes": 6815
+      },
+      {
+        "url": "/images/plates/tafseer-notebook-v1-800.avif",
+        "width": 800,
+        "bytes": 15262
+      },
+      {
+        "url": "/images/plates/tafseer-notebook-v1-1200.avif",
+        "width": 1200,
+        "bytes": 18737
       }
     ]
   }

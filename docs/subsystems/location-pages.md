@@ -9,6 +9,8 @@ sources:
   - code: src/components/site/location-related.jsx
   - code: src/components/site/location-schedule.jsx
   - code: src/lib/lesson-time.js
+  - code: src/components/site/place-clock.jsx
+  - code: src/lib/place-search.js
   - code: src/lib/location-schedule.js
   - code: src/lib/sunset.js
   - code: src/lib/city-coordinates.js
@@ -16,7 +18,7 @@ sources:
   - code: src/lib/locations.js
   - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
   - code: supabase/migrations/20261225150000_city_local_guides.sql
-verified_at: 9711dd3
+verified_at: 42cda0b
 ---
 
 # City, state and country pages
@@ -31,6 +33,7 @@ only when `seo_noindex` is false), courses, fees, questions, nearby places. A hi
 
 | Part | Where it comes from |
 | --- | --- |
+| Clocks in the hero | `PlaceClock`: 5 pm in the first city and the same moment in the others, one clock for each time in the country. A picture an editor uploads replaces them |
 | Time planner | `schedulingLocations` picks the places on the server; `schedulePreview` in `src/lib/lesson-time.js` converts the time in the browser |
 | Maghrib table and the "all year" sentence | `citySunset` in `src/lib/sunset.js`, from `CITY_COORDINATES` and the clock rules of the server's time-zone data |
 | Local guide | `pages.body_html`; school dates were read on the school authorities' own sites on 25 Dec 2026 |

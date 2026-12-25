@@ -26,6 +26,32 @@ function offsetAt(ms, timeZone) {
 const label = (c, zoneName = c.timeZoneName) => `${c.weekday}, ${c.day} ${c.month} ${c.year}, ${c.hour}:${c.minute} ${zoneName}`;
 const utcOffset = (minutes) => `UTC${minutes < 0 ? "-" : "+"}${String(Math.floor(Math.abs(minutes) / 60)).padStart(2, "0")}:${String(Math.abs(minutes) % 60).padStart(2, "0")}`;
 
+/** Hour and minute on a place's clock at one instant. */
+export function clockAt(ms, zone) {
+  const permanent = new Date(ms).toISOString() >= PERMANENT_FROM ? PERMANENT_OFFSETS[zone] : undefined;
+  const wall = new Date(ms + (permanent ?? offsetAt(ms, zone)) * 60_000);
+  return { hour: wall.getUTCHours(), minute: wall.getUTCMinutes() };
+}
+
+const LESSON_HOUR = 17;
+/** The next full day on which it is 5 pm in the first place, seen on every other clock at that same moment. */
+export function lessonClocks(places, now = new Date()) {
+  const [first] = places;
+  const noon = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 12);
+  const shown = clockAt(noon, first.timezone);
+  const instant = noon + ((LESSON_HOUR - shown.hour) * 60 - shown.minute) * 60_000;
+  return places.map(({ name, timezone }) => ({ name, ...clockAt(instant, timezone) }));
+}
+
+/** One place for each clock time in a country, from the latest clock to the earliest; the first city listed speaks for its zone. */
+export function clockPlaces(places, limit = 4) {
+  const minutes = lessonClocks(places).map(({ hour, minute }) => hour * 60 + minute);
+  return places
+    .map((place, index) => ({ place, time: minutes[index], first: minutes.indexOf(minutes[index]) === index }))
+    .filter(({ first }) => first).slice(0, limit)
+    .sort((a, b) => b.time - a.time).map(({ place }) => place);
+}
+
 /** The chosen local time as an instant, or null when the date, time or zone is not valid or the clocks skip that time. */
 export function schedulePreview(date, time, zone, comparisonZone = "Asia/Karachi") {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return null;

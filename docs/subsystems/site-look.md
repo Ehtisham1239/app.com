@@ -1,0 +1,78 @@
+---
+title: How the site looks, and where its pictures come from
+type: subsystem
+created: 2026-12-25
+updated: 2026-12-25
+sources:
+  - code: src/app/globals.css
+  - code: src/lib/covers.js
+  - code: src/lib/plates.js
+  - code: src/components/site/chrome.jsx
+  - code: src/components/site/sections.jsx
+  - code: src/components/site/place-clock.jsx
+  - code: src/components/site/hero.jsx
+  - code: src/lib/review-topics.js
+  - code: src/lib/place-search.js
+  - code: public/usa-quran-classes/index.html
+  - code: public/usa-state-pages/state-pages.css
+verified_at: 42cda0b
+---
+
+# How the site looks, and where its pictures come from
+
+The look comes from a Quran lesson: paper with a faint star lattice, a green writing board, gold rules and the
+[[lesson-plates]]. The reasons are in [[ADR-007-drawn-look]].
+
+| Part | Where |
+| --- | --- |
+| Green board (inner heroes, prices, closing boxes) | `.board` in `globals.css`; `PageHero` takes `board` |
+| Paper with the lattice | `.home-hero`, `.page-hero`; the pattern is `--lattice` |
+| Lists and steps | a gold rule above each entry; `.step-mark` is an eight-pointed star and is only for real sequences |
+| Cards that open a page | `.editorial-card` with a plate on top |
+| Clocks on place pages | `PlaceClock`, set by `lessonClocks` in `src/lib/lesson-time.js` |
+
+## Which picture a page shows
+
+`src/lib/covers.js` decides, and `site-data.js` applies it to every CMS row, so the page, the search preview, the structured
+data and the sitemap always name the same picture.
+
+1. A picture an editor uploaded.
+2. Otherwise a plate: courses by address, articles by the words in their address, places by country.
+3. Policies have none.
+
+The scenes an image generator made in October 2026 (`/images/learning`, `/images/islamic`, `/images/blog-20261028`,
+`media/regenerated/2026-10`) count as no picture. Their files stay on the server, because search engines and
+old links still ask for them.
+
+A teacher without a photograph is shown by the first letter of the name.
+
+> ⚠️ Headings, buttons and cards in `globals.css` that sit outside a layer beat Tailwind classes. `.editorial-card:not(.board)`
+> exists for that reason: without `:not` the featured price was white on white.
+
+> ⚠️ `.swipe-row` needs `position: relative`. Text for screen readers is positioned, and without a positioned row it widened the
+> phone home page to six screens.
+
+> ⚠️ The verse in the home hero gets its colour from a background cut to the text. Keep the padding of `.verse-word` and the
+> spaces between the words, or vowel marks vanish and the ayah reads as one word (`tests/hero-verse.test.mjs`).
+
+> ⚠️ `/usa-quran-classes` and `/usa-quran-classes/states` are plain HTML with their own styles. A change to the board or the
+> lattice has to be made there too, with a new `?v=` on the style sheet.
+
+> ⚠️ The home page shows `site.hero.subtitle` only up to 150 characters; a longer text is replaced by the standard line.
+
+## Reviews
+
+Families can tap topics in the review form instead of writing. `splitReview` separates those words, and the page lists them as
+"Liked most". Only what a family wrote is set as a quotation. A long review opens with its first sentences, and the rest is
+one press away.
+
+## The search on /locations
+
+`placeSearch` looks through countries, cities and US states. Until 25 December 2026 it knew only countries, although the box
+asked for a "country or city".
+
+## The trial form on the US page
+
+> ⚠️ A message under a field must not come or go while the mouse is down: the button moves and the browser sees no click. Until
+> 25 December 2026 the first press on "Request my free trial" was lost after a parent corrected the last missing answer.
+> Flagged answers are now checked while typing, and the check on leaving a field waits 350 ms.

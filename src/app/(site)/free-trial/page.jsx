@@ -52,14 +52,13 @@ export default async function FreeTrialPage() {
   return (
     <>
       <CmsPageSchema path="/free-trial" />
-    <section aria-labelledby="trial-title" className="relative overflow-hidden bg-gradient-to-br from-leaf-100 via-leaf-50 to-gold-50 pb-12 pt-7 sm:pt-10 lg:pb-16">
+    <section aria-labelledby="trial-title" className="inner-hero pb-12 pt-7 sm:pt-10 lg:pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
-      <div className="pattern-girih pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
       <div className="page-wrap relative grid items-start gap-7 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
         <div className="text-mushaf-900">
           <Suspense fallback={<TrialHeadingView />}><TrialHeading plans={planList} academic={academic} /></Suspense>
-          <div data-hero-visual className="mt-6 hidden overflow-hidden rounded-[1.5rem] border border-leaf-100 shadow-[0_18px_40px_-28px_rgb(13_74_28/0.4)] lg:block">
-            <ContentImage src={COVER.src} alt={COVER.alt} sizes="560px" className="aspect-[16/9] w-full object-cover" />
+          <div data-hero-visual className="inner-hero-visual mt-7 hidden overflow-hidden lg:block">
+            <ContentImage src={COVER.src} alt={COVER.alt} sizes="560px" className="aspect-[3/2] w-full object-cover" />
           </div>
         </div>
         <div id="trial-form" tabIndex={-1} className="min-w-0 scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -68,20 +67,20 @@ export default async function FreeTrialPage() {
           </Suspense>
         </div>
         <div className="space-y-4 lg:col-start-1 lg:row-start-2">
-          <Link className="inline-flex min-h-11 items-center rounded-xl border border-leaf-200 bg-white px-4 font-semibold text-mushaf-900 hover:bg-leaf-50" href="/trial-video">Watch the 15-second trial guide</Link>
+          <Link className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href="/trial-video">Watch the 15-second trial guide</Link>
           <Suspense fallback={<TrialPromisesView className="grid gap-4 sm:grid-cols-2" />}><TrialPromises plans={planList} academic={academic} className="grid gap-4 sm:grid-cols-2" /></Suspense>
         </div>
       </div>
     </section>
-    <section className="page-wrap max-w-3xl py-14" aria-labelledby="trial-faq">
+    <section className="page-wrap pt-12 sm:pt-14" aria-labelledby="trial-faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema([{ question: BOOKING_QUESTION, answer: BOOKING_STEPS.join(" ") }, ...TRIAL_FAQS])) }} />
       <h2 id="trial-faq" className="text-2xl text-mushaf-900 sm:text-3xl">Questions about the free trial</h2>
-      <p className="mt-3 text-ink-soft">Before booking, you can <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">compare Quran courses</Link>, <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">check class fees and packages</Link> or <Link href="/locations" className="font-semibold text-leaf-700 underline underline-offset-4">plan a lesson in your local time</Link>.</p>
+      <p className="mt-3 max-w-3xl text-ink-soft">Before booking, you can <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">compare Quran courses</Link>, <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">check class fees and packages</Link> or <Link href="/locations" className="font-semibold text-leaf-700 underline underline-offset-4">plan a lesson in your local time</Link>.</p>
       <h3 className="mt-6 text-lg font-semibold text-mushaf-900">{BOOKING_QUESTION}</h3>
       <ol className="mt-2 list-decimal space-y-2 pl-5 text-ink-soft">
         {BOOKING_STEPS.map((step) => <li key={step}>{step}</li>)}
       </ol>
-      <div className="mt-6"><FaqList faqs={TRIAL_FAQS.map((f, i) => ({ id: `trial-${i}`, ...f }))} defaultOpen={-1} /></div>
+      <div className="mt-6 max-w-3xl"><FaqList faqs={TRIAL_FAQS.map((f, i) => ({ id: `trial-${i}`, ...f }))} defaultOpen={-1} /></div>
     </section>
     </>
   );
