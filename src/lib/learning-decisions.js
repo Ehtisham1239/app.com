@@ -1,12 +1,12 @@
 // Course-selection guidance based on the published OQC curriculum. This is not
 // a placement assessment, a completion promise or measured keyword demand.
 export const COURSE_STARTING_POINTS = [
-  { slug: "noorani-qaida", startingPoint: "I am learning Arabic letters and joined words.", focus: "Letter recognition, sounds and reading foundations." },
-  { slug: "quran-nazara", startingPoint: "I recognise letters and want supported Quran reading.", focus: "Reading practice, pronunciation and Tajweed feedback." },
-  { slug: "hifz-quran", startingPoint: "I want to memorise and maintain what I have learned.", focus: "New memorisation, recent review and longer-term revision." },
-  { slug: "arabic-language", startingPoint: "I want to build Arabic language skills.", focus: "Vocabulary and grammar, with goals agreed for my level." },
-  { slug: "quran-translation", startingPoint: "I want to study Quran meanings with a teacher.", focus: "Translation and explanation; distinct from learning to read Arabic." },
-  { slug: "hadith-translation", startingPoint: "I want to discuss Hadith and Islamic studies lessons.", focus: "Available texts, teaching language and age suitability." },
+  { slug: "noorani-qaida", startingPoint: "I don’t know the Arabic letters yet, or I am only just joining them.", focus: "Letters, sounds and first words." },
+  { slug: "quran-nazara", startingPoint: "I know the letters and want to read the Quran with a teacher.", focus: "Reading aloud, pronunciation and the Tajweed rules on the page." },
+  { slug: "hifz-quran", startingPoint: "I can read, and I want to memorise without forgetting.", focus: "New verses, this week’s verses and everything before them." },
+  { slug: "arabic-language", startingPoint: "I want to understand Arabic itself.", focus: "Vocabulary and grammar, from your own level." },
+  { slug: "quran-translation", startingPoint: "I want to know what the verses mean.", focus: "Translation in English and the Tafseer behind it." },
+  { slug: "hadith-translation", startingPoint: "I want to study Hadith, or teach my child Wudu and Salah.", focus: "Hadith with translation, daily duas, Salah and manners." },
 ];
 
 export const LEARNING_ARTICLE_PATHS = [

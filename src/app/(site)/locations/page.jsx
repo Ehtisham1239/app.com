@@ -33,34 +33,34 @@ const places = [
 export default function LocationsPage() {
   return (
     <>
-      <PageHero board path="/locations" modified={STATIC_PAGES_REVIEWED} title="Online Quran lesson guides by country" intro="Choose your country, then check what a lesson time looks like on your local clock. You’ll find course options and the currency to ask for when you contact Admissions." />
+      <PageHero board path="/locations" modified={STATIC_PAGES_REVIEWED} title="Online Quran lesson guides by country" intro="We teach online, so it doesn’t matter where you live. Choose your country to see lesson hours on your own clock, the courses and the fees." />
       <section className="page-wrap pt-10 sm:pt-14">
-        <p className="mb-7 max-w-3xl text-ink-soft">Browse online Quran classes by country using these practical time-zone and currency guides. Lessons are live and online only; a guide does not represent a local branch or guarantee that a specific teacher or payment option is available in every country.</p>
+        <p className="mb-7 max-w-3xl text-ink-soft">Find online Quran classes by country, or type the name of your city. All lessons are live and online, and we have no local branches: these pages are here to help you pick an hour and see what it costs.</p>
         <LocationDirectory markets={markets} places={places} />
       </section>
       <section className="mt-14 border-y border-gold-300 bg-cream py-12 sm:py-14" aria-labelledby="popular-market-guides">
         <div className="page-wrap">
           <h2 id="popular-market-guides" className="text-2xl sm:text-3xl">Plan lessons in your local time</h2>
-          <p className="mt-2 max-w-3xl text-ink-soft">Use these country guides to compare lesson times, then check fees and teacher availability with Admissions.</p>
+          <p className="mt-2 max-w-3xl text-ink-soft">These are the countries we have written the most about.</p>
           <ul className="mt-3 flex flex-wrap gap-x-6">
-            {INDEXED_MARKETS.map(getLocation).map((country) => <li key={country.slug}><Link className={STRONG_LINK} href={locationPath(country)}>{country.name} lesson guide</Link></li>)}
-            <li><a className={STRONG_LINK} href="#europe-lessons">Europe lesson planning</a></li>
-            <li><a className={STRONG_LINK} href="#new-zealand-lessons">New Zealand lesson planning</a></li>
+            {INDEXED_MARKETS.map(getLocation).map((country) => <li key={country.slug}><Link className={STRONG_LINK} href={locationPath(country)}>{country.name}</Link></li>)}
+            <li><a className={STRONG_LINK} href="#europe-lessons">Europe</a></li>
+            <li><a className={STRONG_LINK} href="#new-zealand-lessons">New Zealand</a></li>
           </ul>
           <div className="mt-8 grid gap-x-12 gap-y-9 lg:grid-cols-2">
             <div id="europe-lessons" className="scroll-mt-28 border-t-2 border-gold-400 pt-4">
               <h3 className="text-xl font-bold text-mushaf-900">Online Quran lessons across Europe</h3>
-              <p className="mt-2 text-ink-soft">Arrange live Quran lessons using the clock in your own city. For a recurring slot after school or work, send your city, your usual weekday and an example date with the local time. Families in Ireland or Finland should use their own local clock when comparing a time with families in Belgium, Germany or the Netherlands. Confirm the recurring time and fee currency with Admissions before enrolling.</p>
+              <p className="mt-2 text-ink-soft">Tell us your city, the weekday and the hour on your own clock, and we book the lesson that way. Ireland is an hour behind Belgium, Germany and the Netherlands, and Finland is an hour ahead, so always go by where you live. Outside the UK, fees in Europe are quoted in US dollars, and Admissions confirms yours before you enrol.</p>
               <ul className="mt-2 flex flex-wrap gap-x-6">
                 <li><Link prefetch={false} className={STRONG_LINK} href="/blog/online-quran-classes-europe-time-zones">Compare European lesson times</Link></li>
-                <li><Link prefetch={false} className={STRONG_LINK} href="/free-trial">Request a trial in your local time</Link></li>
+                <li><Link prefetch={false} className={STRONG_LINK} href="/free-trial">Register for a free trial</Link></li>
               </ul>
             </div>
             <div id="new-zealand-lessons" className="scroll-mt-28 border-t-2 border-gold-400 pt-4">
               <h3 className="text-xl font-bold text-mushaf-900">Online Quran lessons for families in New Zealand</h3>
-              <p className="mt-2 text-ink-soft">For Auckland, Wellington or Christchurch, suggest a date and time in your local clock, such as after school or early evening. New Zealand moves between NZST and NZDT, so include the date when you ask about a recurring slot. The coordinator confirms the teacher, timetable and payment currency before enrolment.</p>
+              <p className="mt-2 text-ink-soft">Auckland, Wellington and Christchurch are among the first places to reach each new day, so give us the date as well as the hour. New Zealand moves between NZST and NZDT, and we agree the lesson on your clock so that it stays put. The coordinator confirms the teacher, the days and the fee before you enrol.</p>
               <ul className="mt-2 flex flex-wrap gap-x-6">
-                <li><Link className={STRONG_LINK} href="/free-trial?country=New+Zealand&lesson_timezone=Pacific%2FAuckland">Discuss a New Zealand lesson time</Link></li>
+                <li><Link className={STRONG_LINK} href="/free-trial?country=New+Zealand&lesson_timezone=Pacific%2FAuckland">Register from New Zealand</Link></li>
                 <li><a className={LINK} href="https://www.govt.nz/browse/recreation-and-the-environment/daylight-saving/">New Zealand Government daylight saving dates</a></li>
               </ul>
             </div>
@@ -69,12 +69,12 @@ export default function LocationsPage() {
       </section>
       <section id="united-states-states" className="page-wrap scroll-mt-24 pt-12 sm:pt-14" aria-labelledby="united-states-states-heading">
         <h2 id="united-states-states-heading" className="text-2xl sm:text-3xl">United States: lessons by state</h2>
-        <p className="mt-2 text-ink-soft">Choose your state for local time-zone and trial guidance.</p>
+        <p className="mt-2 text-ink-soft">Each state page shows its time zone and what the hour is elsewhere.</p>
         <ul className="mt-3 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-5">{US_STATES.map((state) => <li key={state.slug}><Link prefetch={false} className={LINK} href={usStatePath(state.slug)}>{state.name}</Link></li>)}</ul>
       </section>
       <section className="page-wrap pt-12 sm:pt-14" aria-labelledby="more-places">
         <h2 id="more-places" className="text-2xl sm:text-3xl">More countries and cities</h2>
-        <p className="mt-2 text-ink-soft">Find your city to check lesson times and ask about fees.</p>
+        <p className="mt-2 text-ink-soft">Every country and city we have a page for.</p>
         <dl className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {index.map(({ country, cities }) => (
             <div key={country.slug} className="border-t border-line-strong py-2">

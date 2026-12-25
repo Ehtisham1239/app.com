@@ -33,12 +33,12 @@ export const familySources = (guide) => guide.sources.filter((source) => !source
 export const MARKET_GUIDES = {
   "united-kingdom": {
     updatedAt: "2026-12-25",
-    title: "Planning online Quran lessons around UK family life",
+    title: "Fitting Quran lessons around UK family life",
     sections: [
-      { title: "Plan around UK local time", text: "Give Admissions your preferred weekday and a time in the UK, then use the lesson planner to check the date. The UK switches between GMT and British Summer Time. If Tuesday at 5 p.m. works after school, ask the coordinator to check that it can stay at 5 p.m. UK time when clocks change.", path: "/free-trial?country=United+Kingdom&currency=GBP", link: "Request a trial in UK time" },
-      { title: "Choose a learning pathway", text: "Children can begin with Arabic letters and Noorani Qaida or continue with Quran reading and Tajweed. Adults can explain their current reading level and learning goals. Ask for the written GBP fee, lesson duration, weekly frequency, teacher preference and rescheduling terms before enrolling.", path: "/courses", link: "Compare Quran courses" },
-      { title: "Can siblings take lessons with the same academy?", text: "Yes. Share each child’s starting level and choose separate lesson times if they share a device. Ask Admissions to confirm a timetable around school pickup, homework and any other activities, and to list each learner’s fee in GBP.", path: "/blog/family-quran-learning-multiple-children", link: "Plan Quran lessons for siblings" },
-      { title: "What should I share when booking for a child?", text: "A parent or guardian should send the request and use their own contact details. Share what the child can currently read, the local times that work and any teacher or teaching-language preference.", path: "/privacy-policy", link: "Read the privacy policy" }
+      { title: "The same hour when the clocks change", text: "Give us the day and the time in the UK, say Tuesday at 5 p.m. after school. The UK moves between GMT and British Summer Time, and you will want the lesson at 5 p.m. on both sides of the change. Ask the coordinator to agree it that way from the start.", path: "/free-trial?country=United+Kingdom&currency=GBP", link: "Register for a trial in UK time" },
+      { title: "Which course to start with", text: "Children usually begin with the Arabic letters and Noorani Qaida, then go on to Quran reading with Tajweed. Adults start wherever they are, even at the first letter. The coordinator confirms the monthly fee in pounds before you enrol.", path: "/courses", link: "Compare Quran courses" },
+      { title: "Can siblings take lessons with the same academy?", text: "Yes. Each child has their own lesson, because brothers and sisters seldom read at the same level. If they share a laptop, book the lessons one after the other with a few minutes between. The sibling discount is on the fees page.", path: "/blog/family-quran-learning-multiple-children", link: "Plan Quran lessons for siblings" },
+      { title: "What should I share when booking for a child?", text: "Fill in the form yourself, with your own email or phone number. Tell us what your child can read, which hours work after school, which language they follow best and whether you would like a female teacher.", path: "/privacy-policy", link: "Read the privacy policy" }
     ],
     sources: [
       { name: "GOV.UK: when the clocks change", url: "https://www.gov.uk/when-do-the-clocks-change" },
@@ -51,12 +51,12 @@ export const MARKET_GUIDES = {
   },
   "united-states": {
     updatedAt: "2026-12-25",
-    title: "Planning online Quran lessons across US time zones",
+    title: "Quran lessons across US time zones",
     sections: [
-      { title: "Choose your city and actual lesson date", text: "The United States spans multiple time zones. Most locations observe daylight saving time, while Hawaii and most of Arizona do not; local exceptions also exist. Send the learner’s city, a date and two times that could work. If a parent joins the first lesson from another time zone, share the same calendar invitation after Admissions confirms the slot.", path: "/free-trial?country=United+States&currency=USD", link: "Discuss a US lesson time" },
-      { title: "Select the right course and teacher", text: "Share the learner's current reading level and whether the goal is Noorani Qaida, Quran reading with Tajweed, Hifz with revision, Arabic or translation. You may request a male or female teacher and preferred lesson window; the team confirms availability before enrolment. Confirm the written USD fee and rescheduling terms.", path: "/courses", link: "Compare Quran courses" },
-      { title: "What should a parent check in the first trial?", text: "Listen for one example of a correction your child understands and can repeat. Ask the teacher for one short practice task and for a clear starting point, such as recognising Arabic letters or reading a short passage with feedback.", path: "/blog/prepare-child-first-online-quran-trial", link: "Prepare for your child’s first trial" },
-      { title: "How do Houston families plan a trial in Central Time?", text: "Use Houston’s local Central Time and give Admissions the date as well as the time. If your preferred slot is Wednesday at 5 p.m., ask whether future lessons can stay at 5 p.m. on the Houston clock when daylight saving changes.", path: "/locations/united-states/houston", link: "See Houston course and time options" }
+      { title: "Give us your city and a date", text: "Six o’clock in New York is three o’clock in Los Angeles, and Hawaii and most of Arizona don’t change their clocks at all. So send us the learner’s city, a date and two times that would work. If you join the first lesson from another state, go by the learner’s clock.", path: "/free-trial?country=United+States&currency=USD", link: "Register for a trial in your US time zone" },
+      { title: "The course and the teacher", text: "Tell us what the learner can read now and what you are hoping for: the letters with Noorani Qaida, reading with Tajweed, Hifz, Arabic or translation. You can ask for a female teacher. We check who is available at your hour, and you know the teacher and the monthly fee in USD before you enrol.", path: "/courses", link: "Compare Quran courses" },
+      { title: "What should a parent check in the first trial?", text: "Listen for one mistake that your child understands and then puts right. Afterwards, ask the teacher where they would start and what to practise this week. You should come away knowing both.", path: "/blog/prepare-child-first-online-quran-trial", link: "Prepare for your child’s first trial" },
+      { title: "How do Houston families plan a trial in Central Time?", text: "Go by the clock in Houston, and give us the date as well as the time. If Wednesday at 5 p.m. suits you, say that you want it to stay at 5 p.m. after the clocks change, so nobody has to work it out again in March.", path: "/locations/united-states/houston", link: "Online Quran classes in Houston" }
     ],
     sources: [
       { name: "US Department of Transportation: daylight saving time", url: "https://www.transportation.gov/regulations/daylight-saving-time" },
@@ -66,12 +66,12 @@ export const MARKET_GUIDES = {
   },
   canada: {
     updatedAt: "2026-12-25",
-    title: "Planning online Quran lessons across Canadian time zones",
+    title: "Quran lessons across Canada’s time zones",
     sections: [
-      { title: "Use the learner's province, city and date", text: "Canada spans several time zones and daylight-saving rules vary by province and territory. If the learner is in Vancouver and a parent joins from Toronto, start with the Vancouver date and time. Confirm the time on both devices before the lesson.", path: "/free-trial?country=Canada&currency=USD", link: "Discuss a Canadian lesson time" },
-      { title: "Confirm course fit and fees", text: "Explain whether the learner is beginning with Arabic letters, improving Quran reading and Tajweed, memorising with revision, or studying Arabic and translation. Ask which teacher and teaching language can be accommodated, then obtain the written fee (quoted in USD), lesson frequency and rescheduling terms before enrolling.", path: "/courses", link: "Compare Quran courses" },
-      { title: "What happens in an online Tajweed lesson?", text: "The teacher listens to a short passage, demonstrates a sound or recitation rule, and hears the learner try it again. Ask for one clear correction and one short passage to practise before the next class.", path: "/blog/tajweed-practice-with-feedback", link: "See how Tajweed feedback works" },
-      { title: "How do I compare a Canadian class fee?", text: "Ask for the total monthly fee in USD, the number of lessons it covers and what happens if a lesson needs to move. Check with your payment provider for the CAD amount or any exchange fee before enrolling.", path: "/pricing?currency=USD", link: "Compare published USD packages" }
+      { title: "Go by the learner’s city", text: "Canada has several time zones, and the rules for changing the clocks differ from one province to the next. If the learner is in Vancouver and you join from Toronto, book in Vancouver time and check the hour on both phones before the first lesson.", path: "/free-trial?country=Canada&currency=USD", link: "Register for a trial in your Canadian time zone" },
+      { title: "The course and the fee", text: "Tell us whether the learner is starting with the letters, working on Tajweed, memorising, or studying Arabic or the meaning. We tell you which teacher is available and which language they explain in. Fees are quoted in USD, and the coordinator confirms yours before you enrol.", path: "/courses", link: "Compare Quran courses" },
+      { title: "What happens in an online Tajweed lesson?", text: "You read a short passage. The teacher stops you, says the word or the sound correctly, and you read it again. By the end you should have one correction to remember and a few lines to practise before the next class.", path: "/blog/tajweed-practice-with-feedback", link: "See how Tajweed feedback works" },
+      { title: "How do I compare a Canadian class fee?", text: "Ask for the monthly total in USD, how many lessons it covers and what happens when you have to move one. Then ask your bank or card provider what it charges to convert the payment from Canadian dollars.", path: "/pricing?currency=USD", link: "Compare published USD packages" }
     ],
     sources: [
       { name: "National Research Council: Canada's official time and time zones", url: "https://www.cnrc.canada.ca/en/certifications-evaluations-standards/canadas-official-time/time-zones-daylight-saving-time" },
@@ -86,13 +86,13 @@ export const MARKET_GUIDES = {
   },
   australia: {
     updatedAt: "2026-12-25",
-    title: "Planning online Quran lessons across Australian time zones",
+    title: "Quran lessons across Australia’s time zones",
     sections: [
-      { title: "Choose your state, city and lesson date", text: "Australian states and territories do not all follow the same daylight-saving rules. Sydney, Melbourne and Adelaide can change seasonal offsets, while Brisbane, Perth and Darwin do not observe daylight saving. If the trial is during a school holiday, also share a regular term-time slot. Check the date in the planner before asking Admissions to confirm it.", path: "/free-trial?country=Australia&currency=AUD", link: "Discuss an Australian lesson time" },
-      { title: "Arrange online Quran classes from Perth", text: "For a child in Perth, suggest an after-school time in Perth local time. Adults can suggest a slot around work. Western Australia stays on AWST (UTC+8) all year, so use Perth in the planner when comparing times with a teacher. Share whether the learner is starting with Noorani Qaida, working on Tajweed or planning Hifz. The coordinator confirms availability and fees in AUD.", path: "/free-trial?country=Australia&currency=AUD&city=Perth", link: "Request a free trial from Perth" },
-      { title: "Fit learning around school and family routines", text: "Tell Admissions whether an after-school, evening or weekend slot is preferred and whether a parent will support the learner during the trial. Explain the learner's current reading level and goals, then confirm the AUD fee, weekly frequency, lesson duration and rescheduling terms in writing.", path: "/courses", link: "Compare Quran courses" },
-      { title: "What should I ask an online Quran teacher?", text: "Ask the teacher to listen to a short reading sample, show one correction and explain what to practise next. Tell Admissions when the learner is free in their Australian city and whether they need a particular teaching language.", path: "/blog/quran-teacher-online-in-australia", link: "Compare online Quran teachers in Australia" },
-      { title: "What should the AUD fee quote include?", text: "Confirm the currency you will pay in, the monthly total, the length and frequency of lessons, and the rescheduling terms. Ask whether your chosen package includes a free trial before enrolling.", path: "/pricing?currency=AUD", link: "Compare packages in AUD" }
+      { title: "Daylight saving depends on your state", text: "Sydney, Melbourne and Adelaide change their clocks. Brisbane, Perth and Darwin don’t, so Sydney and Brisbane are an hour apart all summer. The planner works it out for the date you choose. If your trial falls in the school holidays, tell us an hour that works in term time as well.", path: "/free-trial?country=Australia&currency=AUD", link: "Register for a trial in your Australian time zone" },
+      { title: "Arrange online Quran classes from Perth", text: "Western Australia stays on AWST (UTC+8) all year, so your lesson hour in Perth never moves. For a child, suggest an hour after school; adults can choose one around work. Tell us whether the learner is starting with Noorani Qaida, working on Tajweed or memorising. The coordinator finds out which teacher is available and confirms the fee in AUD.", path: "/free-trial?country=Australia&currency=AUD&city=Perth", link: "Register for a free trial from Perth" },
+      { title: "After school, evening or weekend", text: "Tell us which of them suits your family, what the learner can read now and whether a parent will sit in on the trial. Admissions replies with a teacher who is available at that hour and with the fee in AUD, so you can see both before you decide.", path: "/courses", link: "Compare Quran courses" },
+      { title: "What should I ask an online Quran teacher?", text: "Read a few lines and see what the teacher does with the first mistake. Do you understand the correction, and can you do it yourself the second time? Then ask what you should practise next and which language the lessons are explained in.", path: "/blog/quran-teacher-online-in-australia", link: "Compare online Quran teachers in Australia" },
+      { title: "What should the AUD fee quote include?", text: "The currency you will really pay in, the total for a month, how many lessons that covers and what happens when you have to move one. All our plans start with a free trial except the Weekend plan.", path: "/pricing?currency=AUD", link: "Compare packages in AUD" }
     ],
     sources: [
       { name: "Fair Work Ombudsman: daylight saving in Australia", url: "https://www.fairwork.gov.au/tools-and-resources/library/K600489_Daylight-saving-in-Australia" },
@@ -105,12 +105,12 @@ export const MARKET_GUIDES = {
   },
   "united-arab-emirates": {
     updatedAt: "2026-12-25",
-    title: "Planning online Quran lessons across the UAE",
+    title: "Quran lessons in the UAE",
     sections: [
-      { title: "Choose your emirate and Gulf Standard Time", text: "Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain use Asia/Dubai time (UTC+4). Share a realistic window around school, work and family commitments; the coordinator confirms teacher availability and the final recurring timetable.", path: "/free-trial?country=United+Arab+Emirates&currency=AED", link: "Discuss a UAE lesson time" },
-      { title: "Choose a course and confirm AED fees", text: "Tell the team whether the learner is starting with Noorani Qaida, improving Quran reading and Tajweed, memorising with revision, or studying Arabic and translation. Ask for the written AED package, lesson duration, weekly frequency, payment and rescheduling terms before enrolling. A free-trial request does not guarantee a particular teacher or slot.", path: "/courses", link: "Compare Quran courses" },
-      { title: "Can adults start Tajweed classes in the UAE?", text: "Yes. Lessons take place live online from home. Tell Admissions which Arabic letters or short passages you can read. A teacher can listen to a short sample and suggest the next step. If you are new to the script, ask about starting with Noorani Qaida.", path: "/blog/online-tajweed-classes-adults-uae", link: "Explore online Tajweed for UAE adults" },
-      { title: "How can a child fit Hifz around the school week?", text: "Tell Admissions when school and activities finish in Gulf Standard Time. Ask how new memorisation and revision will fit into the same week, and start with a practice routine your child can keep on school days.", path: "/blog/online-hifz-classes-uae-routine", link: "Plan a UAE Hifz routine" }
+      { title: "One clock for all seven emirates", text: "Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain are all on Gulf Standard Time (UTC+4), and the clocks never change. Once a lesson hour is agreed, it stays the same on your clock all year. Tell us which hours are realistic after school, work and family.", path: "/free-trial?country=United+Arab+Emirates&currency=AED", link: "Register for a trial in Gulf Standard Time" },
+      { title: "The course and the fee in AED", text: "Tell us whether the learner is starting with Noorani Qaida, working on Tajweed, memorising, or studying Arabic or translation. The coordinator confirms the monthly fee in AED before you enrol. Sending the form does not book a teacher yet; we agree the teacher and the hour with you first.", path: "/courses", link: "Compare Quran courses" },
+      { title: "Can adults start Tajweed classes in the UAE?", text: "Yes. Lessons are live and online, so you have them at home. Read the teacher a few lines, or say which letters you know, and they tell you where to start. If the script is new to you, that will be Noorani Qaida.", path: "/blog/online-tajweed-classes-adults-uae", link: "Explore online Tajweed for UAE adults" },
+      { title: "How can a child fit Hifz around the school week?", text: "Start from the school timetable. Tell us when school and activities finish, and ask the teacher how much new memorisation and how much revision goes into one week. Choose an amount your child can still manage on a school night.", path: "/blog/online-hifz-classes-uae-routine", link: "Plan a UAE Hifz routine" }
     ],
     sources: [
       { name: "UAE Ministry of Education: school calendar for 2026-2027 and the two years after", url: "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MOE-announces-the-academic-calendar-for-the-next-3-years.aspx" },
@@ -127,8 +127,8 @@ export const MARKET_GUIDES = {
 // Slugs must exist as published CMS blog posts (checked 3 Nov 2026; USA guide 11 Nov 2026).
 export const MARKET_ARTICLES = {
   "united-kingdom": { path: "/blog/online-quran-class-fees-uk-comparison", label: "Compare online Quran class fees in the UK" },
-  "united-states": { path: "/blog/online-quran-lessons-usa-time-zones", label: "Planning lessons across US time zones" },
-  canada: { path: "/blog/online-quran-lessons-canada-time-zones", label: "Planning lessons across Canadian time zones" },
-  australia: { path: "/blog/quran-lessons-australia-time-zones", label: "Planning lessons across Australian time zones" },
+  "united-states": { path: "/blog/online-quran-lessons-usa-time-zones", label: "Online Quran lessons in the USA: choosing a time in your zone" },
+  canada: { path: "/blog/online-quran-lessons-canada-time-zones", label: "Online Quran lessons in Canada: time zones and clock changes" },
+  australia: { path: "/blog/quran-lessons-australia-time-zones", label: "Online Quran lessons in Australia: time zones and clock changes" },
   "united-arab-emirates": { path: "/blog/online-quran-lessons-uae-families", label: "Online Quran lessons for UAE families" },
 };

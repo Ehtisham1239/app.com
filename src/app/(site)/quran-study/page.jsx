@@ -13,14 +13,14 @@ const resources = [
   {
     name: "Tarteel",
     eyebrow: "AI-assisted recitation practice",
-    description: "Use the official Tarteel app for Quran recitation practice and its in-app learning features. Tarteel is a separate third-party service; availability, features, subscriptions and account terms are set by Tarteel.",
+    description: "An app that listens while you recite and follows along on the page. Some features need a paid subscription, which you take out with Tarteel, not with us.",
     href: "https://download.tarteel.ai/",
     action: "Open official Tarteel app page",
   },
   {
     name: "Quran.com",
     eyebrow: "Quran reading and listening",
-    description: "Read Quran text and explore available translations and recitations on Quran.com. Choose the reading and listening options that support your personal study routine.",
+    description: "The full Quran in your browser, with translations in many languages and recordings by well-known reciters. Play one ayah, repeat it, then read it yourself.",
     href: "https://quran.com/",
     action: "Open Quran.com",
   },
@@ -32,11 +32,11 @@ export default function QuranStudyPage() {
     <>
       <PageHero
         path="/quran-study"
-        title="Build a steady Quran reading and recitation routine"
-        intro="Explore trusted digital study tools and use them to support—not replace—your learning plan, teacher feedback and regular revision."
+        title="Quran reading and recitation practice at home"
+        intro="Two apps for reading and listening between lessons, and a simple way to use them. They help you practise; a teacher still has to hear you."
       >
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/free-trial" className="btn btn-gold">Discuss a Quran learning plan</Link>
+          <Link href="/free-trial" className="btn btn-gold">Read with a teacher</Link>
           <Link href="/courses/tajweed" className="btn btn-outline-light">Explore Tajweed classes</Link>
         </div>
       </PageHero>
@@ -56,7 +56,7 @@ export default function QuranStudyPage() {
       <section className="page-wrap py-14 sm:py-20" aria-labelledby="practice-tools-heading">
         <SectionHeading
           title={<span id="practice-tools-heading">Choose a tool for your practice</span>}
-          intro="These independent services offer different ways to read, listen and practise. Open each service directly to review its current features and terms."
+          intro="Neither belongs to us. Each link opens the maker’s own page."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {resources.map(({ name, eyebrow, description, href, action }) => (
@@ -71,22 +71,22 @@ export default function QuranStudyPage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl leading-relaxed text-ink-soft">
-          OQC does not own or operate Tarteel or Quran.com. This page links to their official services; it does not embed their apps, share your OQC account with them or imply an endorsement or technical partnership.
+          Online Quran College has no partnership with Tarteel or Quran.com, and nothing you do there is shared with us.
         </p>
       </section>
 
       <section className="border-y border-gold-300 bg-cream py-14 sm:py-16">
         <div className="page-wrap grid gap-8 lg:grid-cols-2">
           <div>
-            <h2 className="text-3xl text-mushaf-900">Listen, recite, review and repeat</h2>
-            <p className="mt-4 leading-relaxed text-ink-soft">Choose a manageable passage, listen to a reliable recitation, practise at a comfortable pace and note questions for your teacher. Use a teacher to check pronunciation and Tajweed; an app’s feedback should not be treated as a scholarly ruling or a substitute for qualified instruction.</p>
+            <h2 className="text-3xl text-mushaf-900">Ten minutes of practice</h2>
+            <p className="mt-4 leading-relaxed text-ink-soft">Short and often works better than one long session. An app can tell you that a word was missed, but don’t rely on it for how your qaf sounds. Keep those questions for your teacher.</p>
           </div>
           <ol className="grid gap-7 sm:grid-cols-2">
             {[
-              ["1", "Set a realistic goal", "Choose a short passage or revision target."],
-              ["2", "Listen carefully", "Follow a recitation and notice the sounds and pauses."],
-              ["3", "Practise aloud", "Repeat slowly and use a practice tool if helpful."],
-              ["4", "Ask and review", "Take uncertain words and pronunciation questions to your teacher."],
+              ["1", "Pick two or three lines", "The ones from your last lesson are best."],
+              ["2", "Listen first", "Play them twice and follow with your finger. Notice where the reciter stops."],
+              ["3", "Read them aloud", "Go slowly, three times. Record the last one if you can."],
+              ["4", "Mark what felt wrong", "Bring that word to the next lesson."],
             ].map(([number, title, text]) => (
               <li key={number} className="flex gap-4">
                 <span className="step-mark shrink-0" aria-hidden="true">{number}</span>
@@ -99,8 +99,8 @@ export default function QuranStudyPage() {
       </section>
 
       <section className="page-wrap py-14 sm:py-16">
-        <h2 className="text-3xl text-mushaf-900">Want a teacher-guided practice plan?</h2>
-        <p className="mt-4 max-w-2xl text-ink-soft">Tell our admissions team whether you are beginning Quran reading, improving Tajweed, memorising or revising. The team can discuss suitable course options and teacher availability.</p>
+        <h2 className="text-3xl text-mushaf-900">Would you rather practise with a teacher?</h2>
+        <p className="mt-4 max-w-2xl text-ink-soft">Tell us whether you are starting to read, working on Tajweed or memorising, and we will find you a teacher and an hour.</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/free-trial" className="btn btn-primary">Register for free</Link>
           <Link href="/learn" className="btn btn-outline">Browse learning guides</Link>

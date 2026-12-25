@@ -38,12 +38,12 @@ export default async function AustraliaRegionPage({ params }) {
 
   return (
     <div lang="en-AU">
-      <PageHero path={path} eyebrow="Learn from Australia" visual={<PlaceClock places={places} />} title={`Online Quran lessons in ${region.name}`} intro={`Find a time for one-to-one Quran lessons around school, work or family. Use the ${region.city} planner and ask Admissions to confirm availability and the AUD fee.`}>
+      <PageHero path={path} visual={<PlaceClock places={places} />} title={`Online Quran lessons in ${region.name}`} intro={`One-to-one Quran lessons at an hour that suits your week. Pick a time on the ${region.city} clock and Admissions looks for a teacher who is free then.`}>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link className="btn btn-gold" href={`/free-trial?${query}`}>Request a free trial</Link>
+          <Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free</Link>
           <AustraliaWhatsApp />
         </div>
-        <p className="mt-3 text-[0.97rem] text-ink-soft">Eligible plans include a 3-day free trial. The Weekend plan is excluded.</p>
+        <p className="mt-3 text-[0.97rem] text-ink-soft">3-day free trial, and no card is needed. Only the Weekend plan is excluded.</p>
       </PageHero>
       <div className="page-wrap space-y-12 py-8 sm:py-12">
         <nav aria-label="Breadcrumb" className="text-[0.95rem]"><Link href="/locations/australia#australia-local-guide" className="text-leaf-700 underline underline-offset-4">Australia lesson guides</Link> / <span aria-current="page">{region.name}</span></nav>
@@ -59,12 +59,12 @@ export default async function AustraliaRegionPage({ params }) {
         </nav>
         <LocationSchedule countryName="Australia" currency="AUD" places={places} />
         <section className="max-w-3xl space-y-4">
-          <h2 id="australia-enrolment" className="scroll-mt-24 text-2xl sm:text-3xl">Before enrolling</h2>
-          <p className="text-ink-soft">Tell the teacher what the learner can read now. Ask whether Noorani Qaida, Tajweed or Hifz is a suitable starting point, and check the lesson length, monthly AUD total, and rescheduling terms.</p>
+          <h2 id="australia-enrolment" className="scroll-mt-24 text-2xl sm:text-3xl">Before you enrol</h2>
+          <p className="text-ink-soft">Tell the teacher what the learner can read now, and they will say whether to begin with Noorani Qaida, Tajweed or Hifz. Ask for the monthly total in AUD and what happens when you have to move a lesson.</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/courses/noorani-qaida" className="font-semibold text-leaf-700 underline underline-offset-4">Start with Noorani Qaida</Link>
             <Link href="/courses/tajweed" className="font-semibold text-leaf-700 underline underline-offset-4">Practise Tajweed</Link>
-            <Link href="/courses/hifz-quran" className="font-semibold text-leaf-700 underline underline-offset-4">Explore Hifz</Link>
+            <Link href="/courses/hifz-quran" className="font-semibold text-leaf-700 underline underline-offset-4">Memorise the Quran</Link>
             <Link href="/pricing?currency=AUD" className="font-semibold text-leaf-700 underline underline-offset-4">Compare estimated AUD fees</Link>
             {region.citySlug && <Link href={`/locations/australia/${region.citySlug}`} className="font-semibold text-leaf-700 underline underline-offset-4">{region.city} classes and fees</Link>}
           </div>

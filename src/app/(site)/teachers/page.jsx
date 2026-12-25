@@ -15,19 +15,19 @@ export const revalidate = 3600;
 export const metadata = contentMetadata({ title: "Online Quran Teachers: Female & Male Tutors", seo_noindex: false }, { path: "/teachers", description: "Meet our online Quran teachers, female and male. See what each one teaches, their qualifications and languages, and ask for the teacher you prefer." });
 
 const STANDARDS = [
-  { title: "Discuss teacher qualifications", text: "Before enrolment, ask Admissions to confirm the proposed teacher’s relevant qualifications, experience and suitability for your learner." },
-  { title: "Teacher preferences", text: "Share any teacher preference on the trial form. Admissions confirms whether a suitable teacher is available for your course, time slot and teaching language." },
-  { title: "Teaching language", text: "Tell Admissions which language helps the learner understand explanations. The team confirms the proposed teacher’s language availability before enrolment." },
-  { title: "Progress and feedback", text: "Ask how lesson feedback, progress updates and academic concerns are handled before regular classes begin." },
+  { title: "Qualifications", text: "Ask Admissions what the teacher we suggest is qualified in and whom they have taught. Do it before you enrol." },
+  { title: "A female teacher", text: "Choose it on the trial form. Admissions checks who is available for your course, your hour and your language." },
+  { title: "The language of the lesson", text: "Say which language the learner follows best, and we look for a teacher who explains in it." },
+  { title: "Hearing about progress", text: "Ask the teacher how you will hear about progress, and whom to speak to if something is not right." },
 ];
 
 // Answers restate only what this page and the trial form already say: a preference
 // is requested, Admissions confirms availability, and nothing is guaranteed.
 const TEACHER_FAQS = [
-  { question: "Can I choose a female Quran teacher?", answer: "Yes, you can request one. Choose \u201cFemale teacher\u201d on the trial form and Admissions confirms which female teacher is available for your time slot and teaching language before lessons are arranged." },
-  { question: "Can a parent sit in on a child\u2019s lesson?", answer: "Ask Admissions how a parent can join or observe your child\u2019s online lesson and how the lesson link is shared before regular classes begin." },
-  { question: "How do I check a teacher\u2019s qualifications?", answer: "Each profile on this page lists the teacher\u2019s qualifications, languages and years of teaching. Before enrolment, Admissions can confirm the proposed teacher\u2019s experience for your course and teaching language." },
-  { question: "Can I change teacher later?", answer: "Discuss any concern with Admissions. They will explain what alternatives are available for your schedule; a specific replacement teacher cannot be guaranteed." },
+  { question: "Can I choose a female Quran teacher?", answer: "Yes. Choose \u201cFemale teacher\u201d on the trial form. Admissions checks who is free at your hour and in your language, and tells you before any lesson is arranged." },
+  { question: "Can a parent sit in on a child\u2019s lesson?", answer: "Tell Admissions that you would like to sit in, and they will explain how you join and how the lesson link reaches you." },
+  { question: "How do I check a teacher\u2019s qualifications?", answer: "Each profile on this page lists qualifications, languages and years of teaching. If you want to know more about the teacher we suggest for your course, ask Admissions before you enrol." },
+  { question: "Can I change teacher later?", answer: "Ask Admissions. They will tell you who else is free at your hour. We cannot promise one particular teacher." },
 ];
 
 export default async function TeachersPage() {
@@ -75,35 +75,34 @@ export default async function TeachersPage() {
       </section>
       <section aria-labelledby="parent-checklist" className="border-y border-gold-300 bg-cream py-14">
         <div className="page-wrap">
-          <h2 id="parent-checklist" className="text-3xl text-mushaf-900">Questions parents can confirm before regular lessons</h2>
-          <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">A teacher profile is a starting point, not a substitute for discussing the learner’s needs. Before accepting a regular timetable, ask Admissions to confirm the details below for the proposed teacher and package.</p>
+          <h2 id="parent-checklist" className="text-3xl text-mushaf-900">What to ask before regular lessons</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">A profile tells you only so much. Ask Admissions, or the teacher in the trial, whatever matters to your family.</p>
           <div className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
             <article className="border-t-2 border-gold-400 pt-4">
-              <h3 className="text-[1.12rem] font-bold text-mushaf-900">Teacher fit and qualifications</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">Which qualification and teaching experience are relevant to this course? Which languages can the teacher use for explanations, and is the teacher available at the requested time?</p>
+              <h3 className="text-[1.12rem] font-bold text-mushaf-900">About the teacher</h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">Have you taught someone at this level before? Which languages do you explain in? Is this hour yours every week?</p>
             </article>
             <article className="border-t-2 border-gold-400 pt-4">
-              <h3 className="text-[1.12rem] font-bold text-mushaf-900">Learning and progress feedback</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">What will the learner practise? How will recitation or memorisation be checked, what feedback is provided, and how can a parent discuss progress or request an academic review?</p>
+              <h3 className="text-[1.12rem] font-bold text-mushaf-900">About progress</h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">What will we work on first? How do you check what was learned last week? How will I hear about it if my child is stuck?</p>
             </article>
             <article className="border-t-2 border-gold-400 pt-4">
-              <h3 className="text-[1.12rem] font-bold text-mushaf-900">Child participation and privacy</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">Who should submit and manage a child’s enquiry? Can a parent join the lesson? Ask whether sessions are recorded, who can access any recording, how long it is kept, and how concerns are raised.</p>
+              <h3 className="text-[1.12rem] font-bold text-mushaf-900">About a child’s lesson</h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">Can I sit in? Are lessons recorded, who can watch a recording, and how long is it kept? Who do I speak to if something worries me?</p>
             </article>
             <article className="border-t-2 border-gold-400 pt-4">
-              <h3 className="text-[1.12rem] font-bold text-mushaf-900">Timetable, trial and fees</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">Confirm the lesson duration, weekly frequency, local time zone, monthly fee and currency, cancellation or rescheduling terms, and whether the chosen plan is eligible for the three-day trial. The Weekend plan is excluded.</p>
+              <h3 className="text-[1.12rem] font-bold text-mushaf-900">About the plan</h3>
+              <p className="mt-2 leading-relaxed text-ink-soft">What does a month cost in my currency? What happens when we miss a class or need to move it? Does this plan start with the free trial? (The Weekend plan does not.)</p>
             </article>
           </div>
-          <p className="mt-8 max-w-3xl text-ink-soft">These are questions to ask, not claims that every arrangement is automatically included. Get the answers that matter to your family before confirming regular classes.</p>
-          <Link href="/free-trial" className="mt-4 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Discuss your learner’s needs with Admissions</Link>
+          <Link href="/free-trial" className="mt-6 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Ask these in a free trial</Link>
         </div>
       </section>
       <section aria-labelledby="teacher-questions" className="page-wrap pt-14">
         <h2 id="teacher-questions" className="text-3xl">Questions about teachers</h2>
         <div className="mt-6 max-w-3xl"><FaqList faqs={TEACHER_FAQS} defaultOpen={0} /></div>
       </section>
-      <CtaBand title="Meet your teacher in a 3-day free trial" text="Eligible plans start with 3 days of free classes. Share any teacher preference and your preferred times. Admissions confirms availability before lessons are arranged." whatsappHref={wa} />
+      <CtaBand title="Meet your teacher in a 3-day free trial" text="Tell us your hour and whether you would like a female teacher. Admissions checks who is free and gets back to you. Every plan except the Weekend plan starts with the trial." whatsappHref={wa} />
     </>
   );
 }

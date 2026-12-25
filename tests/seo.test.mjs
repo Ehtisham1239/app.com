@@ -147,7 +147,7 @@ test("UAE market hub has a distinct online-only guide and all seven emirates", a
   assert.equal(uae.timezone, "Asia/Dubai");
   assert.equal(uae.cities.length, 7);
   assert.ok(MARKET_GUIDES["united-arab-emirates"].sections.length >= 4);
-  assert.ok(MARKET_GUIDES["united-arab-emirates"].sections.some((section) => section.text.includes("live online from home")));
+  assert.ok(MARKET_GUIDES["united-arab-emirates"].sections.some((section) => section.text.includes("Lessons are live and online, so you have them at home")));
 });
 
 test("each primary-market hub links visibly to its own published planning article", async () => {
@@ -162,7 +162,7 @@ test("each primary-market hub links visibly to its own published planning articl
   const { readFileSync } = await import("node:fs");
   const page = readFileSync(new URL("../src/components/site/location-page.jsx", import.meta.url), "utf8");
   assert.match(page, /const article = !city \? MARKET_ARTICLES\[country\.slug\] : null;/);
-  assert.match(page, /\{article && <p[^>]*>Read the full planning guide: <Link[^>]*href=\{article\.path\}>\{article\.label\}<\/Link><\/p>\}/);
+  assert.match(page, /\{article && <p[^>]*>There is a longer article too: <Link[^>]*href=\{article\.path\}>\{article\.label\}<\/Link><\/p>\}/);
 });
 
 test("teachers page answers the female-teacher question without unverified claims", async () => {
@@ -173,7 +173,7 @@ test("teachers page answers the female-teacher question without unverified claim
   assert.match(page, /<FaqList faqs=\{TEACHER_FAQS\}/);
   assert.doesNotMatch(page, /trained in Tajweed|experienced and caring|Qualified female and male/, "no credential claims while profiles are not shown");
   assert.doesNotMatch(page, /you choose your preference when booking/, "a preference is requested, not guaranteed");
-  assert.match(page, /cannot be guaranteed/);
+  assert.match(page, /We cannot promise one particular teacher/);
 });
 
 test("entity names and market hubs carry the 3 Nov keyword and schema updates", async () => {
@@ -197,10 +197,10 @@ test("entity names and market hubs carry the 3 Nov keyword and schema updates", 
 test("teacher page includes a factual parent pre-enrolment checklist", async () => {
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../src/app/(site)/teachers/page.jsx", import.meta.url), "utf8");
-  assert.match(source, /Questions parents can confirm before regular lessons/);
-  assert.match(source, /These are questions to ask, not claims that every arrangement is automatically included/);
-  assert.match(source, /whether sessions are recorded/);
-  assert.match(source, /The Weekend plan is excluded/);
+  assert.match(source, /What to ask before regular lessons/);
+  assert.match(source, /Ask Admissions, or the teacher in the trial/, "the list is questions to ask, not claims");
+  assert.match(source, /Are lessons recorded, who can watch a recording/);
+  assert.match(source, /\(The Weekend plan does not\.\)/);
 });
 
 test("organization JSON-LD does not publish an unverified CMS founding year", async () => {
@@ -317,7 +317,7 @@ test("Arabic-first country titles follow Search Console demand (Lithuania, 19 No
   assert.deepEqual([...ARABIC_FIRST_COUNTRIES], ["lithuania"]);
   const lt = getLocation("lithuania"); const country = lt.country || lt;
   assert.equal(locationSearchTitle(country), "Online Arabic & Quran Classes in Lithuania | OQC");
-  assert.match(locationSearchIntro(country), /^Live one-to-one online Arabic classes in Lithuania/);
+  assert.match(locationSearchIntro(country), /^Online Arabic classes in Lithuania, live and one-to-one/);
   assert.ok(locationSearchIntro(country).length <= 175);
   const uk = getLocation("united-kingdom"); assert.match(locationSearchTitle(uk.country || uk), /^Online Quran & Arabic Classes/);
   const city = country.cities[0]; assert.match(locationSearchTitle(country, city), /^Quran & Arabic Classes in /, "city pages keep the shared pattern");

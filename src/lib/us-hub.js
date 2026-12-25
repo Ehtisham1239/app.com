@@ -8,19 +8,19 @@ export const US_HUB = {
   feeQuestion: "How much do online Quran classes cost in the USA?",
   stepsHeading: "How online Quran classes work in the USA",
   steps: [
-    { title: "Tell us the learner and the time", text: "Request a free trial with the learner's age, current reading level and the US time zone and days that suit you: Eastern, Central, Mountain or Pacific." },
-    { title: "Meet the teacher online", text: "A coordinator agrees the class time, records any teacher preference and confirms who is available for your course. Lessons are live and one-to-one, so the teacher hears every letter." },
-    { title: "Choose a monthly package", text: "After your 3-day trial on Package 1, Package 2, Package 3, Package 4 or Leisure (the Weekend plan is excluded from the free trial), choose the weekly class schedule that fits school and work." },
+    { title: "Send the trial form", text: "Tell us the learner’s age, what they can read now and the days and hours that suit you, with your time zone: Eastern, Central, Mountain or Pacific." },
+    { title: "Meet the teacher online", text: "A coordinator checks who is available for your course, including a female teacher if you asked for one, and agrees the time with you. Lessons are live and one-to-one, so the teacher hears every letter." },
+    { title: "Choose a monthly plan", text: "Package 1, Package 2, Package 3, Package 4 and Leisure all start with the 3-day free trial; only the Weekend plan is excluded. Afterwards, keep the number of lessons a week that fits around school and work." },
   ],
   pathsHeading: "Learn Quran online in the USA: kids, adults and new Muslims",
   paths: [
-    { title: "Quran classes for kids", text: "Children start with Noorani Qaida or Quran reading at their level. A parent sets up the lesson and can sit nearby.", href: "/learn/quran-for-kids", link: "Online Quran classes for kids" },
-    { title: "Online Quran classes for adults", text: "Begin from the Arabic letters or return after a break, at a pace that fits work and family.", href: "/learn/quran-for-adults", link: "Adult beginner guide" },
-    { title: "Quran classes for new Muslims", text: "Start from the first letters, study meaning in English and ask questions freely in one-to-one lessons.", href: "/learn/quran-for-reverts", link: "Guide for reverts" },
-    { title: "Learning with a female teacher", text: "Sisters, girls and young children can ask for a female teacher when booking.", href: "/learn/female-quran-teacher", link: "Female teacher guide" },
+    { title: "Quran classes for kids", text: "Children start with Noorani Qaida, or go straight to reading if they know the letters. A parent sets up the lesson and can sit beside them.", href: "/learn/quran-for-kids", link: "Online Quran classes for kids" },
+    { title: "Online Quran classes for adults", text: "Start with the alphabet, or pick it up again after years away. You choose the hours, around work and family.", href: "/learn/quran-for-adults", link: "Adult beginner guide" },
+    { title: "Quran classes for new Muslims", text: "Learn the letters from the beginning, study the meaning in English and ask whatever you like. It is only you and the teacher.", href: "/learn/quran-for-reverts", link: "Guide for reverts" },
+    { title: "Learning with a female teacher", text: "Sisters, girls and young children can ask for a female teacher on the trial form.", href: "/learn/female-quran-teacher", link: "Female teacher guide" },
   ],
   reading: [
-    { label: "Planning online Quran lessons across US time zones", href: "/blog/online-quran-lessons-usa-time-zones" },
+    { label: "Online Quran lessons in the USA: choosing a time in your zone", href: "/blog/online-quran-lessons-usa-time-zones" },
     { label: "Compare monthly Quran class fees in the USA", href: "/blog/online-quran-class-fees-usa-comparison" },
     { label: "Choosing an online Quran teacher in the USA", href: "/blog/choose-online-quran-teacher-usa" },
     { label: "Tajweed rules for beginners, with examples", href: "/blog/tajweed-rules-for-beginners" },
@@ -31,9 +31,9 @@ export const US_HUB = {
 
 export function usHubFaqs() {
   return [
-    { question: "Do you offer online Quran classes for adults in the USA?", answer: "Yes. Adults start at their current level, from the Arabic letters with Noorani Qaida to Quran reading with Tajweed feedback. Lessons are live and one-to-one, arranged in your US time zone around work and family." },
-    { question: "Are lessons taught in English?", answer: "Yes. Teachers explain in English, and some also teach in Arabic or Urdu. Tell the coordinator which language helps the learner understand, and the teacher's language is confirmed before lessons begin." },
-    { question: "Can new Muslims in the USA start from the beginning?", answer: "Yes. Reverts usually start with Noorani Qaida to learn the Arabic letters and sounds, and can add Quran translation lessons to study meaning in English. Questions are welcome in every one-to-one lesson." },
-    { question: "Do you offer online Tafseer classes in the USA?", answer: "Yes. The Quran translation and Tafseer course explains the meaning and context of the verses in English. Ask the coordinator which surahs you would start with and which Tafseer works the teacher uses." },
+    { question: "Do you offer online Quran classes for adults in the USA?", answer: "Yes. Some adults start with the Arabic letters in Noorani Qaida, and others already read and want a teacher to correct their Tajweed. Lessons are live and one-to-one, at an hour in your own US time zone that fits around work and family." },
+    { question: "Are lessons taught in English?", answer: "Yes. Teachers explain in English, and some also teach in Arabic or Urdu. Say which language the learner follows best, and the coordinator tells you who teaches in it before lessons begin." },
+    { question: "Can new Muslims in the USA start from the beginning?", answer: "Yes. Reverts usually start with Noorani Qaida, which teaches the Arabic letters and their sounds, and can add Quran translation lessons for the meaning in English. Ask as many questions as you like in your one-to-one lessons." },
+    { question: "Do you offer online Tafseer classes in the USA?", answer: "Yes. In the Quran translation and Tafseer course you go through the meaning and background of the verses in English, using translations such as The Clear Quran and the Tafseer of Ibn Kathir. Tell us which surahs you would like to begin with." },
   ];
 }

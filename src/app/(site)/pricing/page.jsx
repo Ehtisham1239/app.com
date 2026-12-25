@@ -27,7 +27,7 @@ export default async function PricingPage() {
   const quickAnswer = feeAnswer(plans, fx, "GBP", "the UK", settings["site.family_discount"]);
   const familyDiscount = settings["site.family_discount"];
   const familyDiscountCopy = familyDiscount?.enabled && Number(familyDiscount?.percent) > 0
-    ? `Each additional child from the same family receives ${Number(familyDiscount.percent)}% off their monthly fee.`
+    ? `Each additional child from the same family gets ${Number(familyDiscount.percent)}% off the monthly fee.`
     : "Ask the coordinator whether a sibling discount is available for your selected plan.";
 
   const schemaFaqs = quickAnswer ? [{ question: quickAnswer.question, answer: quickAnswer.answer }, ...feeFaqs] : feeFaqs;
@@ -36,7 +36,7 @@ export default async function PricingPage() {
     <>
       <PageHero path="/pricing" modified={STATIC_PAGES_REVIEWED}
         title="Online Quran class fees and sibling pricing"
-        intro="Start with the number of lessons you can comfortably fit into a week. Compare lesson length and monthly cost in your currency below. Eligible plans include a 3-day free trial. The Weekend plan is excluded."
+        intro="Start with the number of lessons that really fits your week. Every lesson is 30 minutes, one-to-one. All plans except the Weekend plan begin with a 3-day free trial."
       >
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="btn btn-gold" href="#monthly-packages">See monthly fees</a>
@@ -50,7 +50,7 @@ export default async function PricingPage() {
             <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">{quickAnswer.answer}</p>
             <div className="mt-3 flex flex-wrap gap-x-5">
               <Link href="#compare-plans" className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Compare lesson plans</Link>
-              <Link href="/free-trial" className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Request a free trial on an eligible plan</Link>
+              <Link href="/free-trial" className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Register for a free trial</Link>
             </div>
           </div>
         </section>
@@ -62,8 +62,8 @@ export default async function PricingPage() {
           : <p className="surface p-5 text-ink-soft">Ask Admissions about available monthly packages. <Link href="/contact" className="font-semibold text-leaf-700 underline">Contact the college</Link>.</p>}
         <div className="mt-10 grid gap-x-12 gap-y-7 sm:grid-cols-2">
           {[
-            { title: "Free trial on eligible plans", text: "Try 3 days of classes before choosing an eligible package. The Weekend plan is excluded; confirm your plan with the coordinator." },
-            { title: "How to pay", text: "Pay monthly by card, PayPal or bank transfer. The coordinator confirms your payment currency." },
+            { title: "Try it first", text: "Three days of lessons, with no card, on every plan except the Weekend plan." },
+            { title: "How to pay", text: "Monthly, by card, PayPal or bank transfer. The coordinator tells you the currency before you pay." },
           ].map(({ title, text }) => (
             <div key={title} className="border-t-2 border-gold-400 pt-4">
               <h3 className="text-[1.12rem] font-bold text-mushaf-900">{title}</h3>
@@ -87,7 +87,7 @@ export default async function PricingPage() {
       {other.length > 0 && (
         <section className="border-t border-gold-300 py-14 sm:py-16">
           <div className="page-wrap">
-            <SectionHeading title="Weekend and flexible plans" intro="For busy weekdays or adults who prefer a lighter pace." />
+            <SectionHeading title="Weekend and flexible plans" intro="For full weekdays, or for adults who want to take it slowly." />
             <div className="mt-9">
               <CurrencyPricing plans={other} fx={fx} />
             </div>
@@ -98,7 +98,7 @@ export default async function PricingPage() {
       <section className="bg-leaf-50 py-12 sm:py-14" aria-labelledby="fees-by-country">
         <div className="page-wrap">
           <h2 id="fees-by-country" className="text-2xl text-mushaf-900">Quran lesson fees and schedules by country</h2>
-          <p className="mt-2 text-ink-soft">Use your country guide to check lesson times and fee guidance. Admissions confirms the exact fee, payment currency and teacher availability before enrolment.</p>
+          <p className="mt-2 text-ink-soft">Each guide shows the fees in your currency and what a lesson hour looks like on your clock.</p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {INDEXED_MARKETS.map(getLocation).map(country => <li key={country.slug}><Link href={locationPath(country)} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{country.name} fees and scheduling</Link></li>)}
             <li><Link href="/locations#europe-lessons" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Europe lesson planning</Link></li>
@@ -109,8 +109,8 @@ export default async function PricingPage() {
       <section className="page-wrap pt-12 sm:pt-14" aria-labelledby="international-course-options">
         <div className="max-w-3xl space-y-3">
           <h2 id="international-course-options" className="text-2xl text-mushaf-900">Choosing a Quran course from abroad?</h2>
-          <p className="text-ink-soft">Compare <Link href="/courses" className="text-leaf-700 underline">online Quran courses</Link> before selecting a package. Students in the UK, Europe, the USA, Canada and Australia can request lessons matched to their learning level and preferred local time, subject to teacher availability. Country guides explain scheduling; the coordinator confirms actual fees and currencies.</p>
-          <p><Link href="/free-trial" className="font-semibold text-leaf-700 underline">Ask about an eligible free trial</Link> before enrolling.</p>
+          <p className="text-ink-soft">The course comes first and the package second. Look through our <Link href="/courses" className="text-leaf-700 underline">online Quran courses</Link>, then tell us your city and the hour that suits you. Families in the UK, Europe, the USA, Canada and Australia can all book, and we look for a teacher who is free at your hour.</p>
+          <p><Link href="/free-trial" className="font-semibold text-leaf-700 underline">Register for a free trial</Link> and meet the teacher before you pay anything.</p>
         </div>
       </section>
       {feeFaqs.length === 0 && quickAnswer && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(schemaFaqs)) }} />}
@@ -124,7 +124,7 @@ export default async function PricingPage() {
         </section>
       )}
 
-      <CtaBand title="Try 3 days of classes on an eligible plan" text="The Weekend plan is excluded from the free trial. Confirm the right plan with the coordinator before enrolling." whatsappHref={wa} />
+      <CtaBand title="Three days of lessons before you pay" text="No card is needed. The trial comes with every plan except the Weekend plan." whatsappHref={wa} />
     </>
   );
 }

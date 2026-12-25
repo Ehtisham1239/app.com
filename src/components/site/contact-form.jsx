@@ -84,7 +84,7 @@ export function ContactForm({ id, consentText, alternateContact, careerSubject }
         <img src="/brand/oqc-contact-logo.webp" alt="Online Quran College Ltd" width={240} height={240} className="size-16 shrink-0 rounded-xl bg-white ring-1 ring-leaf-100 sm:size-20" />
         <div>
           <h2 id={id ? `${id}-heading` : undefined} className="text-[1.8rem] text-mushaf-900">{careerSubject ? "Register your interest" : "Send us a message"}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{careerSubject ? "Share your experience and availability. We’ll reply by email if there is a suitable opportunity." : "Tell us how we can help. We’ll reply by email."}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{careerSubject ? "Tell us about your experience and when you are free. We reply by email if there is an opening that fits." : "Tell us how we can help. We’ll reply by email."}</p>
         </div>
       </div>
       <div className="absolute -left-[9999px]" aria-hidden="true">

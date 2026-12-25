@@ -86,8 +86,7 @@ export default async function PostPage({ params }) {
           <aside className="article-sidebar order-first min-w-0 lg:order-last" aria-label="Article navigation and learning resources">
             {headings.length > 1 && <details className="article-toc px-5 py-3"><summary>In this article <span className="ml-auto mr-3 text-xs font-normal text-ink-soft">{headings.length} sections</span></summary><nav aria-label="In this article"><ol className="mt-2">{headings.map(heading => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}</ol></nav></details>}
             <div className="article-learning-panel mt-5 rounded-lg bg-leaf-50 p-5">
-              <h2 className="font-sans text-lg font-semibold">Continue your learning</h2>
-              <p className="mb-4 mt-2 text-sm text-ink-soft">{resources.label}</p>
+              <h2 className="mb-4 font-sans text-lg font-semibold">{resources.label}</h2>
               {isAustraliaGuide ? (
                 <>
                   <Link href="/locations/australia#australia-local-guide" className="article-resource">Find your Australian state, city and lesson time</Link>
@@ -118,14 +117,14 @@ export default async function PostPage({ params }) {
             <ul className="mt-10 flex flex-wrap gap-2">
               {post.tags.map((t) => (
                 <li key={t} className="chip">
-                  #{t}
+                  {t}
                 </li>
               ))}
             </ul>
           )}
           <section className="mt-8 max-w-[68ch] border-t border-line-strong pt-6" aria-labelledby="article-next-step">
             <h2 id="article-next-step" className="text-xl">Keep this guide</h2>
-            <p className="mb-4 mt-2 text-sm text-ink-soft">Save or share this guide when you want to revisit it.</p>
+            <p className="mb-4 mt-2 text-sm text-ink-soft">Save it for later, or send it to someone who would find it useful.</p>
             <ArticleTools url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
           </section>
           <p className="article-print-source hidden">Online Quran College · {SITE_URL}/blog/{post.slug}</p>
@@ -148,7 +147,7 @@ export default async function PostPage({ params }) {
           </div>
         </section>
       )}
-      <div data-article-cta><CtaBand title="Put it into practice with a teacher" text="Book a free trial to discuss your learning level, course and lesson time with the college." whatsappHref={wa} primaryHref={trialHref} ctaPlacement="blog_article_trial" /></div>
+      <div data-article-cta><CtaBand title="Put it into practice with a teacher" text="Three days of live one-to-one lessons, free and without a card. Only the Weekend plan is excluded." whatsappHref={wa} primaryHref={trialHref} ctaPlacement="blog_article_trial" /></div>
     </>
   );
 }

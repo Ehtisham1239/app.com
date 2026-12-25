@@ -32,18 +32,18 @@ export default async function Page() {
       </section>
       <section id="trial" aria-labelledby="trial-h" className="scroll-mt-28 pt-10 sm:pt-12">
         <h2 id="trial-h" className="text-3xl">Free trial and packages</h2>
-        <p className="mt-4 max-w-3xl text-ink-soft">A 3-day free trial is available, with no card needed; the Weekend plan is excluded. A coordinator confirms the lesson time, teacher and the fee and payment currency before enrolment.{f.familyDiscount ? ` Each additional child from the same family receives ${f.familyDiscount}% off the monthly fee.` : ""}</p>
+        <p className="mt-4 max-w-3xl text-ink-soft">Every plan except the Weekend plan starts with a 3-day free trial, and no card is needed. Before you enrol, a coordinator agrees the lesson time and the teacher with you and confirms the fee and the currency.{f.familyDiscount ? ` Each additional child from the same family gets ${f.familyDiscount}% off the monthly fee.` : ""}</p>
         <ul className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">{f.plans.map(p => <li key={p.name} className={entry}><h3 className="text-xl font-bold text-mushaf-900">{p.name}</h3>{p.tagline && <p className="text-ink-soft">{p.tagline}</p>}<ul className="mt-3 list-disc space-y-1 pl-5 text-ink-soft marker:text-gold-500">{p.features.map(x => <li key={x}>{x}</li>)}</ul></li>)}</ul>
         <p className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-primary" href="/free-trial" prefetch={false}>Register for free</Link><Link className="btn btn-outline" href="/pricing" prefetch={false}>See fees</Link></p>
       </section>
       {f.teachers.length > 0 && <section id="teachers" aria-labelledby="teachers-h" className="scroll-mt-28 pt-10 sm:pt-12">
         <h2 id="teachers-h" className="text-3xl">Teachers</h2>
-        <p className="mt-4 max-w-3xl text-ink-soft">Share a teacher preference when you book, for example a female teacher; Admissions confirms availability for the course, language and time.</p>
+        <p className="mt-4 max-w-3xl text-ink-soft">You can ask for a female teacher when you book. Admissions confirms availability for your course, language and hour.</p>
         <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">{f.teachers.map(t => <li key={t.path} className={entry}><Link className="text-lg font-bold text-leaf-700 underline underline-offset-4" href={t.path} prefetch={false}>{t.name}</Link>{t.headline && <p className="mt-1 text-ink-soft">{t.headline}</p>}</li>)}</ul>
       </section>}
       <section id="countries" aria-labelledby="countries-h" className="scroll-mt-28 pt-10 sm:pt-12">
-        <h2 id="countries-h" className="text-3xl">Countries served online</h2>
-        <p className="mt-4 max-w-3xl text-ink-soft">Lessons are live and online and arranged in the learner’s time zone. Country pages describe online coverage, not local offices.</p>
+        <h2 id="countries-h" className="text-3xl">Where our lessons reach</h2>
+        <p className="mt-4 max-w-3xl text-ink-soft">Lessons are live, online and booked on the learner’s own clock. We have no local offices; the country pages are about lesson times and fees.</p>
         <p className="mt-4 flex flex-wrap gap-x-7 font-semibold text-leaf-700">{f.markets.map(m => <Link key={m.path} className={jump} href={m.path} prefetch={false}>{m.name}</Link>)}<Link className={jump} href="/locations" prefetch={false}>All countries and cities</Link></p>
       </section>
       <section id="faq" aria-labelledby="faq-h" className="scroll-mt-28 pt-10 sm:pt-12">

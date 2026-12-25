@@ -20,7 +20,7 @@ const COUNTRY_GUIDES = [
   { href: "/locations/united-kingdom", plate: "clock-uk", title: "Quran classes in the UK", text: "UK local times, courses and GBP quotes." },
   { href: "/locations/united-states", plate: "clock-usa", title: "Quran classes in the USA", text: "US time zones, courses and USD packages." },
   { href: "/locations/canada", plate: "clock-canada", title: "Quran classes in Canada", text: "Canadian time zones, courses and USD fee guide." },
-  { href: "/locations/australia", plate: "clock-australia", title: "Quran classes in Australia", text: "City-aware lesson times and approximate AUD fee guidance." },
+  { href: "/locations/australia", plate: "clock-australia", title: "Quran classes in Australia", text: "Lesson times for your city and approximate fees in AUD." },
   { href: "/locations/united-arab-emirates", plate: "clock-uae", title: "Quran classes in the UAE", text: "Gulf Standard Time, courses and AED quotes." },
   { href: "/blog/online-quran-classes-europe-time-zones", plate: "clock-europe", title: "Quran classes across Europe", text: "Local lesson times, clock changes and a guide to arranging your trial." },
 ];
@@ -146,7 +146,7 @@ export default async function HomePage() {
               <PriceList plans={homePlans} />
             </div>
             <p className="mt-5 max-w-3xl text-[0.97rem] text-ink-soft">
-              Homepage package prices are shown in US dollars. See the pricing page or your country guide for local fee guidance; Admissions confirms the final fee and payment currency before enrolment.
+              Prices here are in US dollars. The fees page shows them in pounds, Australian dollars and dirhams as well, and Admissions confirms your fee before you enrol.
             </p>
             <p className="mt-4"><Link href="/pricing" className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">See all packages and fees in your currency</Link></p>
           </div>
@@ -192,7 +192,7 @@ export default async function HomePage() {
 
       <section id="countries" className="scroll-mt-24 border-t border-gold-300 bg-cream py-14 sm:py-20" aria-labelledby="countries-heading">
         <div className="page-wrap">
-          <SectionHeading title={<span id="countries-heading">Lessons on your own clock</span>} intro="Find a guide for your time zone, compare courses and check how fees are quoted." />
+          <SectionHeading title={<span id="countries-heading">Lessons on your own clock</span>} intro="Each page shows lesson hours where you live and what the fees look like there." />
           <div className="swipe-row mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {COUNTRY_GUIDES.map((item) => (
               <Link key={item.href} href={item.href} prefetch={false} className="editorial-card flex flex-col">
@@ -263,7 +263,7 @@ export default async function HomePage() {
         </nav></div></section>}
       <CtaBand
         title="Start with three free days"
-        text="Register for a 3-day free trial. Admissions will discuss your course and teacher preferences, confirm availability and agree a suitable time. No card is needed on eligible packages; the Weekend plan is excluded."
+        text="Register for a 3-day free trial. Admissions checks which teacher is available at your hour and agrees the time with you. No card is needed, and only the Weekend plan is excluded."
       />
     </>
   );

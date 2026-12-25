@@ -22,21 +22,21 @@ export const metadata = contentMetadata({
   seo_title: "Free 3-Day Online Quran Trial | Live One-to-One",
   cover_url: COVER.src,
   cover_alt: COVER.alt,
-}, { path: "/free-trial", description: "Request a 3-day online Quran trial for a child or adult. Choose a preferred time and meet a teacher one-to-one. No card needed on eligible plans." });
+}, { path: "/free-trial", description: "Request a 3-day online Quran trial for a child or an adult. Choose an hour that suits you and meet a teacher one-to-one. No card needed." });
 
 const BOOKING_QUESTION = "How do I book a free online Quran trial?";
 const BOOKING_STEPS = [
-  "Send the trial form with your preferred course and lesson time.",
-  "Reply to the coordinator by WhatsApp or email to agree a class time and check teacher availability.",
-  "Attend your live one-to-one lessons. Eligible plans include a 3-day free trial. The Weekend plan is excluded.",
+  "Send the form with the course you want and the times that suit you.",
+  "A coordinator writes to you on WhatsApp or by email, finds a teacher who is free and agrees the time.",
+  "Join your live one-to-one lessons for three days. The trial comes with every plan except the Weekend plan.",
 ];
 
 // The visible questions and the structured data share the same answers.
 const TRIAL_FAQS = [
-  { question: "Is the free trial really free?", answer: "Yes. The trial gives 3 days of live one-to-one classes on eligible plans and no card is needed. The Weekend plan is excluded from the free trial." },
-  { question: "What happens after I send the form?", answer: "A coordinator contacts you by WhatsApp or email to agree a class time, your course and your teacher preference before the trial lessons begin online." },
-  { question: "Can I ask for a female teacher?", answer: "Yes. You can request a female teacher on the form. Admissions confirms whether a suitable female teacher is available for your course, teaching language and requested time before lessons are arranged." },
-  { question: "What happens after the 3 days?", answer: "If you would like to continue, the coordinator agrees timings, teacher preference and a monthly package with you." },
+  { question: "Is the free trial really free?", answer: "Yes. You get 3 days of live one-to-one classes and we do not ask for a card. The one exception is the Weekend plan, which has no trial." },
+  { question: "What happens after I send the form?", answer: "A coordinator writes to you on WhatsApp or by email to agree the course, the time and the teacher. Then you get the class link." },
+  { question: "Can I ask for a female teacher?", answer: "Yes, you can request a female teacher on the form. Admissions checks who is free for your course, language and hour, and tells you before any lesson is arranged." },
+  { question: "What happens after the 3 days?", answer: "If you want to go on, the coordinator agrees the days, the teacher and a monthly plan with you." },
 ];
 
 
@@ -75,7 +75,7 @@ export default async function FreeTrialPage() {
     <section className="page-wrap pt-12 sm:pt-14" aria-labelledby="trial-faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema([{ question: BOOKING_QUESTION, answer: BOOKING_STEPS.join(" ") }, ...TRIAL_FAQS])) }} />
       <h2 id="trial-faq" className="text-2xl text-mushaf-900 sm:text-3xl">Questions about the free trial</h2>
-      <p className="mt-3 max-w-3xl text-ink-soft">Before booking, you can <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">compare Quran courses</Link>, <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">check class fees and packages</Link> or <Link href="/locations" className="font-semibold text-leaf-700 underline underline-offset-4">plan a lesson in your local time</Link>.</p>
+      <p className="mt-3 max-w-3xl text-ink-soft">First you may want to <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">compare Quran courses</Link>, <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">check class fees and packages</Link> or <Link href="/locations" className="font-semibold text-leaf-700 underline underline-offset-4">plan a lesson in your local time</Link>.</p>
       <h3 className="mt-6 text-lg font-semibold text-mushaf-900">{BOOKING_QUESTION}</h3>
       <ol className="mt-2 list-decimal space-y-2 pl-5 text-ink-soft">
         {BOOKING_STEPS.map((step) => <li key={step}>{step}</li>)}

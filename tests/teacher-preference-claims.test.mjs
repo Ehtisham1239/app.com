@@ -28,22 +28,23 @@ test("public teacher copy does not imply both teacher genders are currently avai
 });
 
 test("teacher preference is presented as a request with availability confirmation", () => {
-  assert.match(teacherPage, /Share any teacher preference[\s\S]*Admissions confirms whether a suitable teacher is available/);
-  assert.match(trialPage, /request a female teacher[\s\S]*Admissions confirms whether a suitable female teacher is available/i);
-  assert.match(trialIntro, /Share any teacher preference[\s\S]*Admissions confirms teacher availability and the teaching language/i);
+  assert.match(teacherPage, /whether you would like a female teacher\. Admissions checks who is free and gets back to you/);
+  assert.match(teacherPage, /Admissions checks who is free at your hour and in your language, and tells you before any lesson is arranged/);
+  assert.match(trialPage, /request a female teacher on the form\. Admissions checks who is free for your course, language and hour, and tells you before any lesson is arranged/i);
+  assert.match(trialIntro, /Ask for a female teacher[\s\S]*Admissions checks who is free at your hour and in your language/i);
   assert.match(llms, /share a teacher preference when booking[\s\S]*Admissions confirms availability/i);
-  assert.match(learningGuide, /share a teacher preference[\s\S]*Admissions confirms whether a suitable teacher is available/i);
-  assert.match(usaLanding, /Teacher preference[\s\S]*Admissions confirms whether a suitable teacher is available/i);
+  assert.match(learningGuide, /You can ask for a female teacher; Admissions checks who is free for your course and hour/i);
+  assert.match(usaLanding, /Ask for a female teacher when you book\. Admissions confirms whether one is available at your hour/);
   assert.doesNotMatch(usaLanding, /Morning, afternoon and evening slots are available across US time zones/i);
 });
 
 
 test("homepage trial CTA confirms availability instead of promising a teacher or start date", () => {
-  assert.match(homePage, /Register for a 3-day free trial\. Admissions will discuss your course and teacher preferences, confirm availability and agree a suitable time/i);
+  assert.match(homePage, /Register for a 3-day free trial\. Admissions checks which teacher is available at your hour and agrees the time with you/);
   assert.doesNotMatch(homePage, /journey this week|We will match you with a teacher/i);
 });
 
 test("default CMS-page CTA does not promise same-week teacher availability", () => {
-  assert.match(cmsPage, /Request a free 3-day trial on eligible plans; the Weekend plan is excluded\. Admissions will confirm a suitable time and teacher availability\./);
+  assert.match(cmsPage, /Only the Weekend plan is excluded\. Admissions finds a teacher who is free at your hour and agrees the time with you\./);
   assert.doesNotMatch(cmsPage, /meet your teacher this week|start this week/i);
 });
