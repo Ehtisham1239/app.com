@@ -49,8 +49,9 @@ jobs:
           base="https://www.onlinequrancollege.com"
           ready=0
           for attempt in $(seq 1 60); do
-            home_status=$(curl -sS -o /tmp/oqc-home.html -w '%{http_code}' "$base/")
-            australia_status=$(curl -sS -o /tmp/oqc-australia.html -w '%{http_code}' "$base/locations/australia")
+            # A connection that fails or hangs is another reason to wait, not to stop the job (25 Dec 2026).
+            home_status=$(curl -sS --connect-timeout 10 --max-time 30 -o /tmp/oqc-home.html -w '%{http_code}' "$base/" || true)
+            australia_status=$(curl -sS --connect-timeout 10 --max-time 30 -o /tmp/oqc-australia.html -w '%{http_code}' "$base/locations/australia" || true)
             if [ "$home_status" = "200" ] && [ "$australia_status" = "200" ] \
               && grep -Fq "Arrange online Quran classes from Perth" /tmp/oqc-australia.html \
               && grep -Fq "city=Perth" /tmp/oqc-australia.html; then
