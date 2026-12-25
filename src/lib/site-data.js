@@ -240,8 +240,9 @@ export const getRedirect = cache(async (path) =>
 );
 
 // Bounded, crawlable blog pagination. A failed service never fabricates analytics or content counts.
+// The first page opens with one wide card. Twelve more fill whole rows of two and of three.
 export const getPostPage = cache(async (page = 1) => {
-  const size = 9, offset = (page - 1) * size;
+  const size = page === 1 ? 13 : 12, offset = page === 1 ? 0 : 13 + (page - 2) * 12;
   const fallback = () => {
     const all = seedFallback("posts", [])
       .filter((p) => !p.seo_noindex)

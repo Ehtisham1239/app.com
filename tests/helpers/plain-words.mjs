@@ -1,0 +1,2 @@
+// Phrases that made the old pages read like a form letter (docs/subsystems/site-voice.md). Say what happens instead.
+export const FORM_LETTER = /\b(?:suitable (?:teacher|time|trial|course|plan|start|starting|opportunity|opening|lesson|class)s?|suitability|eligible (?:plan|package)s?|learning (?:needs|journey|requirements)|preferred learning|tailored|seamless(?:ly)?|unlock the|empower(?:s|ing)?)\b/i;

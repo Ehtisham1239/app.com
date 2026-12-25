@@ -29,7 +29,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[tajweed-colours]] -- how the Quran examples in the Tajweed guides get their colours, and how the rules were checked
 - [[lesson-plates]] -- the drawn charts and covers, and how to change or add one
 - [[site-look]] -- the board, the paper and the gold rules; which picture a page shows; reviews and the place search
-- [[site-voice]] -- how the site's words are written, where each text lives and which phrases a page must keep
+- [[site-voice]] -- how the site's words and articles are written, where each text lives, the eight categories and which phrases a page must keep
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
 - [[location-pages]] -- which city and state pages search engines may show, the Maghrib table and the local guides
 - [[markdown-copies]] -- the Markdown version of public pages that AI assistants can ask for

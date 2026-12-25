@@ -44,3 +44,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-25: added [[site-look]] and `docs/brain/ADR-007` (drawn lesson pictures, board and paper instead of generated scenes); [[lesson-plates]] and [[location-pages]] updated (cover list, share picture, clocks, city search)
 
 - 2026-12-25: added [[site-voice]] (plain words, where each text lives, the topic check before a merge); [[site-look]] and [[location-pages]] updated (no labels above headings, the repeated paragraph on hidden places removed)
+
+- 2026-12-25: [[site-voice]] updated (how articles are written, eight categories, 55 articles written again); new checkpoint `docs/brain/CHK-014`

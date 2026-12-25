@@ -4,7 +4,7 @@ import { guideForSlug } from "@/lib/learning-guides";
 import { locationPath, locationFromCmsSlug } from "@/lib/locations";
 // Website content managed with the generic list/edit screens in the admin panel.
 // Field types: text, slug, textarea, rich, number, bool, select, relation, tags, datetime, image, status.
-import { CONTENT_STATUSES } from "@/lib/constants";
+import { ARTICLE_CATEGORIES, CONTENT_STATUSES } from "@/lib/constants";
 
 const seo = [
   { name: "seo_focus_keyword", label: "Focus phrase (editor guidance)", type: "text", group: "Search engines", hint: "Helps you review the content. It is not a meta-keywords tag or a ranking guarantee." },
@@ -280,11 +280,11 @@ export const RESOURCES = {
       { key: "status", label: "Status", type: "status" },
       { key: "published_at", label: "Published", type: "date" },
     ],
-    defaults: { status: "draft", locale: "en", category: "Learning", tags: [], author_name: "OQC Editorial Team" },
+    defaults: { status: "draft", locale: "en", category: "First steps", tags: [], author_name: "OQC Editorial Team" },
     fields: [
       { name: "title", label: "Title", type: "text", required: true },
       { name: "slug", label: "Web address", type: "slug", source: "title", required: true, prefix: "/blog/" },
-      { name: "category", label: "Category", type: "text", half: true },
+      { name: "category", label: "Category", type: "select", half: true, options: ARTICLE_CATEGORIES.map((name) => ({ value: name, label: name })) },
       { name: "author_name", label: "Author", type: "text", half: true },
       { name: "excerpt", label: "Summary", type: "textarea", rows: 2, preserveEmpty: true },
       { name: "body_html", label: "Article", type: "rich", preserveEmpty: true },
