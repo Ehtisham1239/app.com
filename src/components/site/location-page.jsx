@@ -71,6 +71,8 @@ export async function LocationPage({ country, city }) {
   const title = locationHeading(country, city, cms?.title);
   const isUK = country.slug === "united-kingdom";
   const bookingTip = isUK && city ? UK_CITY_BOOKING_TIPS[city.slug] : null;
+  // City text approved for search (CMS: seo_noindex false) is the page's own content, so it is shown in full near the top.
+  const localGuide = city && cms?.seo_noindex === false ? cms.body_html : null;
   return <div lang={locationLocale(country).replace("_", "-")}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />
@@ -150,7 +152,8 @@ export async function LocationPage({ country, city }) {
           <div className="grid gap-4 md:grid-cols-3">{cityGuide.sections.map((section) => <article key={section.title} className="surface p-6"><h3 className="text-lg">{section.title}</h3><p className="mt-3 text-sm leading-relaxed text-ink-soft">{section.text}</p><Link href={section.href} prefetch={false} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-leaf-700 underline underline-offset-4">{section.label}</Link></article>)}</div>
         </section>
       )}
-      {!hub && <LocationTimeFacts placeName={city ? `${city.name}, ${country.name}` : country.name} timeZone={city?.timezone || country.timezone} />}
+      {!hub && <LocationTimeFacts country={country} city={city} />}
+      {localGuide && <section aria-label={`Local guide for ${city.name}`} className="surface p-6 sm:p-8"><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide) }} /></section>}
       {hub && <CountryLanding hub={hub} fee={hubFee} teachers={teachers} trialHref={`/free-trial?${query}`} trustpilotProfile={trustpilotProfile} testimonials={testimonials} />}
       {guide && <section aria-labelledby="local-guide-title" className="space-y-5">
         <h2 id="local-guide-title" className="text-2xl">{guide.title}</h2>
@@ -172,13 +175,13 @@ export async function LocationPage({ country, city }) {
 
       <section aria-labelledby="local-courses"><div className="flex flex-wrap items-center justify-between gap-4"><h2 id="local-courses" className="scroll-mt-24 text-2xl">{city ? `Online Quran courses in ${city.name}` : `Online Quran courses in ${countryInName(country)}`}</h2><Link href="/courses" className="font-semibold text-leaf-700 underline">Compare all courses</Link></div><p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-soft">Explore live one-to-one Quran classes for children and adults, from beginner Noorani Qaida and Quran reading with Tajweed to Hifz, Arabic and Quran translation. Choose the learner’s current level first; the coordinator can then discuss teacher availability and a suitable lesson time in your local time zone.</p><ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{courses.map(course => <li key={course.slug}><Link href={`/courses/${course.slug}`} prefetch={false} data-card-tone={cardTone(course.slug)} className="regional-course-card card-tinted surface flex h-full items-center gap-4 overflow-hidden p-3 hover:border-leaf-500"><div className="w-24 shrink-0 overflow-hidden rounded-xl"><ContentImage src={courseVisual(course).src} alt={courseVisual(course).alt} sizes="96px" className="aspect-square w-full object-cover" /></div><div className="min-w-0"><h3 className="font-semibold">{course.title}</h3><p className="mt-2 text-sm text-ink-soft">{course.age_group || "Children and adults"}</p></div></Link></li>)}</ul></section>
       <div className="surface flex flex-wrap items-center justify-between gap-5 p-6"><div><h2 id="local-fees" className="scroll-mt-24 text-xl">Fees and lesson frequency</h2><p className="mt-2 max-w-2xl text-sm text-ink-soft">{lowest !== null ? `Monthly options in ${country.currency} start at ${formatMoney(lowest, country.currency)}; package details determine the final fee.` : approx !== null ? `Packages start at ${formatMoney(lowestUsd, "USD")} a month, about ${formatMoney(approx, country.currency)} at the latest available exchange rate; the coordinator confirms the fee in ${country.currency}.` : `Request the current approved fee in ${country.currency}.`} Confirm lesson length, weekly classes and rescheduling before enrolling.</p></div><Link className="btn btn-outline" href={`/pricing?currency=${country.currency}`}>View packages</Link></div>
-      {cms?.body_html && (hub
+      {!localGuide && cms?.body_html && (hub
         ? <section aria-label={`Local planning guide for ${countryInName(country)}`} className="surface p-6 sm:p-8"><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html) }} /></section>
         : <details className="surface p-6" open={Boolean(city)}><summary className="cursor-pointer font-semibold text-leaf-700">More learning guidance for {city?.name || countryInName(country)}</summary><article className="prose-oqc mt-5" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html) }} /></details>)}
 
       <section><h2 className="mb-5 text-2xl">Questions about learning in {city?.name || countryInName(country)}</h2><FaqList faqs={faqs} defaultOpen={-1} /></section>
       <div className="rounded-3xl border border-leaf-100 border-t-4 border-t-gold-400 bg-gradient-to-br from-leaf-50 to-gold-50 p-7 text-mushaf-900 shadow-[0_18px_40px_-28px_rgb(13_74_28/0.4)]"><h2 className="text-2xl text-mushaf-900">Start from {city?.name || countryInName(country)}</h2><p className="mt-3 text-mushaf-900/80">For a child, a parent or guardian should complete the request.</p><div className="mt-5 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free in {city?.name || countryInName(country)}</Link>{country.slug === "united-states" && <a className="btn btn-outline" href="tel:+17869645678">Call +1 (786) 964-5678</a>}{isUK && <a className="btn btn-outline" href={`tel:${UK_ADMISSIONS.phone}`}>Call {UK_ADMISSIONS.display}</a>}</div></div>
-      <LocationRelated country={country} city={city} />
+      <LocationRelated country={country} city={city} approved={cms?.seo_noindex === false} />
       <details className="text-xs text-ink-soft"><summary className="cursor-pointer py-3">About the learning imagery</summary><p>AI-generated editorial learning scenes illustrate online study at home. They are illustrative scenes.</p></details>
     </section>
   </div>;

@@ -103,9 +103,8 @@ const nextConfig = {
       ["terms-conditions", "/terms-and-conditions"],
     ];
     return [
-      // Canonical host: the bare domain always moves to www. Vercel did this at the domain
-      // level; on Hostinger both names reach the app, so the app does it (8 Nov 2026).
-      { source: "/:path*", has: [{ type: "host", value: "onlinequrancollege.com" }], destination: "https://www.onlinequrancollege.com/:path*", permanent: true },
+      // The bare domain moves to www in src/proxy.js: redirects listed here are sent without the
+      // headers() above, so that answer had no Strict-Transport-Security (Semrush 205, 22 Dec 2026).
       // Short customer-review link (/review). /copoloit was shared briefly on 2 Nov 2026; keep it working.
       { source: "/review", destination: "/reviews", permanent: true },
       { source: "/copoloit", destination: "/reviews", permanent: true },

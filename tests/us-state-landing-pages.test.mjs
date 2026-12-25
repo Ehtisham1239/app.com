@@ -97,14 +97,25 @@ test("priority commercial metadata descriptions stay within the snippet guardrai
   assert.ok(description.length >= 100 && description.length <= 160, "pricing description is concise and complete");
 });
 
-test("homepage prominently links to all ten population-prioritised US state pages", () => {
+// Owner, 25 Dec 2026: eight state pages are hidden from search until they have text of their own, so the home page
+// sends its links to the US pages that search engines may show. The directory still lists all ten states.
+test("homepage links to the US pages with their own local text and to the full state directory", () => {
   const home = read("src/app/(site)/page.jsx");
-  assert.match(home, /\["#us-states", "US states"\]/);
+  assert.match(home, /\["#us-states", "US cities"\]/);
   assert.match(home, /id="us-states"/);
-  for (const [slug] of states) {
-    assert.ok(home.includes(`href: "/locations/united-states/${slug}"`) || home.includes(`"/locations/united-states/${slug}"`), `${slug} is linked from the homepage`);
+  for (const slug of ["new-york", "chicago", "houston", "dallas", "los-angeles", "maryland", "massachusetts"]) {
+    assert.ok(home.includes(`"/locations/united-states/${slug}"`), `${slug} is linked from the homepage`);
   }
+  assert.doesNotMatch(home, /locations\/united-states\/(?:north-carolina|minnesota|arizona|wisconsin|missouri|connecticut|indiana|tennessee)/);
+  assert.match(home, /\["More US states", "\/usa-quran-classes\/states"\]/);
   assert.match(home, /browse all featured states/);
+});
+
+test("the eight near-duplicate state pages are hidden through the CMS and nothing else changes", () => {
+  const sql = read("supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql");
+  for (const slug of ["north-carolina", "minnesota", "arizona", "wisconsin", "missouri", "connecticut", "indiana", "tennessee"]) assert.ok(sql.includes(`locations-united-states-${slug}`), slug);
+  assert.doesNotMatch(sql, /maryland'|massachusetts'|delete /i);
+  assert.match(sql, /set seo_noindex = true/);
 });
 
 test("featured state directory keeps the light hero and motion guards", () => {

@@ -1,8 +1,9 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { relatedLocationLinks } from "@/lib/locations";
 
-export function LocationRelated({ country, city }) {
-  const links = relatedLocationLinks(country, city);
+// `approved` pages are open to search engines; they link to places a family would look at next instead of the ring of hidden pages.
+export function LocationRelated({ country, city, approved = false }) {
+  const links = relatedLocationLinks(country, city, { ring: !approved });
   if (!links.length) return null;
   return <nav aria-labelledby="related-places" className="surface p-6">
     <h2 id="related-places" className="text-xl">Other places with online Quran lesson guides</h2>

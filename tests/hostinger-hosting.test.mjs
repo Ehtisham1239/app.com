@@ -8,11 +8,11 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 
 test("the bare domain redirects permanently to www, keeping the path", async () => {
   const rules = await config.redirects();
-  const apex = rules.filter((rule) => rule.has?.some((h) => h.type === "host" && h.value === "onlinequrancollege.com"));
-  assert.equal(apex.length, 1);
-  assert.equal(apex[0].source, "/:path*");
-  assert.equal(apex[0].destination, "https://www.onlinequrancollege.com/:path*");
-  assert.equal(apex[0].permanent, true);
+  // Handled in src/proxy.js so the redirect itself can carry HSTS (config redirects skip headers()).
+  const proxy = read("src/proxy.js");
+  assert.match(proxy, /"source": "\/:path\*", "has": \[\{ "type": "host", "value": "onlinequrancollege\.com" \}\]/);
+  assert.match(proxy, /new URL\("https:\/\/www\.onlinequrancollege\.com"\)/);
+  assert.match(proxy, /status: 308, headers: \{ "Strict-Transport-Security": "max-age=63072000" \}/);
   // www itself must never match, or every page would loop.
   assert.equal(rules.some((rule) => rule.has?.some((h) => h.type === "host" && /www\.onlinequrancollege\.com/.test(h.value))), false);
 });

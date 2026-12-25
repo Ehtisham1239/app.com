@@ -1,0 +1,45 @@
+---
+title: City, state and country pages
+type: subsystem
+created: 2026-12-25
+updated: 2026-12-25
+sources:
+  - code: src/components/site/location-page.jsx
+  - code: src/components/site/location-time-facts.jsx
+  - code: src/components/site/location-related.jsx
+  - code: src/lib/sunset.js
+  - code: src/lib/city-coordinates.js
+  - code: src/lib/location-time-facts.js
+  - code: src/lib/locations.js
+  - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
+  - code: supabase/migrations/20261225150000_city_local_guides.sql
+verified_at: 017d0ec
+---
+
+# City, state and country pages
+
+Every page under `/locations` is live. Search engines may show only some of them, and the CMS row decides which
+(`pages.seo_noindex`): the five country hubs, sixteen cities with a guide of their own, Maryland and Massachusetts.
+`locationIndexRecord` in `src/lib/locations.js` feeds the robots tag and the sitemap from the same value. The owner's
+rules are in `AGENTS.md`.
+
+What a city page shows, in this order: time planner, lesson times with the Maghrib table, the local guide (the CMS text,
+only when `seo_noindex` is false), courses, fees, questions, nearby places. A hidden city shows its CMS text lower down.
+
+| Part | Where it comes from |
+| --- | --- |
+| Maghrib table and the "all year" sentence | `citySunset` in `src/lib/sunset.js`, from `CITY_COORDINATES` and the clock rules of the server's time-zone data |
+| Local guide | `pages.body_html`; school dates were read on the school authorities' own sites on 25 Dec 2026 |
+| Nearby places | `relatedLocationLinks`; pages open to search leave out the ring described in [[ADR-001-location-link-ring]] |
+
+> ⚠️ The dates are for 2027. When `TIME_FACTS_YEAR` moves on, add that year's Ramadan to `RAMADAN` in `src/lib/sunset.js`
+> (without it the table falls back to 1 March) and rewrite the school dates in the sixteen guides.
+
+> ⚠️ A new city needs an entry in `CITY_COORDINATES`, or its page falls back to the UK and US clock table and
+> `tests/city-sunset.test.mjs` fails.
+
+> ⚠️ Do not open a city by copying a guide and changing the name. That is how nine city pages came to say the same thing.
+> `tests/city-local-guides-migration.test.mjs` fails when two guides share more than 8% of their six-word phrases.
+
+> ⚠️ Vancouver, Calgary and Winnipeg stopped changing their clocks in 2026. A server with older time-zone data would show
+> their winter sunsets an hour early. Production was checked on 25 Dec 2026 and is up to date.

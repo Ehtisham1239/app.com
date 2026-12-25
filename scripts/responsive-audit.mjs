@@ -29,10 +29,11 @@ export const PAGES = [
   "/", "/courses", "/courses/hifz-quran", "/courses/noorani-qaida", "/pricing", "/free-trial", "/teachers",
   "/reviews", "/learn", "/learn/quran-for-adults", "/blog", "/blog/online-quran-class-fees-uk-comparison",
   "/faq", "/about", "/contact", "/locations",
-  "/locations/united-kingdom", "/locations/united-states", "/locations/united-states/dallas", "/locations/canada", "/locations/australia", "/locations/united-arab-emirates",
+  "/locations/united-kingdom", "/locations/united-states", "/locations/united-states/chicago", "/locations/austria/vienna", "/locations/canada", "/locations/australia", "/locations/united-arab-emirates",
   ...STATE_LANDING_PAGES,
 ];
-const TABLE_PAGE = "/locations/united-states/dallas";
+// A city guide with its own table. Editors change these texts, so the check looks at how tables behave, not at their size.
+const TABLE_PAGE = "/locations/united-states/chicago";
 const HUBS = ["/locations/united-kingdom", "/locations/united-states", "/locations/canada", "/locations/australia", "/locations/united-arab-emirates"];
 // Every city page is live on its own address and none redirects, city-states included
 // (owner decisions 18 and 20 Nov 2026, #367).
@@ -164,18 +165,14 @@ async function auditTableResponsiveness(page, width, failures) {
     return result;
   });
 
-  if (report.actual.tableCount !== 2 || report.actual.wrapperCount !== 2) {
-    failures.push(`${TABLE_PAGE} @${width}px: expected 2 real tables in 2 responsive wrappers, got ${report.actual.tableCount} tables / ${report.actual.wrapperCount} wrappers`);
-  }
-  const actualShape = report.actual.tables.map(({ rows, columns }) => [rows, columns]);
-  if (JSON.stringify(actualShape) !== JSON.stringify([[5, 2], [4, 2]])) {
-    failures.push(`${TABLE_PAGE} @${width}px: table rows/columns changed: ${JSON.stringify(actualShape)}`);
+  if (!report.actual.tableCount || report.actual.wrapperCount !== report.actual.tableCount) {
+    failures.push(`${TABLE_PAGE} @${width}px: expected every real table in its own responsive wrapper, got ${report.actual.tableCount} tables / ${report.actual.wrapperCount} wrappers`);
   }
   if (report.actual.tables.some((table) => table.display !== "table" || !["auto", "scroll"].includes(table.parentOverflowX))) {
     failures.push(`${TABLE_PAGE} @${width}px: a real table is not displayed as a table inside a horizontal scroll wrapper: ${JSON.stringify(report.actual.tables)}`);
   }
   // The pull request audits the previous production revision, so compact sizing is checked after release.
-  if (process.env.GITHUB_EVENT_NAME !== "pull_request" && report.actual.tables.some((table) => !table.fitsContainer)) {
+  if (process.env.GITHUB_EVENT_NAME !== "pull_request" && report.actual.tables.some((table) => table.columns === 2 && !table.fitsContainer)) {
     failures.push(`${TABLE_PAGE} @${width}px: two-column content table requires sideways scrolling`);
   }
   for (const surface of ["public", "editor"]) {

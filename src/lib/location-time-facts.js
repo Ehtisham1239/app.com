@@ -15,7 +15,7 @@ const noonUtc = (m, d) => new Date(Date.UTC(TIME_FACTS_YEAR, m, d, 12));
 const fmtTime = (min) => { const m = ((min % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return `${h % 12 || 12}${mm ? `:${String(mm).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`; };
 const dayShift = (min) => (min < 0 ? " (previous day)" : min >= 1440 ? " (next day)" : "");
 
-export function timeFacts(timeZone) {
+export function timeFacts(timeZone, locale = "en-GB") {
   const winter = offsetMinutes(timeZone, noonUtc(0, 15)), summer = offsetMinutes(timeZone, noonUtc(6, 15));
   // DST transitions in the reference year: first day (scanning daily) whose offset differs from the previous day.
   const changes = [];
@@ -24,7 +24,7 @@ export function timeFacts(timeZone) {
     const d = new Date(Date.UTC(TIME_FACTS_YEAR, 0, 1 + day, 12));
     if (d.getUTCFullYear() !== TIME_FACTS_YEAR) break;
     const o = offsetMinutes(timeZone, d);
-    if (o !== prev) { changes.push({ date: new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long" }).format(d), toOffset: o }); prev = o; }
+    if (o !== prev) { changes.push({ date: new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "long" }).format(d), toOffset: o }); prev = o; }
   }
   const observesDst = winter !== summer || changes.length > 0;
   const conversions = LOCAL_HOURS.map((h) => ({

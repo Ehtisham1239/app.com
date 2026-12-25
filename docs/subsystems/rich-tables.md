@@ -9,7 +9,7 @@ sources:
   - code: src/components/site/content-image.jsx
   - code: scripts/subset-latin-fonts.py
   - code: scripts/responsive-audit.mjs
-verified_at: 77ef0cc
+verified_at: 017d0ec
 ---
 
 # CMS tables on public pages
@@ -20,7 +20,7 @@ Two-column tables are capped at the container width. Tables with three or four c
 keep their natural width and scroll inside the wrapper.
 
 Links in CMS text that point to our own site, full or relative, are rendered as plain internal links: same tab, no `rel`. A trailing slash (`/pricing/`) is dropped, because that address answers with a redirect first.
-Links to other sites open in a new tab with `noopener noreferrer`.
+Links to other sites open in a new tab with `noopener noreferrer`. `tidyLinks` moves a space or an underline tag that was pasted inside a link out of it, and drops links with no words in them.
 
 Arabic in article text belongs in `<span lang="ar" dir="rtl">`. The stylesheet shows it larger than the English around it.
 It uses Amiri Quran, which the verse at the top of the page already loads, and Latin letters such as ḥ and ṣ come from a
@@ -32,7 +32,7 @@ It uses Amiri Quran, which the verse at the top of the page already loads, and L
 
 > ⚠️ The CMS editor saves a pixel `width` on tables. It beats `width:100%`, so the cap needs `max-width: 100% !important`.
 
-> ⚠️ `scripts/responsive-audit.mjs` pins the row and column counts of the live Dallas page tables. A CMS edit that adds an empty row fails the audit.
+`scripts/responsive-audit.mjs` checks the tables of the live Chicago page: each sits in its own wrapper and two-column tables fit a phone. It no longer pins their size, so staff can change the text.
 
 > ⚠️ A table that needs the last column on a phone (the makharij chart keeps its letters there) must stay at four columns or fewer. With five, the last column starts off screen.
 
