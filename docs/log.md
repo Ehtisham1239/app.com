@@ -35,4 +35,4 @@ Append-only. Newest entries at the bottom.
 
 - 2026-12-25: [[tracking]] updated (the marketing question no longer covers the trial button on small phones)
 
-- 2026-12-25: [[location-pages]], [[tracking]] and [[live-audit]] updated (time planner without a date library, speed measurements after idle, second machine for the smoke test); `docs/brain/ADR-005` records what the CDN panel offers; the teacher tables got their missing indexes (`20261225170000_teacher_indexes_and_policies.sql`)
+- 2026-12-25: [[location-pages]], [[tracking]] and [[live-audit]] updated (time planner without a date library, speed measurements after idle, second machine for the smoke test); `docs/brain/ADR-005` records what the CDN panel offers; added [[teacher-excellence]] (who may read which rows, and the missing indexes)

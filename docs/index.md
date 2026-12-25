@@ -29,6 +29,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
 - [[location-pages]] -- which city and state pages search engines may show, the Maghrib table and the local guides
 - [[markdown-copies]] -- the Markdown version of public pages that AI assistants can ask for
+- [[teacher-excellence]] -- staff screen for teacher assessments and training, and who may read which rows
 
 ## decisions
 

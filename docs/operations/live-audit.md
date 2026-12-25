@@ -13,7 +13,7 @@ sources:
   - code: scripts/live-site-reachable.sh
   - code: scripts/lib/analytics-guard.mjs
   - code: .github/workflows/oqc-quality-checks.yml
-verified_at: 04876eb
+verified_at: 9711dd3
 ---
 
 # Live site audit

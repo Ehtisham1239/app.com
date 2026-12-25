@@ -8,7 +8,7 @@ sources:
   - code: .github/workflows/oqc-quality-checks.yml
   - code: scripts/verify-build-assets.mjs
   - ext: https://nextjs.org/blog/december-2026-security-release
-verified_at: ff1c388
+verified_at: 9711dd3
 ---
 
 # Package and security updates
