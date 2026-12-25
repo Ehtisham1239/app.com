@@ -18,6 +18,9 @@ test("analytics and ads requests are recognised", () => {
     "https://k.clarity.ms/collect",
     "https://connect.facebook.net/en_US/fbevents.js",
     "https://www.facebook.com/tr?id=1&ev=PageView",
+    "https://www.google.com/g/collect?v=2&tid=G-57TGPTDNT4",
+    "https://www.google.com/ccm/collect?tid=AW-1",
+    "https://pagead2.googlesyndication.com/ccm/collect?tid=AW-1&en=page_view",
   ]) assert.equal(isAnalyticsRequest(url), true, url);
 });
 
@@ -27,6 +30,7 @@ test("site pages, fonts, images and ordinary links are not blocked", () => {
     "https://www.onlinequrancollege.com/_next/static/chunks/app.js",
     "https://www.onlinequrancollege.com/brand/logo.svg",
     "https://www.facebook.com/onlinequrancollege",
+    "https://www.google.com/search?q=online+quran+college",
     "https://evil-googletagmanager.com.example/x",
     "not a url",
   ]) assert.equal(isAnalyticsRequest(url), false, url);
@@ -56,6 +60,9 @@ test("remote Lighthouse keeps the tag scripts but blocks every hit endpoint", ()
   const src = read("scripts/performance-audit.mjs");
   assert.match(src, /blockedUrlPatterns: remote \? LIGHTHOUSE_ANALYTICS_BEACONS :/);
   assert.ok(LIGHTHOUSE_ANALYTICS_BEACONS.some((p) => p.includes("google-analytics.com/g/collect")));
+  // gtag resends a blocked hit to www.google.com/g/collect, so blocking google-analytics.com alone is not enough.
+  assert.ok(LIGHTHOUSE_ANALYTICS_BEACONS.includes("*google.com/g/collect*"));
+  assert.ok(LIGHTHOUSE_ANALYTICS_BEACONS.includes("*googlesyndication.com/ccm/*"));
   assert.ok(LIGHTHOUSE_ANALYTICS_BEACONS.some((p) => p.includes("clarity.ms/collect")));
   assert.ok(LIGHTHOUSE_ANALYTICS_BEACONS.some((p) => p.includes("facebook.com/tr")));
   assert.ok(!LIGHTHOUSE_ANALYTICS_BEACONS.some((p) => p.includes("gtm.js") || p.includes("gtag/js")));

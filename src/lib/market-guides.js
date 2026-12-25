@@ -27,9 +27,12 @@ export const UK_CITY_GUIDES = {
 };
 
 // Country-specific guidance for online learners. Fees, offers and teacher availability are coordinator-confirmed.
+// Sources marked `business` are rules the college itself follows (advertising, spam, licensing).
+// They stay on record here and in llms.txt, but the country pages show families only the useful ones.
+export const familySources = (guide) => guide.sources.filter((source) => !source.business);
 export const MARKET_GUIDES = {
   "united-kingdom": {
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-25",
     title: "Planning online Quran lessons around UK family life",
     sections: [
       { title: "Plan around UK local time", text: "Give Admissions your preferred weekday and a time in the UK, then use the lesson planner to check the date. The UK switches between GMT and British Summer Time. If Tuesday at 5 p.m. works after school, ask the coordinator to check that it can stay at 5 p.m. UK time when clocks change.", path: "/free-trial?country=United+Kingdom&currency=GBP", link: "Request a trial in UK time" },
@@ -39,14 +42,15 @@ export const MARKET_GUIDES = {
     ],
     sources: [
       { name: "GOV.UK: when the clocks change", url: "https://www.gov.uk/when-do-the-clocks-change" },
-      { name: "ICO: direct marketing and PECR", url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/" },
-      { name: "ICO: marketing to children", url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/can-we-use-children-s-personal-information-for-direct-marketing-purposes/" },
-      { name: "ICO: cookies and similar technologies", url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/" },
-      { name: "ASA/CAP: testimonials and endorsements", url: "https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html" }
+      { name: "GOV.UK: school term and holiday dates", url: "https://www.gov.uk/school-term-holiday-dates" },
+      { name: "ICO: direct marketing and PECR", url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/", business: true },
+      { name: "ICO: marketing to children", url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/can-we-use-children-s-personal-information-for-direct-marketing-purposes/", business: true },
+      { name: "ICO: cookies and similar technologies", url: "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/", business: true },
+      { name: "ASA/CAP: testimonials and endorsements", url: "https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html", business: true }
     ]
   },
   "united-states": {
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-25",
     title: "Planning online Quran lessons across US time zones",
     sections: [
       { title: "Choose your city and actual lesson date", text: "The United States spans multiple time zones. Most locations observe daylight saving time, while Hawaii and most of Arizona do not; local exceptions also exist. Send the learner’s city, a date and two times that could work. If a parent joins the first lesson from another time zone, share the same calendar invitation after Admissions confirms the slot.", path: "/free-trial?country=United+States&currency=USD", link: "Discuss a US lesson time" },
@@ -56,12 +60,12 @@ export const MARKET_GUIDES = {
     ],
     sources: [
       { name: "US Department of Transportation: daylight saving time", url: "https://www.transportation.gov/regulations/daylight-saving-time" },
-      { name: "FTC: COPPA frequently asked questions", url: "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions" },
-      { name: "FTC: CAN-SPAM compliance guide", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" }
+      { name: "FTC: COPPA frequently asked questions", url: "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions", business: true },
+      { name: "FTC: CAN-SPAM compliance guide", url: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business", business: true }
     ]
   },
   canada: {
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-25",
     title: "Planning online Quran lessons across Canadian time zones",
     sections: [
       { title: "Use the learner's province, city and date", text: "Canada spans several time zones and daylight-saving rules vary by province and territory. If the learner is in Vancouver and a parent joins from Toronto, start with the Vancouver date and time. Confirm the time on both devices before the lesson.", path: "/free-trial?country=Canada&currency=USD", link: "Discuss a Canadian lesson time" },
@@ -71,14 +75,17 @@ export const MARKET_GUIDES = {
     ],
     sources: [
       { name: "National Research Council: Canada's official time and time zones", url: "https://www.cnrc.canada.ca/en/certifications-evaluations-standards/canadas-official-time/time-zones-daylight-saving-time" },
-      { name: "CRTC: CASL Act, regulations and guidelines", url: "https://crtc.gc.ca/eng/internet/anti/reg.htm" },
-      { name: "CRTC: CASL frequently asked questions", url: "https://crtc.gc.ca/eng/com500/faq500.htm" },
-      { name: "Office of the Privacy Commissioner: meaningful consent", url: "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/appropriate-handling-of-personal-information/collecting-personal-information-and-consent/consent/gl_omc_201805/" },
-      { name: "Office of the Privacy Commissioner: children's privacy code", url: "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/protection-of-children-for-businesses/childrens-privacy-code/children-code-final-report-2026/" }
+      { name: "Government of British Columbia: year-round Pacific time", url: "https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time" },
+      { name: "Government of Alberta: new time system", url: "https://www.alberta.ca/albertas-new-time-system-abt" },
+      { name: "Government of Manitoba: time change", url: "https://www.gov.mb.ca/timechange/" },
+      { name: "CRTC: CASL Act, regulations and guidelines", url: "https://crtc.gc.ca/eng/internet/anti/reg.htm", business: true },
+      { name: "CRTC: CASL frequently asked questions", url: "https://crtc.gc.ca/eng/com500/faq500.htm", business: true },
+      { name: "Office of the Privacy Commissioner: meaningful consent", url: "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/appropriate-handling-of-personal-information/collecting-personal-information-and-consent/consent/gl_omc_201805/", business: true },
+      { name: "Office of the Privacy Commissioner: children's privacy code", url: "https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/protection-of-children-for-businesses/childrens-privacy-code/children-code-final-report-2026/", business: true }
     ]
   },
   australia: {
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-25",
     title: "Planning online Quran lessons across Australian time zones",
     sections: [
       { title: "Choose your state, city and lesson date", text: "Australian states and territories do not all follow the same daylight-saving rules. Sydney, Melbourne and Adelaide can change seasonal offsets, while Brisbane, Perth and Darwin do not observe daylight saving. If the trial is during a school holiday, also share a regular term-time slot. Check the date in the planner before asking Admissions to confirm it.", path: "/free-trial?country=Australia&currency=AUD", link: "Discuss an Australian lesson time" },
@@ -89,15 +96,15 @@ export const MARKET_GUIDES = {
     ],
     sources: [
       { name: "Fair Work Ombudsman: daylight saving in Australia", url: "https://www.fairwork.gov.au/tools-and-resources/library/K600489_Daylight-saving-in-Australia" },
-      { name: "ACMA: avoid sending spam", url: "https://www.acma.gov.au/avoid-sending-spam" },
-      { name: "ACMA: email and SMS unsubscribe rules", url: "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf" },
-      { name: "ACCC: false or misleading claims", url: "https://www.accc.gov.au/consumers/advertising-and-promotions/false-or-misleading-claims" },
-      { name: "ACCC: online reviews", url: "https://www.accc.gov.au/consumers/advertising-and-promotions/online-reviews-for-product-and-services" },
+      { name: "ACMA: avoid sending spam", url: "https://www.acma.gov.au/avoid-sending-spam", business: true },
+      { name: "ACMA: email and SMS unsubscribe rules", url: "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf", business: true },
+      { name: "ACCC: false or misleading claims", url: "https://www.accc.gov.au/consumers/advertising-and-promotions/false-or-misleading-claims", business: true },
+      { name: "ACCC: online reviews", url: "https://www.accc.gov.au/consumers/advertising-and-promotions/online-reviews-for-product-and-services", business: true },
       { name: "ACCC: buying online from overseas businesses", url: "https://www.accc.gov.au/consumers/buying-products-and-services/buying-online" }
     ]
   },
   "united-arab-emirates": {
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-25",
     title: "Planning online Quran lessons across the UAE",
     sections: [
       { title: "Choose your emirate and Gulf Standard Time", text: "Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah and Umm Al Quwain use Asia/Dubai time (UTC+4). Share a realistic window around school, work and family commitments; the coordinator confirms teacher availability and the final recurring timetable.", path: "/free-trial?country=United+Arab+Emirates&currency=AED", link: "Discuss a UAE lesson time" },
@@ -106,11 +113,12 @@ export const MARKET_GUIDES = {
       { title: "How can a child fit Hifz around the school week?", text: "Tell Admissions when school and activities finish in Gulf Standard Time. Ask how new memorisation and revision will fit into the same week, and start with a practice routine your child can keep on school days.", path: "/blog/online-hifz-classes-uae-routine", link: "Plan a UAE Hifz routine" }
     ],
     sources: [
-      { name: "UAE Government: licensing private educational institutes", url: "https://u.ae/en/information-and-services/education/licensing-private-educational-institutes" },
-      { name: "Abu Dhabi Department of Economic Development: licensing requirements", url: "https://www.added.gov.ae/en/set-up/establish-your-business/licensing-requirements" },
-      { name: "UAE Government: National Economic Register", url: "https://u.ae/en/information-and-services/business/important-digital-services/national-economic-register" },
-      { name: "UAE Media Council: Advertiser Permit", url: "https://uaemc.gov.ae/en/guidelines/" },
-      { name: "Google Business Profile: eligibility", url: "https://support.google.com/business/answer/13763036?hl=en" }
+      { name: "UAE Ministry of Education: school calendar for 2026-2027 and the two years after", url: "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MOE-announces-the-academic-calendar-for-the-next-3-years.aspx" },
+      { name: "UAE Government: licensing private educational institutes", url: "https://u.ae/en/information-and-services/education/licensing-private-educational-institutes", business: true },
+      { name: "Abu Dhabi Department of Economic Development: licensing requirements", url: "https://www.added.gov.ae/en/set-up/establish-your-business/licensing-requirements", business: true },
+      { name: "UAE Government: National Economic Register", url: "https://u.ae/en/information-and-services/business/important-digital-services/national-economic-register", business: true },
+      { name: "UAE Media Council: Advertiser Permit", url: "https://uaemc.gov.ae/en/guidelines/", business: true },
+      { name: "Google Business Profile: eligibility", url: "https://support.google.com/business/answer/13763036?hl=en", business: true }
     ]
   }
 };

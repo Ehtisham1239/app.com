@@ -18,3 +18,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-04: added [[tracking]] (tracking audit fix: one conversion per saved lead, duplicate tags removed)
 
 - 2026-12-04: [[tracking]] updated (removed the site's second Ads tag set-up, which dropped conversions fired after page load)
+
+- 2026-12-25: [[rich-tables]] updated (three and four column tables fit phones, own links, Arabic size); new evidence and checkpoint notes in `docs/brain/`

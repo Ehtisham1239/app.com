@@ -2,18 +2,25 @@
 title: CMS tables on public pages
 type: subsystem
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-25
 sources:
   - code: src/app/globals.css
   - code: src/lib/sanitize.js
   - code: scripts/responsive-audit.mjs
-verified_at: 265930e
+verified_at: 2e70d81
 ---
 
 # CMS tables on public pages
 
 `cleanHtml` keeps the widths authored in the CMS editor and wraps each table in `.article-table-scroll`.
-Two-column tables are capped at the container width; wider tables scroll inside the wrapper.
+Two-column tables are capped at the container width. Tables with three or four columns wrap their text and fit a phone
+(rowspans included); they scroll only when a single word is too long. Tables with five or more columns, or with colspans,
+keep their natural width and scroll inside the wrapper.
+
+Links in CMS text that point to our own site, full or relative, are rendered as plain internal links: same tab, no `rel`.
+Links to other sites open in a new tab with `noopener noreferrer`.
+
+Arabic in article text belongs in `<span lang="ar" dir="rtl">`. The stylesheet shows it larger than the English around it.
 
 > ⚠️ The CMS editor saves a pixel `width` on tables. It beats `width:100%`, so the cap needs `max-width: 100% !important`.
 

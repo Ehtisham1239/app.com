@@ -1,6 +1,16 @@
 import sanitizeHtml from "sanitize-html";
 import { restoreLegacyParagraphTables } from "./legacy-table-markup.js";
 
+// Editors often paste our own pages as full https:// links. Left as they are, those links open
+// a new tab and hide the referrer, so analytics counts the next page as a new "Direct" visit.
+const ownSite = /^https?:\/\/(?:www\.)?onlinequrancollege\.com(?=[/?#]|$)/i;
+
+// "/blog/x" for a link to one of our own pages, null for everything else.
+function ownPath(href = "") {
+  const path = ownSite.test(href) ? href.replace(ownSite, "").replace(/^(?!\/)/, "/") : href;
+  return /^\/(?!\/)/.test(path) ? path : null;
+}
+
 // Admin-written HTML is cleaned before it is rendered on the public site.
 // Keep table structure and a narrow, safe set of presentation attributes so the
 // public page preserves the rows, columns, widths and alignment authored in CMS.
@@ -62,6 +72,8 @@ const options = {
   allowedSchemes: ["http", "https", "mailto", "tel"],
   transformTags: {
     a: (tagName, attribs) => {
+      const path = ownPath(attribs.href);
+      if (path) return { tagName, attribs: { href: path, ...(attribs.title ? { title: attribs.title } : {}) } };
       const external = /^https?:\/\//i.test(attribs.href || "");
       return {
         tagName,
