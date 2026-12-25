@@ -9,7 +9,7 @@ sources:
   - code: src/app/globals.css
   - code: scripts/check-tajweed-colours.mjs
   - code: supabase/migrations/20261225180000_tajweed_guide_corrections.sql
-verified_at: PENDING
+verified_at: 8635e34
 ---
 
 # Colours in the Tajweed guides

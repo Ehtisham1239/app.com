@@ -10,7 +10,7 @@ sources:
   - code: scripts/lesson-plates/export.mjs
   - code: src/lib/image-manifest.json
   - code: src/lib/legacy-image-redirects.js
-verified_at: PENDING
+verified_at: 8635e34
 ---
 
 # Lesson plates, the drawn pictures
