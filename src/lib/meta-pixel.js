@@ -67,3 +67,10 @@ export function createMetaPixelController(win, pixelId) {
   }
   return { grant, revoke, isActive: () => active };
 }
+
+// Room the marketing question takes at the bottom of a phone screen: 120 px at 360 px wide, with a little air.
+export const MARKETING_QUESTION_SPACE = 130;
+/** True while the question would lie over the page's main button on a phone. It then waits until the visitor scrolls. */
+export function coversMainButton({ width, height, top, bottom }) {
+  return width < 640 && top < height && bottom > height - MARKETING_QUESTION_SPACE;
+}

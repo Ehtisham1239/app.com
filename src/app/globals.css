@@ -599,6 +599,10 @@ a.card-tinted:focus-visible .card-arrow { background: var(--card-ink); color: #f
 .mobile-action-bar[data-shown="true"] { transform: none; visibility: visible; transition: transform .25s ease; }
 @media (prefers-reduced-motion: reduce) { .mobile-action-bar, .mobile-action-bar[data-shown="true"] { transition: none; } }
 @media print { .mobile-action-bar { display: none !important; } }
+/* The marketing question sits above the trial bar, so the bar stays usable before a choice is made. */
+@media (max-width: 1023px) {
+  .mobile-action-bar[data-shown="true"] ~ .marketing-question { bottom: calc(3.45rem + max(.6rem, env(safe-area-inset-bottom))); }
+}
 
 /* Phones: card rows scroll sideways with snapping instead of stacking into a very long page. */
 @media (max-width: 639px) {
