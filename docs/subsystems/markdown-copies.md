@@ -4,7 +4,7 @@ type: subsystem
 created: 2026-12-25
 updated: 2026-12-25
 sources:
-  - code: src/app/md/[[...path]]/route.js
+  - code: src/app/md
   - code: src/lib/markdown-agent.js
   - code: next.config.mjs
   - code: tests/markdown-agents.test.mjs
