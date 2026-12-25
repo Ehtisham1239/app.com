@@ -22,7 +22,7 @@ sources:
   - code: public/usa-quran-classes/states/index.html
   - code: supabase/migrations/20261226010000_teachers_and_course_lengths.sql
   - code: src/app/llms.txt/route.js
-verified_at: f0d6cad
+verified_at: fcfae20
 ---
 
 # How the site's words are written, and where they live

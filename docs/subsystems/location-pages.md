@@ -19,7 +19,7 @@ sources:
   - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
   - code: supabase/migrations/20261225150000_city_local_guides.sql
   - code: supabase/migrations/20261225210000_plain_copy.sql
-verified_at: db2c328
+verified_at: fcfae20
 ---
 
 # City, state and country pages
