@@ -8,7 +8,7 @@ sources:
   - code: src/lib/sanitize.js
   - code: src/components/site/content-image.jsx
   - code: scripts/responsive-audit.mjs
-verified_at: 0e628a0
+verified_at: 77ef0cc
 ---
 
 # CMS tables on public pages
@@ -18,7 +18,7 @@ Two-column tables are capped at the container width. Tables with three or four c
 (rowspans included); they scroll only when a single word is too long. Tables with five or more columns, or with colspans,
 keep their natural width and scroll inside the wrapper.
 
-Links in CMS text that point to our own site, full or relative, are rendered as plain internal links: same tab, no `rel`.
+Links in CMS text that point to our own site, full or relative, are rendered as plain internal links: same tab, no `rel`. A trailing slash (`/pricing/`) is dropped, because that address answers with a redirect first.
 Links to other sites open in a new tab with `noopener noreferrer`.
 
 Arabic in article text belongs in `<span lang="ar" dir="rtl">`. The stylesheet shows it larger than the English around it.

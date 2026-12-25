@@ -25,6 +25,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[tracking]] -- Google tags, consent, and how a saved lead is counted once
 - [[academic-subjects]] -- academic tuition category, its page and what it must not claim
 - [[assistant-facts]] -- /llms-full.txt facts file that trains the Hatchium chatbot
+- [[rich-tables]] -- tables, links and Arabic inside CMS text, and how they fit a phone
 
 ## decisions
 
@@ -38,6 +39,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 
 - [[mcp-servers]] -- free project MCP server (Chrome DevTools) for the SEO agent, and why paid ones are left out
 - [[meta-description-audit]] -- Bing title/description length audit and where each kind of description is fixed
+- [[live-audit]] -- the read-only audit of the live site after each merge, and why a red run needs reading
 
 ## history
 

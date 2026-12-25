@@ -65,18 +65,18 @@ export const SEARCH_INTENTS = {
     "phrase": "online Quran classes in the UK",
     "heading": "Online Quran classes in the UK",
     "description": "Live one-to-one online Quran classes in the UK for children and adults. Plan around GMT or BST, compare courses and ask for a written GBP fee quote.",
-    "intro": "Learn Quran online in the UK with a teacher who listens to your recitation. Start with Noorani Qaida, work on Tajweed or plan Hifz. Use the actual date to check GMT or British Summer Time, then compare GBP fees before booking."
+    "intro": "Learn Quran online in the UK with a teacher who listens to your recitation. Our online Quran classes in the UK are live and one-to-one, for children and adults. Start with Noorani Qaida, work on Tajweed or plan Hifz, at an hour that suits you in UK time and with fees shown in GBP."
   },
   "/locations/canada": {
     "phrase": "online Quran classes in Canada",
     "heading": "Online Quran classes in Canada",
-    "intro": "Find live one-to-one Quran lessons in Canada for children and adults. Use your own city and date rather than assuming Toronto time. Ask for the total in USD and check what your payment provider would charge in CAD."
+    "intro": "Our online Quran classes in Canada are live and one-to-one, for children and adults. Tell us your city and we plan the lesson in your own time zone, from St. John’s to Vancouver. Fees are quoted in USD, so check what your card provider would charge in Canadian dollars."
   },
   "/locations/australia": {
     "phrase": "online Quran classes in Australia",
     "heading": "Online Quran classes in Australia",
     "description": "Live one-to-one online Quran classes in Australia for kids and adults. Compare a time in your city, see indicative AUD fees and discuss a trial.",
-    "intro": "Looking for a one-to-one Quran lesson after school or work in Australia? Choose Sydney, Melbourne, Brisbane, Adelaide or Perth and enter a lesson date so the planner can account for daylight saving. Compare estimated fees in AUD before you request a trial."
+    "intro": "Our online Quran classes in Australia are live and one-to-one, at a time after school or work. Choose Sydney, Melbourne, Brisbane, Adelaide or Perth and the planner allows for daylight saving on your date. Compare estimated fees in AUD, then request a trial."
   },
   "/locations/united-states": {
     "phrase": "online Quran classes in the USA",
