@@ -32,3 +32,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-25: added [[package-updates]] (Next.js 16.5.3 security update) and [[markdown-copies]]; [[live-audit]] updated (the smoke check names page text directly)
 
 - 2026-12-25: [[package-updates]] and [[live-audit]] updated (last four panel findings; connection failures on GitHub machines); `docs/brain/ADR-003` notes that bold questions count
+
+- 2026-12-25: [[tracking]] updated (the marketing question no longer covers the trial button on small phones)

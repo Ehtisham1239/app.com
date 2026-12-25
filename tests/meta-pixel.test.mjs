@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { metaPixelId, readMetaPixelConsent, saveMetaPixelConsent, createMetaPixelController, META_PIXEL_CONSENT_KEY } from "../src/lib/meta-pixel.js";
+import { readFileSync } from "node:fs";
+import { coversMainButton, metaPixelId, readMetaPixelConsent, saveMetaPixelConsent, createMetaPixelController, META_PIXEL_CONSENT_KEY } from "../src/lib/meta-pixel.js";
 
 // Test-only Pixel ID. The fake document records script loads; no network requests occur.
 const id = "1234567890123456";
@@ -80,4 +81,18 @@ test("accepting after withdrawal restores consent without reinitializing the pix
   ]);
   assert.equal(calls(win).filter(call => call[0] === "init").length, 1);
   assert.equal(pixel.isActive(), true);
+});
+
+test("on small phones the question waits while it would cover the main button", () => {
+  // Measured on 25 Dec 2026: the home button at 360x640 and at 390x844, and a city page button at 360x640.
+  assert.equal(coversMainButton({ width: 360, height: 640, top: 492, bottom: 546 }), true);
+  assert.equal(coversMainButton({ width: 360, height: 640, top: 537, bottom: 583 }), true);
+  assert.equal(coversMainButton({ width: 390, height: 844, top: 433, bottom: 487 }), false);
+  assert.equal(coversMainButton({ width: 360, height: 640, top: 380, bottom: 434 }), false, "scrolled up and out of the way");
+  assert.equal(coversMainButton({ width: 360, height: 640, top: 900, bottom: 954 }), false, "the button is further down the page");
+  assert.equal(coversMainButton({ width: 1280, height: 640, top: 560, bottom: 614 }), false, "on wide screens the question sits in a corner");
+  const component = readFileSync(new URL("../src/components/site/meta-pixel.jsx", import.meta.url), "utf8");
+  assert.match(component, /saved === null \? window\.setTimeout\(askWhenClear, 0\)/);
+  assert.match(component, />Accept</); assert.match(component, />Decline</); assert.match(component, /href="\/privacy-policy"/);
+  assert.match(readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8"), /\.mobile-action-bar\[data-shown="true"\] ~ \.marketing-question \{ bottom:/);
 });

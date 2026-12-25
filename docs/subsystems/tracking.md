@@ -2,7 +2,7 @@
 title: Tracking and lead conversions (GTM, GA4, Google Ads)
 type: subsystem
 created: 2026-12-04
-updated: 2026-12-14
+updated: 2026-12-25
 sources:
   - code: src/lib/analytics.js
   - code: src/lib/conversion-events.js
@@ -10,6 +10,8 @@ sources:
   - code: public/usa-quran-classes/index.html
   - code: public/usa-quran-classes/thank-you/index.html
   - code: src/components/site/analytics.jsx
+  - code: src/components/site/meta-pixel.jsx
+  - code: src/lib/meta-pixel.js
   - code: src/components/site/contact-form.jsx
   - code: scripts/analytics-install-smoke.mjs
   - code: AGENTS.md
@@ -55,6 +57,15 @@ pages repeat the same rules inline.
 
 > ⚠️ On the US thank-you page the cookie choice is read asynchronously: anything that depends on it
 > must wait for `window.OQC_CONSENT_READY`.
+
+## Meta Pixel question
+
+The Pixel loads only after Accept (`src/components/site/meta-pixel.jsx`, `src/lib/meta-pixel.js`). On phones the question is a
+small box at the bottom, above the trial bar once that bar is shown.
+
+> ⚠️ Until 25 Dec 2026 the box covered the whole "Register for free" button on a 360x640 screen. The question now waits for a
+> scroll while a trial button lies under it (`coversMainButton`). It appears only on the live host name, so a local copy or a
+> preview never shows it: test it under the real host name with the network answered from the local build.
 
 Checks: `npm test` (analytics, usa-landing, conversion-events). `scripts/analytics-install-smoke.mjs`
 only loads tags on the live host, so run it against production after a deploy.
