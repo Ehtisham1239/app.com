@@ -8,6 +8,9 @@ export const AGE_BANDS = [
   { value: "adult", label: "Adult (18+)" },
 ];
 
+// The one line above an article's title; articles with the same one are offered under "Keep reading".
+export const ARTICLE_CATEGORIES = ["Adult learning", "First steps", "Hifz", "Meaning & Arabic", "Parents & children", "Tajweed", "Teachers", "Where you live"];
+
 export const LEVELS = [
   { value: "beginner", label: "Beginner" },
   { value: "intermediate", label: "Intermediate" },

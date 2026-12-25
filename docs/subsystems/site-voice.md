@@ -13,7 +13,10 @@ sources:
   - code: tests/plain-words.test.mjs
   - code: scripts/keyword-coverage.mjs
   - code: supabase/migrations/20261225210000_plain_copy.sql
-verified_at: db2c328
+  - code: supabase/migrations/20261225230000_article_rewrites.sql
+  - code: tests/article-rewrites-migration.test.mjs
+  - code: src/lib/constants.js
+verified_at: b406cfa
 ---
 
 # How the site's words are written, and where they live
@@ -35,6 +38,23 @@ happens in a lesson.
 `tests/plain-words.test.mjs` fails when one of the old phrases returns to the site's own code. It cannot see the CMS, so read
 a new page aloud before publishing it.
 
+## Articles
+
+- One subject per article. If another article already answers the question, link to it instead of saying it again.
+- About 400 to 850 words. Give the answer first, then a table, a plan or a list that a parent can use the same day.
+- Name the source beside the fact: surah and ayah, hadith collection and number, the official page for school terms and clock
+  changes. Say which year a date belongs to.
+- Eight categories (`ARTICLE_CATEGORIES` in `src/lib/constants.js`; the editor offers only these) and at most three short tags.
+- Titles in sentence case that say what the reader gets. A search title of its own only when the title is too long.
+- An article that carries a teacher's name is shown to that teacher after a rewrite.
+
+> ⚠️ The first blog page holds 13 articles and later pages 12 (`getPostPage`), because one wide card and twelve small ones
+> leave no gap in rows of two or three. Another number brings the gap back.
+
+On 25 December 2026, 55 long articles of that month were written again (20261225230000), because they said the same things in
+the same order. The database keeps the older versions in `content_revisions`; the panel has no button for them, so bringing one
+back takes an SQL update.
+
 ## Where the words are
 
 | Words | Where |
@@ -44,6 +64,7 @@ a new page aloud before publishing it.
 | Text shared by all country and city pages | `location-page.jsx`; see [[location-pages]] |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
+| Articles | CMS; 55 last rewritten by `20261225230000_article_rewrites.sql` |
 | Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
 | US advertising page | `public/usa-quran-classes/index.html` |
 
