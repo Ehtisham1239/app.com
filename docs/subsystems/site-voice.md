@@ -17,7 +17,9 @@ sources:
   - code: supabase/migrations/20261225234500_older_articles.sql
   - code: tests/article-rewrites-migration.test.mjs
   - code: src/lib/constants.js
-verified_at: b406cfa
+  - code: src/components/site/blog-index.jsx
+  - code: src/app/llms.txt/route.js
+verified_at: f0d6cad
 ---
 
 # How the site's words are written, and where they live
@@ -61,6 +63,9 @@ older versions in `content_revisions`; the panel has no button for them, so brin
 
 "Keep reading" under an article prefers the reader's own country and puts other countries last. It knows the country from the
 article's tags (`COUNTRY_TAGS` in `src/lib/article-resources.js`), so an article about one country needs that country as a tag.
+
+Two places in the code describe single articles in a few words: the topic lists above the cards on `/blog`
+(`src/components/site/blog-index.jsx`) and `/llms.txt`. When an article gets another subject, change its line there too.
 
 ## Where the words are
 
