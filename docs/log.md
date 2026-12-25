@@ -46,3 +46,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-25: added [[site-voice]] (plain words, where each text lives, the topic check before a merge); [[site-look]] and [[location-pages]] updated (no labels above headings, the repeated paragraph on hidden places removed)
 
 - 2026-12-25: [[site-voice]] updated (how articles are written, eight categories, 55 articles written again); new checkpoint `docs/brain/CHK-014`
+
+- 2026-12-25: [[site-voice]] and `docs/brain/CHK-014` updated (37 older articles written again, links to headings inside articles are tested)

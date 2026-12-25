@@ -35,7 +35,7 @@ export async function GET() {
     "- [Trial request and eligibility](/free-trial): a coordinator confirms the lesson time, teacher and plan.",
     "- [Country lesson guides: UK, USA, Canada, Australia, UAE](/locations)",
     ...(postSlugs.has("online-quran-classes-europe-time-zones") ? ["- [Planning lessons across European time zones](/blog/online-quran-classes-europe-time-zones): compare local lesson times and seasonal clock changes."] : []),
-    ...(postSlugs.has("arabic-for-quran-readers") ? ["- [How to start learning Quranic Arabic](/blog/arabic-for-quran-readers): a vocabulary exercise and guidance on choosing reading foundations or Arabic study."] : []),
+    ...(postSlugs.has("arabic-for-quran-readers") ? ["- [How to learn Arabic to understand the Quran](/blog/arabic-for-quran-readers): the most frequent small words of the Quran with counts, and a six-week plan."] : []),
     "- [Learning guides](/learn)",
     "- [Find an article by learning topic](/blog#blog-topics-heading)",
     "- [Plan an Australian lesson by state, city or territory](/locations/australia#australia-local-guide)",
