@@ -383,6 +383,10 @@
   .tj-clear, .tj-light, .tj-stop { --tj: #946200; }
   [class^="tj-"] { color: var(--tj); }
   .prose-oqc .tajweed-key { padding: .8rem 1rem; border-radius: .9rem; background: var(--color-gold-50); font-size: .96em; }
+  /* A verse or hadith number that opens its source. Quieter than a link to one of our own pages. */
+  .source-link { color: inherit; text-decoration: underline dotted 1px; text-underline-offset: 3px; white-space: nowrap; }
+  .source-link:hover { color: var(--color-leaf-800); text-decoration-style: solid; }
+  .board .source-link:hover { color: #fff; }
   .tajweed-swatch { padding: .1em .55em .15em; border-radius: .45em; background: var(--tj); color: #fff; font-weight: 600; }
   .prose-oqc :where(h2, h3, h4) { scroll-margin-top: 6rem; }
   .prose-oqc :where(> :first-child) { margin-top: 0; }

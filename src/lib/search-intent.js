@@ -59,7 +59,7 @@ export const SEARCH_INTENTS = {
     "phrase": "online Quran classes in the UAE",
     "heading": "Online Quran classes in the UAE",
     "description": "Live one-to-one online Quran classes in the UAE for children and adults. Compare courses, arrange lessons in Gulf Standard Time and ask for an AED quote.",
-    "intro": "Our online Quran classes in the UAE are live and one-to-one, for children and adults. Pick an hour after school or work, in Gulf Standard Time. Start with Noorani Qaida, work on Tajweed or memorise, and see the fees in AED."
+    "intro": "Our online Quran classes in the UAE are live and one-to-one, for children and adults in Dubai, Abu Dhabi, Sharjah and every other emirate. Pick an hour after school or work, in Gulf Standard Time. Start with Noorani Qaida, work on Tajweed or memorise, and see the fees in AED."
   },
   "/locations/united-kingdom": {
     "phrase": "online Quran classes in the UK",

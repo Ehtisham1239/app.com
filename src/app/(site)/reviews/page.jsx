@@ -1,4 +1,6 @@
-import { getSettings } from "@/lib/site-data";
+import { NavigationLink as Link } from "@/components/site/navigation-link";
+import { Testimonials } from "@/components/site/sections";
+import { getSettings, getTestimonials } from "@/lib/site-data";
 import { ReviewForm } from "@/components/site/review-form";
 import { ArrowUpRight, MessageCircle } from "@/components/site/icons";
 import { REVIEWS_BUTTON_DEFAULTS, googleReviewUrl, trustpilotUrl } from "@/lib/reviews-button";
@@ -8,10 +10,10 @@ import { safeJsonLd } from "@/lib/seo";
 
 export const revalidate = 3600;
 
-// The root layout template adds "· Online Quran College".
+// People look for this page to read reviews as well as to write one, so it does both (26 Dec 2026).
 export const metadata = {
-  title: "Share your experience",
-  description: "Share honest feedback about your Online Quran College classes: send it privately to our admissions team or post it publicly on Trustpilot.",
+  title: { absolute: "Online Quran College Reviews: Read or Share Yours" },
+  description: "Read what families say about Online Quran College lessons, in their own words, or tell us how your classes are going. Private feedback or a public review.",
   alternates: { canonical: "/reviews" },
 };
 
@@ -22,7 +24,7 @@ const PROMISES = [
 ];
 
 export default async function ReviewsPage() {
-  const settings = await getSettings();
+  const [settings, reviews] = await Promise.all([getSettings(), getTestimonials()]);
   const reviewSettings = settings["site.reviews_button"] || {};
   const config = {
     href: trustpilotUrl(reviewSettings.url) || REVIEWS_BUTTON_DEFAULTS.url,
@@ -31,16 +33,16 @@ export default async function ReviewsPage() {
   const profileUrl = trustpilotUrl(settings["site.social"]?.trustpilot) || "https://www.trustpilot.com/review/onlinequrancollege.com";
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${SITE_URL}/reviews#webpage`, url: `${SITE_URL}/reviews`, name: "Share your experience", description: metadata.description, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB" }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${SITE_URL}/reviews#webpage`, url: `${SITE_URL}/reviews`, name: "Online Quran College reviews", description: metadata.description, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB" }) }} />
       <CmsPageSchema path="/reviews" />
       <section className="board pb-28 pt-10 sm:pb-32 sm:pt-14">
         <div className="page-wrap relative max-w-5xl text-center lg:text-left">
           <div className="flex flex-col items-center gap-5 lg:flex-row lg:items-center">
             <div data-hero-visual className="shrink-0"><img src="/brand/mark-v2-128.png" alt="Online Quran College" width={88} height={88} className="size-[4.5rem] shrink-0 rounded-[1.4rem] bg-white p-2 shadow-[0_10px_30px_rgb(13_74_28/0.2)] sm:size-[5.5rem]" /></div>
             <div>
-              <h1 className="text-3xl leading-tight text-white sm:text-[2.6rem]">How are the classes going?</h1>
+              <h1 className="text-3xl leading-tight text-white sm:text-[2.6rem]">Online Quran College reviews</h1>
               <p className="mx-auto mt-3 max-w-xl text-[1.05rem] leading-relaxed text-white/85 lg:mx-0">
-                If you have just had a parent–teacher meeting, tell us how it went. Two minutes of honest feedback help your child’s teacher and our whole team. Write to us privately below, or post a public review on Trustpilot.
+                {reviews.length > 0 ? <>Read <a href="#families" className="font-semibold text-gold-300 underline underline-offset-4">what families say about their lessons</a>, or share your experience here. </> : "Share your experience of our lessons here. "}Two minutes of honest feedback help your child’s teacher and our whole team. Write to us privately below, or post a public review on Trustpilot.
               </p>
             </div>
           </div>
@@ -84,6 +86,17 @@ export default async function ReviewsPage() {
           </aside>
         </div>
       </section>
+
+      {reviews.length > 0 && (
+        <section id="families" className="scroll-mt-24 border-t border-gold-300 bg-cream py-14 sm:py-16" aria-labelledby="families-heading">
+          <div className="page-wrap">
+            <h2 id="families-heading" className="text-3xl text-mushaf-900">What families say about their lessons</h2>
+            <p className="mt-3 max-w-3xl text-ink-soft">These reviews were sent through the form on this page. Each one is unedited and shown with the reviewer’s permission, by first name only. Our <Link href="/editorial-standards" className="font-semibold text-leaf-700 underline underline-offset-4">editorial standards</Link> say how we handle them.</p>
+            <div className="mt-9"><Testimonials items={reviews} /></div>
+            <p className="mt-8 max-w-3xl text-ink-soft">Would you like to see for yourself? <Link href="/teachers" className="font-semibold text-leaf-700 underline underline-offset-4">Meet the teachers</Link>, look at the <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">Quran courses</Link> or <Link href="/free-trial" className="font-semibold text-leaf-700 underline underline-offset-4">try three days free</Link>.</p>
+          </div>
+        </section>
+      )}
     </>
   );
 }

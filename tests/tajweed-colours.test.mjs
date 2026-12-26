@@ -99,6 +99,6 @@ test("every rule has a colour that is readable on the article background", () =>
   }
   const page = read("src/app/(site)/blog/[slug]/page.jsx");
   assert.match(page, /const text = markArabic\(cleanHtml\(post\.body_html\)\);/);
-  assert.match(page, /articleNavigation\(colourTajweed\(text, post\.slug\)\)/);
+  assert.match(page, /articleNavigation\(linkSources\(colourTajweed\(text, post\.slug\)\)\)/);
   assert.match(page, /articleQuestionAnswers\(text\)/, "structured data uses the plain text");
 });

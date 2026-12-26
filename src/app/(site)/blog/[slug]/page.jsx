@@ -7,12 +7,13 @@ import { contentMetadata, publicImageUrl } from "@/lib/seo-metadata";
 import { articleNavigation } from "@/lib/article-navigation";
 import { articleResources, relatedArticles } from "@/lib/article-resources";
 import { ArticleTools } from "@/components/site/article-tools";
-import { articleDates, articleAuthor, blogPosting } from "@/lib/blog-seo";
+import { articleDates, articleAuthor, authorPath, blogPosting } from "@/lib/blog-seo";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/site/sections";
 import { ALL_POSTS_LIMIT, getPlans, getPost, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
 import { cleanHtml } from "@/lib/sanitize";
+import { linkSources } from "@/lib/source-links";
 import { colourTajweed, markArabic } from "@/lib/tajweed-html";
 import { formatDate, truncate, stripHtml, whatsappLink } from "@/lib/format";
 import { SITE_URL } from "@/lib/config";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }) {
   const metadata = contentMetadata({ ...post, published_at: dates.published, updated_at: dates.modified }, { path: `/blog/${post.slug}`, description, type: "article" });
   return {
     ...metadata,
-    authors: [{ name: author.name, ...(author["@type"] === "Organization" ? { url: `${SITE_URL}/about` } : {}) }],
+    authors: [{ name: author.name, url: `${SITE_URL}${authorPath(post.author_name)}` }],
     twitter: { ...metadata.twitter, images: metadata.openGraph.images },
   };
 }
@@ -63,7 +64,7 @@ export default async function PostPage({ params }) {
     ? `/free-trial?${new URLSearchParams({ country: market.name, currency: market.currency })}#trial-form`
     : "/free-trial#trial-form";
   const text = markArabic(cleanHtml(post.body_html));
-  const { html, headings } = articleNavigation(colourTajweed(text, post.slug));
+  const { html, headings } = articleNavigation(linkSources(colourTajweed(text, post.slug)));
   const visual = { src: post.cover_url, alt: post.cover_alt }, dates = articleDates(post), author = articleAuthor(post.author_name);
   const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Articles", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }];
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I read your article and would like to book a free trial.");
@@ -80,7 +81,7 @@ export default async function PostPage({ params }) {
       <article className="blog-article bg-white">
         <PageHero path={`/blog/${post.slug}`} eyebrow={post.category} title={post.title} visual={<ContentImage src={visual.src} alt={visual.alt} priority sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 4rem), (max-width: 1216px) 46vw, 550px" className="block aspect-[3/2] w-full object-cover object-center" />}>
           <nav aria-label="Breadcrumb" className="mt-5 text-sm text-ink-soft"><Link href="/" prefetch={false}>Home</Link> / <Link href="/blog" className="underline">Articles</Link></nav>
-          <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-soft">{author["@type"] === "Organization" ? <Link href="/about" className="underline underline-offset-4">{author.name}</Link> : <span>{author.name}</span>}{dates.published && <span>Published <time dateTime={dates.published}>{formatDate(dates.published, "UTC")}</time></span>}{dates.showModified && <span>Updated <time dateTime={dates.modified}>{formatDate(dates.modified, "UTC")}</time></span>}{readingMinutes > 0 && <span>{readingMinutes} min read</span>}<Link href="/editorial-standards" className="underline underline-offset-4">How we write</Link></p>
+          <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-soft"><Link href={authorPath(post.author_name)} rel="author" className="underline underline-offset-4">{author.name}</Link>{dates.published && <span>Published <time dateTime={dates.published}>{formatDate(dates.published, "UTC")}</time></span>}{dates.showModified && <span>Updated <time dateTime={dates.modified}>{formatDate(dates.modified, "UTC")}</time></span>}{readingMinutes > 0 && <span>{readingMinutes} min read</span>}<Link href="/editorial-standards" className="underline underline-offset-4">How we write</Link></p>
         </PageHero>
         <div className="page-wrap article-layout">
           <aside className="article-sidebar order-first min-w-0 lg:order-last" aria-label="Article navigation and learning resources">

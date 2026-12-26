@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/chrome";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
-import { getPublishedSlugs, getTeacher, getTeachers } from "@/lib/site-data";
+import { getPublishedSlugs, getQuranCourses, getTeacher, getTeachers } from "@/lib/site-data";
 import { teacherCourses } from "@/lib/teacher-courses";
 import { truncate } from "@/lib/format";
 import { teacherDescription } from "@/lib/teacher-description";
@@ -32,7 +32,8 @@ export default async function TeacherPage({ params }) {
   const t = await getTeacher(slug);
   if (!t) notFound();
   const person = teacherPerson(t, SITE_URL);
-  const courses = teacherCourses(t);
+  const summaries = new Map((await getQuranCourses()).map((course) => [`/courses/${course.slug}`, course.summary]));
+  const courses = teacherCourses(t).map((course) => ({ ...course, summary: summaries.get(course.href) }));
   // Every other public teacher, so each profile is linked from all the rest.
   const others = (await getTeachers()).filter((x) => x.slug && x.slug !== t.slug);
   const first = t.display_name.split(" ").slice(-1)[0];
@@ -42,7 +43,7 @@ export default async function TeacherPage({ params }) {
       {person && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ "@context": "https://schema.org", ...person }) }} />}
       <PageHero path={`/teachers/${t.slug}`} art="teachers" title={t.display_name} intro={t.headline}>
         <Link href="/teachers" className="mt-4 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">All teachers</Link>
-        <div className="mt-4 flex items-center gap-5">{t.photo_url ? <span className="teacher-profile-portrait block size-28 shrink-0 overflow-hidden"><ContentImage src={t.photo_url} alt={t.display_name} sizes="112px" className="block size-full object-cover object-[50%_30%]" /></span> : <span className="teacher-profile-portrait grid size-28 shrink-0 place-items-center overflow-hidden bg-white font-display text-5xl font-bold text-leaf-700" aria-hidden="true">{teacherInitial(t.display_name)}</span>}<p className="leading-relaxed text-ink">{t.years_experience ? <span className="block">{t.years_experience}+ years of teaching</span> : null}{t.languages?.length ? <span className="block">Teaches in {t.languages.join(", ").replace(/,([^,]*)$/, " and$1")}</span> : null}</p></div>
+        <div className="mt-4 flex items-center gap-5">{t.photo_url ? <span className="teacher-profile-portrait block size-28 shrink-0 overflow-hidden"><ContentImage src={t.photo_url} alt={t.display_name} priority sizes="112px" className="block size-full object-cover object-[50%_30%]" /></span> : <span className="teacher-profile-portrait grid size-28 shrink-0 place-items-center overflow-hidden bg-white font-display text-5xl font-bold text-leaf-700" aria-hidden="true">{teacherInitial(t.display_name)}</span>}<p className="leading-relaxed text-ink">{t.years_experience ? <span className="block">{t.years_experience}+ years of teaching</span> : null}{t.languages?.length ? <span className="block">Teaches in {t.languages.join(", ").replace(/,([^,]*)$/, " and$1")}</span> : null}</p></div>
       </PageHero>
       <div className="page-wrap grid gap-10 py-16 lg:grid-cols-[1fr_18rem]">
         <div className="prose-oqc">
@@ -62,7 +63,7 @@ export default async function TeacherPage({ params }) {
           {courses.length > 0 && (
             <>
               <h2>Courses {first} teaches</h2>
-              <ul>{courses.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link></li>)}</ul>
+              <ul>{courses.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link>{c.summary ? `: ${c.summary}` : null}</li>)}</ul>
             </>
           )}
         </div>
