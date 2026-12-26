@@ -101,6 +101,7 @@ const fakeDb = (jobs, lead) => {
     },
   };
 };
+const NOW = Date.parse("2026-11-12T10:05:00Z"); // five minutes after the synthetic lead was saved
 const trialLead = { lead_type: "trial", id: "1", reference: "TR-2026-00001", created_at: "2026-11-12T10:00:00Z", learner_name: "Test Learner", email: "test.learner@example.test", phone: "+15552345678", country: "United States", age_band: "adult", utm: {} };
 const emailConfig = { apiKey: "re_test_key_123456", from: "OQC <leads@example.test>", to: ["admissions@example.test"] };
 const highLevel = { token: "t", locationId: "loc" };
@@ -114,7 +115,7 @@ test("worker delivers CRM and email, and records success", async () => {
     return new Response("{}", { status: 200 });
   };
   const fake = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: false, email_done: false }], trialLead);
-  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", fetchImpl });
+  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", now: NOW, fetchImpl });
   assert.equal(summary.done, 1);
   assert.deepEqual(fake.completed[0], { p_reference: "TR-2026-00001", p_crm_ok: true, p_email_ok: true, p_error: null });
   assert.ok(calls.some((u) => u.includes("api.resend.com")));
@@ -128,7 +129,7 @@ test("worker keeps a job pending with a machine reason when email fails, without
   };
   const fake = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: true, email_done: false }], trialLead);
   const logs = [];
-  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", fetchImpl, log: (l, e) => logs.push(e) });
+  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", now: NOW, fetchImpl, log: (l, e) => logs.push(e) });
   assert.equal(summary.retry, 1);
   assert.equal(fake.completed[0].p_crm_ok, true);
   assert.equal(fake.completed[0].p_email_ok, false);
@@ -140,13 +141,13 @@ test("worker keeps a job pending with a machine reason when email fails, without
 
 test("worker records a failed lookup and a missing email configuration instead of dropping the job", async () => {
   const none = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: false, email_done: false }], null);
-  const a = await processLeadSyncBatch({ db: none, highLevel, emailConfig, siteUrl: "https://example.test" });
+  const a = await processLeadSyncBatch({ db: none, highLevel, emailConfig, siteUrl: "https://example.test", now: NOW });
   assert.equal(a.failed_lookup, 1);
   assert.equal(none.completed[0].p_error, "lead_lookup_failed");
 
   const fetchImpl = async () => new Response(JSON.stringify({ contact: { id: "c1" } }), { status: 200 });
   const noEmail = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: true, email_done: false }], trialLead);
-  await processLeadSyncBatch({ db: noEmail, highLevel, emailConfig: null, siteUrl: "https://example.test", fetchImpl });
+  await processLeadSyncBatch({ db: noEmail, highLevel, emailConfig: null, siteUrl: "https://example.test", now: NOW, fetchImpl });
   assert.equal(noEmail.completed[0].p_error, "email_not_configured");
 });
 
@@ -154,7 +155,7 @@ test("LEAD_SYNC_SINCE closes older leads without calling HighLevel or the email 
   const urls = [];
   const fetchImpl = async (url) => { urls.push(String(url)); return new Response("{}", { status: 200 }); };
   const fake = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: false, email_done: false }], trialLead);
-  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", fetchImpl, since: Date.parse("2026-11-13T00:00:00Z") });
+  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", now: NOW, fetchImpl, since: Date.parse("2026-11-13T00:00:00Z") });
   assert.equal(summary.skipped_before_since, 1);
   assert.deepEqual(urls, [], "no outbound call for a lead older than the cutoff");
   assert.deepEqual(fake.completed[0], { p_reference: "TR-2026-00001", p_crm_ok: null, p_email_ok: true, p_error: null }, "no CRM status row is claimed");
@@ -167,7 +168,7 @@ test("LEAD_SYNC_SINCE still delivers leads submitted on or after the cutoff", as
     return String(url).includes("resend") ? new Response(JSON.stringify({ id: "em_1" }), { status: 200 }) : new Response(JSON.stringify({ contact: { id: "c1" } }), { status: 200 });
   };
   const fake = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: false, email_done: false }], trialLead);
-  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", fetchImpl, since: Date.parse("2026-11-12T10:00:00Z") });
+  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", now: NOW, fetchImpl, since: Date.parse("2026-11-12T10:00:00Z") });
   assert.equal(summary.skipped_before_since, 0);
   assert.ok(urls.some((u) => u.includes("api.resend.com")));
   assert.equal(fake.completed[0].p_crm_ok, true);
@@ -178,4 +179,27 @@ test("parseSyncSince accepts empty and ISO dates and flags unreadable values", (
   assert.deepEqual(parseSyncSince("  "), { since: null, valid: true });
   assert.deepEqual(parseSyncSince("2026-11-21T00:00:00Z"), { since: Date.parse("2026-11-21T00:00:00Z"), valid: true });
   assert.deepEqual(parseSyncSince("tomorrow-ish"), { since: null, valid: false });
+});
+
+test("a lead older than a day is closed without calling HighLevel or the email provider", async () => {
+  const urls = [];
+  const fetchImpl = async (url) => { urls.push(String(url)); return new Response("{}", { status: 200 }); };
+  const fake = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: false, email_done: false }], trialLead);
+  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", now: Date.parse("2026-11-13T10:00:01Z"), fetchImpl });
+  assert.equal(summary.skipped_stale, 1);
+  assert.equal(summary.done, 1);
+  assert.deepEqual(urls, [], "no late admissions email and no late acknowledgement to the family");
+  assert.deepEqual(fake.completed[0], { p_reference: "TR-2026-00001", p_crm_ok: null, p_email_ok: true, p_error: null });
+});
+
+test("a lead within the day is still delivered", async () => {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(String(url));
+    return String(url).includes("resend") ? new Response(JSON.stringify({ id: "em_1" }), { status: 200 }) : new Response(JSON.stringify({ contact: { id: "c1" } }), { status: 200 });
+  };
+  const fake = fakeDb([{ reference: "TR-2026-00001", lead_type: "trial", crm_done: false, email_done: false }], trialLead);
+  const summary = await processLeadSyncBatch({ db: fake, highLevel, emailConfig, siteUrl: "https://example.test", now: Date.parse("2026-11-13T09:59:59Z"), fetchImpl });
+  assert.equal(summary.skipped_stale, 0);
+  assert.ok(urls.some((u) => u.includes("api.resend.com")));
 });

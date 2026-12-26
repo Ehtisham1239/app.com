@@ -23,10 +23,18 @@ export function parseSyncSince(value) {
   return Number.isNaN(time) ? { since: null, valid: false } : { since: time, valid: true };
 }
 
-async function deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchImpl, since }) {
+// A lead older than this is closed without any outbound call. The worker exists to catch leads the browser did not
+// report within minutes; by a day later the email provider's duplicate guard (Idempotency-Key) has expired and the
+// acknowledgement ("what time today suits you?") would reach the family late or twice. Such a lead is already in the
+// admin panel and the shift follow-up queue. (26 Dec 2026: 99 jobs had waited since 13 Nov because the schedule
+// never ran; this keeps a future stall from emailing a backlog.)
+export const LEAD_SYNC_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+async function deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchImpl, since, now }) {
+  const created = Date.parse(lead.created_at);
+  if (Number.isNaN(created) || now - created > LEAD_SYNC_MAX_AGE_MS) return { crmOk: null, emailOk: true, error: null, stale: true };
   if (since !== null && since !== undefined) {
-    const created = Date.parse(lead.created_at);
-    if (Number.isNaN(created) || created < since) return { crmOk: null, emailOk: true, error: null, skipped: true };
+    if (created < since) return { crmOk: null, emailOk: true, error: null, skipped: true };
   }
   const usa = lead.utm?.landing_page === USA_LANDING;
   const result = { crmOk: null, emailOk: job.email_done, error: null };
@@ -70,8 +78,8 @@ async function deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchIm
   return result;
 }
 
-export async function processLeadSyncBatch({ db, highLevel, emailConfig, siteUrl, limit = 10, fetchImpl = fetch, log = () => {}, since = null }) {
-  const summary = { claimed: 0, done: 0, retry: 0, dead: 0, failed_lookup: 0, skipped_before_since: 0 };
+export async function processLeadSyncBatch({ db, highLevel, emailConfig, siteUrl, limit = 10, fetchImpl = fetch, log = () => {}, since = null, now = Date.now() }) {
+  const summary = { claimed: 0, done: 0, retry: 0, dead: 0, failed_lookup: 0, skipped_before_since: 0, skipped_stale: 0 };
   const { data: jobs, error, status: rpcStatus } = await db.rpc("claim_lead_sync_jobs", { p_limit: limit });
   if (error) {
     log("error", { event: "lead_sync", outcome: "claim_failed", rpc_error_code: code(error.code), rpc_http_status: rpcStatus });
@@ -86,8 +94,9 @@ export async function processLeadSyncBatch({ db, highLevel, emailConfig, siteUrl
         summary.failed_lookup += 1;
         outcome = { crmOk: null, emailOk: false, error: "lead_lookup_failed" };
       } else {
-        outcome = await deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchImpl, since });
+        outcome = await deliver(job, lead, { db, highLevel, emailConfig, siteUrl, fetchImpl, since, now });
         if (outcome.skipped) summary.skipped_before_since += 1;
+        if (outcome.stale) summary.skipped_stale += 1;
       }
     } catch (caught) {
       outcome = { crmOk: null, emailOk: false, error: code(caught?.name || "worker_error") };
