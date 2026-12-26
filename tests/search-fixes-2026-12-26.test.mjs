@@ -51,7 +51,11 @@ test("a named writer has a page that lists the articles and claims nothing else"
   assert.equal(author.url, "https://college.test/authors/qari-bilal");
   const page = read("src/app/(site)/authors/[slug]/page.jsx");
   assert.match(page, /"@type": "ProfilePage"/);
-  assert.doesNotMatch(page, /jobTitle|hasCredential|alumniOf|knowsAbout|aggregateRating/, "no credentials without the college's own facts");
+  assert.doesNotMatch(page, /hasCredential|alumniOf|knowsAbout|aggregateRating/, "no credentials without the college's own facts");
+  // A role appears only from the owner's own statement in src/lib/author-profiles.js (CEO, 26 Dec 2026).
+  assert.match(page, /jobTitle: person\.profile\.jobTitle/);
+  assert.match(read("src/lib/author-profiles.js"), /"qari-bilal": \{ fullName: "Qari Muhammad Bilal", jobTitle: "CEO of Online Quran College" \}/);
+  assert.match(read("src/lib/author-profiles.js"), /CEO, in chat on 26 Dec 2026/);
   assert.match(read("src/app/sitemap.js"), /\/authors\//);
 });
 

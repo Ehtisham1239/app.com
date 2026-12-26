@@ -8,6 +8,7 @@ import { contentMetadata } from "@/lib/seo-metadata";
 import { breadcrumbSchema, safeJsonLd } from "@/lib/seo";
 import { ALL_POSTS_LIMIT, getPosts } from "@/lib/site-data";
 import { SITE_URL } from "@/lib/config";
+import { authorProfile } from "@/lib/author-profiles";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -26,7 +27,7 @@ async function author(params) {
   const subjects = ARTICLE_CATEGORIES.map((subject) => ({ subject, posts: posts.filter((post) => post.category === subject).sort((a, b) => a.title.localeCompare(b.title)) })).filter((group) => group.posts.length);
   const other = posts.filter((post) => !ARTICLE_CATEGORIES.includes(post.category));
   if (other.length) subjects.push({ subject: "More articles", posts: other });
-  return { name: articleAuthor(posts[0].author_name).name, path: `/authors/${slug}`, count: posts.length, subjects, modified: posts.map((post) => post.updated_at).filter(Boolean).sort().at(-1) };
+  return { name: articleAuthor(posts[0].author_name).name, profile: authorProfile(slug), path: `/authors/${slug}`, count: posts.length, subjects, modified: posts.map((post) => post.updated_at).filter(Boolean).sort().at(-1) };
 }
 
 export async function generateMetadata({ params }) {
@@ -40,13 +41,13 @@ export default async function AuthorPage({ params }) {
   if (!person) notFound();
   const profile = {
     "@context": "https://schema.org", "@type": "ProfilePage", "@id": `${SITE_URL}${person.path}#profile`, url: `${SITE_URL}${person.path}`,
-    mainEntity: { "@type": "Person", "@id": `${SITE_URL}${person.path}#person`, name: person.name, url: `${SITE_URL}${person.path}` },
+    mainEntity: { "@type": "Person", "@id": `${SITE_URL}${person.path}#person`, name: person.name, url: `${SITE_URL}${person.path}`, ...(person.profile ? { alternateName: person.profile.fullName, jobTitle: person.profile.jobTitle, worksFor: { "@id": `${SITE_URL}/#organization` } } : {}) },
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(profile) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Articles", path: "/blog" }, { name: person.name, path: person.path }], SITE_URL)) }} />
-      <PageHero board path={person.path} modified={person.modified} title={`Articles by ${person.name}`} intro={`${person.name} writes for Online Quran College. Here are all ${person.count} articles, sorted by subject. Verses are given with their surah and ayah number, so you can look them up.`}>
+      <PageHero board path={person.path} modified={person.modified} title={`Articles by ${person.name}`} intro={`${person.profile ? `${person.name} (${person.profile.fullName}) is the ${person.profile.jobTitle} and writes its articles.` : `${person.name} writes for Online Quran College.`} Here are all ${person.count} articles, sorted by subject. Verses are given with their surah and ayah number, so you can look them up.`}>
         <p className="mt-5"><Link href="/editorial-standards" className="font-semibold text-gold-300 underline underline-offset-4">How our articles are written and checked</Link></p>
       </PageHero>
       <div className="page-wrap space-y-12 py-12 sm:py-16">
