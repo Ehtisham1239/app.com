@@ -25,7 +25,8 @@ test("article fallback image and truthful author identity survive missing CMS co
   assert.equal("datePublished" in data, false);
   const person = blogPosting({ slug: "test", title: "A useful guide", author_name: "Fatima Ahmed" }, { siteUrl: "https://college.test", visual: { src: "/fallback.webp" }, html: "", description: "A guide" });
   assert.equal(person.author["@type"], "Person");
-  assert.equal("url" in person.author, false);
+  // The address is the page that lists the writer's articles (26 Dec 2026). Nothing else is claimed about the person.
+  assert.deepEqual(person.author, { "@type": "Person", name: "Fatima Ahmed", "@id": "https://college.test/authors/fatima-ahmed#person", url: "https://college.test/authors/fatima-ahmed" });
 });
 
 test("RSS safely escapes editorial text and does not fabricate publication dates", () => {

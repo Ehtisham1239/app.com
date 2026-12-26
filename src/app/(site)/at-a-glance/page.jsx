@@ -3,7 +3,7 @@ import { PageHero } from "@/components/site/chrome";
 import { Benefits, FaqList, Steps } from "@/components/site/sections";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { organizationFacts } from "@/lib/org-facts";
-import { breadcrumbSchema, safeJsonLd } from "@/lib/seo";
+import { breadcrumbSchema, safeJsonLd, STATIC_PAGES_REVIEWED } from "@/lib/seo";
 import { SITE_URL } from "@/lib/config";
 
 export const revalidate = 3600;
@@ -16,7 +16,7 @@ export default async function Page() {
   const f = await organizationFacts(), c = f.contact;
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "At a glance", path: "/at-a-glance" }], SITE_URL)) }} />
-    <PageHero board path="/at-a-glance" title={`${f.name} in one page`} intro={f.description || "Live one-to-one online Quran learning for children and adults."} />
+    <PageHero board path="/at-a-glance" title={`${f.name} at a glance`} modified={STATIC_PAGES_REVIEWED} intro={`${f.name} is an online Quran school for children and adults. This page lists every course, the free trial, the teachers, the countries we plan lessons for and how to contact us.`} />
     <div className="page-wrap py-12">
       <nav aria-label="On this page" className="flex flex-wrap gap-x-7 font-semibold text-leaf-700">
         {[["how", "How it works"], ["courses", "Courses"], ["trial", "Free trial and packages"], ["teachers", "Teachers"], ["countries", "Countries"], ["faq", "Questions"], ["contact", "Contact"]].map(([id, label]) => <a key={id} className={jump} href={`#${id}`}>{label}</a>)}

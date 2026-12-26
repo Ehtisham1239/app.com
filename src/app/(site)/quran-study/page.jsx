@@ -26,6 +26,15 @@ const resources = [
   },
 ];
 
+const PRACTICE = [
+  ["Where each letter is made: a makharij chart", "/blog/makharij-explained-for-beginners"],
+  ["Noon sakinah and tanween", "/blog/noon-sakinah-and-tanween-rules"],
+  ["The five letters that echo: qalqalah", "/blog/qalqalah-letters"],
+  ["The seven heavy letters", "/blog/heavy-letters-in-arabic"],
+  ["What the stop signs mean", "/blog/quran-stop-signs"],
+  ["Printable practice trackers", "/free-quran-learning-resources"],
+];
+
 export default function QuranStudyPage() {
   // PageHero publishes this page's WebPage JSON-LD; a second block here duplicated its @id.
   return (
@@ -96,6 +105,14 @@ export default function QuranStudyPage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section className="page-wrap pt-14 sm:pt-16" aria-labelledby="practice-guides">
+        <h2 id="practice-guides" className="text-3xl text-mushaf-900">What to practise</h2>
+        <p className="mt-4 max-w-2xl text-ink-soft">One rule a week is plenty. Each guide has a chart, examples from the Quran and a short drill.</p>
+        <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {PRACTICE.map(([label, href]) => <li key={href} className="border-t border-line-strong"><Link href={href} prefetch={false} className="flex min-h-12 items-center py-2 font-semibold text-leaf-700 underline underline-offset-4">{label}</Link></li>)}
+        </ul>
       </section>
 
       <section className="page-wrap py-14 sm:py-16">

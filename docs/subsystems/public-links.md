@@ -2,7 +2,7 @@
 title: Links on public pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - code: src/components/site/navigation-link.jsx
   - code: src/app/(site)/courses/page.jsx
@@ -10,7 +10,11 @@ sources:
   - code: supabase/migrations/20261225160000_article_internal_links.sql
   - code: src/components/site/location-schedule.jsx
   - code: src/app/(site)/page.jsx
-verified_at: 31d0df1
+  - code: src/lib/source-links.js
+  - code: src/lib/guide-reading.js
+  - code: src/app/(site)/authors/[slug]/page.jsx
+  - code: src/components/site/location-page.jsx
+verified_at: 9a7a55b
 ---
 
 # Links on public pages
@@ -32,9 +36,27 @@ menu (`menu_items`) and the starting points on `/courses` link it by hand.
 Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone
 out from the country and city.
 
-The home page links to the US pages that are open to search (see [[location-pages]]) and to the state directory, not to
-all ten states.
+The home page and the US country page link to the US pages that are open to search (see [[location-pages]]) and to the state
+directory, not to all ten states. The list on the country page is `US_LOCAL_PAGES` in `location-page.jsx`: add a page there
+when it opens.
 
 Articles link to each other inside sentences. Every published article has a link from at least one other article, and
 all but four from two or more. Check a new article the same way: two or three places in older articles where a reader
 would want it next, with the topic as the link text.
+
+## Links the code writes itself
+
+A verse or hadith number in an article or a learning guide opens its source: "(96:1)" leads to Quran.com and "Sahih al-Bukhari 5046"
+to Sunnah.com (`linkSources` in `src/lib/source-links.js`). Editors type the reference as text. Each source is linked once per page,
+never inside a heading or another link, and only when the verse exists.
+
+> ⚠️ A bare "4:30" stays text, because it may be a lesson time. The number needs brackets or a name before it: "(4:30)", "Qur’an 4:30",
+> "an-Nisa 4:30". "(4:30 pm)" is read as a time.
+
+Each learning guide ends with "Read more on this", four or more articles chosen by hand in `src/lib/guide-reading.js`. On 26 December
+2026 Google knew fifteen articles only from other articles or not at all; most of them are in these lists, in the lists under the
+courses (`src/lib/course-reading.js`) or above the cards on `/blog`.
+
+An article with a person's name links the name to `/authors/<name>`, a list of that writer's articles. The page exists for every name
+except the two house names (`authorPath` in `src/lib/blog-seo.js`). It says nothing about the person's training, because the college
+has not supplied anything; add such facts only from the owner.

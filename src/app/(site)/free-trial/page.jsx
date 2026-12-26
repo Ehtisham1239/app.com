@@ -1,12 +1,12 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { quoteCurrencies } from "@/lib/booking-preferences";
 import { TrialHeading, TrialHeadingView, TrialPromises, TrialPromisesView } from "@/components/site/trial-intro";
-import { FaqList } from "@/components/site/sections";
+import { FaqList, Testimonials } from "@/components/site/sections";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { Suspense } from "react";
 import { QuickTrialForm } from "@/components/site/quick-trial-form";
 import { ContentImage } from "@/components/site/content-image";
-import { getCourses, getPlans, getSettings } from "@/lib/site-data";
+import { getCourses, getPlans, getSettings, getTestimonials } from "@/lib/site-data";
 import { isAcademicCourse } from "@/lib/academic";
 import { whatsappLink } from "@/lib/format";
 import { faqSchema, safeJsonLd } from "@/lib/seo";
@@ -43,7 +43,7 @@ const TRIAL_FAQS = [
 // No searchParams on the server: the page is cached; ?plan=, ?course= and booking
 // preferences are read in the browser (TrialHeading, TrialPromises, QuickTrialForm).
 export default async function FreeTrialPage() {
-  const [courses, plans, settings] = await Promise.all([getCourses(), getPlans(), getSettings()]);
+  const [courses, plans, settings, reviews] = await Promise.all([getCourses(), getPlans(), getSettings(), getTestimonials()]);
   const academic = courses.filter(isAcademicCourse).map(({ id, title }) => ({ id, title }));
   const planList = plans.map(({ id, name, trial_days }) => ({ id, name, trial_days }));
   const forms = settings["site.forms"] ?? {};
@@ -72,6 +72,13 @@ export default async function FreeTrialPage() {
         </div>
       </div>
     </section>
+    {reviews.length > 0 && <section className="border-y border-gold-300 bg-cream py-12 sm:py-14" aria-labelledby="trial-reviews">
+      <div className="page-wrap">
+        <h2 id="trial-reviews" className="text-2xl text-mushaf-900 sm:text-3xl">What families say about the lessons</h2>
+        <div className="mt-7"><Testimonials items={reviews.slice(0, 3)} swipe /></div>
+        <p className="mt-4 text-ink-soft">Sent through our website and shown with permission, unedited. <Link href="/reviews" className="font-semibold text-leaf-700 underline underline-offset-4">Read all reviews</Link></p>
+      </div>
+    </section>}
     <section className="page-wrap pt-12 sm:pt-14" aria-labelledby="trial-faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema([{ question: BOOKING_QUESTION, answer: BOOKING_STEPS.join(" ") }, ...TRIAL_FAQS])) }} />
       <h2 id="trial-faq" className="text-2xl text-mushaf-900 sm:text-3xl">Questions about the free trial</h2>

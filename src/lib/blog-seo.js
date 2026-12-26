@@ -1,4 +1,4 @@
-import { stripHtml } from "./format.js";
+import { slugify, stripHtml } from "./format.js";
 
 // Reject malformed/polluted page values rather than serving duplicate first pages.
 // The ?category= topic filter was removed on 18 Nov 2026; /blog?category=... now 301s to /blog.
@@ -26,6 +26,12 @@ export function articleAuthor(name) {
   return { "@type": organization ? "Organization" : "Person", name: authorName };
 }
 
+/** A person who writes here has a page with their articles. The college itself is described on /about. */
+export function authorPath(name) {
+  const author = articleAuthor(name);
+  return author["@type"] === "Person" ? `/authors/${slugify(author.name)}` : "/about";
+}
+
 export function blogPosting(post, { siteUrl, visual, html, description }) {
   const dates = articleDates(post);
   const author = articleAuthor(post.author_name);
@@ -43,7 +49,7 @@ export function blogPosting(post, { siteUrl, visual, html, description }) {
     ...(dates.published ? { datePublished: dates.published } : {}),
     ...(dates.modified ? { dateModified: dates.modified } : {}),
     image: new URL(visual.src, siteUrl).href,
-    author: { ...author, ...(author["@type"] === "Organization" ? { url: `${siteUrl}/about` } : {}) },
+    author: { ...author, ...(author["@type"] === "Person" ? { "@id": `${siteUrl}${authorPath(post.author_name)}#person` } : {}), url: `${siteUrl}${authorPath(post.author_name)}` },
     publisher: { "@type": "EducationalOrganization", "@id": `${siteUrl}/#organization`, name: "Online Quran College", logo: { "@type": "ImageObject", url: `${siteUrl}/brand/oqc-logo-v3-320.webp` } },
     wordCount: words ? words.split(/\s+/).length : 0,
     mainEntityOfPage: url,

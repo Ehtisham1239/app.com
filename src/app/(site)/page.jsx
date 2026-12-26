@@ -222,9 +222,10 @@ export default async function HomePage() {
         <div className="page-wrap grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
           <div className="min-w-0">
             <SectionHeading title={<span id="about-heading">About Online Quran College</span>} />
-            <p className="mt-4 text-[1.08rem] leading-relaxed text-ink-soft">We teach the Quran online, one learner at a time, to children and adults. Some come to us before their first Arabic letter. Others can already read and want a teacher to listen to their recitation or their memorisation. Admissions helps you choose where to begin.</p>
+            <p className="mt-4 text-[1.08rem] leading-relaxed text-ink-soft"><strong className="font-semibold text-mushaf-900">Online Quran College is an online school that teaches the Quran live, with one teacher for one learner.</strong> Our students are children and adults. Some come to us before their first Arabic letter. Others can already read and want a teacher to listen to their recitation or their memorisation. Admissions helps you choose where to begin.</p>
             <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-1 font-semibold text-leaf-700">
               <li><Link href="/about" className="inline-flex min-h-11 items-center underline underline-offset-4">How the college works</Link></li>
+              <li><Link href="/at-a-glance" className="inline-flex min-h-11 items-center underline underline-offset-4">All facts on one page</Link></li>
               <li><Link href="/careers" className="inline-flex min-h-11 items-center underline underline-offset-4">Careers and opportunities</Link></li>
             </ul>
           </div>

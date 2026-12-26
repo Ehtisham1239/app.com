@@ -30,6 +30,13 @@ const US_CITY_STATES = {
   "new-york": "New York", "los-angeles": "California", chicago: "Illinois", houston: "Texas", dallas: "Texas",
 };
 
+// US pages with a guide of their own that are open to search. The other states stay in the directory (AGENTS.md, 25 Dec 2026).
+const US_LOCAL_PAGES = [
+  ...["new-york", "chicago", "houston", "dallas", "los-angeles"].map((slug) => [slug.replace(/(^|-)([a-z])/g, (_, gap, letter) => (gap ? " " : "") + letter.toUpperCase()), `/locations/united-states/${slug}`]),
+  ["Maryland", "/locations/united-states/maryland"],
+  ["Massachusetts", "/locations/united-states/massachusetts"],
+];
+
 export async function LocationPage({ country, city }) {
   const isAustralia = country.slug === "australia";
   const region = isAustralia && city ? AUSTRALIA_REGIONS.find((item) => item.citySlug === city.slug) : null;
@@ -91,24 +98,17 @@ export async function LocationPage({ country, city }) {
           <a href={hubFee ? "#hub-fee" : "#local-fees"} className="underline underline-offset-4">{country.currency === "AUD" ? "Monthly fee estimates in AUD" : `Monthly fees in ${country.currency}`}</a>
           <a href="#local-courses" className="underline underline-offset-4">Compare Quran courses</a>
           {isAustralia && <a href="#australia-local-guide" className="underline underline-offset-4">{city ? "State and fee guide" : "States, territories and cities"}</a>}
-          {country.slug === "united-states" ? <a href={city ? "/locations/united-states#us-states" : "#us-states"} className="underline underline-offset-4">Find online Quran classes by US state</a> : article && <Link href={article.path} prefetch={false} className="underline underline-offset-4">{article.label}</Link>}
+          {country.slug === "united-states" ? <a href={city ? "/locations/united-states#us-states" : "#us-states"} className="underline underline-offset-4">Find online Quran classes by US city and state</a> : article && <Link href={article.path} prefetch={false} className="underline underline-offset-4">{article.label}</Link>}
         </nav>
       )}
       {country.slug === "united-states" && !city && (
         <section id="us-states" aria-labelledby="us-states-heading" className="scroll-mt-24">
-          <h2 id="us-states-heading" className="text-2xl sm:text-3xl">Quran classes by US state</h2>
-          <ul className="mt-5 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-5">
-            <li><Link href="/locations/united-states/maryland" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Maryland</Link></li>
-            <li><Link href="/locations/united-states/massachusetts" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Massachusetts</Link></li>
-            <li><Link href="/locations/united-states/north-carolina" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">North Carolina</Link></li>
-            <li><Link href="/locations/united-states/minnesota" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Minnesota</Link></li>
-            <li><Link href="/locations/united-states/arizona" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Arizona</Link></li>
-            <li><Link href="/locations/united-states/wisconsin" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Wisconsin</Link></li>
-            <li><Link href="/locations/united-states/missouri" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Missouri</Link></li>
-            <li><Link href="/locations/united-states/connecticut" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Connecticut</Link></li>
-            <li><Link href="/locations/united-states/indiana" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Indiana</Link></li>
-            <li><Link href="/locations/united-states/tennessee" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Tennessee</Link></li>
+          <h2 id="us-states-heading" className="text-2xl sm:text-3xl">Quran classes by US city and state</h2>
+          <p className="mt-3 max-w-3xl text-ink-soft">Each of these pages has lesson hours, sunset times and 2027 school dates for that place.</p>
+          <ul className="mt-5 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-4">
+            {US_LOCAL_PAGES.map(([name, path]) => <li key={path}><Link href={path} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{name}</Link></li>)}
           </ul>
+          <p className="mt-3 text-ink-soft">Living somewhere else? See <Link href="/usa-quran-classes/states" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">all the states we have a page for</Link>, or start with <Link href="/usa-quran-classes" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">Quran classes for US families</Link>.</p>
         </section>
       )}
       <LocationSchedule countryName={country.name} currency={country.currency} places={places} />
