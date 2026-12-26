@@ -19,7 +19,7 @@ export const revalidate = 3600;
 const COVER = heroArt("/free-trial");
 
 export const metadata = contentMetadata({
-  seo_title: "Free 3-Day Online Quran Trial | Live One-to-One",
+  seo_title: "Online Quran Classes Free Trial – 3 Days, One-to-One",
   cover_url: COVER.src,
   cover_alt: COVER.alt,
 }, { path: "/free-trial", description: "Request a 3-day online Quran trial for a child or an adult. Choose an hour that suits you and meet a teacher one-to-one. No card needed." });

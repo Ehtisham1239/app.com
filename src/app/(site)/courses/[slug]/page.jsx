@@ -15,6 +15,8 @@ import { PageHero } from "@/components/site/chrome";
 import { CourseCard, FaqList } from "@/components/site/sections";
 import { getCourse, getCourses, getFaqs, getPlans, getPublishedSlugs, getSettings } from "@/lib/site-data";
 import { cleanHtml } from "@/lib/sanitize";
+import { KeyFacts, QuranPath } from "@/components/site/key-facts";
+import { courseFacts } from "@/lib/key-facts";
 import { formatMoney, truncate, stripHtml, whatsappLink } from "@/lib/format";
 
 export const revalidate = 3600;
@@ -60,11 +62,13 @@ export default async function CoursePage({ params }) {
         <nav aria-label="Breadcrumb" className="mt-5 text-sm text-ink-soft"><Link href="/courses" className="underline">Courses</Link> / <span aria-current="page">{course.title}</span></nav>
         <div className="mt-6 flex flex-wrap gap-3"><Link href={`/free-trial?course=${course.id}`} className="btn btn-gold">{academic ? "Send a request" : "Register for free"}</Link>{wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light"><MessageCircle className="size-5" aria-hidden="true" /> Ask a question</a>}</div>
       </PageHero>
+      {!academic && <KeyFacts facts={courseFacts(course, plans)} label={`${course.title}: key facts`} />}
 
       <div className="page-wrap grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
           {intent && <h2 className="mb-5 text-2xl sm:text-3xl">{intent.heading}</h2>}
           {course.description_html && <div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(course.description_html) }} />}
+          {!academic && <QuranPath current={course.slug} courses={courses} />}
 
           {courseReading(course.slug).length > 0 && <nav aria-labelledby="course-reading" className="mt-10"><h2 id="course-reading" className="text-2xl">Further reading</h2><ul className="mt-4 grid gap-x-8 sm:grid-cols-2">{courseReading(course.slug).map(({ label, href }) => <li key={href}><Link href={href} className="flex min-h-11 items-center border-t border-line-strong py-2 font-semibold text-leaf-700">{label}</Link></li>)}</ul></nav>}
           {course.slug === "arabic-language" && (
