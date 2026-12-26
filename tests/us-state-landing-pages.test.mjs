@@ -72,11 +72,11 @@ test("old state URLs permanently redirect to the Locations URLs", async () => {
   }
 });
 
-test("US state hub is indexable and links to all ten pages", () => {
+test("US state directory links to all ten pages and stays out of search (owner, 26 Dec 2026)", () => {
   const hub = read("public/usa-quran-classes/states/index.html");
   const hubDescription = hub.match(/<meta name="description" content="([^"]+)">/)?.[1] || "";
   assert.ok(hubDescription.length >= 80 && hubDescription.length <= 160, "state directory description is between 80 and 160 characters");
-  assert.match(hub, /<meta name="robots" content="index,follow">/);
+  assert.match(hub, /<meta name="robots" content="noindex,follow">/);
   assert.ok(hub.includes('"@type":"CollectionPage"'));
   assert.ok(hub.includes('"EducationalOrganization"'));
   assert.ok(hub.includes('data-hero-visual'));
@@ -87,7 +87,7 @@ test("US state hub is indexable and links to all ten pages", () => {
   assert.match(hub, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes\/states">/);
   for (const [slug] of states) assert.ok(hub.includes(`href="/locations/united-states/${slug}"`));
   assert.ok(read("public/usa-quran-classes/index.html").includes('href="/usa-quran-classes/states"'));
-  assert.ok(read("src/app/sitemap.js").includes("/usa-quran-classes/states"));
+  assert.ok(!read("src/app/sitemap.js").includes("`${SITE_URL}/usa-quran-classes/states`"));
   assert.ok(read("next.config.mjs").includes('source: "/usa-quran-classes/states"'));
 });
 

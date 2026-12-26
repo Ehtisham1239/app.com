@@ -27,8 +27,9 @@ export default async function sitemap() {
   const [{ courses, posts, pages, teachers }, videoPages] = await Promise.all([getPublishedSlugs(), getPublishedPageVideos()]);
   const shown = { "": lastChange([...posts, ...courses]), "/courses": lastChange(courses), "/teachers": lastChange(teachers), "/blog": lastChange(posts), "/learn": lastChange(pages.filter((page) => guideForSlug(page.slug))) };
   const videos = new Map(videoPages.filter((page) => page.template === "standard" && isVideoPageSlug(page.slug) && !guideForSlug(page.slug)).map((page) => [page.slug, pageVideo(page.video)]));
-  const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/usa-quran-classes", "/at-a-glance", ...(courses.some((c) => c.category === "academic") ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
-  const statePages = [{ url: `${SITE_URL}/usa-quran-classes/states`, lastModified: STATIC_PAGES_REVIEWED, changeFrequency: "monthly", priority: 0.6 }];
+  const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/at-a-glance", ...(courses.some((c) => c.category === "academic") ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
+  // The Google Ads pages /usa-quran-classes and /usa-quran-classes/states are noindex and stay out (owner, 26 Dec 2026):
+  // /locations/united-states is the one US page for search.
   const locationPages = new Map(pages.map((p) => [p.slug, p]));
   const locationEntries = [...INDEXED_MARKETS.map((slug) => [slug, null]), ...RESTORED_LOCATION_PATHS.map((p) => p.split("/"))];
   const locations = locationEntries.flatMap(([countrySlug, citySlug]) => {
@@ -50,5 +51,5 @@ export default async function sitemap() {
   const trialVideo = { url: `${SITE_URL}/trial-video`, lastModified: STATIC_PAGES_REVIEWED, videos: [videoSitemapEntry(pageVideo(TRIAL_GUIDE_VIDEO))] };
   const writers = [...new Set(posts.map((post) => authorPath(post.author_name)))].filter((path) => path.startsWith("/authors/"))
     .map((path) => ({ url: `${SITE_URL}${path}`, lastModified: lastChange(posts.filter((post) => authorPath(post.author_name) === path)), priority: 0.4 }));
-  return [...fixed, ...statePages, trialVideo, ...writers, ...locations, ...usStates, ...content(courses, "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers, "/teachers", 0.5)];
+  return [...fixed, trialVideo, ...writers, ...locations, ...usStates, ...content(courses, "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers, "/teachers", 0.5)];
 }
