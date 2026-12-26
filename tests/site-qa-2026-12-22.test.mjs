@@ -30,7 +30,7 @@ test("the plan comparison badge is read as a separate word", () => {
 
 test("the certificate page puts the number box before the picture on phones", () => {
   const hero = read("src/components/site/chrome.jsx");
-  assert.match(hero, /visualOnMobile = true \}\) \{/);
+  assert.match(hero, /visualOnMobile = true(, [a-zA-Z, ]+)? \}\) \{/);
   assert.match(hero, /visualOnMobile \? "" : " max-lg:hidden"/);
   assert.match(hero, /priority=\{visualOnMobile\}/);
   assert.match(read("src/app/(site)/verify-certificate/page.jsx"), /<PageHero path="\/verify-certificate" visualOnMobile=\{false\}/);

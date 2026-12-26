@@ -87,12 +87,16 @@ export function faqSchema(faqs) {
 }
 
 // Online tuition offered to learners in a country or city (no local branch implied).
-export function locationServiceSchema({ country, city, placeName, url, siteUrl }) {
+export function locationServiceSchema({ country, city, placeName, url, siteUrl, description }) {
   const countryPlace = { "@type": "Country", name: country.name };
+  const text = textContent(description || "");
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
     name: `Online Quran classes in ${placeName}`,
+    // The page's own opening sentence (26 Dec 2026), so search and AI answers read the same words as visitors.
+    ...(text ? { description: text } : {}),
     serviceType: "Online one-to-one Quran tuition",
     // Same audience the page names; no price, rating or branch implied.
     audience: { "@type": "PeopleAudience", audienceType: "Children and adults learning the Quran" },

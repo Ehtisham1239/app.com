@@ -24,6 +24,8 @@ export function courseSchema(course, siteUrl, providerName = "Online Quran Colle
     url,
     name: course.title,
     description,
+    // Teachers explain in English; some also teach in Arabic or Urdu, confirmed per family (country hub FAQ).
+    inLanguage: "en",
     ...(course.cover_url ? { image: new URL(course.cover_url, siteUrl).href } : {}),
     // Class length and the monthly-package model are confirmed for the Quran packages only; academic
     // tuition states just that it is taught live online, until admissions confirms more.
