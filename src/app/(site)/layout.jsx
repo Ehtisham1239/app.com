@@ -1,4 +1,5 @@
 import { HatchiumChat } from "@/components/site/hatchium-chat";
+import { collegeKnowsAbout } from "@/lib/topic-entities";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
 import { WhatsAppFloat } from "@/components/site/whatsapp-float";
 import { ReviewsButton } from "@/components/site/reviews-button";
@@ -24,7 +25,8 @@ import { CustomHeadCode } from "@/components/site/custom-code";
 // Where lessons are offered online (the five indexed markets) and what is taught; both are
 // stated on the public pages. Online coverage, not physical offices.
 const AREA_SERVED = INDEXED_MARKETS.map(getLocation).filter(Boolean).map((c) => ({ "@type": "Country", name: c.name }));
-const KNOWS_ABOUT = ["Quran recitation", "Tajweed", "Noorani Qaida", "Hifz (Quran memorisation)", "Quranic Arabic", "Quran translation and tafseer", "Islamic studies for children"];
+// Subjects as entities with checked encyclopedia links (src/lib/topic-entities.js, 27 Dec 2026).
+const KNOWS_ABOUT = collegeKnowsAbout();
 
 export const revalidate = 3600;
 

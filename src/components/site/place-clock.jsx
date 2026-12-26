@@ -9,7 +9,7 @@ const spoken = ({ hour, minute }) => `${hour % 12 || 12}${minute ? `:${String(mi
 function Face({ hour, minute }) {
   const hand = (turn, length) => ({ x2: (100 + length * Math.sin(turn)).toFixed(1), y2: (100 - length * Math.cos(turn)).toFixed(1) });
   return (
-    <svg viewBox="0 0 200 200" className="block w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 200 200" className="block w-full" aria-hidden="true" focusable="false" lang="ar">
       <circle cx="100" cy="100" r="96" fill="#fffaf0" stroke="#c9a13b" strokeWidth="6" />
       <circle cx="100" cy="100" r="88" fill="none" stroke="#e8cf86" strokeWidth="1.6" />
       {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => {

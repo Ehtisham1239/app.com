@@ -45,6 +45,7 @@ export function FeeCompare({ plans, fx = null, defaultCurrency = "USD", explicit
             <p className="border-b border-line px-5 py-2 text-xs text-ink-soft lg:hidden">Scroll the table to see all plan details.</p>
             <div className="mx-1 overflow-x-auto overscroll-x-contain focus-visible:outline-offset-[-3px]" role="region" aria-label="Plan comparison" tabIndex={0}>
               <table className="w-full min-w-[34rem] text-left text-sm">
+                <caption className="sr-only">Compare every plan</caption>
                 <thead className="text-ink-soft">
                   <tr>
                     <th scope="col" className="px-5 py-3 font-semibold">Plan</th>

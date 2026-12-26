@@ -1,4 +1,5 @@
 import { locationFromCmsSlug, locationSearchTitle } from "./locations.js";
+import { CITY_COORDINATES } from "./city-coordinates.js";
 export const BRAND_NAME = "Online Quran College";
 export function textContent(html = "") {
   return String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ").replace(/<[^>]*>/g, " ").replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (_, entity) => ({ nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" })[entity]).replace(/\s+/g, " ").trim();
@@ -86,6 +87,13 @@ export function faqSchema(faqs) {
   return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) };
 }
 
+// The city's centre (GeoNames, src/lib/city-coordinates.js), so a city page is tied to one place: Perth in Australia,
+// not Perth in Scotland (27 Dec 2026). A state, or a city without coordinates, gets none.
+function cityGeo(country, city) {
+  const point = !city.state && country?.slug && city?.slug ? CITY_COORDINATES[`${country.slug}/${city.slug}`] : null;
+  return point ? { geo: { "@type": "GeoCoordinates", latitude: point[0], longitude: point[1] } } : {};
+}
+
 // Online tuition offered to learners in a country or city (no local branch implied).
 export function locationServiceSchema({ country, city, placeName, url, siteUrl, description }) {
   const countryPlace = { "@type": "Country", name: country.name };
@@ -103,7 +111,7 @@ export function locationServiceSchema({ country, city, placeName, url, siteUrl, 
     availableLanguage: "en",
     url,
     provider: { "@id": `${siteUrl}/#organization` },
-    areaServed: city ? { "@type": city.state ? "State" : "City", name: city.name, containedInPlace: countryPlace } : countryPlace,
+    areaServed: city ? { "@type": city.state ? "State" : "City", name: city.name, ...cityGeo(country, city), containedInPlace: countryPlace } : countryPlace,
     availableChannel: { "@type": "ServiceChannel", serviceUrl: `${siteUrl}/free-trial` },
   };
 }
