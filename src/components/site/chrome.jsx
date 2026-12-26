@@ -7,19 +7,18 @@ import { CmsPageSchema } from "./custom-code";
 import { SITE_URL } from "@/lib/config";
 import { whatsappLink } from "@/lib/format";
 
+import { AU_ADMISSIONS, UK_ADMISSIONS, US_ADMISSIONS, TRIAL_WHATSAPP_MESSAGE } from "@/lib/admissions-contacts";
+
 // Top bar shows only clickable contact numbers (owner request, 20 Nov 2026); the old
 // free-trial announcement text is gone. The CMS "enabled" switch can still hide the bar.
-// Prefilled message the visitor sends when they tap a WhatsApp number (owner request, 21 Nov 2026).
-// It carries no name or request ID: the visitor adds their own details after it opens.
-const TOP_BAR_WHATSAPP_MESSAGE =
-  "Assalamu alaikum, I would like to start a 3-day free trial at Online Quran College today. Please let me know which time today is available in my time zone, and help me arrange a teacher and the class link. JazakAllah khair.";
+// The prefilled WhatsApp message (owner request, 21 Nov 2026) lives in src/lib/admissions-contacts.js.
+const TOP_BAR_WHATSAPP_MESSAGE = TRIAL_WHATSAPP_MESSAGE;
 
-export const UK_ADMISSIONS = { display: "+44 7864 710821", phone: "+447864710821" };
-export const US_ADMISSIONS = { display: "+1 (786) 964-5678", phone: "+17869645678" };
+export { UK_ADMISSIONS, US_ADMISSIONS };
 
 export const AU_WHATSAPP = {
-  display: "+61 480 810 761",
-  href: whatsappLink("+61480810761", "Assalamu alaikum, I would like to ask about online Quran lessons in Australia."),
+  display: AU_ADMISSIONS.display,
+  href: whatsappLink(AU_ADMISSIONS.phone, "Assalamu alaikum, I would like to ask about online Quran lessons in Australia."),
 };
 
 const TOP_BAR_NUMBERS = [

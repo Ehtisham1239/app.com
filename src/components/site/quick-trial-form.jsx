@@ -11,6 +11,8 @@ import { MARKET_TIME_ZONES } from "@/lib/market-timezones";
 import { LOCATIONS, locationTimeZone } from "@/lib/locations";
 import { AGE_BANDS, COUNTRIES } from "@/lib/constants";
 import { Check, CheckCircle2, Loader2, MessageCircle } from "@/components/site/icons";
+import { CALLING_CODES } from "@/lib/phone";
+import { AU_ADMISSIONS, US_ADMISSIONS, admissionsForTimeZone, trialWhatsAppHref } from "@/lib/admissions-contacts";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -44,6 +46,22 @@ function zoneLabel(zone, hydrated) {
     const name = new Intl.DateTimeFormat("en-GB", { timeZone: zone, timeZoneName: "long" }).formatToParts(new Date()).find((p) => p.type === "timeZoneName")?.value;
     return `${zone.split("/").pop().replace(/_/g, " ")}${name ? ` — ${name}` : ""}`;
   } catch { return zone.replace(/_/g, " "); }
+}
+
+// The phone box starts with the country's calling code (owner, 26 Dec 2026: a shorter, easier form). A box that holds
+// only a code we put there follows the country; anything the visitor typed is never changed.
+const AUTO_CODE = /^\+\d{1,4} ?$/;
+function phoneWithCode(phone, country) {
+  if (phone && !AUTO_CODE.test(phone)) return phone;
+  const code = CALLING_CODES[country];
+  return code ? `+${code} ` : "";
+}
+
+// WhatsApp for the family's own admissions team: the chosen country first, then the browser time zone.
+function whatsappContact(country, browserTz) {
+  if (country === "United States") return US_ADMISSIONS;
+  if (country === "Australia") return AU_ADMISSIONS;
+  return admissionsForTimeZone(country ? "" : browserTz);
 }
 
 function FieldError({ id, children }) {
@@ -86,8 +104,8 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
       city: params.get("city") || "",
       browser_tz: "",
       zone_choice: zonesFor(country).includes(preferredZone) ? preferredZone : "",
-      phone: "",
-      phone_is_whatsapp: false,
+      phone: phoneWithCode("", country),
+      phone_is_whatsapp: true,
       email: "",
       course_id: course && courses.some((c) => c.id === course) ? course : "",
       teacher_preference: "",
@@ -101,7 +119,10 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
     // preserving a query-selected or already chosen country.
     const frame = requestAnimationFrame(() => {
       const tz = browserTimeZone();
-      setForm((current) => ({ ...current, browser_tz: tz, country: current.country || (COUNTRIES.find(([, zone]) => zone === tz)?.[0] ?? "") }));
+      setForm((current) => {
+        const country = current.country || (COUNTRIES.find(([, zone]) => zone === tz)?.[0] ?? "");
+        return { ...current, browser_tz: tz, country, phone: phoneWithCode(current.phone, country) };
+      });
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -247,7 +268,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
 
       <div>
         <label htmlFor="q-country" className="field-label">Country</label>
-        <select id="q-country" className="select" value={form.country} onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, city: "", zone_choice: "" }))} autoComplete="country-name" required {...err("country")}>
+        <select id="q-country" className="select" value={form.country} onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, city: "", zone_choice: "", phone: phoneWithCode(f.phone, e.target.value) }))} autoComplete="country-name" required {...err("country")}>
           <option value="">Choose your country</option>
           {COUNTRIES.map(([n]) => <option key={n}>{n}</option>)}
         </select>
@@ -306,11 +327,22 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
         <FieldError id="q-consent-error">{errors.consent}</FieldError>
       </div>
 
+      {eligible && (
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[0.85rem] font-medium text-leaf-800" aria-label="What the trial includes">
+          {["3 days free", "No card needed", "Female teachers available"].map((item) => <li key={item} className="inline-flex items-center gap-1.5"><Check className="size-3.5" strokeWidth={3} aria-hidden="true" />{item}</li>)}
+        </ul>
+      )}
       {state.error && <p className="rounded-xl bg-rose-600/10 px-4 py-3 text-[0.92rem] font-medium text-rose-600" role="alert">{state.error}</p>}
       <button type="submit" className="btn btn-primary btn-lg w-full whitespace-normal text-center" disabled={state.sending}>
         {state.sending ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <CheckCircle2 className="size-5" aria-hidden="true" />}
         {state.sending ? "Sending…" : eligible ? "Request my free trial" : subject ? "Send my request" : "Send package enquiry"}
       </button>
+      <p className="text-center text-[0.92rem] text-ink-soft">
+        Prefer to chat?{" "}
+        <a href={trialWhatsAppHref(whatsappContact(form.country, form.browser_tz), form.country || undefined)} target="_blank" rel="noopener noreferrer" data-cta-placement="trial_form_whatsapp" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-leaf-700 underline underline-offset-4">
+          <MessageCircle className="size-4" aria-hidden="true" />Message us on WhatsApp
+        </a>
+      </p>
     </form>
   );
 }

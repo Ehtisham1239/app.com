@@ -1,5 +1,6 @@
 import { HatchiumChat } from "@/components/site/hatchium-chat";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
+import { WhatsAppFloat } from "@/components/site/whatsapp-float";
 import { ReviewsButton } from "@/components/site/reviews-button";
 import { reviewsButtonConfig } from "@/lib/reviews-button";
 import { safeJsonLd, organizationPostalAddress, organizationIdentityProfiles } from "@/lib/seo";
@@ -70,6 +71,7 @@ export default async function SiteLayout({ children }) {
       <AyahBand />
       <SiteFooter settings={settings} menus={footerMenus} marketingCookiesEnabled={Boolean(marketingPixelId)} />
       <MobileActionBar chatEnabled={chatEnabled} />
+      <WhatsAppFloat />
       <ReviewsButton config={reviewsButtonConfig(settings["site.reviews_button"], settings["site.social"])} consentText={settings["site.forms"]?.consent_text} />
       <HatchiumChat enabled={chatEnabled} widgetKey={chat.widget_key} />
       {analytics.enabled && <WebsiteAnalytics config={analytics} />}
