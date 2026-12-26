@@ -120,9 +120,9 @@ test("robots explicitly permits Perplexity search crawling on public pages and b
   const wildcard = config.rules.find((rule) => rule.userAgent === "*");
   assert.ok(perplexity);
   assert.ok(perplexity.allow.includes("/"));
-  for (const path of ["/admin", "/auth", "/api/", "/parents"]) assert.ok(perplexity.disallow.includes(path), path);
+  for (const path of ["/admin", "/auth/", "/api/", "/parents"]) assert.ok(perplexity.disallow.includes(path), path);
   assert.ok(wildcard.allow.includes("/"));
-  for (const path of ["/admin", "/auth", "/api/", "/parents"]) assert.ok(wildcard.disallow.includes(path), path);
+  for (const path of ["/admin", "/auth/", "/api/", "/parents"]) assert.ok(wildcard.disallow.includes(path), path);
 });
 
 test("free-trial benefits render once and avoid an absolute data-sharing promise", async () => {

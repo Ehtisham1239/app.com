@@ -1,6 +1,8 @@
 import { SITE_URL } from "../lib/config.js";
 
-const PRIVATE_PATHS = ["/admin", "/auth", "/api/", "/parents"];
+// "/auth/" keeps its slash: robots.txt rules are prefixes, so "/auth" would also block
+// the public /authors/* pages (26 Dec 2026, daily SEO audit).
+const PRIVATE_PATHS = ["/admin", "/auth/", "/api/", "/parents"];
 
 // Search/indexing agents are listed explicitly so the intended public-search
 // policy is auditable. Training-only agents are not named: the wildcard allows them.
