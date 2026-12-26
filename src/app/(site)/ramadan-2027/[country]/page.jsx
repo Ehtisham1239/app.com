@@ -128,6 +128,7 @@ export default async function RamadanPage({ params }) {
           <div className="mt-5 max-w-3xl space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
             <p>The Quran has 30 parts (juz), so one part a day finishes it in a 30-day month. In the common 604-page mushaf that is about 20 pages a day, or four pages after each of the five daily prayers.</p>
             <p>Children can aim smaller: a page a day, or one short surah to learn each week and read to their teacher in the lesson. A teacher who hears the reading each day can correct mistakes before they settle.</p>
+            <p>A day-by-day version for the whole family is in <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/blog/ramadan-quran-plan-for-families">the Ramadan 2027 Quran plan for families</Link>.</p>
           </div>
         </div>
       </section>

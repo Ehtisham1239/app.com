@@ -39,4 +39,5 @@ test("the page carries no Quran or hadith text and sends families to their mosqu
   assert.doesNotMatch(page.split("\n").filter((line) => !line.trim().startsWith("//")).join("\n"), /lang="ar"|quran\.com\/\d|Sahih|hadith/i);
   assert.match(page, /use your mosque's timetable/);
   assert.match(page, /dynamicParams = false/);
+  assert.match(page, /href="\/blog\/ramadan-quran-plan-for-families"/, "the family plan article holds the full reading plan");
 });
