@@ -38,6 +38,10 @@ body{width:var(--w);height:var(--h);overflow:hidden;font-family:Inter,sans-serif
 .board{background:radial-gradient(120% 120% at 20% 0%,#15602a 0%,var(--deep) 52%,#083314 100%);color:var(--cream)}
 .board:before{content:"";position:absolute;inset:0;background-image:${STARS};background-size:150px 150px;opacity:.13}
 .board>*{position:relative}
+/* A light desk for the digital clocks (27 Dec 2026), the same ground as the light board on the site */
+.desk{background:radial-gradient(120% 120% at 20% 0%,#f1f8e8 0%,var(--cream) 55%,#f5ecd3 100%)}
+.desk:before{content:"";position:absolute;inset:0;background-image:${STARS};background-size:150px 150px;opacity:.3}
+.desk>*{position:relative}
 /* A notebook sheet */
 .sheet{background:#fffdf8 linear-gradient(to bottom,transparent calc(100% - 2px),#cfe5c4 0) 0 20px/100% 100px}
 .sheet:before{content:"";position:absolute;inset:0 auto 0 122px;width:3px;background:#e3c36f}

@@ -22,6 +22,6 @@ test("Wolverhampton stays noindex until the CMS approves it, and claims no local
 });
 
 test("a city without a picture of its own is previewed with its country's clock", () => {
-  assert.equal(placeVisual(uk).src, "/images/plates/clock-uk-v1-1200.webp");
+  assert.equal(placeVisual(uk).src, "/images/plates/clock-uk-v2-1200.webp");
   assert.equal(ownPlacePicture({ cover_url: placeVisual(uk).src }, uk), null, "the page draws the clock itself");
 });

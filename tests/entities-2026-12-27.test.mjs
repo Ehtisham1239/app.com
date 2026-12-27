@@ -49,9 +49,9 @@ test("a city page names the city's coordinates; a country or state does not", ()
   assert.equal("geo" in state.areaServed, false);
 });
 
-test("the plan table has a caption and the clock numerals are marked as Arabic", () => {
+// The clocks became digital on 27 Dec 2026 (tests/digital-clocks-2026-12-27.test.mjs), so they carry no Arabic numerals.
+test("the plan table has a caption", () => {
   assert.match(read("src/components/site/fee-compare.jsx"), /<caption className="sr-only">Compare every plan<\/caption>/);
-  assert.match(read("src/components/site/place-clock.jsx"), /aria-hidden="true" focusable="false" lang="ar">/);
 });
 
 test("the Ramadan pages are marked in US or Australian English", () => {

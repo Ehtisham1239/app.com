@@ -29,16 +29,17 @@ const PLATES = {
   "lesson-setup": "A handwritten checklist for an online Quran lesson: test the microphone, charge the device, open the lesson link and keep the Qaida beside you",
   "feedback-slip": "A teacher's correction beside Quran 108:1: hold the noon with shaddah for two counts, then read the line again",
   "kids-letters": "Letter cards for children with the first six Arabic letters",
-  "clock-usa": "Four clocks with Arabic numerals showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm",
-  "clock-canada": "Four clocks with Arabic numerals showing the same moment in January in Halifax, Toronto, Calgary and Vancouver: 6, 5, 4 and 3 pm",
-  "clock-australia": "Four clocks with Arabic numerals showing the same moment in January in Sydney, Adelaide, Brisbane and Perth: 5, 4:30, 4 and 2 pm",
-  "clock-europe": "Three clocks with Arabic numerals showing the same moment in London, Paris and Athens: 4, 5 and 6 pm",
-  "clock-uk": "A clock with Arabic numerals showing 5 pm in London",
-  "clock-uae": "A clock with Arabic numerals showing 5 pm in Dubai",
-  "clock-newzealand": "A clock with Arabic numerals showing 5 pm in Auckland",
+  "clock-usa": "Four digital clocks showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm",
+  "clock-canada": "Four digital clocks showing the same moment in January in Halifax, Toronto, Calgary and Vancouver: 6, 5, 4 and 3 pm",
+  "clock-australia": "Four digital clocks showing the same moment in January in Sydney, Adelaide, Brisbane and Perth: 5, 4:30, 4 and 2 pm",
+  "clock-europe": "Three digital clocks showing the same moment in London, Paris and Athens: 4, 5 and 6 pm",
+  "clock-uk": "A digital clock showing 5 pm in London",
+  "clock-uae": "A digital clock showing 5 pm in Dubai",
+  "clock-newzealand": "A digital clock showing 5 pm in Auckland",
   "school-board": "A green board with school work in chalk: a quadratic in brackets, a right-angled triangle, a water molecule and a sentence with its parts named",
 };
-const REDRAWN = {"clock-canada": "v2"};
+// Redrawn plates get a new file name, because browsers keep the old pictures. The clocks became digital on 27 Dec 2026.
+const REDRAWN = { "clock-usa": "v2", "clock-canada": "v3", "clock-australia": "v2", "clock-europe": "v2", "clock-uk": "v2", "clock-uae": "v2", "clock-newzealand": "v2" };
 
 export const plateVisual = (name) => ({ src: `/images/plates/${name}-${REDRAWN[name] ?? "v1"}-1200.webp`, alt: PLATES[name] });
 export const PLATE_NAMES = Object.keys(PLATES);
