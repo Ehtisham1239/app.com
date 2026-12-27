@@ -523,6 +523,14 @@ a.editorial-card:focus-visible { outline: 3px solid var(--color-gold-500); outli
 }
 .hero-copy h1 { font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 /* The page of Surah Al-Falaq is drawn with its own border, so it lies on the paper with a shadow and nothing else. */
+/* The home picture from before 25 Dec, back on the owner's request (27 Dec 2026): a cream frame with a gold rule and the logo. */
+.hero-portrait { padding: 7px; border: 1px solid #c6a250; border-radius: 2rem; background: #fffbed; box-shadow: 0 20px 44px -22px rgb(13 74 28 / .48); }
+.hero-portrait picture { border-radius: calc(2rem - 8px); background: var(--color-leaf-50); }
+.hero-portrait::after {
+  content: ""; position: absolute; inset: auto .85rem .85rem auto; z-index: 1; width: clamp(3.1rem, 6vw, 4.5rem); aspect-ratio: 1;
+  border: 1px solid rgb(33 147 10 / .42); border-radius: .75rem; background: white url("/brand/oqc-logo-v3-160.webp") center / contain no-repeat; pointer-events: none;
+}
+@media (forced-colors: active) { .hero-portrait::after { display: none; } }
 .hero-page img { display: block; border-radius: .5rem; box-shadow: 0 2px 4px rgb(13 74 28 / .2), 0 34px 60px -34px rgb(13 74 28 / .75); }
 .hero-page figcaption { margin-top: .9rem; color: var(--color-ink-soft); font-size: .9rem; line-height: 1.5; text-align: center; }
 @supports (padding: env(safe-area-inset-bottom)) {

@@ -14,7 +14,7 @@ import { heroArt } from "@/lib/hero-art";
 const imageUrl = (src) => new URL(publicImageUrl(src), SITE_URL).href;
 // Pages with a picture beside the title. The section pages and the country, city and state pages open on the board instead.
 const fixedImages = {
-  "": "/images/plates/falaq-page-v1-960.webp",
+  "": "/brand/oqc-home-hero-v3-640.webp",
   ...Object.fromEntries(["/courses", "/quran-study", "/blog", "/free-trial", "/pricing"].map((path) => [path, heroArt(path).src])),
 };
 export const revalidate = 3600;
