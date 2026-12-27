@@ -41,7 +41,7 @@ export default async function TeacherPage({ params }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Teachers", path: "/teachers" }, { name: t.display_name, path: `/teachers/${t.slug}` }], SITE_URL)) }} />
       {person && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd({ "@context": "https://schema.org", ...person }) }} />}
-      <PageHero path={`/teachers/${t.slug}`} art="teachers" title={t.display_name} intro={t.headline}>
+      <PageHero path={`/teachers/${t.slug}`} art="teachers" title={t.display_name} intro={t.headline} pageType="ProfilePage" mainEntity={person?.["@id"]}>
         <Link href="/teachers" className="mt-4 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">All teachers</Link>
         <div className="mt-4 flex items-center gap-5">{t.photo_url ? <span className="teacher-profile-portrait block size-28 shrink-0 overflow-hidden"><ContentImage src={t.photo_url} alt={t.display_name} priority sizes="112px" className="block size-full object-cover object-[50%_30%]" /></span> : <span className="teacher-profile-portrait grid size-28 shrink-0 place-items-center overflow-hidden bg-white font-display text-5xl font-bold text-leaf-700" aria-hidden="true">{teacherInitial(t.display_name)}</span>}<p className="leading-relaxed text-ink">{t.years_experience ? <span className="block">{t.years_experience}+ years of teaching</span> : null}{t.languages?.length ? <span className="block">Teaches in {t.languages.join(", ").replace(/,([^,]*)$/, " and$1")}</span> : null}</p></div>
       </PageHero>

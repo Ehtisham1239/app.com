@@ -176,3 +176,26 @@ export function relatedArticles(post, posts, limit = 3) {
   }
   return mine;
 }
+
+// Topic groups (owner, 27 Dec 2026: publish the 26 Jan drafts now). A guide or course page lists every published
+// article whose topic points to it; each of those articles already links back to it through articleResources.
+// Links already shown on the page are left out, so nothing is listed twice.
+export function topicArticles(path, posts, shown = []) {
+  const skip = new Set(shown);
+  return (posts || [])
+    .filter((post) => topics[articleTopics[post.slug]]?.guide[1] === path && !skip.has(`/blog/${post.slug}`))
+    .map((post) => ({ label: post.title, href: `/blog/${post.slug}` }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+// The country of an article, for the five country pages: its tag (USA, UK, Canada, Australia, UAE).
+export const HUB_TAGS = { "united-states": "USA", "united-kingdom": "UK", canada: "Canada", australia: "Australia", "united-arab-emirates": "UAE" };
+export const hubForPost = (post) => Object.keys(HUB_TAGS).find((slug) => (post?.tags || []).includes(HUB_TAGS[slug])) ?? null;
+
+export function countryArticles(countrySlug, posts, shown = []) {
+  const skip = new Set(shown);
+  return (posts || [])
+    .filter((post) => hubForPost(post) === countrySlug && !skip.has(`/blog/${post.slug}`))
+    .map((post) => ({ label: post.title, href: `/blog/${post.slug}` }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}

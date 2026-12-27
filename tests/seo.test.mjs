@@ -71,7 +71,8 @@ test("location pages describe online tuition for the place without claiming a lo
   assert.equal(hub.provider["@id"], "https://college.test/#organization");
   assert.equal("address" in hub, false);
   const city = locationServiceSchema({ country: au, city: perth, placeName: "Perth, Australia", url: "https://college.test/locations/australia/perth", siteUrl: "https://college.test" });
-  assert.deepEqual(city.areaServed, { "@type": "City", name: "Perth", containedInPlace: { "@type": "Country", name: "Australia" } });
+  // 27 Dec 2026: the city carries its GeoNames centre so it is one place (Perth, Western Australia).
+  assert.deepEqual(city.areaServed, { "@type": "City", name: "Perth", geo: { "@type": "GeoCoordinates", latitude: -31.95, longitude: 115.86 }, containedInPlace: { "@type": "Country", name: "Australia" } });
   const guide = MARKET_GUIDES.australia;
   assert.ok(guide.sections.length >= 2);
   assert.ok(guide.sources.every((s) => new URL(s.url).hostname.endsWith(".gov.au")));

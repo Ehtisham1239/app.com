@@ -1,4 +1,5 @@
 import { slugify, stripHtml } from "./format.js";
+import { categoryTopics } from "./topic-entities.js";
 
 // Reject malformed/polluted page values rather than serving duplicate first pages.
 // The ?category= topic filter was removed on 18 Nov 2026; /blog?category=... now 301s to /blog.
@@ -45,6 +46,7 @@ export function blogPosting(post, { siteUrl, visual, html, description }) {
     description,
     inLanguage: "en-GB",
     ...(post.category ? { articleSection: post.category } : {}),
+    ...(categoryTopics(post.category).length ? { about: categoryTopics(post.category) } : {}),
     ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
     ...(dates.published ? { datePublished: dates.published } : {}),
     ...(dates.modified ? { dateModified: dates.modified } : {}),

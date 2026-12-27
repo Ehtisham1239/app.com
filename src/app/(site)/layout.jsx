@@ -1,4 +1,5 @@
 import { HatchiumChat } from "@/components/site/hatchium-chat";
+import { collegeKnowsAbout } from "@/lib/topic-entities";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
 import { WhatsAppFloat } from "@/components/site/whatsapp-float";
 import { ReviewsButton } from "@/components/site/reviews-button";
@@ -24,7 +25,8 @@ import { CustomHeadCode } from "@/components/site/custom-code";
 // Where lessons are offered online (the five indexed markets) and what is taught; both are
 // stated on the public pages. Online coverage, not physical offices.
 const AREA_SERVED = INDEXED_MARKETS.map(getLocation).filter(Boolean).map((c) => ({ "@type": "Country", name: c.name }));
-const KNOWS_ABOUT = ["Quran recitation", "Tajweed", "Noorani Qaida", "Hifz (Quran memorisation)", "Quranic Arabic", "Quran translation and tafseer", "Islamic studies for children"];
+// Subjects as entities with checked encyclopedia links (src/lib/topic-entities.js, 27 Dec 2026).
+const KNOWS_ABOUT = collegeKnowsAbout();
 
 export const revalidate = 3600;
 
@@ -48,7 +50,7 @@ export default async function SiteLayout({ children }) {
   const courseLinks = courses.map(({ slug, title, age_group }) => ({ slug, title, age_group }));
   const footerMenus = {
     ...menus,
-    footer_company: [...(menus.footer_company || []), ...[{ label: "College at a glance", href: "/at-a-glance" }, { label: "Learning guides", href: "/learn" }, { label: "Quran practice tools", href: "/quran-study" }, { label: "Ramadan 2027 in the USA", href: "/ramadan-2027/united-states" }, { label: "Ramadan 2027 in Australia", href: "/ramadan-2027/australia" }, { label: "Careers", href: "/careers" }, { label: "Parent portal (results)", href: "/parents" }].filter(link => !(menus.footer_company || []).some(item => item.href === link.href))],
+    footer_company: [...(menus.footer_company || []), ...[{ label: "College at a glance", href: "/at-a-glance" }, { label: "Learning guides", href: "/learn" }, { label: "Glossary of Quran lesson words", href: "/glossary" }, { label: "Quran practice tools", href: "/quran-study" }, { label: "Ramadan 2027 in the USA", href: "/ramadan-2027/united-states" }, { label: "Ramadan 2027 in Australia", href: "/ramadan-2027/australia" }, { label: "Careers", href: "/careers" }, { label: "Parent portal (results)", href: "/parents" }].filter(link => !(menus.footer_company || []).some(item => item.href === link.href))],
     footer_courses: menus.footer_courses?.length ? menus.footer_courses : courseLinks.map((c) => ({ label: c.title, href: `/courses/${c.slug}` })),
   };
 

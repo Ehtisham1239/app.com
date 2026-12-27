@@ -13,8 +13,12 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { CourseCard, FaqList } from "@/components/site/sections";
-import { getCourse, getCourses, getFaqs, getPlans, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getCourse, getCourses, getFaqs, getPlans, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { topicArticles } from "@/lib/article-resources";
+import { TopicArticles } from "@/components/site/topic-articles";
 import { cleanHtml } from "@/lib/sanitize";
+import { KeyFacts, QuranPath } from "@/components/site/key-facts";
+import { courseFacts } from "@/lib/key-facts";
 import { formatMoney, truncate, stripHtml, whatsappLink } from "@/lib/format";
 
 export const revalidate = 3600;
@@ -37,7 +41,7 @@ export default async function CoursePage({ params }) {
   const { slug } = await params;
   const course = await getCourse(slug);
   if (!course) notFound();
-  const [courses, faqs, plans, settings] = await Promise.all([getCourses(), getFaqs(), getPlans(), getSettings()]);
+  const [courses, faqs, plans, settings, posts] = await Promise.all([getCourses(), getFaqs(), getPlans(), getSettings(), getPosts(ALL_POSTS_LIMIT)]);
   const savedCourseFaqs = faqs.filter((f) => f.course_id === course.id);
   const courseFaqs = savedCourseFaqs.length ? savedCourseFaqs : supplementalCourseFaqs(course.slug);
   const academic = isAcademicCourse(course);
@@ -49,6 +53,7 @@ export default async function CoursePage({ params }) {
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, `Assalamu alaikum, I am interested in the ${course.title} course.`);
 
   const intent = SEARCH_INTENTS[`/courses/${course.slug}`];
+  const moreArticles = topicArticles(`/courses/${course.slug}`, posts, courseReading(course.slug).map(({ href }) => href));
   const jsonLd = courseSchema({ ...course, cover_url: publicImageUrl(course.cover_url) }, SITE_URL, settings["site.identity"]?.name, courseOffers(plans, course.id));
 
   return (
@@ -56,17 +61,20 @@ export default async function CoursePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Courses", path: "/courses" }, { name: course.title, path: `/courses/${course.slug}` }], SITE_URL)) }} />
       {[...courseFaqs, ...generalFaqs].length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema([...courseFaqs, ...generalFaqs])) }} />}
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />}
-      <PageHero path={`/courses/${course.slug}`} title={courseHeading(course)} intro={SEARCH_INTENTS[`/courses/${course.slug}`]?.intro || truncate(course.summary || "", 180)} arabic={course.arabic_title} visual={<ContentImage src={course.cover_url} alt={course.cover_alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}>
+      <PageHero path={`/courses/${course.slug}`} mainEntity={jsonLd?.["@id"]} title={courseHeading(course)} intro={SEARCH_INTENTS[`/courses/${course.slug}`]?.intro || truncate(course.summary || "", 180)} arabic={course.arabic_title} visual={<ContentImage src={course.cover_url} alt={course.cover_alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}>
         <nav aria-label="Breadcrumb" className="mt-5 text-sm text-ink-soft"><Link href="/courses" className="underline">Courses</Link> / <span aria-current="page">{course.title}</span></nav>
         <div className="mt-6 flex flex-wrap gap-3"><Link href={`/free-trial?course=${course.id}`} className="btn btn-gold">{academic ? "Send a request" : "Register for free"}</Link>{wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light"><MessageCircle className="size-5" aria-hidden="true" /> Ask a question</a>}</div>
       </PageHero>
+      {!academic && <KeyFacts facts={courseFacts(course, plans)} label={`${course.title}: key facts`} />}
 
       <div className="page-wrap grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
           {intent && <h2 className="mb-5 text-2xl sm:text-3xl">{intent.heading}</h2>}
           {course.description_html && <div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(course.description_html) }} />}
+          {!academic && <QuranPath current={course.slug} courses={courses} />}
 
           {courseReading(course.slug).length > 0 && <nav aria-labelledby="course-reading" className="mt-10"><h2 id="course-reading" className="text-2xl">Further reading</h2><ul className="mt-4 grid gap-x-8 sm:grid-cols-2">{courseReading(course.slug).map(({ label, href }) => <li key={href}><Link href={href} className="flex min-h-11 items-center border-t border-line-strong py-2 font-semibold text-leaf-700">{label}</Link></li>)}</ul></nav>}
+          {moreArticles.length > 0 && <div className="mt-10"><TopicArticles id="course-topic-articles" heading="More articles on this subject" links={moreArticles} /></div>}
           {course.slug === "arabic-language" && (
             <p className="mt-8 text-ink-soft">If you read the Quran aloud already, begin with <Link href="/blog/arabic-for-quran-readers" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">eighteen small words that keep coming back</Link>.</p>
           )}

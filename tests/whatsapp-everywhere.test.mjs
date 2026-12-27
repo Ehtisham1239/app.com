@@ -41,7 +41,8 @@ test("the floating button is on every public page and every location page has a 
 test("the trial form is quicker: calling code filled in, WhatsApp ticked, WhatsApp offered beside the button", () => {
   const form = read("src/components/site/quick-trial-form.jsx");
   assert.match(form, /phone_is_whatsapp: true,/);
-  assert.match(form, /phone: phoneWithCode\("", country\),/);
+  assert.match(form, /next\.phone = phoneWithCode\(current\.phone, country\);/, "a ?country= in the address fills the calling code");
+  assert.match(form, /return \{ \.\.\.current, browser_tz: tz, country, phone: phoneWithCode\(current\.phone, country\) \};/, "so does the browser's country");
   assert.match(form, /phone: phoneWithCode\(f\.phone, e\.target\.value\)/);
   assert.match(form, /if \(phone && !AUTO_CODE\.test\(phone\)\) return phone;/, "a number the visitor typed is never replaced");
   assert.match(form, /data-cta-placement="trial_form_whatsapp"/);

@@ -109,36 +109,67 @@
 }
 
 @layer components {
-  /* The college's writing board: the green, the star lattice and the light of the lesson plates
-     (scripts/lesson-plates/theme.mjs), so a page and the pictures on it belong together. */
+  /* The board: the star lattice of the lesson plates on the light cream-and-green ground the site used before
+     25 Dec evening (owner, 26 Dec 2026: "the colours from before"). Only the colours went back; the drawn
+     pictures, the layout and the words stay. */
   .board {
-    position: relative; isolation: isolate; overflow: hidden; color: var(--color-cream);
-    background: radial-gradient(120% 120% at 20% 0%, #15602a 0%, var(--color-mushaf-900) 52%, #083314 100%);
+    position: relative; isolation: isolate; overflow: hidden; color: var(--color-ink);
+    background: linear-gradient(135deg, var(--color-leaf-50) 0%, #f7fbf1 45%, var(--color-cream) 100%);
+    border: 1px solid var(--color-leaf-200);
   }
-  .board::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .13; background-image: var(--lattice); background-size: 150px 150px; }
-  .board a:not(.btn) { color: var(--color-gold-300); }
-  .board :is(h1, h2, h3) { color: #fff; }
+  .board::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .1; background-image: var(--lattice); background-size: 150px 150px; }
+  .board a:not(.btn) { color: var(--color-leaf-700); }
+  .board :is(h1, h2, h3) { color: var(--color-mushaf-900); }
+  /* Components written for the dark board keep their class names; on the light ground they read dark. */
+  :is(.board, .site-footer) :is(.text-white, .text-cream) { color: var(--color-mushaf-900) !important; }
+  :is(.board, .site-footer) :is(.text-white\/90, .text-white\/85, .text-white\/80, .text-white\/75) { color: var(--color-ink-soft) !important; }
+  :is(.board, .site-footer) .text-gold-300 { color: var(--color-gold-700) !important; }
+  :is(.board, .site-footer) .border-gold-300\/30 { border-color: var(--color-line) !important; }
+  .board .bg-white\/10 { background-color: #fff !important; }
 
-  .site-footer { background: linear-gradient(170deg, var(--color-mushaf-900), #083314); color: var(--color-cream); }
-  .footer-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .35rem; color: rgb(255 250 240 / .86); font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-  .footer-link:is(:hover, :focus-visible) { color: var(--color-gold-300); text-decoration-line: underline; }
-  .footer-contact-link { display: flex; align-items: center; gap: .75rem; min-height: 44px; color: var(--color-cream); }
+  /* Digital lesson clocks (owner, 27 Dec 2026): a cream case with a gold rim around a pale green screen, dark green digits. */
+  .digital-clock {
+    padding: .5rem; border-radius: 1.15rem; border: 1px solid #e3cf95;
+    background: linear-gradient(180deg, #fffdf7 0%, #f5ecd3 100%);
+    box-shadow: inset 0 1px 0 #fff, 0 14px 28px -18px rgb(13 74 28 / .55);
+  }
+  .digital-clock-screen {
+    display: flex; align-items: center; gap: .45rem; padding: .7rem .7rem .7rem .85rem; border-radius: .8rem;
+    background: linear-gradient(180deg, #ecf6e1 0%, #d9ecc8 100%);
+    box-shadow: inset 0 2px 7px rgb(13 74 28 / .22), inset 0 0 0 1px rgb(13 74 28 / .12);
+  }
+  .digital-clock-digits { display: block; flex: 1 1 auto; min-width: 0; height: auto; }
+  .digital-clock-digits .lit { fill: var(--color-mushaf-900); }
+  .digital-clock-digits .unlit { fill: rgb(13 74 28 / .07); }
+  .digital-clock-meridiem {
+    display: grid; gap: .15rem; flex: none; font-family: var(--font-display); font-size: .62rem; font-weight: 700;
+    letter-spacing: .08em; line-height: 1; color: rgb(13 74 28 / .2);
+  }
+  .digital-clock-meridiem .lit { color: var(--color-mushaf-900); }
+  .place-clock-single .digital-clock { padding: .65rem; border-radius: 1.4rem; }
+  .place-clock-single .digital-clock-screen { padding: 1rem 1rem 1rem 1.15rem; border-radius: 1rem; gap: .65rem; }
+  .place-clock-single .digital-clock-meridiem { font-size: .85rem; }
+
+  .site-footer { background: linear-gradient(150deg, #f6f9ee, #fffaf0); border-top: 1px solid var(--color-leaf-200); color: var(--color-ink); }
+  .footer-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .35rem; color: var(--color-ink-soft); font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .footer-link:is(:hover, :focus-visible) { color: var(--color-leaf-700); text-decoration-line: underline; }
+  .footer-contact-link { display: flex; align-items: center; gap: .75rem; min-height: 44px; color: var(--color-ink); }
   .footer-contact-link span { overflow-wrap: anywhere; min-width: 0; }
-  .footer-contact-link:is(:hover, :focus-visible) { color: var(--color-gold-300); }
-  .footer-verse { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.75rem; border-block-end: 1px solid rgb(232 207 134 / .35); padding-block: 1.5rem; text-align: center; }
+  .footer-contact-link:is(:hover, :focus-visible) { color: var(--color-leaf-700); }
+  .footer-verse { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.75rem; border-block-end: 1px solid var(--color-leaf-200); padding-block: 1.5rem; text-align: center; }
 
   /* The short line above a page title: which part of the college this is. */
   .eyebrow { color: var(--color-gold-700); font-size: 1rem; font-weight: 600; line-height: 1.4; }
-  .board .eyebrow { color: var(--color-gold-300); }
+  .board .eyebrow { color: var(--color-gold-700); }
 
   .inner-hero { position: relative; isolation: isolate; border-block-end: 1px solid var(--color-line); }
   .inner-hero:not(.board) { background: linear-gradient(100deg, var(--color-cream), var(--color-leaf-50) 85%); }
   .inner-hero-visual { border-radius: 1rem; box-shadow: 0 22px 44px -30px rgb(13 74 28 / .6); }
   .inner-hero-visual img { display: block; }
   /* Section pages open on the board, with the verse written large where other sites put a stock photograph. */
-  .hero-board { border-block-end: 4px solid var(--color-gold-400); }
-  .board .btn-outline { border-color: rgb(255 255 255 / .55); background: transparent; color: #fff; }
-  .hero-board .btn-outline-light { border-color: rgb(255 255 255 / .55); background: transparent; color: #fff; }
+  .hero-board { border-inline: 0; border-block-start: 0; border-block-end: 1px solid var(--color-line); }
+  .board :is(.btn-outline, .btn-outline-light) { border-color: var(--color-mushaf-900); background: #fff; color: var(--color-mushaf-900); }
+  .board :is(.btn-outline, .btn-outline-light):is(:hover, :focus-visible):not(:disabled) { border-color: var(--color-gold-500); background: var(--color-gold-50); color: var(--color-gold-700); }
   .site-header nav :where(a, button) { min-height: 44px; }
   .header-brand > span { min-width: 0; }
   .header-brand > span > span:first-child { overflow-wrap: anywhere; }
@@ -146,7 +177,7 @@
     .inner-hero .btn { white-space: normal; max-width: 100%; text-align: center; }
     .inner-hero-layout { gap: 1.75rem; }
     .inner-hero h1 { overflow-wrap: anywhere; }
-    .footer-column:last-child { grid-column: 1 / -1; border-top: 1px solid rgb(232 207 134 / .3); padding-top: 1.25rem; }
+    .footer-column:last-child { grid-column: 1 / -1; border-top: 1px solid var(--color-leaf-200); padding-top: 1.25rem; }
     .footer-column:last-child ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
   }
   .site-icon {
@@ -204,8 +235,8 @@
     background-position: 100% 50%;
     box-shadow: 0 1px 0 rgb(255 255 255 / .2) inset, 0 10px 22px -8px rgb(12 108 12 / .6), 0 0 0 3px rgb(219 185 96 / .35);
   }
-  :is(.board, .bg-mushaf-900) .btn-gold { background: var(--color-gold-300); color: var(--color-mushaf-950); box-shadow: 0 8px 20px -10px rgb(0 0 0 / .45); }
-  :is(.board, .bg-mushaf-900) .btn-gold:hover:not(:disabled) { background: #fff; color: var(--color-mushaf-900); box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5); }
+  .bg-mushaf-900 .btn-gold { background: #fff; color: var(--color-leaf-700); box-shadow: 0 8px 20px -10px rgb(0 0 0 / .45); }
+  .bg-mushaf-900 .btn-gold:hover:not(:disabled) { background: var(--color-gold-300); color: var(--color-mushaf-900); box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5); }
   .btn-outline { border-color: var(--color-mushaf-900); color: var(--color-mushaf-900); background: #fff; box-shadow: 0 2px 6px rgb(13 74 28 / .06); }
   .btn-outline:hover:not(:disabled) { border-color: var(--color-leaf-700); color: var(--color-leaf-800); background: var(--color-leaf-50); box-shadow: 0 6px 14px -8px rgb(12 108 12 / .4); }
   .btn-outline-light { border-color: rgb(255 255 255 / .55); color: #fff; background: rgb(255 255 255 / .06); }
@@ -386,7 +417,7 @@
   /* A verse or hadith number that opens its source. Quieter than a link to one of our own pages. */
   .source-link { color: inherit; text-decoration: underline dotted 1px; text-underline-offset: 3px; white-space: nowrap; }
   .source-link:hover { color: var(--color-leaf-800); text-decoration-style: solid; }
-  .board .source-link:hover { color: #fff; }
+  .board .source-link:hover { color: var(--color-leaf-800); }
   .tajweed-swatch { padding: .1em .55em .15em; border-radius: .45em; background: var(--tj); color: #fff; font-weight: 600; }
   .prose-oqc :where(h2, h3, h4) { scroll-margin-top: 6rem; }
   .prose-oqc :where(> :first-child) { margin-top: 0; }
@@ -474,10 +505,8 @@ a.editorial-card:focus-visible { outline: 3px solid var(--color-gold-500); outli
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(a.editorial-card, a.surface):hover { transform: translateY(-3px); }
 }
-/* The plan most families are shown first is on the board; the others are on paper. */
-.pricing-card[data-featured="true"] { border-color: var(--color-mushaf-900); }
-.pricing-card[data-featured="true"] :where(h3, .plan-price) { color: #fff; }
-.pricing-card[data-featured="true"] :where(p, li, .text-ink-soft, .text-ink-faint, .text-ink) { color: rgb(255 250 240 / .88); }
+/* The plan most families are shown first has the green border (colours as before 25 Dec evening). */
+.pricing-card[data-featured="true"] { border-color: var(--color-leaf-700); border-width: 2px; }
 .site-header .nav-primary :where(a, button) { align-content: center; }
 .trial-card { border: 1px solid var(--color-gold-300); border-radius: 1.1rem; background: #fff; box-shadow: 0 24px 50px -34px rgb(13 74 28 / .5); }
 .trial-option { background: var(--color-paper); }
@@ -615,7 +644,7 @@ main input:not([type="checkbox"]):not([type="radio"]), main select, main textare
   outline: 2px solid var(--color-leaf-700);
   outline-offset: 3px;
 }
-:where(.site-footer, .board) :where(a[href], button):focus-visible { outline: 2px solid var(--color-gold-300); outline-offset: 3px; }
+:where(.site-footer, .board) :where(a[href], button):focus-visible { outline: 2px solid var(--color-leaf-700); outline-offset: 3px; }
 
 @media (hover: hover) and (pointer: fine) {
   :where(#main[data-site-motion], .site-footer) a[href]:not(.btn, .editorial-card, .surface):hover {
@@ -747,11 +776,11 @@ main input:not([type="checkbox"]):not([type="radio"]), main select, main textare
 @media (forced-colors: active) { .hero-ayah-glow { display: none; } }
 @media print { .hero-ayah { display: none; } }
 /* On the board the verse is the picture: chalk white, with the gold layer lighting up as on the other pages. */
-.board .hero-ayah { width: 100%; margin: 0; padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2rem); border-color: rgb(232 207 134 / .5); border-radius: 1rem; outline-color: rgb(232 207 134 / .22); outline-offset: 7px; background: rgb(255 255 255 / .04); box-shadow: none; text-align: center; }
-.board .hero-ayah-ar { font-size: clamp(1.75rem, 3.5vw, 2.9rem); line-height: 2; color: var(--color-cream); text-wrap: balance; }
-.board .hero-ayah-glow { background: linear-gradient(100deg, var(--color-gold-100), var(--color-gold-300) 45%, var(--color-gold-400) 70%, var(--color-gold-100)); -webkit-background-clip: text; background-clip: text; }
-.board .hero-ayah-meaning { margin-top: .5rem; font-size: 1rem; line-height: 1.6; color: rgb(255 250 240 / .86); }
-.board .hero-ayah-meaning cite { color: var(--color-gold-300); }
+.board .hero-ayah { width: 100%; margin: 0; padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2rem); border-color: var(--color-gold-400); border-radius: 1rem; outline-color: rgb(201 161 59 / .25); outline-offset: 7px; background: rgb(255 255 255 / .75); box-shadow: none; text-align: center; }
+.board .hero-ayah-ar { font-size: clamp(1.75rem, 3.5vw, 2.9rem); line-height: 2; color: var(--color-mushaf-900); text-wrap: balance; }
+.board .hero-ayah-glow { background: linear-gradient(100deg, var(--color-leaf-700) 0%, #9a6f12 45%, var(--color-gold-500) 70%, var(--color-leaf-600) 100%); -webkit-background-clip: text; background-clip: text; }
+.board .hero-ayah-meaning { margin-top: .5rem; font-size: 1rem; line-height: 1.6; color: var(--color-ink-soft); }
+.board .hero-ayah-meaning cite { color: var(--color-gold-700); }
 
 /* Ayah band hover: the gold layer holds, the frame and stars brighten. */
 .ayah-frame { transition: border-color .35s ease, outline-color .35s ease, box-shadow .35s ease; }
@@ -806,7 +835,8 @@ main[data-site-motion] tbody :where(th, td) { transition: background-color .2s e
 }
 
 /* Header: the green line of contact numbers, the logo on one line where it fits, and a gold mark under the page you are on. */
-.site-announcement { background: linear-gradient(90deg, var(--color-mushaf-900), var(--color-leaf-700) 55%, var(--color-mushaf-900)); color: #fff; }
+/* The contact line is light again, as before 25 Dec evening (owner, 26 Dec 2026). */
+.site-announcement { background: var(--color-leaf-50); color: var(--color-mushaf-900); border-block-end: 1px solid var(--color-leaf-100); }
 .site-header { background: #fff; }
 .site-header::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--color-leaf-700), var(--color-leaf-500) 30%, var(--color-gold-400) 50%, var(--color-leaf-500) 70%, var(--color-leaf-700)); }
 @media (min-width: 1280px) { .header-brand { flex-shrink: 0; } .header-brand > span > span:first-child { overflow-wrap: normal; max-width: 7.5rem; } }

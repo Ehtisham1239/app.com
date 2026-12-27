@@ -32,7 +32,7 @@ for (const [name, plate] of Object.entries(PLATES)) {
   console.log(name.padEnd(20), "avif", sizes.map((s) => s.avif.bytes).join(" / ").padEnd(26), "webp", sizes.map((s) => s.webp.bytes).join(" / "));
   total += sizes.reduce((sum, s) => sum + s.avif.bytes + s.webp.bytes, 0);
   if (portrait) continue; // the home page names its picture itself
-  const entry = { name: `plate-${name}`, url: `/images/plates/${name}-${version}-1200.webp`, width: 1200, height: 800, alt: plate.alt, kind: "chart", variants: sizes.map((s) => s.webp), avif: sizes.map((s) => s.avif), ...(plate.replaces ? { previous_urls: [plate.replaces] } : {}) };
+  const entry = { name: `plate-${name}`, url: `/images/plates/${name}-${version}-1200.webp`, width: 1200, height: 800, alt: plate.alt, kind: "chart", variants: sizes.map((s) => s.webp), avif: sizes.map((s) => s.avif), ...(plate.replaces ? { previous_urls: [plate.replaces].flat() } : {}) };
   const at = manifest.findIndex((image) => image.name === entry.name);
   if (at < 0) manifest.push(entry); else manifest[at] = entry;
 }

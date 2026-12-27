@@ -284,9 +284,10 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (min-width: 1024px) { .courses { grid-template-columns: repeat(3, 1fr); } }
 .form-card { border-color: var(--gold-300); }
 .course { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 1rem; background: var(--white); transition: border-color .2s, background-color .2s; }
-.course-visual { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; min-height: 8.5rem; padding: 1.25rem; background: var(--board); }
-.course-visual::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .13; background-image: var(--lattice); }
-.course-visual .ar { font-family: var(--font-arabic); font-size: 2.5rem; line-height: 1.5; color: var(--cream); text-align: center; }
+/* Light again, as before 25 Dec evening (owner, 26 Dec 2026). */
+.course-visual { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; min-height: 8.5rem; padding: 1.25rem; background: linear-gradient(135deg, var(--leaf-50), var(--cream)); border-bottom: 1px solid var(--line); }
+.course-visual::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .1; background-image: var(--lattice); }
+.course-visual .ar { font-family: var(--font-arabic); font-size: 2.5rem; line-height: 1.5; color: var(--mushaf-900); text-align: center; }
 @media (hover: hover) and (pointer: fine) { .course:hover { border-color: var(--gold-500); background: var(--gold-50); } }
 .course-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.5rem; }
 .course-body h3 { font-size: 1.25rem; }
@@ -380,17 +381,19 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* Closing call to action, on the writing board */
 .final { padding: 4rem 0; }
-.final-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 1rem; padding: 2.5rem 1.5rem; background: var(--board); }
-.final-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .13; background-image: var(--lattice); }
+.final-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 1rem; padding: 2.5rem 1.5rem; background: linear-gradient(135deg, var(--leaf-50), #f7fbf1 45%, var(--cream)); border: 1px solid var(--leaf-200); }
+.final-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .1; background-image: var(--lattice); }
 .final-body { position: relative; max-width: 42rem; }
-.final h2 { color: var(--white); }
-.final p { margin-top: 1rem; font-size: 1.06rem; color: rgba(255, 255, 255, .85); }
-.final .btn-light { background: var(--gold-300); color: var(--mushaf-950); }
-.final .btn-light:hover { background: var(--white); color: var(--mushaf-900); }
+.final h2 { color: var(--mushaf-900); }
+.final p { margin-top: 1rem; font-size: 1.06rem; color: var(--ink-soft); }
+.final .btn-light { background: var(--leaf-700); color: var(--white); }
+.final .btn-light:hover { background: var(--mushaf-900); color: var(--white); }
+.final .btn-outline-light { background: var(--white); color: var(--mushaf-900); border-color: var(--mushaf-900); }
+.final .btn-outline-light:hover { border-color: var(--gold-500); color: var(--gold-700); }
 .final .actions { display: grid; gap: .75rem; margin-top: 2rem; }
-.final .call-hours { color: rgba(255, 255, 255, .85); margin-top: .875rem; }
+.final .call-hours { color: var(--ink-soft); margin-top: .875rem; }
 .final .wa { margin-top: 1.25rem; font-size: .9375rem; }
-.final .wa a { color: var(--gold-300); font-weight: 600; }
+.final .wa a { color: var(--leaf-700); font-weight: 600; }
 @media (min-width: 600px) { .final .actions { grid-template-columns: auto auto; justify-content: start; } }
 @media (min-width: 640px) { .final { padding: 4.5rem 0; } .final-card { padding: 3.5rem; } .final h2 { font-size: 2.7rem; } }
 

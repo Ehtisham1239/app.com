@@ -48,8 +48,9 @@ export default async function RamadanPage({ params }) {
   const hub = `/locations/${market.slug}`;
   const centre = market.slug === "united-states" ? "center" : "centre";
   const crumbs = breadcrumbSchema([{ name: "Home", path: "/" }, { name: market.heading.split(":")[0], path }], SITE_URL);
+  // US and Australian English, like the country pages (27 Dec 2026).
   return (
-    <>
+    <div lang={market.locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />
       <PageHero
@@ -139,6 +140,6 @@ export default async function RamadanPage({ params }) {
       </section>
 
       <CtaBand title="Settle lessons before Ramadan" text="Three days of live lessons, free and without a card. Only the Weekend plan is excluded." whatsappHref={whatsapp} ctaPlacement="ramadan_cta" />
-    </>
+    </div>
   );
 }

@@ -25,7 +25,7 @@ The look comes from a Quran lesson: paper with a faint star lattice, a green wri
 
 | Part | Where |
 | --- | --- |
-| Green board (inner heroes, prices, closing boxes) | `.board` in `globals.css`; `PageHero` takes `board` |
+| Board (inner heroes, prices, closing boxes): light cream and pale green since 26 Dec 2026 (owner), dark green before that for one day | `.board` in `globals.css`; `PageHero` takes `board`. White text classes inside a board or the footer are mapped to dark green in `globals.css` |
 | Paper with the lattice | `.home-hero`, `.page-hero`; the pattern is `--lattice` |
 | Lists and steps | a gold rule above each entry; `.step-mark` is an eight-pointed star and is only for real sequences |
 | Cards that open a page | `.editorial-card` with a plate on top |

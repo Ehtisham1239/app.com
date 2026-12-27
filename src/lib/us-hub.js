@@ -21,6 +21,7 @@ export const US_HUB = {
   ],
   reading: [
     { label: "Online Quran lessons in the USA: choosing a time in your zone", href: "/blog/online-quran-lessons-usa-time-zones" },
+    { label: "Ramadan 2027 in the USA: iftar times and Quran lessons", href: "/ramadan-2027/united-states" },
     { label: "Compare monthly Quran class fees in the USA", href: "/blog/online-quran-class-fees-usa-comparison" },
     { label: "Choosing an online Quran teacher in the USA", href: "/blog/choose-online-quran-teacher-usa" },
     { label: "Tajweed rules for beginners, with examples", href: "/blog/tajweed-rules-for-beginners" },
