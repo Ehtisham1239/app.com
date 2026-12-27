@@ -11,8 +11,9 @@ test("/reviews and /verify-certificate are indexable and listed in the sitemap",
   assert.match(read("src/app/(site)/verify-certificate/page.jsx"), /seo_noindex: false/);
   const sitemap = read("src/app/sitemap.js");
   // /usa-quran-classes left the sitemap on 26 Dec 2026 (tests/usa-organic-page.test.mjs).
+  // The glossary (27 Dec 2026, tests/drafts-live-2026-12-27.test.mjs) follows /at-a-glance.
   // The academic hub is appended after /at-a-glance only when subjects are published (tests/academic-subjects.test.mjs).
-  assert.match(sitemap, /"\/reviews", "\/verify-certificate", "\/at-a-glance"(, \.\.\.\(courses\.some[^\]]*\] : \[\]\))?\]/);
+  assert.match(sitemap, /"\/reviews", "\/verify-certificate", "\/at-a-glance", "\/glossary"(, \.\.\.\(courses\.some[^\]]*\] : \[\]\))?\]/);
 });
 
 test("/sitemap.txt lists the same URLs as sitemap.xml as plain text", () => {

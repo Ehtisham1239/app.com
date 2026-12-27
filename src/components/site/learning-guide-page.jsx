@@ -3,7 +3,9 @@ import { ContentImage } from "@/components/site/content-image";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { PageHero } from "./chrome";
-import { getCourse, getPage } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getCourse, getPage, getPosts } from "@/lib/site-data";
+import { topicArticles } from "@/lib/article-resources";
+import { TopicArticles } from "./topic-articles";
 import { cleanHtml } from "@/lib/sanitize";
 import { breadcrumbSchema, faqSchema, safeJsonLd } from "@/lib/seo";
 import { guideFaqs } from "@/lib/guide-faqs";
@@ -15,10 +17,11 @@ import { SITE_URL } from "@/lib/config";
 import { LEARNING_GUIDES } from "@/lib/learning-guides";
 import { courseSchema } from "@/lib/course-schema";
 export async function LearningGuidePage({ guide }) {
-  const [page, course] = await Promise.all([getPage(guide.slug), getCourse(guide.course)]);
+  const [page, course, posts] = await Promise.all([getPage(guide.slug), getCourse(guide.course), getPosts(ALL_POSTS_LIMIT)]);
   if (!page) notFound();
   const intent = SEARCH_INTENTS[guide.path];
   const faqs = guideFaqs(guide.topic), reading = guideReading(guide.topic);
+  const everyArticle = topicArticles(guide.path, posts, reading.map(({ href }) => href));
   const breadcrumbs = [{ name: "Learning guides", path: "/learn" }, { name: page.title, path: guide.path }];
   // A guide that lives under /courses/ (Tajweed) is the page families find for that class, so it carries the same
   // Course data as the course pages; Tajweed is taught within the linked Quran reading packages (26 Dec 2026).
@@ -30,6 +33,7 @@ export async function LearningGuidePage({ guide }) {
         {intent && <section className="border-l-4 border-gold-400 pl-5"><h2 className="text-2xl">{intent.heading}</h2><p className="mt-3 max-w-[68ch] text-ink-soft">{intent.intro}</p></section>}
         <article className="prose-oqc" dangerouslySetInnerHTML={{ __html: linkSources(cleanHtml(page.body_html)) }} />
         {reading.length > 0 && <section aria-labelledby="guide-reading"><h2 id="guide-reading" className="text-2xl sm:text-3xl">Read more on this</h2><ul className="mt-4 grid gap-x-10 sm:grid-cols-2">{reading.map(({ label, href }) => <li key={href} className="border-t border-line-strong"><Link href={href} prefetch={false} className="flex min-h-12 items-center py-2 font-semibold text-leaf-700 underline underline-offset-4">{label}</Link></li>)}</ul></section>}
+        <TopicArticles id="guide-topic-articles" heading={reading.length ? "More articles on this subject" : "Articles on this subject"} links={everyArticle} />
         {faqs.length > 0 && <section aria-labelledby="guide-faqs" className="max-w-3xl"><h2 id="guide-faqs" className="text-2xl sm:text-3xl">Common questions</h2><div className="mt-4"><FaqList faqs={faqs} defaultOpen={-1} /></div></section>}
       </div>
       <aside className="article-sidebar space-y-8">

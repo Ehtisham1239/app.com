@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { US_HUB, usHubFaqs } from "../src/lib/us-hub.js";
 import { SEARCH_INTENTS } from "../src/lib/search-intent.js";
 import { LEARNING_GUIDES } from "../src/lib/learning-guides.js";
+import { RAMADAN_PATHS } from "../src/lib/ramadan.js";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -33,7 +34,7 @@ test("every USA country hub link leads to a published guide or article", () => {
   const guides = new Set(LEARNING_GUIDES.map((g) => g.path));
   for (const href of [...US_HUB.paths.map((p) => p.href), ...US_HUB.reading.map((r) => r.href)]) {
     const blog = href.match(/^\/blog\/([a-z0-9-]+)$/);
-    assert.ok(guides.has(href) || (blog && (migrations.includes(`'${blog[1]}'`) || cmsPosts.has(blog[1]))), href);
+    assert.ok(guides.has(href) || RAMADAN_PATHS.includes(href) || (blog && (migrations.includes(`'${blog[1]}'`) || cmsPosts.has(blog[1]))), href);
   }
 });
 

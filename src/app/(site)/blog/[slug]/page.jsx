@@ -5,7 +5,7 @@ import { articleAnswer, articleNeedsAnswer, articleQuestionAnswers } from "@/lib
 import { getUsdRates } from "@/lib/fx";
 import { contentMetadata, publicImageUrl } from "@/lib/seo-metadata";
 import { articleNavigation } from "@/lib/article-navigation";
-import { articleResources, relatedArticles } from "@/lib/article-resources";
+import { articleResources, hubForPost, relatedArticles } from "@/lib/article-resources";
 import { ArticleTools } from "@/components/site/article-tools";
 import { articleDates, articleAuthor, authorPath, blogPosting } from "@/lib/blog-seo";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
@@ -18,6 +18,7 @@ import { colourTajweed, markArabic } from "@/lib/tajweed-html";
 import { formatDate, truncate, stripHtml, whatsappLink } from "@/lib/format";
 import { SITE_URL } from "@/lib/config";
 import { LOCATIONS } from "@/lib/locations";
+import { COUNTRY_HUBS } from "@/lib/country-hubs";
 
 const articleMarkets = {
   "online-quran-class-fees-usa-comparison": "united-states",
@@ -59,7 +60,7 @@ export default async function PostPage({ params }) {
   const more = relatedArticles(post, posts);
   const resources = articleResources(post);
   const isAustraliaGuide = ["quran-lessons-australia-time-zones", "quran-teacher-online-in-australia"].includes(post.slug);
-  const market = LOCATIONS.find(location => location.slug === articleMarkets[post.slug]);
+  const market = LOCATIONS.find(location => location.slug === (articleMarkets[post.slug] ?? hubForPost(post)));
   const trialHref = market
     ? `/free-trial?${new URLSearchParams({ country: market.name, currency: market.currency })}#trial-form`
     : "/free-trial#trial-form";
@@ -93,7 +94,13 @@ export default async function PostPage({ params }) {
                   <Link href="/locations/australia#australia-local-guide" className="article-resource">Find your Australian state, city and lesson time</Link>
                   <Link href="/pricing?currency=AUD" className="article-resource">Compare estimated fees in AUD</Link>
                 </>
-              ) : resources.links.map(link => <Link key={link.href} href={link.href} className="article-resource">{link.label}</Link>)}
+              ) : (
+                <>
+                  {/* A country article links to its country page in plain words (owner, 27 Dec 2026). */}
+                  {market && COUNTRY_HUBS[market.slug] && <Link href={`/locations/${market.slug}`} className="article-resource">Online Quran classes in {COUNTRY_HUBS[market.slug].place}</Link>}
+                  {resources.links.map(link => <Link key={link.href} href={link.href} className="article-resource">{link.label}</Link>)}
+                </>
+              )}
               <Link href={trialHref} className="btn btn-primary mt-3 w-full">Register for free</Link>
             </div>
           </aside>

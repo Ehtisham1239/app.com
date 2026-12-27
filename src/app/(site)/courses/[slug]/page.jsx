@@ -13,7 +13,9 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { CourseCard, FaqList } from "@/components/site/sections";
-import { getCourse, getCourses, getFaqs, getPlans, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getCourse, getCourses, getFaqs, getPlans, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { topicArticles } from "@/lib/article-resources";
+import { TopicArticles } from "@/components/site/topic-articles";
 import { cleanHtml } from "@/lib/sanitize";
 import { KeyFacts, QuranPath } from "@/components/site/key-facts";
 import { courseFacts } from "@/lib/key-facts";
@@ -39,7 +41,7 @@ export default async function CoursePage({ params }) {
   const { slug } = await params;
   const course = await getCourse(slug);
   if (!course) notFound();
-  const [courses, faqs, plans, settings] = await Promise.all([getCourses(), getFaqs(), getPlans(), getSettings()]);
+  const [courses, faqs, plans, settings, posts] = await Promise.all([getCourses(), getFaqs(), getPlans(), getSettings(), getPosts(ALL_POSTS_LIMIT)]);
   const savedCourseFaqs = faqs.filter((f) => f.course_id === course.id);
   const courseFaqs = savedCourseFaqs.length ? savedCourseFaqs : supplementalCourseFaqs(course.slug);
   const academic = isAcademicCourse(course);
@@ -51,6 +53,7 @@ export default async function CoursePage({ params }) {
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, `Assalamu alaikum, I am interested in the ${course.title} course.`);
 
   const intent = SEARCH_INTENTS[`/courses/${course.slug}`];
+  const moreArticles = topicArticles(`/courses/${course.slug}`, posts, courseReading(course.slug).map(({ href }) => href));
   const jsonLd = courseSchema({ ...course, cover_url: publicImageUrl(course.cover_url) }, SITE_URL, settings["site.identity"]?.name, courseOffers(plans, course.id));
 
   return (
@@ -71,6 +74,7 @@ export default async function CoursePage({ params }) {
           {!academic && <QuranPath current={course.slug} courses={courses} />}
 
           {courseReading(course.slug).length > 0 && <nav aria-labelledby="course-reading" className="mt-10"><h2 id="course-reading" className="text-2xl">Further reading</h2><ul className="mt-4 grid gap-x-8 sm:grid-cols-2">{courseReading(course.slug).map(({ label, href }) => <li key={href}><Link href={href} className="flex min-h-11 items-center border-t border-line-strong py-2 font-semibold text-leaf-700">{label}</Link></li>)}</ul></nav>}
+          {moreArticles.length > 0 && <div className="mt-10"><TopicArticles id="course-topic-articles" heading="More articles on this subject" links={moreArticles} /></div>}
           {course.slug === "arabic-language" && (
             <p className="mt-8 text-ink-soft">If you read the Quran aloud already, begin with <Link href="/blog/arabic-for-quran-readers" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">eighteen small words that keep coming back</Link>.</p>
           )}

@@ -14,6 +14,34 @@ export function CountryLanding({ hub, fee, teachers = [], trialHref, trustpilotP
         <section aria-labelledby="hub-fee" className="rounded-lg bg-gold-50 p-6 sm:p-9">
           <h2 id="hub-fee" className="text-2xl sm:text-3xl">{fee.question}</h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-ink">{fee.answer}</p>
+          {fee.table?.rows.length > 0 && (
+            <div className="mt-6 overflow-x-auto rounded-lg border border-gold-300 bg-white">
+              <table className="w-full min-w-[34rem] text-left text-[0.95rem]">
+                <caption className="sr-only">Monthly fees for each plan{fee.table.localCurrency ? ` in US dollars and ${fee.table.localCurrency}` : " in US dollars"}</caption>
+                <thead className="bg-gold-50 text-mushaf-900">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">Plan</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Lessons</th>
+                    {fee.table.localCurrency && <th scope="col" className="px-4 py-3 font-semibold">{fee.table.localCurrency} a month</th>}
+                    <th scope="col" className="px-4 py-3 font-semibold">USD a month</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">3-day free trial</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {fee.table.rows.map((row) => (
+                    <tr key={row.id}>
+                      <th scope="row" className="px-4 py-3 font-semibold text-mushaf-900">{row.name}</th>
+                      <td className="px-4 py-3 text-ink-soft">{row.lessons}</td>
+                      {fee.table.localCurrency && <td className="px-4 py-3">{row.local ?? "Ask for a quote"}</td>}
+                      <td className="px-4 py-3">{row.usd}</td>
+                      <td className="px-4 py-3">{row.trial ? "Yes" : "No"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {fee.table?.approximate && <p className="mt-2 text-sm text-ink-soft">≈ converted from US dollars at the latest rate. The coordinator confirms the fee and payment currency before you enrol.</p>}
           <div className="mt-5 flex flex-wrap gap-3">
             <Link className="btn btn-primary" href={`/pricing?currency=${hub.currency || "USD"}`}>See all plans</Link>
             <Link className="btn btn-outline" href={trialHref}>Register for free</Link>

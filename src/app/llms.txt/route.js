@@ -93,6 +93,7 @@ export async function GET() {
     "- [Article RSS feed](/blog/feed.xml)",
     "- [Complete information in one plain-text file](/llms-full.txt)",
     "- [Online Quran College at a glance (page for people)](/at-a-glance)",
+    "- [Glossary of words used in Quran lessons](/glossary)",
     "- [Public sitemap](/sitemap.xml)",
     "- [Privacy and optional analytics](/privacy-policy)",
     "- [Terms and conditions](/terms-and-conditions)",

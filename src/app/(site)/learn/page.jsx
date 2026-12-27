@@ -74,6 +74,7 @@ export default async function Page() {
       <p className="mt-4 max-w-3xl text-ink-soft">Work on one skill at a time, and keep a note of what you want your teacher to hear.</p>
       <ul className="mt-6 grid gap-x-12 gap-y-6 sm:grid-cols-2">
         <li className="border-t-2 border-gold-400 pt-4"><h3 className="text-xl"><Link prefetch={false} className="text-leaf-700 underline underline-offset-4" href="/quran-study">Online Quran practice tools</Link></h3><p className="mt-1.5 text-ink-soft">Two apps for reading and listening, and a ten-minute way to use them.</p></li>
+        <li className="border-t-2 border-gold-400 pt-4"><h3 className="text-xl"><Link prefetch={false} className="text-leaf-700 underline underline-offset-4" href="/glossary">Glossary of Quran lesson words</Link></h3><p className="mt-1.5 text-ink-soft">Tajweed, makharij, qalqalah, sabaq, manzil and the other words teachers use, each in a sentence or two.</p></li>
         {showPrintables && <li className="border-t-2 border-gold-400 pt-4"><h3 className="text-xl"><Link prefetch={false} className="text-leaf-700 underline underline-offset-4" href="/free-quran-learning-resources">Free printable Quran practice resources</Link></h3><p className="mt-1.5 text-ink-soft">Trackers for Noorani Qaida, Makharij and Hifz revision.</p></li>}
       </ul>
     </section>

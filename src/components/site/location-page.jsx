@@ -4,7 +4,7 @@ import { AUSTRALIA_REGIONS, australiaRegionPath } from "@/lib/australia-regions"
 import { MARKET_ARTICLES, MARKET_GUIDES, UK_CITY_BOOKING_TIPS, UK_CITY_GUIDES, familySources } from "@/lib/market-guides";
 import { UK_HUB, ukHubFaqs } from "@/lib/uk-hub";
 import { COUNTRY_HUBS } from "@/lib/country-hubs";
-import { feeAnswer } from "@/lib/fee-answer";
+import { feeAnswer, feeTable } from "@/lib/fee-answer";
 import { trustpilotUrl } from "@/lib/reviews-button";
 import { CountryLanding } from "./country-landing";
 import { SEARCH_INTENTS } from "@/lib/search-intent";
@@ -20,7 +20,9 @@ import { PageHero, UK_ADMISSIONS } from "@/components/site/chrome";
 import { admissionsForCountry, trialWhatsAppHref } from "@/lib/admissions-contacts";
 import { MessageCircle } from "@/components/site/icons";
 import { FaqList } from "@/components/site/sections";
-import { getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getPosts, getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { countryArticles } from "@/lib/article-resources";
+import { TopicArticles } from "@/components/site/topic-articles";
 import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, isCityState, locationHeading, countryInName } from "@/lib/locations";
 import { ownPlacePicture } from "@/lib/covers";
 import { PlaceClock } from "@/components/site/place-clock";
@@ -47,7 +49,7 @@ export async function LocationPage({ country, city }) {
   const article = !city ? MARKET_ARTICLES[country.slug] : null;
   // Country landing sections on the five indexed hubs; city pages keep the standard layout.
   const hub = !city ? COUNTRY_HUBS[country.slug] || null : null;
-  const [courses, plans, cms, fx, teachers, settings, testimonials] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : []]);
+  const [courses, plans, cms, fx, teachers, settings, testimonials, posts] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : [], hub ? getPosts(ALL_POSTS_LIMIT) : []]);
   const query = new URLSearchParams({ country: country.name, currency: country.currency, ...(city ? { city: city.name } : {}) });
   const breadcrumbs = locationBreadcrumbs(country, city);
   const places = schedulingLocations(country, city);
@@ -61,7 +63,7 @@ export async function LocationPage({ country, city }) {
   const approx = lowest === null && lowestUsd !== null && country.currency !== "USD" ? convertMinor(lowestUsd, "USD", country.currency, fx) : null;
   // One live fee answer in the local currency, shown in the fee box and the FAQ.
   const localFee = hub ? feeAnswer(plans, fx, hub.currency, hub.place) : null;
-  const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer };
+  const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer, table: feeTable(plans, fx, hub.currency) };
   const cityGuide = country.slug === "united-kingdom" && city ? UK_CITY_GUIDES[city.slug] || null : null;
   const faqs = [
     { question: `How do I arrange Quran lessons in ${city?.name || countryInName(country)}?`, answer: `Send the trial form with what the learner can read and the hours that suit you. ${city ? `Give the times as they are in ${city.name}.` : zones.length > 1 ? `Choose your city in the planner on this page, because ${countryInName(country)} has more than one time zone.` : `Give the times on your own clock; the planner on this page allows for any clock change on the date you choose.`} The coordinator looks for a teacher who is free then and agrees the lesson with you.` },
@@ -157,6 +159,7 @@ export async function LocationPage({ country, city }) {
       {!hub && <LocationTimeFacts country={country} city={city} />}
       {localGuide && <section aria-label={`Local guide for ${city.name}`}><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide) }} /></section>}
       {hub && <CountryLanding hub={hub} fee={hubFee} teachers={teachers} trialHref={`/free-trial?${query}`} trustpilotProfile={trustpilotProfile} testimonials={testimonials} />}
+      {hub && <TopicArticles id="hub-country-articles" heading={`Every article for families in ${hub.place}`} links={countryArticles(country.slug, posts, hub.reading.map(({ href }) => href))} />}
       {guide && <section aria-labelledby="local-guide-title" className="space-y-5">
         <h2 id="local-guide-title" className="text-2xl sm:text-3xl">{guide.title}</h2>
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">{guide.sections.map(section => <article key={section.title} className="border-t-2 border-gold-400 pt-4"><h3 className="text-lg font-bold text-mushaf-900">{section.title}</h3><p className="mt-2 leading-relaxed text-ink-soft">{section.text}</p><Link className="mt-1 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href={section.path}>{section.link}</Link></article>)}</div>
