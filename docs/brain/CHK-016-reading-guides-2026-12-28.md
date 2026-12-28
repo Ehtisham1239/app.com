@@ -22,8 +22,8 @@ numbers, Juz Amma, the places of sajdah, and what a hafiz and an ijazah are.
 - The makharij chart has a drawing of the nose, mouth, tongue and throat (`20261228160000_makharij_chart.sql`, run after the release).
 - `/glossary` leads tanween, izhar, idgham and iqlab to their own guides and has four more words (harakat, sun and moon letters, hafiz,
   ijazah).
-- robots.txt closed `/auth`, and with it the public pages under `/authors/` that came with [[CHK-015-search-fixes-2026-12-26]]. It now
-  closes `/auth/` only. Found by the daily audit of 26 December.
+- The writer pages of [[CHK-015-search-fixes-2026-12-26]] could not be read by crawlers, because robots.txt closed everything that begins with
+  `/auth`. Repaired the same day in #545.
 
 **How the numbers were made**
 - Every count comes from the Hafs text of the npm package `quran-json` 3.1.2 and the rules in `src/lib/tajweed.js`. Idgham was counted a

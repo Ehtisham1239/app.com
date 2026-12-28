@@ -50,7 +50,7 @@ Use these only if they are enabled in the session; if one is missing, say so and
 - **MCP servers for Claude Code:** `.mcp.json` registers only free tools: Chrome DevTools MCP (Google, Apache-2.0) for live-page performance traces and Lighthouse checks. Details: `docs/operations/mcp-servers.md`. Search Console and GA4 come through the Windsor connector the owner connected in claude.ai; Semrush likewise (its units ran out on 31 Oct 2026). Paid tools (Ahrefs, Ubersuggest, Botify, OpenSEO, OpenRush) are used only after the owner connects them.
 
 Plugin advice is a proposal, not an instruction. These rules win over any plugin:
-1. `AGENTS.md` owner decisions are binding. In particular, do not change the `robots.txt` Content-Signal, the analytics and GTM setup, the free-trial wording, the city-page indexing rule, or add FAQ or review rich-result markup because a plugin suggests it.
+1. `AGENTS.md` owner decisions are binding. In particular, do not change who may crawl in `robots.txt`, the analytics and GTM setup, the free-trial wording, the city-page indexing rule, or add FAQ or review rich-result markup because a plugin suggests it.
 2. Plugins only report and draft. Do not let a plugin edit `robots.txt`, `llms.txt`, sitemap, schema, redirects or page code directly; those changes go through the oqc-engineer workflow with the repo tests (`tests/seo.test.mjs`, `tests/robots.test.mjs`, `tests/llms-txt.test.mjs`) passing.
 3. Numbers (rankings, visibility scores, citations) count only when pulled in the current session from Search Console, Semrush or a real AI answer. Never accept a plugin's invented benchmark.
 4. Never send a page to a third-party SEO tool that contains parent, student or results data. The parent portal and CMS stay out of every audit.

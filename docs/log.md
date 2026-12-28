@@ -53,4 +53,6 @@ Append-only. Newest entries at the bottom.
 
 - 2026-12-26: [[public-links]] updated (source links, writer pages, reading lists, US pages open to search); new checkpoint `docs/brain/CHK-015`
 
-- 2026-12-28: [[site-voice]], [[public-links]], [[tajweed-colours]] and [[lesson-plates]] updated (twelve reading guides with charts, "Free guides" in the footer, neighbours under "Keep reading"); glossary leads to the new guides, robots.txt no longer blocks `/authors/`; new checkpoint `docs/brain/CHK-016`
+- 2026-12-28: [[semrush-export-triage]] updated (`robots.txt` without Content-Signal, one group for every crawler)
+
+- 2026-12-28: [[site-voice]], [[public-links]], [[tajweed-colours]] and [[lesson-plates]] updated (twelve reading guides with charts, "Free guides" in the footer, neighbours under "Keep reading"); the glossary leads to the new guides; new checkpoint `docs/brain/CHK-016`
