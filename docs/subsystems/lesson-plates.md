@@ -12,13 +12,13 @@ sources:
   - code: src/lib/legacy-image-redirects.js
   - code: src/lib/plates.js
   - code: src/app/opengraph-image.jsx
-verified_at: 31d0df1
+verified_at: bf923d9
 ---
 
 # Lesson plates, the drawn pictures
 
 The charts and covers under `public/images/plates` are drawn from text, not photographed or generated: pages of a mushaf, a
-writing board, a notebook sheet, clocks and charts in the college greens and golds. They show what the page is about, and
+writing board, a notebook sheet, digital clocks and charts in the college greens and golds. They show what the page is about, and
 they weigh 5 to 35 KB.
 
 What is written on each plate is in `scripts/lesson-plates/plates.mjs`; the look they share is in `theme.mjs`. Quran text on a

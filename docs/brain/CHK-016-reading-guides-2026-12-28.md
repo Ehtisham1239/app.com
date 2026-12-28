@@ -20,6 +20,10 @@ numbers, Juz Amma, the places of sajdah, and what a hafiz and an ijazah are.
   guides. "Keep reading" now offers the neighbours of a guide first (`SERIES` in `src/lib/article-resources.js`): after izhar come
   iqlab, ikhfa and tanween, not an article on choosing a teacher.
 - The makharij chart has a drawing of the nose, mouth, tongue and throat (`20261228160000_makharij_chart.sql`, run after the release).
+- `/glossary` leads tanween, izhar, idgham and iqlab to their own guides and has four more words (harakat, sun and moon letters, hafiz,
+  ijazah).
+- robots.txt closed `/auth`, and with it the public pages under `/authors/` that came with [[CHK-015-search-fixes-2026-12-26]]. It now
+  closes `/auth/` only. Found by the daily audit of 26 December.
 
 **How the numbers were made**
 - Every count comes from the Hafs text of the npm package `quran-json` 3.1.2 and the rules in `src/lib/tajweed.js`. Idgham was counted a
@@ -33,5 +37,5 @@ numbers, Juz Amma, the places of sajdah, and what a hafiz and an ijazah are.
 - A Tajweed teacher of the college reads the twelve guides once. They were checked against the text and against published sources, not
   by a teacher.
 
-**Next action:** on 9 January 2027 check in Search Console whether the twelve guides are indexed; around 23 January compare which searches
+**Next action:** on 11 January 2027 check in Search Console whether the twelve guides are indexed; around 25 January compare which searches
 show them and answer the ones that are close to the first page.

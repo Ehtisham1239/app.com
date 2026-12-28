@@ -10,7 +10,7 @@ sources:
   - code: scripts/check-tajweed-colours.mjs
   - code: supabase/migrations/20261225180000_tajweed_guide_corrections.sql
   - code: supabase/migrations/20261228150000_quran_reading_guides.sql
-verified_at: 8635e34
+verified_at: bf923d9
 ---
 
 # Colours in the Tajweed guides

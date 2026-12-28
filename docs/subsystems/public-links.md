@@ -16,7 +16,9 @@ sources:
   - code: src/components/site/location-page.jsx
   - code: src/components/site/footer.jsx
   - code: src/lib/article-resources.js
-verified_at: 9a7a55b
+  - code: src/lib/glossary.js
+  - code: src/app/robots.js
+verified_at: bf923d9
 ---
 
 # Links on public pages
@@ -63,5 +65,13 @@ Each learning guide ends with "Read more on this", four or more articles chosen 
 courses (`src/lib/course-reading.js`) or above the cards on `/blog`.
 
 An article with a person's name links the name to `/authors/<name>`, a list of that writer's articles. The page exists for every name
-except the two house names (`authorPath` in `src/lib/blog-seo.js`). It says nothing about the person's training, because the college
-has not supplied anything; add such facts only from the owner.
+except the two house names (`authorPath` in `src/lib/blog-seo.js`). What the owner has told us about a writer (full name, role)
+stands in `src/lib/author-profiles.js`; add facts there only from the owner.
+
+> ⚠️ Rules in robots.txt are beginnings of addresses. "/auth" closed the sign-in pages and also `/authors/…` until 28 December 2026.
+> A closed folder needs its slash at the end ("/auth/").
+
+Learning guides, course pages and country pages also list every article of their topic or country (`topicArticles` and
+`countryArticles` in `src/lib/article-resources.js`, shown by `src/components/site/topic-articles.jsx`), without repeating the ones
+chosen by hand above it. `/glossary` leads each word to the article or course that explains it: when a word gets an article of its
+own, change its link in `src/lib/glossary.js`.

@@ -23,7 +23,7 @@ sources:
   - code: supabase/migrations/20261226010000_teachers_and_course_lengths.sql
   - code: supabase/migrations/20261228150000_quran_reading_guides.sql
   - code: src/app/llms.txt/route.js
-verified_at: fcfae20
+verified_at: bf923d9
 ---
 
 # How the site's words are written, and where they live
