@@ -31,9 +31,14 @@ export function noonRule(letter) {
 /** Splits text into letters with their marks. Spaces and punctuation stay as entries without a letter. */
 function split(text) {
   const out = [];
+  // A hamzah over the joining line is a letter of its own: يَنْـَٔوْنَ (6:26). It joins on both sides, as one on a ya does.
+  const hamzahs = new Set([...text.matchAll(/\u0640(?=[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]*\u0654)/g)].map((match) => match.index));
+  let at = 0;
   for (const ch of text) {
-    const last = out.at(-1);
-    if (last?.letter && (MARK.test(ch) || ch === "\u0640")) { last.text += ch; last.marks += ch; }
+    const last = out.at(-1), hamzah = hamzahs.has(at);
+    at += ch.length;
+    if (hamzah) out.push({ text: ch, letter: "ئ", marks: "" });
+    else if (last?.letter && (MARK.test(ch) || ch === "\u0640")) { last.text += ch; last.marks += ch; }
     else if (/[\u0621-\u063a\u0641-\u064a\u0671]/.test(ch)) out.push({ text: ch, letter: ch, marks: "" });
     else out.push({ text: ch, letter: "", marks: "", space: /\s/.test(ch) });
   }

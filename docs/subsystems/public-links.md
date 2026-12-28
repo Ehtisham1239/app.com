@@ -2,7 +2,7 @@
 title: Links on public pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-28
 sources:
   - code: src/components/site/navigation-link.jsx
   - code: src/app/(site)/courses/page.jsx
@@ -14,7 +14,11 @@ sources:
   - code: src/lib/guide-reading.js
   - code: src/app/(site)/authors/[slug]/page.jsx
   - code: src/components/site/location-page.jsx
-verified_at: 9a7a55b
+  - code: src/components/site/footer.jsx
+  - code: src/lib/article-resources.js
+  - code: src/lib/glossary.js
+  - code: src/app/robots.js
+verified_at: bf923d9
 ---
 
 # Links on public pages
@@ -32,6 +36,9 @@ Every page also has a plain `/free-trial` link, which stays followable.
 
 `/courses/tajweed` is a learning page, not a CMS course record, so lists built from courses leave it out. The footer
 menu (`menu_items`) and the starting points on `/courses` link it by hand.
+
+The footer has a column "Free guides" with six articles that learners look up most (`FREE_GUIDES` in `src/components/site/footer.jsx`).
+It is in the code because it stands on every page; the menus above it come from the CMS.
 
 Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone
 out from the country and city.
@@ -58,5 +65,13 @@ Each learning guide ends with "Read more on this", four or more articles chosen 
 courses (`src/lib/course-reading.js`) or above the cards on `/blog`.
 
 An article with a person's name links the name to `/authors/<name>`, a list of that writer's articles. The page exists for every name
-except the two house names (`authorPath` in `src/lib/blog-seo.js`). It says nothing about the person's training, because the college
-has not supplied anything; add such facts only from the owner.
+except the two house names (`authorPath` in `src/lib/blog-seo.js`). What the owner has told us about a writer (full name, role)
+stands in `src/lib/author-profiles.js`; add facts there only from the owner.
+
+> ⚠️ Rules in robots.txt are beginnings of addresses. "/auth" closed the sign-in pages and also `/authors/…` until 28 December 2026.
+> A closed folder needs its slash at the end ("/auth/").
+
+Learning guides, course pages and country pages also list every article of their topic or country (`topicArticles` and
+`countryArticles` in `src/lib/article-resources.js`, shown by `src/components/site/topic-articles.jsx`), without repeating the ones
+chosen by hand above it. `/glossary` leads each word to the article or course that explains it: when a word gets an article of its
+own, change its link in `src/lib/glossary.js`.

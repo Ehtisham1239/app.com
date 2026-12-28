@@ -9,6 +9,8 @@ const READING = {
     ["A parent’s checklist for choosing classes", "/blog/choose-online-quran-classes-kids"],
     ["Quran classes for teenagers: let them run it", "/blog/online-quran-classes-for-teenagers-in-australia"],
     ["Ten minutes of Noorani Qaida at home", "/blog/noorani-qaida-home-practice-checklist"],
+    ["Juz Amma: which surah should a child learn first?", "/blog/juz-amma-surahs"],
+    ["What each lesson of Noorani Qaida teaches", "/blog/noorani-qaida-lessons"],
   ],
   "quran-for-adults": [
     ["Six questions to ask an online Quran teacher", "/blog/how-to-choose-an-online-quran-teacher-as-an-adult-learner"],
@@ -17,6 +19,8 @@ const READING = {
     ["An adult beginner’s first month", "/blog/adult-quran-beginner-first-month"],
     ["Returning to the Quran after a long break", "/blog/returning-to-quran-study-adults"],
     ["Noorani Qaida for adults", "/blog/noorani-qaida-for-adults-online"],
+    ["The Arabic vowel signs on one page", "/blog/arabic-harakat"],
+    ["Short surahs to learn by heart", "/blog/juz-amma-surahs"],
   ],
   "islamic-studies-for-kids": [
     ["A weekly Quran routine for the whole family", "/blog/family-quran-learning-weekly-routine"],
@@ -37,6 +41,7 @@ const READING = {
     ["Learning when you cannot read Arabic yet", "/blog/online-quran-learning-for-adults-who-cannot-read-arabic"],
     ["What you learn in online Tafseer classes", "/blog/online-tafseer-classes-what-you-learn"],
     ["Adults and new Muslims in the USA: where to start", "/blog/online-quran-classes-adults-reverts-usa"],
+    ["The Quran in numbers: surahs, ayahs, juz", "/blog/how-many-surahs-in-the-quran"],
   ],
   tajweed: [
     ["Noon sakinah and tanween rules", "/blog/noon-sakinah-and-tanween-rules"],
@@ -45,6 +50,10 @@ const READING = {
     ["A checklist for your trial lesson", "/blog/what-to-look-for-in-one-to-one-online-tajweed-lessons"],
     ["What good recitation feedback sounds like", "/blog/online-quran-recitation-classes-with-personalised-feedback"],
     ["Which Tajweed lessons do you need as an adult?", "/blog/how-adults-can-choose-the-right-online-tajweed-lessons"],
+    ["Izhar letters", "/blog/izhar-letters"],
+    ["Idgham letters", "/blog/idgham-letters"],
+    ["Iqlab", "/blog/iqlab-letter-and-examples"],
+    ["What an ijazah is, and who Hafs was", "/blog/ijazah-and-hafs-an-asim"],
   ],
 };
 

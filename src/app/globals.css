@@ -177,8 +177,8 @@
     .inner-hero .btn { white-space: normal; max-width: 100%; text-align: center; }
     .inner-hero-layout { gap: 1.75rem; }
     .inner-hero h1 { overflow-wrap: anywhere; }
-    .footer-column:last-child { grid-column: 1 / -1; border-top: 1px solid var(--color-leaf-200); padding-top: 1.25rem; }
-    .footer-column:last-child ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+    .footer-navigation > .footer-column:last-child { grid-column: 1 / -1; border-top: 1px solid var(--color-leaf-200); padding-top: 1.25rem; }
+    .footer-navigation > .footer-column:last-child ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
   }
   .site-icon {
     fill: none;

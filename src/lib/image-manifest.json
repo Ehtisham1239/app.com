@@ -13743,44 +13743,47 @@
   },
   {
     "name": "plate-chart-makharij",
-    "url": "/images/plates/chart-makharij-v1-1200.webp",
+    "url": "/images/plates/chart-makharij-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Chart of where Arabic letters are formed: throat, tongue, lips, the open mouth and the nose, with the letters of each",
+    "alt": "Makharij chart: a drawing of the nose, mouth, tongue and throat from the side, with the Arabic letters formed in the throat, on the tongue, with the lips, in the open mouth and in the nose",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/chart-makharij-v1-400.webp",
+        "url": "/images/plates/chart-makharij-v2-400.webp",
         "width": 400,
-        "bytes": 17786
+        "bytes": 21248
       },
       {
-        "url": "/images/plates/chart-makharij-v1-800.webp",
+        "url": "/images/plates/chart-makharij-v2-800.webp",
         "width": 800,
-        "bytes": 45150
+        "bytes": 52178
       },
       {
-        "url": "/images/plates/chart-makharij-v1-1200.webp",
+        "url": "/images/plates/chart-makharij-v2-1200.webp",
         "width": 1200,
-        "bytes": 71220
+        "bytes": 84072
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/chart-makharij-v1-400.avif",
+        "url": "/images/plates/chart-makharij-v2-400.avif",
         "width": 400,
-        "bytes": 11069
+        "bytes": 13069
       },
       {
-        "url": "/images/plates/chart-makharij-v1-800.avif",
+        "url": "/images/plates/chart-makharij-v2-800.avif",
         "width": 800,
-        "bytes": 24639
+        "bytes": 29193
       },
       {
-        "url": "/images/plates/chart-makharij-v1-1200.avif",
+        "url": "/images/plates/chart-makharij-v2-1200.avif",
         "width": 1200,
-        "bytes": 29170
+        "bytes": 37946
       }
+    ],
+    "previous_urls": [
+      "/images/plates/chart-makharij-v1-1200.webp"
     ]
   },
   {
@@ -13990,6 +13993,510 @@
         "url": "/images/plates/tafseer-notebook-v1-1200.avif",
         "width": 1200,
         "bytes": 18737
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-izhar",
+    "url": "/images/plates/chart-izhar-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the six izhar letters by their place in the throat: hamza and ha deepest, ayn and ha in the middle, ghayn and kha at the top",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-izhar-v1-400.webp",
+        "width": 400,
+        "bytes": 15720
+      },
+      {
+        "url": "/images/plates/chart-izhar-v1-800.webp",
+        "width": 800,
+        "bytes": 41388
+      },
+      {
+        "url": "/images/plates/chart-izhar-v1-1200.webp",
+        "width": 1200,
+        "bytes": 65210
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-izhar-v1-400.avif",
+        "width": 400,
+        "bytes": 9853
+      },
+      {
+        "url": "/images/plates/chart-izhar-v1-800.avif",
+        "width": 800,
+        "bytes": 22155
+      },
+      {
+        "url": "/images/plates/chart-izhar-v1-1200.avif",
+        "width": 1200,
+        "bytes": 25656
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-idgham",
+    "url": "/images/plates/chart-idgham-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the six idgham letters: ya, noon, meem and waw in green with a nasal sound, lam and ra in grey without one",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-idgham-v1-400.webp",
+        "width": 400,
+        "bytes": 14356
+      },
+      {
+        "url": "/images/plates/chart-idgham-v1-800.webp",
+        "width": 800,
+        "bytes": 37914
+      },
+      {
+        "url": "/images/plates/chart-idgham-v1-1200.webp",
+        "width": 1200,
+        "bytes": 61414
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-idgham-v1-400.avif",
+        "width": 400,
+        "bytes": 9838
+      },
+      {
+        "url": "/images/plates/chart-idgham-v1-800.avif",
+        "width": 800,
+        "bytes": 24014
+      },
+      {
+        "url": "/images/plates/chart-idgham-v1-1200.avif",
+        "width": 1200,
+        "bytes": 24109
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-iqlab",
+    "url": "/images/plates/chart-iqlab-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The words min baʿdi (Quran 98:4) with a teacher's notes: a tiny meem marks the noon, you say m and hum for two counts because of the ba",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-iqlab-v1-400.webp",
+        "width": 400,
+        "bytes": 15932
+      },
+      {
+        "url": "/images/plates/chart-iqlab-v1-800.webp",
+        "width": 800,
+        "bytes": 42298
+      },
+      {
+        "url": "/images/plates/chart-iqlab-v1-1200.webp",
+        "width": 1200,
+        "bytes": 67712
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-iqlab-v1-400.avif",
+        "width": 400,
+        "bytes": 10634
+      },
+      {
+        "url": "/images/plates/chart-iqlab-v1-800.avif",
+        "width": 800,
+        "bytes": 25670
+      },
+      {
+        "url": "/images/plates/chart-iqlab-v1-1200.avif",
+        "width": 1200,
+        "bytes": 26649
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-tanween",
+    "url": "/images/plates/chart-tanween-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the three tanween signs on the letter ba, ban, bin and bun, and how each sounds when you stop",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-tanween-v1-400.webp",
+        "width": 400,
+        "bytes": 13482
+      },
+      {
+        "url": "/images/plates/chart-tanween-v1-800.webp",
+        "width": 800,
+        "bytes": 36970
+      },
+      {
+        "url": "/images/plates/chart-tanween-v1-1200.webp",
+        "width": 1200,
+        "bytes": 58836
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-tanween-v1-400.avif",
+        "width": 400,
+        "bytes": 9198
+      },
+      {
+        "url": "/images/plates/chart-tanween-v1-800.avif",
+        "width": 800,
+        "bytes": 23473
+      },
+      {
+        "url": "/images/plates/chart-tanween-v1-1200.avif",
+        "width": 1200,
+        "bytes": 23675
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-harakat",
+    "url": "/images/plates/chart-harakat-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the Arabic vowel signs on the letter ba: fatha, kasra, damma, sukoon, shaddah and the three tanween signs with their sounds",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-harakat-v1-400.webp",
+        "width": 400,
+        "bytes": 14508
+      },
+      {
+        "url": "/images/plates/chart-harakat-v1-800.webp",
+        "width": 800,
+        "bytes": 38054
+      },
+      {
+        "url": "/images/plates/chart-harakat-v1-1200.webp",
+        "width": 1200,
+        "bytes": 61134
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-harakat-v1-400.avif",
+        "width": 400,
+        "bytes": 9752
+      },
+      {
+        "url": "/images/plates/chart-harakat-v1-800.avif",
+        "width": 800,
+        "bytes": 24775
+      },
+      {
+        "url": "/images/plates/chart-harakat-v1-1200.avif",
+        "width": 1200,
+        "bytes": 24897
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-sun-moon",
+    "url": "/images/plates/chart-sun-moon-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the 14 sun letters in gold and the 14 moon letters in green, with ash-shams and al-qamar",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-sun-moon-v1-400.webp",
+        "width": 400,
+        "bytes": 16418
+      },
+      {
+        "url": "/images/plates/chart-sun-moon-v1-800.webp",
+        "width": 800,
+        "bytes": 42046
+      },
+      {
+        "url": "/images/plates/chart-sun-moon-v1-1200.webp",
+        "width": 1200,
+        "bytes": 67230
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-sun-moon-v1-400.avif",
+        "width": 400,
+        "bytes": 10587
+      },
+      {
+        "url": "/images/plates/chart-sun-moon-v1-800.avif",
+        "width": 800,
+        "bytes": 23858
+      },
+      {
+        "url": "/images/plates/chart-sun-moon-v1-1200.avif",
+        "width": 1200,
+        "bytes": 27648
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-amma",
+    "url": "/images/plates/chart-amma-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of Juz Amma, the 37 surahs from 78 to 114, with the ten shortest marked in gold",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-amma-v1-400.webp",
+        "width": 400,
+        "bytes": 22174
+      },
+      {
+        "url": "/images/plates/chart-amma-v1-800.webp",
+        "width": 800,
+        "bytes": 53664
+      },
+      {
+        "url": "/images/plates/chart-amma-v1-1200.webp",
+        "width": 1200,
+        "bytes": 81570
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-amma-v1-400.avif",
+        "width": 400,
+        "bytes": 13711
+      },
+      {
+        "url": "/images/plates/chart-amma-v1-800.avif",
+        "width": 800,
+        "bytes": 28963
+      },
+      {
+        "url": "/images/plates/chart-amma-v1-1200.avif",
+        "width": 1200,
+        "bytes": 34151
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-surahs",
+    "url": "/images/plates/chart-surahs-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the Quran in numbers: 114 surahs, 6,236 ayahs and 77,428 words, with bars for the five longest surahs by words",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-surahs-v1-400.webp",
+        "width": 400,
+        "bytes": 17766
+      },
+      {
+        "url": "/images/plates/chart-surahs-v1-800.webp",
+        "width": 800,
+        "bytes": 44816
+      },
+      {
+        "url": "/images/plates/chart-surahs-v1-1200.webp",
+        "width": 1200,
+        "bytes": 70972
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-surahs-v1-400.avif",
+        "width": 400,
+        "bytes": 10877
+      },
+      {
+        "url": "/images/plates/chart-surahs-v1-800.avif",
+        "width": 800,
+        "bytes": 24326
+      },
+      {
+        "url": "/images/plates/chart-surahs-v1-1200.avif",
+        "width": 1200,
+        "bytes": 28500
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-sajdah",
+    "url": "/images/plates/chart-sajdah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the fifteen places of sajdah in the Quran by surah and ayah: ten in green that all schools count and five in gold that not all of them count",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-sajdah-v1-400.webp",
+        "width": 400,
+        "bytes": 20470
+      },
+      {
+        "url": "/images/plates/chart-sajdah-v1-800.webp",
+        "width": 800,
+        "bytes": 50174
+      },
+      {
+        "url": "/images/plates/chart-sajdah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 78936
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-sajdah-v1-400.avif",
+        "width": 400,
+        "bytes": 12766
+      },
+      {
+        "url": "/images/plates/chart-sajdah-v1-800.avif",
+        "width": 800,
+        "bytes": 26743
+      },
+      {
+        "url": "/images/plates/chart-sajdah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 32872
+      }
+    ]
+  },
+  {
+    "name": "plate-root-guarding",
+    "url": "/images/plates/root-guarding-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Arabic root ha-fa-zha and four words made from it: hifz, hafiz, hafiza and huffaz",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/root-guarding-v1-400.webp",
+        "width": 400,
+        "bytes": 9180
+      },
+      {
+        "url": "/images/plates/root-guarding-v1-800.webp",
+        "width": 800,
+        "bytes": 19230
+      },
+      {
+        "url": "/images/plates/root-guarding-v1-1200.webp",
+        "width": 1200,
+        "bytes": 30930
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/root-guarding-v1-400.avif",
+        "width": 400,
+        "bytes": 5443
+      },
+      {
+        "url": "/images/plates/root-guarding-v1-800.avif",
+        "width": 800,
+        "bytes": 10667
+      },
+      {
+        "url": "/images/plates/root-guarding-v1-1200.avif",
+        "width": 1200,
+        "bytes": 15509
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-qaida-steps",
+    "url": "/images/plates/chart-qaida-steps-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Six steps of Noorani Qaida: the letter ba, joined ba, ba with vowels, a long vowel, a word with a sukoon and a word with a doubled letter",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-qaida-steps-v1-400.webp",
+        "width": 400,
+        "bytes": 9896
+      },
+      {
+        "url": "/images/plates/chart-qaida-steps-v1-800.webp",
+        "width": 800,
+        "bytes": 26710
+      },
+      {
+        "url": "/images/plates/chart-qaida-steps-v1-1200.webp",
+        "width": 1200,
+        "bytes": 45814
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-qaida-steps-v1-400.avif",
+        "width": 400,
+        "bytes": 6858
+      },
+      {
+        "url": "/images/plates/chart-qaida-steps-v1-800.avif",
+        "width": 800,
+        "bytes": 20240
+      },
+      {
+        "url": "/images/plates/chart-qaida-steps-v1-1200.avif",
+        "width": 1200,
+        "bytes": 29078
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-sanad",
+    "url": "/images/plates/chart-sanad-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A chain of teachers: Asim of Kufa, died 745, his student Hafs, died 796, teacher after teacher, your teacher and you",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-sanad-v1-400.webp",
+        "width": 400,
+        "bytes": 10764
+      },
+      {
+        "url": "/images/plates/chart-sanad-v1-800.webp",
+        "width": 800,
+        "bytes": 29976
+      },
+      {
+        "url": "/images/plates/chart-sanad-v1-1200.webp",
+        "width": 1200,
+        "bytes": 52228
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-sanad-v1-400.avif",
+        "width": 400,
+        "bytes": 7963
+      },
+      {
+        "url": "/images/plates/chart-sanad-v1-800.avif",
+        "width": 800,
+        "bytes": 19885
+      },
+      {
+        "url": "/images/plates/chart-sanad-v1-1200.avif",
+        "width": 1200,
+        "bytes": 30367
       }
     ]
   }

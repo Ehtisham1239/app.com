@@ -12,7 +12,7 @@ export const metadata = contentMetadata(
   { path: GLOSSARY_PATH, description: "Plain meanings of the words you meet in Quran lessons: Tajweed, makharij, qalqalah, ghunnah, madd, Noorani Qaida, Hifz, sabaq, sabqi, manzil, juz and Tafseer." },
 );
 
-const REVIEWED = "2026-12-27";
+const REVIEWED = "2026-12-28";
 
 export default function Page() {
   return (
