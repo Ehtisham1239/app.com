@@ -4,7 +4,7 @@ import robotsMetadata from '../src/app/robots.js';
 const metadata=robotsMetadata();
 const groups=Array.isArray(metadata.rules)?metadata.rules:[metadata.rules];
 const robots=`${groups.map(group=>[
-  `User-agent: ${group.userAgent}`,
+  ...[].concat(group.userAgent).map(agent=>`User-agent: ${agent}`),
   ...(Array.isArray(group.allow)?group.allow:[group.allow]).filter(Boolean).map(path=>`Allow: ${path}`),
   ...(Array.isArray(group.disallow)?group.disallow:[group.disallow]).filter(Boolean).map(path=>`Disallow: ${path}`),
 ].join('\n')).join('\n\n')}\n${[].concat(metadata.sitemap).map(url=>`Sitemap: ${url}`).join('\n')}`;
