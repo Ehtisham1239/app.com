@@ -236,6 +236,7 @@ async function main() {
       if (width === 390 && shots) await page.screenshot({ path: `${shots}/${(path.replace(/\//g, "_") || "_home")}-390.png`, fullPage: true });
     }
     await context.close();
+    console.log(`${width}px: done after ${Math.round(performance.now() / 1000)} s, ${failures.length} findings so far`); // a run that hangs says where
   }
   // Real browser device descriptors complement width-only desktop checks.
   // These exercise iOS Safari-like and Android touch/mobile viewports.

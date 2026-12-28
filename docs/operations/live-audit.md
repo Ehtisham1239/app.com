@@ -2,7 +2,7 @@
 title: Live site audit
 type: operation
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-29
 sources:
   - code: scripts/seo-agent-audit.mjs
   - code: scripts/public-page-quality.mjs
@@ -14,7 +14,7 @@ sources:
   - code: scripts/lib/analytics-guard.mjs
   - code: .github/workflows/oqc-quality-checks.yml
   - code: .github/workflows/seo-daily-readonly.yml
-verified_at: 31d0df1
+verified_at: 1548e3f
 ---
 
 # Live site audit
@@ -37,9 +37,9 @@ Topic coverage takes each page's main phrase from `src/lib/search-intent.js` and
 > `scripts/production-smoke.sh` in the same pull request, or the job fails after the merge although the page is fine.
 > By hand: `bash scripts/production-smoke.sh` (read-only, about 15 seconds).
 
-> ⚠️ Some GitHub machines (seen on Amazon us-west-2, 25 Dec 2026) cannot open a connection to the host while the site is up for
-> everyone else. `scripts/live-site-reachable.sh` runs first in the three live jobs: on such a machine the checks are skipped with
-> a warning and `production-smoke-second-machine` repeats the smoke test elsewhere. The daily, weekly and monthly audits and the
+> ⚠️ Some GitHub machines (seen on Amazon us-west-2, 25 and 28 Dec 2026) cannot open a connection to the host, or lose many of them,
+> while the site is up for everyone else. `scripts/live-site-reachable.sh` runs first in the three live jobs and opens twenty
+> connections: a machine that loses three of them skips the checks with a warning, and `production-smoke-second-machine` repeats the smoke test elsewhere. The daily, weekly and monthly audits and the
 > IndexNow notice do the same (`<job>-second-machine`). If the second machine fails too, treat it as an outage.
 
 > ⚠️ Checks that open the live site in a browser must go through `scripts/lib/analytics-guard.mjs`, or every run is counted as
