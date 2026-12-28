@@ -14499,5 +14499,89 @@
         "bytes": 30367
       }
     ]
+  },
+  {
+    "name": "plate-chart-vocabulary",
+    "url": "/images/plates/chart-vocabulary-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of six words you meet most in the Quran with their counts: min, from, 3,226; Allah 2,699; qala, he said, 1,618; kana, he was, 1,358; rabb, Lord, 975; yawm, day, 475",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-vocabulary-v1-400.webp",
+        "width": 400,
+        "bytes": 16588
+      },
+      {
+        "url": "/images/plates/chart-vocabulary-v1-800.webp",
+        "width": 800,
+        "bytes": 42054
+      },
+      {
+        "url": "/images/plates/chart-vocabulary-v1-1200.webp",
+        "width": 1200,
+        "bytes": 67372
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-vocabulary-v1-400.avif",
+        "width": 400,
+        "bytes": 10169
+      },
+      {
+        "url": "/images/plates/chart-vocabulary-v1-800.avif",
+        "width": 800,
+        "bytes": 23737
+      },
+      {
+        "url": "/images/plates/chart-vocabulary-v1-1200.avif",
+        "width": 1200,
+        "bytes": 28504
+      }
+    ]
+  },
+  {
+    "name": "plate-visit-questions",
+    "url": "/images/plates/visit-questions-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "A handwritten list for visiting a Quran class: how many children in a group, does every child read aloud, who teaches and may I sit in",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/visit-questions-v1-400.webp",
+        "width": 400,
+        "bytes": 9378
+      },
+      {
+        "url": "/images/plates/visit-questions-v1-800.webp",
+        "width": 800,
+        "bytes": 22302
+      },
+      {
+        "url": "/images/plates/visit-questions-v1-1200.webp",
+        "width": 1200,
+        "bytes": 37058
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/visit-questions-v1-400.avif",
+        "width": 400,
+        "bytes": 5694
+      },
+      {
+        "url": "/images/plates/visit-questions-v1-800.avif",
+        "width": 800,
+        "bytes": 12371
+      },
+      {
+        "url": "/images/plates/visit-questions-v1-1200.avif",
+        "width": 1200,
+        "bytes": 16438
+      }
+    ]
   }
 ]

@@ -18,6 +18,7 @@ sources:
   - code: src/lib/article-resources.js
   - code: src/lib/glossary.js
   - code: src/app/robots.js
+  - code: src/components/site/key-facts.jsx
 verified_at: bf923d9
 ---
 
@@ -37,7 +38,8 @@ Every page also has a plain `/free-trial` link, which stays followable.
 `/courses/tajweed` is a learning page, not a CMS course record, so lists built from courses leave it out. The footer
 menu (`menu_items`) and the starting points on `/courses` link it by hand.
 
-The footer has a column "Free guides" with six articles that learners look up most (`FREE_GUIDES` in `src/components/site/footer.jsx`).
+The footer has a column "Free guides" with six articles that learners look up most, and "Who we teach" with the main page for kids, adults,
+new Muslims and those who want a female teacher (`FREE_GUIDES` and `LEARNERS` in `src/components/site/footer.jsx`).
 It is in the code because it stands on every page; the menus above it come from the CMS.
 
 Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone
@@ -50,6 +52,9 @@ when it opens.
 Articles link to each other inside sentences. Every published article has a link from at least one other article, and
 all but four from two or more. Check a new article the same way: two or three places in older articles where a reader
 would want it next, with the topic as the link text.
+
+Articles for adults and for children lead to their main page in the first or last lines (28 December 2026, table in [[site-voice]]). The
+link texts differ on purpose. Four guides show the lowest published fee at the top with a link to `/pricing`.
 
 ## Links the code writes itself
 

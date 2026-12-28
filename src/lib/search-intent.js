@@ -7,23 +7,23 @@ export const SEARCH_INTENTS = {
   },
   "/learn/quran-for-kids": {
     "phrase": "online Quran classes for kids",
-    "heading": "Online Quran classes for kids",
-    "intro": "Children can start from about 4½. They learn the letters first, then read aloud to their own teacher. Sit in on the trial and see how your child gets on."
+    "heading": "One teacher, one child",
+    "intro": "In our online Quran classes for kids nobody waits for a turn. The teacher hears every letter, and you can sit beside your child. Come along to the trial and see how it goes."
   },
   "/learn/female-quran-teacher": {
     "phrase": "online Quran classes with a female teacher",
-    "heading": "Online Quran classes with a female teacher",
-    "intro": "Live one-to-one Quran lessons for sisters, girls and young children. Choose “Female teacher” when you book, and the coordinator tells you who is available at your hour and in your language."
+    "heading": "Find a female Quran teacher online",
+    "intro": "Our online Quran classes with a female teacher are one-to-one, for sisters, girls and young children. Choose “Female teacher” when you book, and the coordinator tells you who is available at your hour and in your language."
   },
   "/learn/quran-for-reverts": {
     "phrase": "Quran classes for reverts",
-    "heading": "Quran classes for reverts and new Muslims",
-    "intro": "You don’t need any Arabic to begin. Learn the letters with a teacher, study the meaning in English and ask whatever you like. In a one-to-one lesson nobody else is listening."
+    "heading": "Learn the Quran as a new Muslim",
+    "intro": "You don’t need any Arabic to begin. Learn the letters with a teacher, study the meaning in English and ask whatever you like. In our Quran classes for reverts nobody expects you to know anything already."
   },
   "/learn/quran-for-adults": {
-    "phrase": "learn Quran online for adults",
-    "heading": "Learn Quran online for adults",
-    "intro": "Start with the alphabet, or pick up where you stopped years ago. Lessons are one-to-one, so only your teacher hears you read."
+    "phrase": "online Quran classes for adults",
+    "heading": "Learn Quran online as an adult",
+    "intro": "In our online Quran classes for adults you read to one teacher, and nobody else hears you. Say in one sentence what you can do today, and the lessons start from there."
   },
   "/courses/noorani-qaida": {
     "phrase": "learn Noorani Qaida online",
@@ -86,7 +86,7 @@ export const SEARCH_INTENTS = {
   },
   "/courses/hadith-translation": {"phrase": "online Hadith translation classes", "heading": "Online Hadith translation classes", "intro": "Read Hadith from al-Bukhari, Muslim and Riyad as-Salihin with a teacher, in English. Younger learners begin with Wudu, Salah and the daily duas."},
   "/courses/tajweed": {"phrase": "learn Tajweed online", "heading": "Learn Tajweed online, one correction at a time", "intro": "You recite, a teacher listens, and one mistake at a time is put right. In the 3-day free trial the teacher hears you read and tells you where to start. Only the Weekend plan is excluded."},
-  "/learn/islamic-studies-for-kids": {"phrase": "Islamic studies for kids", "heading": "Islamic studies for kids", "intro": "Wudu, Salah, daily duas, stories of the Prophets and good manners, taught one-to-one in English."},
+  "/learn/islamic-studies-for-kids": {"phrase": "Islamic studies for kids", "heading": "Wudu, Salah, duas and stories", "intro": "Islamic studies for kids, taught one-to-one in English: the practical things first, then the stories of the Prophets and good manners."},
   "/courses": {"phrase": "online Quran courses", "heading": "Online Quran courses for children and adults", "intro": "Six courses, from the first Arabic letters to Hifz. Pick the one that matches what you can read today."},
   "/learn": {"phrase": "Quran learning guides", "heading": "Quran learning guides for families and adults", "intro": "Where to begin with the letters, with a child, as an adult or with Tajweed."},
   "/pricing": {"phrase": "online Quran class fees", "heading": "Online Quran class fees and packages", "intro": "What a month costs for two, three or four lessons a week."},

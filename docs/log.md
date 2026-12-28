@@ -56,3 +56,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-28: [[semrush-export-triage]] updated (`robots.txt` without Content-Signal, one group for every crawler)
 
 - 2026-12-28: [[site-voice]], [[public-links]], [[tajweed-colours]] and [[lesson-plates]] updated (twelve reading guides with charts, "Free guides" in the footer, neighbours under "Keep reading"); the glossary leads to the new guides; new checkpoint `docs/brain/CHK-016`
+
+- 2026-12-28: [[site-voice]] (one main page for each search) and [[public-links]] updated; two articles (most common words, classes near me); new checkpoint `docs/brain/CHK-017`, release evidence in `CHK-016`

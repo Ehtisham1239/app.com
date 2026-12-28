@@ -29,7 +29,7 @@ export default function VerifyPage() {
           </div>
           <div>
             <h2 className="text-2xl text-mushaf-900">If something does not match</h2>
-            <p className="mt-3">Schools, employers and families can <Link href="/contact" className="font-semibold text-leaf-700 underline underline-offset-4">contact Online Quran College</Link> with the certificate number and what they see on the document. Please do not send the learner’s private details in the first message. To see what learners study, browse our <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">Quran courses</Link>.</p>
+            <p className="mt-3">Schools, employers and families can <Link href="/contact" className="font-semibold text-leaf-700 underline underline-offset-4">contact Online Quran College</Link> with the certificate number and what they see on the document. Please do not send the learner’s private details in the first message. To see what learners study, browse our <Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">Quran courses</Link>. The people who teach them are on the <Link href="/teachers" className="font-semibold text-leaf-700 underline underline-offset-4">teachers page</Link>.</p>
           </div>
         </div>
       </section>

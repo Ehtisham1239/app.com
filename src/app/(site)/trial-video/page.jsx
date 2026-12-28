@@ -28,6 +28,7 @@ export default function TrialVideoPage() {
             <li>Agree a lesson time with Admissions. No card is needed. The Weekend plan is excluded.</li>
           </ol>
           <Link className="btn btn-primary" href="/free-trial#trial-form">Register for free</Link>
+          <p className="mt-6 text-ink-soft">Not sure what to write in the form? See <Link href="/learn" className="font-semibold text-leaf-700 underline underline-offset-4">which course to start with</Link> and <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">what the plans cost</Link>, or read <Link href="/blog/prepare-child-first-online-quran-trial" className="font-semibold text-leaf-700 underline underline-offset-4">how to prepare your child for the first lesson</Link>.</p>
         </div>
       </section>
     </>
