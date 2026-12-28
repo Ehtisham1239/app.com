@@ -6,6 +6,7 @@ import { trialContact } from "../src/lib/server/highlevel-trial.js";
 import { courseTeachers } from "../src/lib/teacher-courses.js";
 import { fullReviews } from "../src/lib/review-topics.js";
 import { FEED_HUB, articleFeed, latestChanges } from "../src/lib/blog-seo.js";
+import { fetchSettled } from "../scripts/lib/settled-fetch.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const form = read("src/components/site/quick-trial-form.jsx"), css = read("src/app/globals.css");
@@ -82,4 +83,16 @@ test("the notice to the hub is a dry run unless asked, and the schedule sends it
   assert.match(script, /"hub\.mode": "publish", "hub\.url": FEED/);
   assert.match(workflow, /if \[ "\$EVENT_NAME" = "schedule" \]; then flags\+=\(--recent-days=2\); fi\n\s+node scripts\/websub\.mjs/);
   for (const cron of ["17 3 * * 1", "17 3 * * 0,2-6"]) assert.ok(workflow.includes(`- cron: "${cron}"`), cron);
+});
+
+test("the notices read the new copy of the sitemap and the feed, not the one that was kept from before a change", async () => {
+  const answers = (...states) => { const calls = []; return { calls, fetcher: async (url) => { const state = states[calls.length]; calls.push(url); return new Response(state, { headers: { "x-nextjs-cache": state } }); } }; };
+  const old = answers("STALE", "HIT"), kept = answers("HIT"), made = answers("MISS");
+  assert.equal(await (await fetchSettled("https://x.test/feed", { ...old, wait: 1 })).text(), "HIT");
+  assert.equal(old.calls.length, 2);
+  assert.equal(await (await fetchSettled("https://x.test/feed", { ...kept, wait: 1 })).text(), "HIT");
+  assert.equal(await (await fetchSettled("https://x.test/feed", { ...made, wait: 1 })).text(), "MISS");
+  assert.deepEqual([kept.calls.length, made.calls.length], [1, 1], "a current copy is read once");
+  assert.match(read("scripts/indexnow.mjs"), /fetchSettled\(config\.origin \+ "\/sitemap\.xml"\)/);
+  assert.match(read("scripts/websub.mjs"), /fetchSettled\(FEED, \{ redirect: "manual" \}\)/);
 });
