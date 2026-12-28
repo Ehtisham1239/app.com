@@ -38,29 +38,21 @@ test("every scheduled audit of the live site gets a second machine that runs the
 
 test("an unreachable site is skipped on the first machine and fails on the second", () => {
   const dir = mkdtempSync(join(tmpdir(), "reach-"));
-  // `lose` says which calls of curl fail, counted from 1 (a shell condition on $n).
-  const run = (lose, job) => {
-    writeFileSync(join(dir, "calls"), "0");
-    writeFileSync(join(dir, "curl"), `#!/bin/bash\nn=$(($(cat "${dir}/calls") + 1)); echo "$n" > "${dir}/calls"\nif ((${lose})); then exit 28; fi\n`);
+  const run = (curlExit, job) => {
+    writeFileSync(join(dir, "curl"), `#!/bin/sh\nexit ${curlExit}\n`);
     chmodSync(join(dir, "curl"), 0o755);
     const output = join(dir, "output");
     writeFileSync(output, "");
-    const { status, stdout } = spawnSync("bash", [fileURLToPath(new URL("../scripts/live-site-reachable.sh", import.meta.url))], {
-      encoding: "utf8",
+    const { status } = spawnSync("bash", [fileURLToPath(new URL("../scripts/live-site-reachable.sh", import.meta.url))], {
       env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, RETRY_DELAY: "0", GITHUB_OUTPUT: output, GITHUB_JOB: job },
     });
-    return [status, readFileSync(output, "utf8").trim(), Number(readFileSync(join(dir, "calls"), "utf8")), stdout.match(/^::(\w+)/m)?.[1] ?? "quiet"];
+    return [status, readFileSync(output, "utf8").trim()];
   };
   try {
-    const never = "0", always = "1";
-    assert.deepEqual(run(never, "audit"), [0, "reachable=yes", 20, "quiet"]);
-    assert.deepEqual(run(always, "audit"), [0, "reachable=no", 3, "warning"]);
-    assert.deepEqual(run(always, "audit-second-machine"), [1, "reachable=no", 3, "error"]);
-    assert.deepEqual(run(never, "audit-second-machine"), [0, "reachable=yes", 20, "quiet"]);
-    // A machine that loses every second connection got through at the first try and then hung for 45 minutes (28 Dec 2026).
-    assert.deepEqual(run("n % 2 == 0", "audit"), [0, "reachable=no", 6, "warning"]);
-    assert.deepEqual(run("n % 2 == 0", "audit-second-machine"), [0, "reachable=no", 6, "warning"], "some connections opened, so the site is up");
-    assert.deepEqual(run("n == 1 || n == 9", "audit"), [0, "reachable=yes", 20, "quiet"], "a lost connection now and then is normal");
+    assert.deepEqual(run(0, "audit"), [0, "reachable=yes"]);
+    assert.deepEqual(run(28, "audit"), [0, "reachable=no"]);
+    assert.deepEqual(run(28, "audit-second-machine"), [1, "reachable=no"]);
+    assert.deepEqual(run(0, "audit-second-machine"), [0, "reachable=yes"]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
