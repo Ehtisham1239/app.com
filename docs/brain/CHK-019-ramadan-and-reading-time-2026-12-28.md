@@ -1,9 +1,9 @@
 ---
-id: CHK-018
+id: CHK-019
 type: checkpoint
 date: 2026-12-28
 ---
-# CHK-018 When is Ramadan 2027, and how long does the Quran take to read
+# CHK-019 When is Ramadan 2027, and how long does the Quran take to read
 
 Hub: [[000-OQC-SEO-Hub]] · how-to: [[ramadan-pages]], [[site-voice]], [[public-links]] · previous: [[CHK-017-one-page-per-search-2026-12-28]]
 
