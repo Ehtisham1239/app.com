@@ -95,7 +95,7 @@ test('questions written in bold are read too, but a single call to action is not
   assert.equal(articleQuestionAnswers(both, 2).length, 2);
 });
 
-test('a reading guide leads to its neighbours before articles on choosing a teacher (26 Dec 2026)', () => {
+test('a reading guide leads to its neighbours before articles on choosing a teacher (28 Dec 2026)', () => {
   const mk = (slug, category = 'Tajweed') => ({ slug, category, tags: ['Tajweed'] });
   const noon = ['noon-sakinah-and-tanween-rules', 'izhar-letters', 'idgham-letters', 'iqlab-letter-and-examples', 'ikhfa-letters', 'tanween-in-arabic'];
   const teachers = ['how-to-choose-an-online-tajweed-teacher-for-your-child', 'what-to-look-for-in-one-to-one-online-tajweed-lessons', 'tajweed-practice-with-feedback', 'online-tajweed-classes-adults-uae'];

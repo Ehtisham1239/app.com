@@ -2,7 +2,7 @@
 title: Lesson plates, the drawn pictures
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-28
 sources:
   - code: scripts/lesson-plates/plates.mjs
   - code: scripts/lesson-plates/theme.mjs
@@ -35,7 +35,7 @@ puts the plate in `src/lib/image-manifest.json` with its alt text and `"kind": "
 
 A chart that belongs to one article is only in the manifest, and the article names it as its cover. When such a chart is drawn again with
 a new `version` and `replaces`, pages show the new one at once, even while the CMS still has the old address (`previous_urls` in the
-manifest). The makharij chart changed that way on 26 December 2026.
+manifest). The makharij chart changed that way on 28 December 2026.
 
 A plate that stands in for a cover ([[site-look]]) is also listed in `src/lib/plates.js`, which the browser can afford to load;
 `tests/covers.test.mjs` fails when that list and the manifest disagree. `share-home` is the picture chat apps show for the home

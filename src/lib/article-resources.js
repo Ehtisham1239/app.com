@@ -132,7 +132,7 @@ const articleTopics = {
   "what-to-look-for-in-one-to-one-online-tajweed-lessons": "tajweed",
   "online-quran-pronunciation-lessons": "tajweed",
   "quran-reading-with-tajweed-choosing-the-right-learning-approach": "tajweed",
-  // 26 Dec 2026: twelve reading guides (20261226150000_quran_reading_guides.sql)
+  // 28 Dec 2026: twelve reading guides (20261228150000_quran_reading_guides.sql)
   "noorani-qaida-lessons": "qaida",
   "arabic-harakat": "qaida",
   "sun-and-moon-letters": "qaida",
@@ -158,7 +158,7 @@ const COUNTRY_TAGS = new Set(["Australia", "Canada", "Europe", "New Zealand", "U
 const countryOf = post => (post.tags || []).find(tag => COUNTRY_TAGS.has(tag));
 
 // Articles that belong side by side: who has read about izhar needs idgham next, not an article on choosing a
-// teacher (26 Dec 2026). One article may stand in two rows.
+// teacher (28 Dec 2026). One article may stand in two rows.
 const SERIES = [
   ["noon-sakinah-and-tanween-rules", "izhar-letters", "idgham-letters", "iqlab-letter-and-examples", "ikhfa-letters", "tanween-in-arabic"],
   ["tajweed-rules-for-beginners", "makharij-explained-for-beginners", "heavy-letters-in-arabic", "qalqalah-letters", "common-tajweed-mistakes", "online-quran-pronunciation-lessons"],
@@ -202,4 +202,27 @@ export function relatedArticles(post, posts, limit = 3) {
     if (source.slug === post.slug) mine = picks;
   }
   return mine;
+}
+
+// Topic groups (owner, 27 Dec 2026: publish the 26 Jan drafts now). A guide or course page lists every published
+// article whose topic points to it; each of those articles already links back to it through articleResources.
+// Links already shown on the page are left out, so nothing is listed twice.
+export function topicArticles(path, posts, shown = []) {
+  const skip = new Set(shown);
+  return (posts || [])
+    .filter((post) => topics[articleTopics[post.slug]]?.guide[1] === path && !skip.has(`/blog/${post.slug}`))
+    .map((post) => ({ label: post.title, href: `/blog/${post.slug}` }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+// The country of an article, for the five country pages: its tag (USA, UK, Canada, Australia, UAE).
+export const HUB_TAGS = { "united-states": "USA", "united-kingdom": "UK", canada: "Canada", australia: "Australia", "united-arab-emirates": "UAE" };
+export const hubForPost = (post) => Object.keys(HUB_TAGS).find((slug) => (post?.tags || []).includes(HUB_TAGS[slug])) ?? null;
+
+export function countryArticles(countrySlug, posts, shown = []) {
+  const skip = new Set(shown);
+  return (posts || [])
+    .filter((post) => hubForPost(post) === countrySlug && !skip.has(`/blog/${post.slug}`))
+    .map((post) => ({ label: post.title, href: `/blog/${post.slug}` }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 }

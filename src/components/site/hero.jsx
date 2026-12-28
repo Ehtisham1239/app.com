@@ -10,15 +10,16 @@ const AL_ALAQ_1 = "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي �
 // Surah Al-Falaq as a teacher marks it for a lesson (scripts/lesson-plates). It stands beside the words on wide screens and
 // follows them on narrow ones.
 const HERO_SIZES = "(max-width: 471px) calc(100vw - 48px), (min-width: 768px) and (max-width: 1023px) calc(45vw - 61px), 424px";
-const HERO_AVIF = "/images/plates/falaq-page-v1-320.avif 320w, /images/plates/falaq-page-v1-440.avif 440w, /images/plates/falaq-page-v1-640.avif 640w, /images/plates/falaq-page-v1-960.avif 960w";
-const HERO_WEBP = "/images/plates/falaq-page-v1-320.webp 320w, /images/plates/falaq-page-v1-440.webp 440w, /images/plates/falaq-page-v1-640.webp 640w, /images/plates/falaq-page-v1-960.webp 960w";
+// Owner, 27 Dec 2026: the home page shows its picture from before 25 Dec again (mother and daughter reading).
+const HERO_AVIF = "/brand/oqc-home-hero-v3-320.avif 320w, /brand/oqc-home-hero-v3-440.avif 440w, /brand/oqc-home-hero-v3-640.avif 640w";
+const HERO_WEBP = "/brand/oqc-home-hero-v3-320.webp 320w, /brand/oqc-home-hero-v3-440.webp 440w, /brand/oqc-home-hero-v3-640.webp 640w";
 const DEFAULT_HERO = {
   title: "Learn Quran online with live one-to-one classes",
   subtitle: "Live Quran lessons for children and adults. Choose your course and a time that suits your family.",
   primary_label: "Register for free", secondary_label: "Explore courses", badges: [],
 };
 export function HomeHero({ hero }) {
-  preload("/images/plates/falaq-page-v1-440.avif", {
+  preload("/brand/oqc-home-hero-v3-440.avif", {
     as: "image",
     type: "image/avif",
     imageSrcSet: HERO_AVIF,
@@ -50,13 +51,12 @@ export function HomeHero({ hero }) {
           </blockquote>
         </div>
 
-        <figure className="hero-page mx-auto w-full max-w-[440px]">
-          <picture data-hero-visual className="block">
+        <div className="hero-portrait relative mx-auto w-full max-w-[440px]">
+          <picture data-hero-visual className="block overflow-hidden">
             <source type="image/avif" srcSet={HERO_AVIF} sizes={HERO_SIZES} />
-            <img src="/images/plates/falaq-page-v1-440.webp" srcSet={HERO_WEBP} alt="Surah Al-Falaq on a page edged in green and gold, with letters coloured by Tajweed rule and three handwritten notes: echo, clear noon and hide the noon" width={440} height={480} sizes={HERO_SIZES} loading="eager" fetchPriority="high" decoding="async" className="aspect-[11/12] w-full" />
+            <img data-oqc-image="" src="/brand/oqc-home-hero-v3-440.webp" srcSet={HERO_WEBP} alt="A mother and her daughter learning Quran together at home" width={440} height={480} sizes={HERO_SIZES} loading="eager" fetchPriority="high" decoding="async" className="aspect-[11/12] w-full object-cover" />
           </picture>
-          <figcaption>Surah Al-Falaq, marked for a Tajweed lesson</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   );

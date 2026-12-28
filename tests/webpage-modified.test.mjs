@@ -17,8 +17,10 @@ test("CMS pages pass their stored updated_at to the WebPage schema; nothing else
   const chrome = readFileSync(new URL("../src/components/site/chrome.jsx", import.meta.url), "utf8");
   assert.match(cms, /modified=\{page\.updated_at\}/);
   assert.match(cms, /dateModified: modifiedIso\(page\.updated_at\)/);
-  assert.equal((chrome.match(/\.\.\.\(dateModified \? \{ dateModified \} : \{\}\)/g) || []).length, 2);
-  assert.equal((chrome.match(/\.\.\.\(datePublished \? \{ datePublished \} : \{\}\)/g) || []).length, 2);
+  // Both hero layouts build their page node with one helper (26 Dec 2026), which carries the dates once.
+  assert.equal((chrome.match(/\.\.\.\(dateModified \? \{ dateModified \} : \{\}\)/g) || []).length, 1);
+  assert.equal((chrome.match(/\.\.\.\(datePublished \? \{ datePublished \} : \{\}\)/g) || []).length, 1);
+  assert.equal((chrome.match(/heroPageSchema\(\{ path, title, intro, datePublished, dateModified, pageType, mainEntity \}\)/g) || []).length, 2);
   assert.match(cms, /published=\{page\.published_at\}/);
   assert.match(cms, /datePublished: modifiedIso\(page\.published_at\)/);
 });

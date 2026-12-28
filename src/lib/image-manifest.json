@@ -13115,299 +13115,318 @@
   },
   {
     "name": "plate-clock-usa",
-    "url": "/images/plates/clock-usa-v1-1200.webp",
+    "url": "/images/plates/clock-usa-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Four clocks with Arabic numerals showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm",
+    "alt": "Four digital clocks showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-usa-v1-400.webp",
+        "url": "/images/plates/clock-usa-v2-400.webp",
         "width": 400,
-        "bytes": 13094
+        "bytes": 10128
       },
       {
-        "url": "/images/plates/clock-usa-v1-800.webp",
+        "url": "/images/plates/clock-usa-v2-800.webp",
         "width": 800,
-        "bytes": 35806
+        "bytes": 28674
       },
       {
-        "url": "/images/plates/clock-usa-v1-1200.webp",
+        "url": "/images/plates/clock-usa-v2-1200.webp",
         "width": 1200,
-        "bytes": 62330
+        "bytes": 48840
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-usa-v1-400.avif",
+        "url": "/images/plates/clock-usa-v2-400.avif",
         "width": 400,
-        "bytes": 8980
+        "bytes": 8102
       },
       {
-        "url": "/images/plates/clock-usa-v1-800.avif",
+        "url": "/images/plates/clock-usa-v2-800.avif",
         "width": 800,
-        "bytes": 23388
+        "bytes": 20550
       },
       {
-        "url": "/images/plates/clock-usa-v1-1200.avif",
+        "url": "/images/plates/clock-usa-v2-1200.avif",
         "width": 1200,
-        "bytes": 34727
+        "bytes": 29300
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-usa-v1-1200.webp"
     ]
   },
   {
     "name": "plate-clock-canada",
-    "url": "/images/plates/clock-canada-v2-1200.webp",
+    "url": "/images/plates/clock-canada-v3-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Four clocks with Arabic numerals showing the same moment in January in Halifax, Toronto, Calgary and Vancouver: 6, 5, 4 and 3 pm",
+    "alt": "Four digital clocks showing the same moment in January in Halifax, Toronto, Calgary and Vancouver: 6, 5, 4 and 3 pm",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-canada-v2-400.webp",
+        "url": "/images/plates/clock-canada-v3-400.webp",
         "width": 400,
-        "bytes": 12982
+        "bytes": 10242
       },
       {
-        "url": "/images/plates/clock-canada-v2-800.webp",
+        "url": "/images/plates/clock-canada-v3-800.webp",
         "width": 800,
-        "bytes": 36024
+        "bytes": 28878
       },
       {
-        "url": "/images/plates/clock-canada-v2-1200.webp",
+        "url": "/images/plates/clock-canada-v3-1200.webp",
         "width": 1200,
-        "bytes": 62620
+        "bytes": 49164
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-canada-v2-400.avif",
+        "url": "/images/plates/clock-canada-v3-400.avif",
         "width": 400,
-        "bytes": 9023
+        "bytes": 8092
       },
       {
-        "url": "/images/plates/clock-canada-v2-800.avif",
+        "url": "/images/plates/clock-canada-v3-800.avif",
         "width": 800,
-        "bytes": 23568
+        "bytes": 20777
       },
       {
-        "url": "/images/plates/clock-canada-v2-1200.avif",
+        "url": "/images/plates/clock-canada-v3-1200.avif",
         "width": 1200,
-        "bytes": 34468
+        "bytes": 29362
       }
     ],
     "previous_urls": [
-      "/images/plates/clock-canada-v1-1200.webp"
+      "/images/plates/clock-canada-v1-1200.webp",
+      "/images/plates/clock-canada-v2-1200.webp"
     ]
   },
   {
     "name": "plate-clock-australia",
-    "url": "/images/plates/clock-australia-v1-1200.webp",
+    "url": "/images/plates/clock-australia-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Four clocks with Arabic numerals showing the same moment in January in Sydney, Adelaide, Brisbane and Perth: 5, 4:30, 4 and 2 pm",
+    "alt": "Four digital clocks showing the same moment in January in Sydney, Adelaide, Brisbane and Perth: 5, 4:30, 4 and 2 pm",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-australia-v1-400.webp",
+        "url": "/images/plates/clock-australia-v2-400.webp",
         "width": 400,
-        "bytes": 12976
+        "bytes": 10104
       },
       {
-        "url": "/images/plates/clock-australia-v1-800.webp",
+        "url": "/images/plates/clock-australia-v2-800.webp",
         "width": 800,
-        "bytes": 35716
+        "bytes": 28602
       },
       {
-        "url": "/images/plates/clock-australia-v1-1200.webp",
+        "url": "/images/plates/clock-australia-v2-1200.webp",
         "width": 1200,
-        "bytes": 62700
+        "bytes": 48516
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-australia-v1-400.avif",
+        "url": "/images/plates/clock-australia-v2-400.avif",
         "width": 400,
-        "bytes": 9134
+        "bytes": 8180
       },
       {
-        "url": "/images/plates/clock-australia-v1-800.avif",
+        "url": "/images/plates/clock-australia-v2-800.avif",
         "width": 800,
-        "bytes": 23578
+        "bytes": 20669
       },
       {
-        "url": "/images/plates/clock-australia-v1-1200.avif",
+        "url": "/images/plates/clock-australia-v2-1200.avif",
         "width": 1200,
-        "bytes": 34501
+        "bytes": 28909
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-australia-v1-1200.webp"
     ]
   },
   {
     "name": "plate-clock-europe",
-    "url": "/images/plates/clock-europe-v1-1200.webp",
+    "url": "/images/plates/clock-europe-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "Three clocks with Arabic numerals showing the same moment in London, Paris and Athens: 4, 5 and 6 pm",
+    "alt": "Three digital clocks showing the same moment in London, Paris and Athens: 4, 5 and 6 pm",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-europe-v1-400.webp",
+        "url": "/images/plates/clock-europe-v2-400.webp",
         "width": 400,
-        "bytes": 10430
+        "bytes": 7562
       },
       {
-        "url": "/images/plates/clock-europe-v1-800.webp",
+        "url": "/images/plates/clock-europe-v2-800.webp",
         "width": 800,
-        "bytes": 30220
+        "bytes": 23378
       },
       {
-        "url": "/images/plates/clock-europe-v1-1200.webp",
+        "url": "/images/plates/clock-europe-v2-1200.webp",
         "width": 1200,
-        "bytes": 51940
+        "bytes": 42398
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-europe-v1-400.avif",
+        "url": "/images/plates/clock-europe-v2-400.avif",
         "width": 400,
-        "bytes": 7749
+        "bytes": 6363
       },
       {
-        "url": "/images/plates/clock-europe-v1-800.avif",
+        "url": "/images/plates/clock-europe-v2-800.avif",
         "width": 800,
-        "bytes": 20312
+        "bytes": 17727
       },
       {
-        "url": "/images/plates/clock-europe-v1-1200.avif",
+        "url": "/images/plates/clock-europe-v2-1200.avif",
         "width": 1200,
-        "bytes": 29945
+        "bytes": 25061
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-europe-v1-1200.webp"
     ]
   },
   {
     "name": "plate-clock-uk",
-    "url": "/images/plates/clock-uk-v1-1200.webp",
+    "url": "/images/plates/clock-uk-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "A clock with Arabic numerals showing 5 pm in London",
+    "alt": "A digital clock showing 5 pm in London",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-uk-v1-400.webp",
+        "url": "/images/plates/clock-uk-v2-400.webp",
         "width": 400,
-        "bytes": 6518
+        "bytes": 5218
       },
       {
-        "url": "/images/plates/clock-uk-v1-800.webp",
+        "url": "/images/plates/clock-uk-v2-800.webp",
         "width": 800,
-        "bytes": 19858
+        "bytes": 16578
       },
       {
-        "url": "/images/plates/clock-uk-v1-1200.webp",
+        "url": "/images/plates/clock-uk-v2-1200.webp",
         "width": 1200,
-        "bytes": 34820
+        "bytes": 30044
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-uk-v1-400.avif",
+        "url": "/images/plates/clock-uk-v2-400.avif",
         "width": 400,
-        "bytes": 4818
+        "bytes": 4335
       },
       {
-        "url": "/images/plates/clock-uk-v1-800.avif",
+        "url": "/images/plates/clock-uk-v2-800.avif",
         "width": 800,
-        "bytes": 13793
+        "bytes": 13095
       },
       {
-        "url": "/images/plates/clock-uk-v1-1200.avif",
+        "url": "/images/plates/clock-uk-v2-1200.avif",
         "width": 1200,
-        "bytes": 20782
+        "bytes": 19211
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-uk-v1-1200.webp"
     ]
   },
   {
     "name": "plate-clock-uae",
-    "url": "/images/plates/clock-uae-v1-1200.webp",
+    "url": "/images/plates/clock-uae-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "A clock with Arabic numerals showing 5 pm in Dubai",
+    "alt": "A digital clock showing 5 pm in Dubai",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-uae-v1-400.webp",
+        "url": "/images/plates/clock-uae-v2-400.webp",
         "width": 400,
-        "bytes": 6462
+        "bytes": 5174
       },
       {
-        "url": "/images/plates/clock-uae-v1-800.webp",
+        "url": "/images/plates/clock-uae-v2-800.webp",
         "width": 800,
-        "bytes": 19726
+        "bytes": 16608
       },
       {
-        "url": "/images/plates/clock-uae-v1-1200.webp",
+        "url": "/images/plates/clock-uae-v2-1200.webp",
         "width": 1200,
-        "bytes": 34594
+        "bytes": 29834
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-uae-v1-400.avif",
+        "url": "/images/plates/clock-uae-v2-400.avif",
         "width": 400,
-        "bytes": 4790
+        "bytes": 4360
       },
       {
-        "url": "/images/plates/clock-uae-v1-800.avif",
+        "url": "/images/plates/clock-uae-v2-800.avif",
         "width": 800,
-        "bytes": 13734
+        "bytes": 13004
       },
       {
-        "url": "/images/plates/clock-uae-v1-1200.avif",
+        "url": "/images/plates/clock-uae-v2-1200.avif",
         "width": 1200,
-        "bytes": 20569
+        "bytes": 19084
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-uae-v1-1200.webp"
     ]
   },
   {
     "name": "plate-clock-newzealand",
-    "url": "/images/plates/clock-newzealand-v1-1200.webp",
+    "url": "/images/plates/clock-newzealand-v2-1200.webp",
     "width": 1200,
     "height": 800,
-    "alt": "A clock with Arabic numerals showing 5 pm in Auckland",
+    "alt": "A digital clock showing 5 pm in Auckland",
     "kind": "chart",
     "variants": [
       {
-        "url": "/images/plates/clock-newzealand-v1-400.webp",
+        "url": "/images/plates/clock-newzealand-v2-400.webp",
         "width": 400,
-        "bytes": 6684
+        "bytes": 5404
       },
       {
-        "url": "/images/plates/clock-newzealand-v1-800.webp",
+        "url": "/images/plates/clock-newzealand-v2-800.webp",
         "width": 800,
-        "bytes": 20230
+        "bytes": 17148
       },
       {
-        "url": "/images/plates/clock-newzealand-v1-1200.webp",
+        "url": "/images/plates/clock-newzealand-v2-1200.webp",
         "width": 1200,
-        "bytes": 35380
+        "bytes": 30742
       }
     ],
     "avif": [
       {
-        "url": "/images/plates/clock-newzealand-v1-400.avif",
+        "url": "/images/plates/clock-newzealand-v2-400.avif",
         "width": 400,
-        "bytes": 4833
+        "bytes": 4509
       },
       {
-        "url": "/images/plates/clock-newzealand-v1-800.avif",
+        "url": "/images/plates/clock-newzealand-v2-800.avif",
         "width": 800,
-        "bytes": 14169
+        "bytes": 13210
       },
       {
-        "url": "/images/plates/clock-newzealand-v1-1200.avif",
+        "url": "/images/plates/clock-newzealand-v2-1200.avif",
         "width": 1200,
-        "bytes": 21079
+        "bytes": 19407
       }
+    ],
+    "previous_urls": [
+      "/images/plates/clock-newzealand-v1-1200.webp"
     ]
   },
   {

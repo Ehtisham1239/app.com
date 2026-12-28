@@ -34,8 +34,9 @@ test("both pages are production builds the site CSP allows", () => {
     assert.doesNotMatch(html, /class="pv-tools"|Preview build/, `${name}: preview tools removed`);
     assert.match(html, /^<!doctype html>\n<html lang="en-US">\n<head>/, `${name}: real document head`);
   }
-  // Owner 18 Nov 2026: the landing page is indexable and in the sitemap; the thank-you page stays out of search.
-  assert.match(landing, /<meta name="robots" content="index, follow/);
+  // Owner 26 Dec 2026 (replaces 18 Nov): the landing page serves Google Ads and is noindex,follow, out of the sitemap;
+  // /locations/united-states is the US page for search (tests/usa-organic-page.test.mjs). The thank-you page stays out too.
+  assert.match(landing, /<meta name="robots" content="noindex, follow/);
   assert.match(thankYou, /<meta name="robots" content="noindex/);
   assert.match(landing, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes">/);
   assert.match(landing, /leadBackend: 'oqc-cms'/);

@@ -1,5 +1,6 @@
 import { textContent } from "./seo.js";
 import { isAcademicCourse } from "./academic.js";
+import { courseTopics } from "./topic-entities.js";
 
 // Lessons are arranged individually, so the instance states only what is true
 // for every course: live online, 30-minute classes, repeated weekly, sold as
@@ -24,6 +25,10 @@ export function courseSchema(course, siteUrl, providerName = "Online Quran Colle
     url,
     name: course.title,
     description,
+    // Teachers explain in English; some also teach in Arabic or Urdu, confirmed per family (country hub FAQ).
+    inLanguage: "en",
+    // The subjects the course teaches, tied to their encyclopedia entries (27 Dec 2026).
+    ...(courseTopics(course.slug).length ? { about: courseTopics(course.slug) } : {}),
     ...(course.cover_url ? { image: new URL(course.cover_url, siteUrl).href } : {}),
     // Class length and the monthly-package model are confirmed for the Quran packages only; academic
     // tuition states just that it is taught live online, until admissions confirms more.

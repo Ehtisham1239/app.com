@@ -1,5 +1,7 @@
 import { HatchiumChat } from "@/components/site/hatchium-chat";
+import { collegeKnowsAbout } from "@/lib/topic-entities";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
+import { WhatsAppFloat } from "@/components/site/whatsapp-float";
 import { ReviewsButton } from "@/components/site/reviews-button";
 import { reviewsButtonConfig } from "@/lib/reviews-button";
 import { safeJsonLd, organizationPostalAddress, organizationIdentityProfiles } from "@/lib/seo";
@@ -23,7 +25,8 @@ import { CustomHeadCode } from "@/components/site/custom-code";
 // Where lessons are offered online (the five indexed markets) and what is taught; both are
 // stated on the public pages. Online coverage, not physical offices.
 const AREA_SERVED = INDEXED_MARKETS.map(getLocation).filter(Boolean).map((c) => ({ "@type": "Country", name: c.name }));
-const KNOWS_ABOUT = ["Quran recitation", "Tajweed", "Noorani Qaida", "Hifz (Quran memorisation)", "Quranic Arabic", "Quran translation and tafseer", "Islamic studies for children"];
+// Subjects as entities with checked encyclopedia links (src/lib/topic-entities.js, 27 Dec 2026).
+const KNOWS_ABOUT = collegeKnowsAbout();
 
 export const revalidate = 3600;
 
@@ -47,14 +50,14 @@ export default async function SiteLayout({ children }) {
   const courseLinks = courses.map(({ slug, title, age_group }) => ({ slug, title, age_group }));
   const footerMenus = {
     ...menus,
-    footer_company: [...(menus.footer_company || []), ...[{ label: "College at a glance", href: "/at-a-glance" }, { label: "Learning guides", href: "/learn" }, { label: "Quran practice tools", href: "/quran-study" }, { label: "Careers", href: "/careers" }, { label: "Parent portal (results)", href: "/parents" }].filter(link => !(menus.footer_company || []).some(item => item.href === link.href))],
+    footer_company: [...(menus.footer_company || []), ...[{ label: "College at a glance", href: "/at-a-glance" }, { label: "Learning guides", href: "/learn" }, { label: "Glossary of Quran lesson words", href: "/glossary" }, { label: "Quran practice tools", href: "/quran-study" }, { label: "Ramadan 2027 in the USA", href: "/ramadan-2027/united-states" }, { label: "Ramadan 2027 in Australia", href: "/ramadan-2027/australia" }, { label: "Careers", href: "/careers" }, { label: "Parent portal (results)", href: "/parents" }].filter(link => !(menus.footer_company || []).some(item => item.href === link.href))],
     footer_courses: menus.footer_courses?.length ? menus.footer_courses : courseLinks.map((c) => ({ label: c.title, href: `/courses/${c.slug}` })),
   };
 
   // One site-wide graph. CMS "Site-wide schema" nodes for the Organization or WebSite merge into
   // these nodes (same @id) instead of publishing a second copy; other CMS nodes are appended.
   const customCode = customCodeFromSettings(settings);
-  const siteGraph = mergeSiteGraph([{ "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: brandName, alternateName: "OQC", url: SITE_URL, inLanguage: "en-GB", publisher: { "@id": `${SITE_URL}/#organization` } }, { "@type": ["EducationalOrganization", "Organization"], "@id": `${SITE_URL}/#organization`, name: brandName, alternateName: "OQC", url: SITE_URL, logo: `${SITE_URL}/brand/oqc-logo-v3-320.webp`, image: [`${SITE_URL}/brand/logo.webp`, `${SITE_URL}/images/plates/falaq-page-v1-640.webp`], ...(organizationPostalAddress(contact) ? { address: organizationPostalAddress(contact) } : {}), description: identity.description, email: contact.email, telephone: contact.phone, ...((contact.email || contact.phone) ? { contactPoint: { "@type": "ContactPoint", contactType: "Admissions enquiries", email: contact.email, telephone: contact.phone, url: `${SITE_URL}/contact` } } : {}), areaServed: AREA_SERVED, knowsAbout: KNOWS_ABOUT, publishingPrinciples: `${SITE_URL}/editorial-standards`, sameAs: organizationIdentityProfiles(settings["site.social"]) }], validateSiteSchema(customCode?.schema, SITE_URL).nodes, SITE_URL);
+  const siteGraph = mergeSiteGraph([{ "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: brandName, alternateName: "OQC", url: SITE_URL, inLanguage: "en-GB", publisher: { "@id": `${SITE_URL}/#organization` } }, { "@type": ["EducationalOrganization", "Organization"], "@id": `${SITE_URL}/#organization`, name: brandName, alternateName: "OQC", url: SITE_URL, logo: `${SITE_URL}/brand/oqc-logo-v3-320.webp`, image: [`${SITE_URL}/brand/logo.webp`, `${SITE_URL}/brand/oqc-home-hero-v3-640.webp`], ...(organizationPostalAddress(contact) ? { address: organizationPostalAddress(contact) } : {}), description: identity.description, email: contact.email, telephone: contact.phone, ...((contact.email || contact.phone) ? { contactPoint: { "@type": "ContactPoint", contactType: "Admissions enquiries", email: contact.email, telephone: contact.phone, url: `${SITE_URL}/contact` } } : {}), areaServed: AREA_SERVED, knowsAbout: KNOWS_ABOUT, publishingPrinciples: `${SITE_URL}/editorial-standards`, sameAs: organizationIdentityProfiles(settings["site.social"]) }], validateSiteSchema(customCode?.schema, SITE_URL).nodes, SITE_URL);
 
   return (
     <>
@@ -70,6 +73,7 @@ export default async function SiteLayout({ children }) {
       <AyahBand />
       <SiteFooter settings={settings} menus={footerMenus} marketingCookiesEnabled={Boolean(marketingPixelId)} />
       <MobileActionBar chatEnabled={chatEnabled} />
+      <WhatsAppFloat />
       <ReviewsButton config={reviewsButtonConfig(settings["site.reviews_button"], settings["site.social"])} consentText={settings["site.forms"]?.consent_text} />
       <HatchiumChat enabled={chatEnabled} widgetKey={chat.widget_key} />
       {analytics.enabled && <WebsiteAnalytics config={analytics} />}

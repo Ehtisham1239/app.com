@@ -1,5 +1,6 @@
 import { displayPrice } from "./fx.js";
 import { formatMoney } from "./format.js";
+import { isTrialEligible } from "./trial-eligibility.js";
 
 // A short, direct answer to "How much do online Quran classes cost?" built from the
 // published plans, so it can never disagree with the price cards. Search Console
@@ -35,4 +36,29 @@ export function feeAnswer(plans, fx, localCurrency = "GBP", place = "the UK", fa
     "The coordinator confirms the exact fee and payment currency before you enrol.",
   ];
   return { question: FEE_QUESTION, answer: sentences.join(" "), usd, local, localCurrency, approximate };
+}
+
+// One row per published monthly plan for the fee table on the market hubs (owner, 27 Dec 2026: publish the
+// 26 Jan drafts now). USD always; the hub's own currency beside it, marked "≈" when converted. A plan with no
+// USD price is left out rather than guessed.
+export function feeTable(plans, fx, localCurrency = "USD") {
+  const rows = (Array.isArray(plans) ? plans : [])
+    .filter((plan) => plan.billing_period === "monthly")
+    .map((plan) => {
+      const usd = displayPrice(plan.prices, "USD", fx);
+      const local = localCurrency === "USD" ? null : displayPrice(plan.prices, localCurrency, fx);
+      const perWeek = Number(plan.classes_per_week), minutes = Number(plan.duration_min);
+      return {
+        id: plan.id,
+        name: plan.name,
+        lessons: perWeek > 0 && minutes > 0 ? `${perWeek} a week, ${minutes} min` : "Live one-to-one",
+        usd: usd && Number.isFinite(usd.amount_minor) ? formatMoney(usd.amount_minor, "USD") : null,
+        local: local ? `${local.approximate ? "≈ " : ""}${formatMoney(local.amount_minor, localCurrency)}` : null,
+        trial: isTrialEligible(plan),
+        sort: usd?.amount_minor ?? Infinity,
+      };
+    })
+    .filter((row) => row.usd)
+    .sort((a, b) => a.sort - b.sort);
+  return { localCurrency: localCurrency === "USD" ? null : localCurrency, approximate: rows.some((row) => row.local?.startsWith("≈")), rows };
 }

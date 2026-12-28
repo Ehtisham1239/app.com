@@ -12,7 +12,7 @@ import { ARTICLE_CATEGORIES } from "../src/lib/constants.js";
 import { FORM_LETTER } from "./helpers/plain-words.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const sql = read("supabase/migrations/20261226150000_quran_reading_guides.sql");
+const sql = read("supabase/migrations/20261228150000_quran_reading_guides.sql");
 const manifest = JSON.parse(read("src/lib/image-manifest.json"));
 const NEW = ["arabic-harakat", "hafiz-meaning", "how-many-surahs-in-the-quran", "idgham-letters", "ijazah-and-hafs-an-asim", "iqlab-letter-and-examples", "izhar-letters", "juz-amma-surahs", "noorani-qaida-lessons", "sajdah-in-the-quran", "sun-and-moon-letters", "tanween-in-arabic"];
 const ROUTES = ["/free-trial", "/pricing", "/teachers", "/courses", "/courses/tajweed", "/courses/noorani-qaida", "/courses/quran-nazara", "/courses/hifz-quran", "/courses/quran-translation"];
@@ -119,7 +119,7 @@ test("older articles gain a link only where their words still stand", async () =
 });
 
 test("the makharij guide gets the chart with the drawing, and an editor's own picture stays", async () => {
-  const chart = read("supabase/migrations/20261226160000_makharij_chart.sql"), v1 = "/images/plates/chart-makharij-v1-1200.webp";
+  const chart = read("supabase/migrations/20261228160000_makharij_chart.sql"), v1 = "/images/plates/chart-makharij-v1-1200.webp";
   for (const [before, after] of [[v1, "/images/plates/chart-makharij-v2-1200.webp"], ["/media/uploads/ours.webp", "/media/uploads/ours.webp"]]) {
     const db = new PGlite();
     await db.exec("create table public.blog_posts (slug text, cover_url text, cover_alt text not null default 'Ours')");

@@ -4,7 +4,7 @@ import { AUSTRALIA_REGIONS, australiaRegionPath } from "@/lib/australia-regions"
 import { MARKET_ARTICLES, MARKET_GUIDES, UK_CITY_BOOKING_TIPS, UK_CITY_GUIDES, familySources } from "@/lib/market-guides";
 import { UK_HUB, ukHubFaqs } from "@/lib/uk-hub";
 import { COUNTRY_HUBS } from "@/lib/country-hubs";
-import { feeAnswer } from "@/lib/fee-answer";
+import { feeAnswer, feeTable } from "@/lib/fee-answer";
 import { trustpilotUrl } from "@/lib/reviews-button";
 import { CountryLanding } from "./country-landing";
 import { SEARCH_INTENTS } from "@/lib/search-intent";
@@ -17,14 +17,19 @@ import { schedulingLocations } from "@/lib/location-schedule";
 import { breadcrumbSchema, safeJsonLd, faqSchema, locationServiceSchema } from "@/lib/seo";
 import { SITE_URL } from "@/lib/config";
 import { PageHero, UK_ADMISSIONS } from "@/components/site/chrome";
+import { admissionsForCountry, trialWhatsAppHref } from "@/lib/admissions-contacts";
+import { MessageCircle } from "@/components/site/icons";
 import { FaqList } from "@/components/site/sections";
-import { getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getPosts, getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { countryArticles } from "@/lib/article-resources";
+import { TopicArticles } from "@/components/site/topic-articles";
 import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, isCityState, locationHeading, countryInName } from "@/lib/locations";
 import { ownPlacePicture } from "@/lib/covers";
 import { PlaceClock } from "@/components/site/place-clock";
 import { cleanHtml } from "@/lib/sanitize";
 import { formatMoney } from "@/lib/format";
 import { convertMinor, getUsdRates } from "@/lib/fx";
+import { lessonFact, TRIAL_FACT } from "@/lib/key-facts";
 
 const US_CITY_STATES = {
   "new-york": "New York", "los-angeles": "California", chicago: "Illinois", houston: "Texas", dallas: "Texas",
@@ -44,7 +49,7 @@ export async function LocationPage({ country, city }) {
   const article = !city ? MARKET_ARTICLES[country.slug] : null;
   // Country landing sections on the five indexed hubs; city pages keep the standard layout.
   const hub = !city ? COUNTRY_HUBS[country.slug] || null : null;
-  const [courses, plans, cms, fx, teachers, settings, testimonials] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : []]);
+  const [courses, plans, cms, fx, teachers, settings, testimonials, posts] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : [], hub ? getPosts(ALL_POSTS_LIMIT) : []]);
   const query = new URLSearchParams({ country: country.name, currency: country.currency, ...(city ? { city: city.name } : {}) });
   const breadcrumbs = locationBreadcrumbs(country, city);
   const places = schedulingLocations(country, city);
@@ -58,7 +63,7 @@ export async function LocationPage({ country, city }) {
   const approx = lowest === null && lowestUsd !== null && country.currency !== "USD" ? convertMinor(lowestUsd, "USD", country.currency, fx) : null;
   // One live fee answer in the local currency, shown in the fee box and the FAQ.
   const localFee = hub ? feeAnswer(plans, fx, hub.currency, hub.place) : null;
-  const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer };
+  const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer, table: feeTable(plans, fx, hub.currency) };
   const cityGuide = country.slug === "united-kingdom" && city ? UK_CITY_GUIDES[city.slug] || null : null;
   const faqs = [
     { question: `How do I arrange Quran lessons in ${city?.name || countryInName(country)}?`, answer: `Send the trial form with what the learner can read and the hours that suit you. ${city ? `Give the times as they are in ${city.name}.` : zones.length > 1 ? `Choose your city in the planner on this page, because ${countryInName(country)} has more than one time zone.` : `Give the times on your own clock; the planner on this page allows for any clock change on the date you choose.`} The coordinator looks for a teacher who is free then and agrees the lesson with you.` },
@@ -76,6 +81,7 @@ export async function LocationPage({ country, city }) {
   ];
   const trustpilotProfile = trustpilotUrl(settings?.["site.social"]?.trustpilot) || "https://www.trustpilot.com/review/onlinequrancollege.com";
   const title = locationHeading(country, city, cms?.title);
+  const intro = (!city && SEARCH_INTENTS[locationPath(country)]?.intro) || locationSearchIntro(country, city);
   const isUK = country.slug === "united-kingdom";
   const bookingTip = isUK && city ? UK_CITY_BOOKING_TIPS[city.slug] : null;
   // City text approved for search (CMS: seo_noindex false) is the page's own content, so it is shown in full near the top.
@@ -83,14 +89,15 @@ export async function LocationPage({ country, city }) {
   return <div lang={locationLocale(country).replace("_", "-")}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(locationServiceSchema({ country, city, placeName: city ? `${city.name}, ${country.name}` : countryInName(country), url: `${SITE_URL}${locationPath(country, city)}`, siteUrl: SITE_URL })) }} />
-    <PageHero path={locationPath(country, city)} title={title} intro={(!city && SEARCH_INTENTS[locationPath(country)]?.intro) || locationSearchIntro(country, city)} visual={picture ? <ContentImage src={picture.src} alt={picture.alt} priority sizes="(max-width: 1023px) 90vw, 600px" className="aspect-[3/2] w-full object-cover" /> : <PlaceClock places={places} />}><Link className="btn btn-gold mt-6" href={`/free-trial?${query}`}>Register for free</Link><p className="mt-3 max-w-xl text-[0.97rem] leading-relaxed text-ink-soft">{country.slug === "united-states" ? "3-day free trial with Packages 1 to 4 and Leisure, and no card is needed. Only the Weekend plan is excluded." : "3-day free trial, and no card is needed. Only the Weekend plan is excluded."}</p>{country.slug === "united-states" && <div className="mt-4 flex flex-wrap items-center gap-3"><a className="btn btn-outline-light" href="tel:+17869645678">Call our US team · +1 (786) 964-5678</a><Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/contact">Can’t call? Write to us</Link></div>}{isUK && <a className="btn btn-outline-light mt-4" href={`tel:${UK_ADMISSIONS.phone}`}>Call our UK team: {UK_ADMISSIONS.display}</a>}{isAustralia && <div className="mt-4"><AustraliaWhatsApp /></div>}</PageHero>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(locationServiceSchema({ country, city, placeName: city ? `${city.name}, ${country.name}` : countryInName(country), url: `${SITE_URL}${locationPath(country, city)}`, siteUrl: SITE_URL, description: intro })) }} />
+    <PageHero path={locationPath(country, city)} mainEntity={`${SITE_URL}${locationPath(country, city)}#service`} title={title} intro={intro} visual={picture ? <ContentImage src={picture.src} alt={picture.alt} priority sizes="(max-width: 1023px) 90vw, 600px" className="aspect-[3/2] w-full object-cover" /> : <PlaceClock places={places} />}><div className="mt-6 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free</Link>{!isAustralia && <a className="btn btn-primary" data-cta-placement="location_hero_whatsapp" href={trialWhatsAppHref(admissionsForCountry(country.slug), city ? `${city.name}, ${country.name}` : country.name)} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-5" aria-hidden="true" />WhatsApp us now</a>}</div><p className="mt-3 max-w-xl text-[0.97rem] leading-relaxed text-ink-soft">{country.slug === "united-states" ? "3-day free trial with Packages 1 to 4 and Leisure, and no card is needed. Only the Weekend plan is excluded." : "3-day free trial, and no card is needed. Only the Weekend plan is excluded."}</p>{country.slug === "united-states" && <div className="mt-4 flex flex-wrap items-center gap-3"><a className="btn btn-outline-light" href="tel:+17869645678">Call our US team · +1 (786) 964-5678</a><Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/contact">Can’t call? Write to us</Link></div>}{isUK && <a className="btn btn-outline-light mt-4" href={`tel:${UK_ADMISSIONS.phone}`}>Call our UK team: {UK_ADMISSIONS.display}</a>}{isAustralia && <div className="mt-4"><AustraliaWhatsApp /></div>}</PageHero>
     <section className="page-wrap space-y-12 py-8 sm:space-y-14 sm:py-12">
       <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-[0.95rem] text-leaf-700">{breadcrumbs.map((item, index) => <span key={item.path} className="inline-flex gap-2">{index > 0 && <span aria-hidden="true">/</span>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{item.name}</span> : <Link href={item.path} prefetch={item.path === "/" ? false : undefined}>{item.name}</Link>}</span>)}</nav>
-      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-3">{[
+      <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">{[
         ["Your local clock", zones.length === 1 ? `${places[0].name} time` : `${zones.length} time zones, all in the planner below`],
-        ["Monthly fees", lowest !== null ? `From ${formatMoney(lowest, country.currency)}` : approx !== null ? `From ≈ ${formatMoney(approx, country.currency)} (approx.)` : `Request a ${country.currency} quote`],
-        ["Lesson format", "Live online, one learner and one teacher"],
+        ["Monthly fees", lowest !== null ? `From ${formatMoney(lowest, country.currency)}` : approx !== null ? `From ≈ ${formatMoney(approx, country.currency)} (approx.)` : `Ask for a quote in ${country.currency}`],
+        ["Lessons", `${lessonFact(plans)}, online`],
+        ["Free trial", TRIAL_FACT],
       ].map(([label, value]) => <div key={label} className="border-t-2 border-gold-400 pt-3"><dt className="text-ink-soft">{label}</dt><dd className="mt-1 text-[1.12rem] font-bold text-mushaf-900">{value}</dd></div>)}</dl>
       {(hub || city) && (
         <nav aria-label="Plan your Quran lessons" className="flex flex-wrap gap-x-7 gap-y-3 font-semibold text-leaf-700">
@@ -152,6 +159,7 @@ export async function LocationPage({ country, city }) {
       {!hub && <LocationTimeFacts country={country} city={city} />}
       {localGuide && <section aria-label={`Local guide for ${city.name}`}><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide) }} /></section>}
       {hub && <CountryLanding hub={hub} fee={hubFee} teachers={teachers} trialHref={`/free-trial?${query}`} trustpilotProfile={trustpilotProfile} testimonials={testimonials} />}
+      {hub && <TopicArticles id="hub-country-articles" heading={`Every article for families in ${hub.place}`} links={countryArticles(country.slug, posts, hub.reading.map(({ href }) => href))} />}
       {guide && <section aria-labelledby="local-guide-title" className="space-y-5">
         <h2 id="local-guide-title" className="text-2xl sm:text-3xl">{guide.title}</h2>
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">{guide.sections.map(section => <article key={section.title} className="border-t-2 border-gold-400 pt-4"><h3 className="text-lg font-bold text-mushaf-900">{section.title}</h3><p className="mt-2 leading-relaxed text-ink-soft">{section.text}</p><Link className="mt-1 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href={section.path}>{section.link}</Link></article>)}</div>

@@ -6,6 +6,7 @@ import { US_HUB } from "../src/lib/us-hub.js";
 import { UK_HUB } from "../src/lib/uk-hub.js";
 import { feeAnswer } from "../src/lib/fee-answer.js";
 import { LEARNING_GUIDES } from "../src/lib/learning-guides.js";
+import { RAMADAN_PATHS } from "../src/lib/ramadan.js";
 import { teacherInitial } from "../src/components/site/teacher-initial.js";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -53,7 +54,8 @@ test("hub copy makes no price, office, credential, guarantee or response-time cl
 test("every hub link leads to a guide or a published article", () => {
   for (const [slug, hub] of Object.entries(COUNTRY_HUBS)) for (const href of [...(hub.paths || []).map((p) => p.href), ...hub.reading.map((r) => r.href)]) {
     const blog = href.match(/^\/blog\/([a-z0-9-]+)$/);
-    assert.ok(guides.has(href) || (blog && (migrations.includes(`'${blog[1]}'`) || CMS_POSTS.includes(blog[1]))), `${slug}: ${href}`);
+    // The Ramadan 2027 pages are linked from the US and Australia hubs (owner, 27 Dec 2026).
+    assert.ok(guides.has(href) || RAMADAN_PATHS.includes(href) || (blog && (migrations.includes(`'${blog[1]}'`) || CMS_POSTS.includes(blog[1]))), `${slug}: ${href}`);
   }
 });
 

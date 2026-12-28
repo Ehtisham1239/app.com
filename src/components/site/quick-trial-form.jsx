@@ -1,7 +1,7 @@
 "use client";
 import { requestLeadNotification } from "@/lib/request-lead-notification";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { clsx } from "clsx";
 import { announceLeadSaved } from "@/lib/conversion-events";
@@ -11,6 +11,8 @@ import { MARKET_TIME_ZONES } from "@/lib/market-timezones";
 import { LOCATIONS, locationTimeZone } from "@/lib/locations";
 import { AGE_BANDS, COUNTRIES } from "@/lib/constants";
 import { Check, CheckCircle2, Loader2, MessageCircle } from "@/components/site/icons";
+import { CALLING_CODES } from "@/lib/phone";
+import { AU_ADMISSIONS, US_ADMISSIONS, admissionsForTimeZone, trialWhatsAppHref } from "@/lib/admissions-contacts";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -46,6 +48,54 @@ function zoneLabel(zone, hydrated) {
   } catch { return zone.replace(/_/g, " "); }
 }
 
+// The phone box starts with the country's calling code (owner, 26 Dec 2026: a shorter, easier form). A box that holds
+// only a code we put there follows the country; anything the visitor typed is never changed.
+const AUTO_CODE = /^\+\d{1,4} ?$/;
+function phoneWithCode(phone, country) {
+  if (phone && !AUTO_CODE.test(phone)) return phone;
+  const code = CALLING_CODES[country];
+  return code ? `+${code} ` : "";
+}
+
+// WhatsApp for the family's own admissions team: the chosen country first, then the browser time zone.
+function whatsappContact(country, browserTz) {
+  if (country === "United States") return US_ADMISSIONS;
+  if (country === "Australia") return AU_ADMISSIONS;
+  return admissionsForTimeZone(country ? "" : browserTz);
+}
+
+const NO_PARAMS = new URLSearchParams();
+
+// Reads the page address (?course=, ?plan=, ?country=, booking preferences) in the browser. It sits in its own
+// Suspense boundary and renders nothing, so the form itself is part of the page's HTML: calling useSearchParams
+// in the form would make Next.js leave the whole form out of the cached page until JavaScript ran (I-036).
+function AddressReader({ onChange }) {
+  const params = useSearchParams();
+  const key = params?.toString() || "";
+  useEffect(() => { onChange(new URLSearchParams(key)); }, [key, onChange]);
+  return null;
+}
+
+// What the address asks for, applied to the fields the visitor has not touched yet.
+function withAddress(current, params, { courses, plans, touched }) {
+  const next = { ...current };
+  const free = (key) => !touched.has(key);
+  const country = params.get("country");
+  if (free("country") && COUNTRIES.some(([name]) => name === country)) {
+    next.country = country;
+    next.phone = phoneWithCode(current.phone, country);
+  }
+  const city = params.get("city")?.trim().slice(0, 120);
+  if (free("city") && city) next.city = city;
+  const zone = params.get("lesson_timezone");
+  if (free("zone_choice") && zonesFor(next.country).includes(zone)) next.zone_choice = zone;
+  const course = params.get("course");
+  if (free("course_id") && courses.some((c) => c.id === course)) next.course_id = course;
+  const planName = plans.find((p) => p.id === params.get("plan"))?.name;
+  if (free("notes") && planName && !current.notes) next.notes = `Package of interest: ${planName}`;
+  return next;
+}
+
 function FieldError({ id, children }) {
   if (!children) return null;
   return <p id={id} className="mt-1.5 text-[0.82rem] font-medium text-rose-600">{children}</p>;
@@ -53,7 +103,9 @@ function FieldError({ id, children }) {
 
 // One short step: only what the coordinator needs to call back and book a slot.
 export function QuickTrialForm({ courses = [], academic = [], plans = [], currencies = [], consentText, successText, whatsappHref }) {
-  const params = useSearchParams();
+  // Empty on the server and in the first browser render, so both match; AddressReader fills it in after that.
+  const [params, setParams] = useState(NO_PARAMS);
+  const touched = useRef(new Set());
   const router = useRouter();
   // Booking preferences chosen on a country page (currency, lesson date/time) arrive in the
   // URL; they are summarised here in the browser so the page itself can stay cached.
@@ -72,40 +124,41 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
   const submitting = useRef(false);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState({ sending: false, error: "", reference: null });
-  const [form, setForm] = useState(() => {
-    const course = params.get("course");
-    const plan = params.get("plan");
-    const country = COUNTRIES.some(([name]) => name === params.get("country")) ? params.get("country") : "";
-    const preferredZone = params.get("lesson_timezone");
-    const planName = plans.find((p) => p.id === plan)?.name;
-    return {
-      learner_name: "",
-      guardian_name: "",
-      age_band: "",
-      country,
-      city: params.get("city") || "",
-      browser_tz: "",
-      zone_choice: zonesFor(country).includes(preferredZone) ? preferredZone : "",
-      phone: "",
-      phone_is_whatsapp: false,
-      email: "",
-      course_id: course && courses.some((c) => c.id === course) ? course : "",
-      teacher_preference: "",
-      notes: planName ? `Package of interest: ${planName}` : "",
-      consent: false,
-      website: "",
-    };
+  const [form, setForm] = useState({
+    learner_name: "",
+    guardian_name: "",
+    age_band: "",
+    country: "",
+    city: "",
+    browser_tz: "",
+    zone_choice: "",
+    phone: "",
+    phone_is_whatsapp: true,
+    email: "",
+    course_id: "",
+    teacher_preference: "",
+    notes: "",
+    consent: false,
+    website: "",
   });
+  const addressKey = params.toString();
+  useEffect(() => {
+    if (addressKey) setForm((current) => withAddress(current, params, { courses, plans, touched: touched.current }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addressKey]);
   useEffect(() => {
     // Keep the first browser render identical to SSR. Detect only after mount,
     // preserving a query-selected or already chosen country.
     const frame = requestAnimationFrame(() => {
       const tz = browserTimeZone();
-      setForm((current) => ({ ...current, browser_tz: tz, country: current.country || (COUNTRIES.find(([, zone]) => zone === tz)?.[0] ?? "") }));
+      setForm((current) => {
+        const country = current.country || (COUNTRIES.find(([, zone]) => zone === tz)?.[0] ?? "");
+        return { ...current, browser_tz: tz, country, phone: phoneWithCode(current.phone, country) };
+      });
     });
     return () => cancelAnimationFrame(frame);
   }, []);
-  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const set = (k, v) => { touched.current.add(k); setForm((f) => ({ ...f, [k]: v })); };
   // An academic subject carries no free-trial promise; admissions confirms trial eligibility per subject.
   const subject = academic.find((c) => c.id === form.course_id);
   const eligible = isTrialEligible(selectedPlan) && !subject;
@@ -210,6 +263,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
   const err = (k) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `q-${k}-error` } : {});
   return (
     <form ref={topRef} onSubmit={submit} noValidate aria-busy={state.sending} aria-label={eligible ? "Book a free trial" : subject ? "Subject request" : "Package enquiry"} className="surface trial-card @container min-w-0 scroll-mt-28 space-y-5 bg-white p-5 shadow-[var(--shadow-lift)] sm:space-y-6 sm:p-8">
+      <Suspense fallback={null}><AddressReader onChange={setParams} /></Suspense>
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => set("website", e.target.value)} /></label></div>
       <div className="border-b border-line pb-5">
         <h2 className="text-2xl leading-tight text-mushaf-900">{eligible ? "Register for a 3-day free trial" : subject ? `Request ${subject.title}` : `Ask about ${selectedPlan.name}`}</h2>
@@ -247,7 +301,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
 
       <div>
         <label htmlFor="q-country" className="field-label">Country</label>
-        <select id="q-country" className="select" value={form.country} onChange={(e) => setForm((f) => ({ ...f, country: e.target.value, city: "", zone_choice: "" }))} autoComplete="country-name" required {...err("country")}>
+        <select id="q-country" className="select" value={form.country} onChange={(e) => { ["country", "city", "zone_choice"].forEach((k) => touched.current.add(k)); setForm((f) => ({ ...f, country: e.target.value, city: "", zone_choice: "", phone: phoneWithCode(f.phone, e.target.value) })); }} autoComplete="country-name" required {...err("country")}>
           <option value="">Choose your country</option>
           {COUNTRIES.map(([n]) => <option key={n}>{n}</option>)}
         </select>
@@ -306,11 +360,22 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
         <FieldError id="q-consent-error">{errors.consent}</FieldError>
       </div>
 
+      {eligible && (
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[0.85rem] font-medium text-leaf-800" aria-label="What the trial includes">
+          {["3 days free", "No card needed", "Female teachers available"].map((item) => <li key={item} className="inline-flex items-center gap-1.5"><Check className="size-3.5" strokeWidth={3} aria-hidden="true" />{item}</li>)}
+        </ul>
+      )}
       {state.error && <p className="rounded-xl bg-rose-600/10 px-4 py-3 text-[0.92rem] font-medium text-rose-600" role="alert">{state.error}</p>}
       <button type="submit" className="btn btn-primary btn-lg w-full whitespace-normal text-center" disabled={state.sending}>
         {state.sending ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <CheckCircle2 className="size-5" aria-hidden="true" />}
         {state.sending ? "Sending…" : eligible ? "Request my free trial" : subject ? "Send my request" : "Send package enquiry"}
       </button>
+      <p className="text-center text-[0.92rem] text-ink-soft">
+        Prefer to chat?{" "}
+        <a href={trialWhatsAppHref(whatsappContact(form.country, form.browser_tz), form.country || undefined)} target="_blank" rel="noopener noreferrer" data-cta-placement="trial_form_whatsapp" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-leaf-700 underline underline-offset-4">
+          <MessageCircle className="size-4" aria-hidden="true" />Message us on WhatsApp
+        </a>
+      </p>
     </form>
   );
 }

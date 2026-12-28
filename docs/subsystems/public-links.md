@@ -2,7 +2,7 @@
 title: Links on public pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-28
 sources:
   - code: src/components/site/navigation-link.jsx
   - code: src/app/(site)/courses/page.jsx
