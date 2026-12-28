@@ -15,6 +15,7 @@ const PLATES = {
   "iqra": "The word iqra, Read, the first word of Surah Al-Alaq, 96:1",
   "zidni-ilma": "The dua My Lord, increase me in knowledge in Arabic, Quran 20:114",
   "salam": "The greeting As-salamu alaykum, peace be upon you, in Arabic",
+  "chart-ramadan-dates": "Ramadan 2027 at a glance: first fast Monday 8 February, last ten nights from Saturday 27 February, 27th night Friday 5 March, Eid al-Fitr 9 or 10 March",
   "letters-to-ayah": "Bismillah built up in four steps: the letter ba, the first word, two words and the whole line",
   "juz-amma": "The last ten surahs of the Quran in a memorisation list, from An-Nas to Al-Fil, with the first four ticked",
   "arabic-root": "The Arabic root k-t-b and four words made from it: book, writer, desk and library",

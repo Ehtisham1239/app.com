@@ -31,6 +31,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[site-look]] -- the board, the paper and the gold rules; which picture a page shows; reviews and the place search
 - [[site-voice]] -- how the site's words and articles are written, where each text lives, the eight categories and which phrases a page must keep
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
+- [[ramadan-pages]] -- where the dates, iftar times and the calendar come from, and what to change when a council announces or the month is over
 - [[location-pages]] -- which city and state pages search engines may show, the Maghrib table and the local guides
 - [[markdown-copies]] -- the Markdown version of public pages that AI assistants can ask for
 - [[teacher-excellence]] -- staff screen for teacher assessments and training, and who may read which rows

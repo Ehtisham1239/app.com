@@ -6,16 +6,18 @@ export const PRACTICE_GUIDES = {
 
 // Editorial connections, not keyword-volume or ranking claims. Each link leads
 // to an existing course, guide or practical article with a different purpose.
+// 28 Dec 2026: "more" is a third link. The glossary and the practice page had one or two pages leading to them.
+const GLOSSARY = ["Words you meet in lessons, explained", "/glossary"], PRACTICE = ["Practice at home between lessons", "/quran-study"];
 const topics = {
   parents: { label: "For parents", guide: ["Online Quran classes for kids: a guide for parents", "/learn/quran-for-kids"], course: ["The Noorani Qaida course", "/courses/noorani-qaida"] },
-  reading: { label: "Where to begin", guide: ["Which course should you start with?", "/learn"], course: ["All Quran courses", "/courses"] },
-  tajweed: { label: "Tajweed lessons", guide: ["Online Tajweed classes", "/courses/tajweed"], course: ["Quran reading with a teacher", "/courses/quran-nazara"] },
-  hifz: { label: "Memorising with a teacher", guide: ["The Hifz course", "/courses/hifz-quran"], course: ["Ask us about Hifz", "/contact"] },
-  adults: { label: "For adult learners", guide: ["Online Quran classes for adults: where you begin", "/learn/quran-for-adults"], course: ["All Quran courses", "/courses"] },
-  qaida: { label: "Learning to read", guide: ["The Noorani Qaida course", "/courses/noorani-qaida"], course: ["Quran reading with a teacher", "/courses/quran-nazara"] },
-  understanding: { label: "Meaning and Arabic", guide: ["Quran translation and Tafseer", "/courses/quran-translation"], course: ["The Arabic course", "/courses/arabic-language"] },
+  reading: { label: "Where to begin", guide: ["Which course should you start with?", "/learn"], course: ["All Quran courses", "/courses"], more: PRACTICE },
+  tajweed: { label: "Tajweed lessons", guide: ["Online Tajweed classes", "/courses/tajweed"], course: ["Quran reading with a teacher", "/courses/quran-nazara"], more: GLOSSARY },
+  hifz: { label: "Memorising with a teacher", guide: ["The Hifz course", "/courses/hifz-quran"], course: ["Ask us about Hifz", "/contact"], more: GLOSSARY },
+  adults: { label: "For adult learners", guide: ["Online Quran classes for adults: where you begin", "/learn/quran-for-adults"], course: ["All Quran courses", "/courses"], more: PRACTICE },
+  qaida: { label: "Learning to read", guide: ["The Noorani Qaida course", "/courses/noorani-qaida"], course: ["Quran reading with a teacher", "/courses/quran-nazara"], more: GLOSSARY },
+  understanding: { label: "Meaning and Arabic", guide: ["Quran translation and Tafseer", "/courses/quran-translation"], course: ["The Arabic course", "/courses/arabic-language"], more: GLOSSARY },
   women: { label: "Learning with a female teacher", guide: ["Female Quran teacher online: how to ask for one", "/learn/female-quran-teacher"], course: ["Meet the teachers", "/teachers"] },
-  converts: { label: "For new Muslims", guide: ["Quran classes for reverts and new Muslims", "/learn/quran-for-reverts"], course: ["Start with Noorani Qaida", "/courses/noorani-qaida"] },
+  converts: { label: "For new Muslims", guide: ["Quran classes for reverts and new Muslims", "/learn/quran-for-reverts"], course: ["Start with Noorani Qaida", "/courses/noorani-qaida"], more: PRACTICE },
   international: { label: "Lesson hours and fees", guide: ["Find your country and time zone", "/locations"], course: ["Fees and plans", "/pricing"] },
 };
 
@@ -148,11 +150,12 @@ const articleTopics = {
   // The same evening: one main page for each search (20261228190000_one_page_for_each_search.sql)
   "most-common-words-in-the-quran": "understanding",
   "quran-classes-near-me": "parents",
+  "how-long-does-it-take-to-read-the-quran": "adults", // 20261228220000_ramadan_and_reading_time.sql
 };
 
 export function articleResources(post) {
-  const topic = topics[articleTopics[post.slug]] || topics.reading;
-  return { label: topic.label, links: [topic.guide, topic.course].map(([label, href]) => ({ label, href })) };
+  const known = topics[articleTopics[post.slug]], topic = known || topics.reading;
+  return { label: topic.label, links: [topic.guide, topic.course, known?.more].filter(Boolean).map(([label, href]) => ({ label, href })) };
 }
 
 // The country of an article is one of its tags. A parent in Canada has no use for Australian school
@@ -169,6 +172,7 @@ const SERIES = [
   ["how-many-surahs-in-the-quran", "how-many-juz-in-the-quran", "juz-amma-surahs", "sajdah-in-the-quran", "quran-stop-signs"],
   ["hafiz-meaning", "juz-amma-surahs", "how-long-does-hifz-take-online", "sabaq-sabqi-manzil-explained", "is-my-child-ready-for-hifz", "memorization-techniques-for-beginners"],
   ["most-common-words-in-the-quran", "arabic-for-quran-readers", "quranic-arabic-roadmap-first-year", "learn-quranic-arabic-online-beginners-guide", "how-many-surahs-in-the-quran"],
+  ["how-long-does-it-take-to-read-the-quran", "how-many-juz-in-the-quran", "ramadan-quran-plan-for-families", "online-quran-reading-improvement-classes-for-adults-and-children", "how-many-surahs-in-the-quran"],
   ["quran-classes-near-me", "online-quran-classes-or-mosque-classes", "online-quran-teacher-qualifications-child-safety-checks", "choose-online-quran-classes-kids", "private-quran-tutor-or-online-quran-academy-for-adult-learners"],
   ["ijazah-and-hafs-an-asim", "hafiz-meaning", "native-arabic-speaking-quran-teacher", "online-quran-teacher-qualifications-child-safety-checks"],
 ];

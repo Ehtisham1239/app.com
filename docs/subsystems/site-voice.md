@@ -99,6 +99,8 @@ articles beside it take a narrower title and lead back to it.
 | Quran reading or recitation classes | `/courses/quran-nazara` | feedback, short surahs, comparing programmes |
 | Quran classes near me | `/blog/quran-classes-near-me`, city pages for their own city | mosque or online |
 | Quran vocabulary, words of the Quran | `/blog/most-common-words-in-the-quran` | eighteen small words, first year of Arabic |
+| when is Ramadan 2027, Ramadan calendar | `/ramadan-2027` ([[ramadan-pages]]) | the pages for the USA and Australia, the family plan |
+| how long does it take to read the Quran | `/blog/how-long-does-it-take-to-read-the-quran` | how long the letters take, slow readers |
 
 > ⚠️ A new article about adults or children needs a link to the main page in its text and must not take the main page's words as its title
 > without something narrower ("in Canada", "around shifts"). `tests/one-page-for-each-search.test.mjs` holds the headings and the links.

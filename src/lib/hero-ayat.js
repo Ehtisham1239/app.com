@@ -12,10 +12,12 @@ export const HERO_AYAT = {
   rank: { ref: "58:11", part: true, ar: "يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَـٰتٍ", en: "Allah raises in rank those of you who believe and those given knowledge." },
   capacity: { ref: "2:286", part: true, ar: "لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا", en: "Allah does not burden a soul beyond what it can bear." },
   remember: { ref: "2:152", part: true, ar: "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ", en: "So remember Me; I will remember you." },
+  ramadan: { ref: "2:185", part: true, ar: "شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ فِيهِ ٱلْقُرْءَانُ", en: "Ramadan is the month in which the Qur’an was sent down." },
 };
 
 // Pages get a verse that fits them; everything else gets a stable verse from its path.
 const BY_PREFIX = [
+  [/^\/(ramadan-2027|blog\/ramadan)/, "ramadan"],
   [/^\/(courses\/hifz|blog\/(how-long-does-hifz|is-my-child-ready-for-hifz|hifz-|sabaq|memorization|online-hifz))/, "hifz"],
   [/^\/(courses\/(tajweed|quran-nazara|noorani)|blog\/(tajweed|makharij|common-tajweed|importance-of-reciting))/, "recite"],
   [/^\/(free-trial|contact|trial-video)/, "ask"],

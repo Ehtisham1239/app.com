@@ -44,6 +44,7 @@ export async function GET() {
     "- [Frequently asked questions](/faq): trial, scheduling, teachers, payments and getting started.",
     "- [Teachers](/teachers): public teacher profiles. Families can ask for a female teacher; Admissions confirms the language and who is available.",
     "- [About the college](/about)",
+    "- [When is Ramadan 2027?](/ramadan-2027): expected dates for a first fast on 8 or 9 February, who decides them in the USA, Canada, the UK, Australia and the UAE, the evenings of the last ten nights, iftar times in ten cities, and a 30-day calendar with the juz of each day.",
     "- [Free printable Quran trackers](/free-quran-learning-resources): 30-day Ramadan tracker, weekly Hifz tracker, Noorani Qaida log and Makharij pairs, free for non-commercial teaching.",
     "- [Editorial standards](/editorial-standards): who writes the articles, how Quran and hadith references are checked, AI use, reviews and corrections.",
     "- [Contact the college](/contact)", "",

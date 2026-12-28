@@ -16,6 +16,13 @@ test('new CMS articles receive a useful fallback without fabricated article or c
   assert.equal(relatedArticles({ slug: 'new' }, [{ slug: 'a' }, { slug: 'b' }], 1).length, 1);
 });
 
+test('articles on the rules lead to the glossary, articles for learners to practice at home (28 Dec 2026)', () => {
+  const hrefs = slug => articleResources({ slug }).links.map(link => link.href);
+  for (const slug of ['ikhfa-letters', 'arabic-harakat', 'hafiz-meaning', 'arabic-for-quran-readers']) assert.deepEqual([hrefs(slug).length, hrefs(slug)[2]], [3, '/glossary'], slug);
+  for (const slug of ['returning-to-quran-study-adults', 'can-i-learn-quran-by-myself', 'quran-study-for-new-muslims']) assert.deepEqual([hrefs(slug).length, hrefs(slug)[2]], [3, '/quran-study'], slug);
+  assert.equal(hrefs('choose-online-quran-classes-kids').length, 2);
+});
+
 test('Canada and UAE planning guides share the international scheduling resources with the USA and Australia guides', () => {
   const australia = articleResources({ slug: 'quran-lessons-australia-time-zones' });
   for (const slug of ['online-quran-lessons-canada-time-zones', 'online-quran-lessons-uae-families']) assert.deepEqual(articleResources({ slug }), australia, slug);

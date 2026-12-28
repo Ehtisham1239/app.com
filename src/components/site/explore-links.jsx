@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/faq", title: "Questions answered", text: "How online lessons work" },
   { href: "/locations", title: "Areas we teach", text: "Lesson times where you live" },
   { href: "/locations/united-states", title: "Online Quran classes in the USA", text: "US time zones, states and admissions" },
+  { href: "/ramadan-2027", title: "Ramadan 2027", text: "Dates and a calendar with a juz a day" },
   { href: "/blog", title: "Learning guides", text: "Articles for parents and learners" },
   { href: "/about", title: "About the college", text: "How we teach" },
   { href: "/contact", title: "Contact admissions", text: "Talk to a coordinator" },
