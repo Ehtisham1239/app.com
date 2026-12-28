@@ -10,7 +10,7 @@ sources:
   - code: scripts/websub.mjs
   - code: src/lib/blog-seo.js
   - code: src/app/blog/feed.xml/route.js
-verified_at: 5d341b8
+verified_at: 9e3defc
 ---
 
 # Telling search engines what changed
