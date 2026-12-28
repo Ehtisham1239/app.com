@@ -31,6 +31,12 @@ const GUIDES = {
     topic: "noon",
     key: `${shade("clear", "gold")} is a noon you say clearly, ${shade("nasal", "green")} is a nasal sound and ${shade("merged", "grey")} is a noon that merges and is not heard.`,
   },
+  "izhar-letters": { topic: "noon", key: `${shade("clear", "gold")} marks the noon or tanween you say clearly and the letter that follows it.` },
+  "idgham-letters": {
+    topic: "noon",
+    key: `${shade("nasal", "green")} is a sound you hold in the nose, ${shade("merged", "grey")} is a noon that is not heard and ${shade("clear", "gold")} is one that stays clear.`,
+  },
+  "iqlab-letter-and-examples": { topic: "noon", key: `${shade("nasal", "green")} marks the noon or tanween that you read as an m, and the ba after it.` },
   "heavy-letters-in-arabic": { topic: "heavy", key: `${shade("heavy", "navy")} letters are heavy and ${shade("light", "gold")} marks a ra or a lam that is light in that word.` },
   "quran-stop-signs": { topic: "stop", key: `${shade("stop", "gold")} marks a stop sign, or the letter that carries one.` },
   "tajweed-rules-for-beginners": {

@@ -24,6 +24,16 @@ function FooterColumn({ title, items }) {
   );
 }
 
+// The guides people look up most, one click from every page.
+const FREE_GUIDES = [
+  { label: "Noorani Qaida: the 17 lessons", href: "/blog/noorani-qaida-lessons" },
+  { label: "Juz Amma: all 37 surahs", href: "/blog/juz-amma-surahs" },
+  { label: "Tajweed rules for beginners", href: "/blog/tajweed-rules-for-beginners" },
+  { label: "Makharij chart", href: "/blog/makharij-explained-for-beginners" },
+  { label: "All 30 juz", href: "/blog/how-many-juz-in-the-quran" },
+  { label: "Quran stop signs", href: "/blog/quran-stop-signs" },
+];
+
 export function SiteFooter({ settings, menus, marketingCookiesEnabled = false }) {
   const identity = settings["site.identity"] ?? {};
   const contact = settings["site.contact"] ?? {};
@@ -72,7 +82,10 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
           </div>
         </div>
         <div className="footer-navigation grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-8 lg:col-span-8">
-          <FooterColumn title="Courses" items={menus.footer_courses} />
+          <div className="grid content-start gap-y-8">
+            <FooterColumn title="Courses" items={menus.footer_courses} />
+            <FooterColumn title="Free guides" items={FREE_GUIDES} />
+          </div>
           <FooterColumn title="College" items={[...(menus.footer_company || []).filter((i) => i.href !== "/locations" && i.href !== reviewPage), { label: "Country guides", href: "/locations" }, ...(reviews.enabled ? [{ label: "Share your experience", href: reviewPage }] : [])]} />
           <FooterColumn title="Policies" items={menus.footer_legal} />
           {marketingCookiesEnabled && <div className="footer-column">

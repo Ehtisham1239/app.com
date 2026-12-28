@@ -21,6 +21,7 @@ sources:
   - code: src/lib/australia-regions.js
   - code: public/usa-quran-classes/states/index.html
   - code: supabase/migrations/20261226010000_teachers_and_course_lengths.sql
+  - code: supabase/migrations/20261226150000_quran_reading_guides.sql
   - code: src/app/llms.txt/route.js
 verified_at: fcfae20
 ---
@@ -64,7 +65,15 @@ older versions in `content_revisions`; the panel has no button for them, so brin
 > ⚠️ `PRACTICE_GUIDES` in `src/lib/article-resources.js` links to headings inside three articles from the home page and the blog.
 > Renaming such a heading breaks the jump without an error. `tests/article-rewrites-migration.test.mjs` checks two of them.
 
-"Keep reading" under an article prefers the reader's own country and puts other countries last. It knows the country from the
+On 26 December 2026 twelve guides for people who are learning to read were added (20261226150000), each on something parents and learners
+look up: the letters of a noon rule, the vowel signs, the surahs in numbers, Juz Amma, sajdah, what a hafiz is. They may reach 1,000
+words when a table needs the room. Every number in them was counted from the Hafs text; [[CHK-016-reading-guides-2026-12-26]] says how.
+
+> ⚠️ Printed copies differ. The Madinah print and the copies from Pakistan and India write some signs differently (the shaddah after idgham
+> in ya and waw, the tiny noon before a joining alif, the shifted strokes of tanween). Say which print a sentence about "the page" means.
+
+"Keep reading" under an article offers the neighbours in `SERIES` first (`src/lib/article-resources.js`): the noon rules together, the
+letters together, the first steps in reading together. After that it prefers the reader's own country and puts other countries last. It knows the country from the
 article's tags (`COUNTRY_TAGS` in `src/lib/article-resources.js`), so an article about one country needs that country as a tag.
 
 > ⚠️ A length of time is stated in two places: on the course and in an article with the arithmetic (Hifz, Noorani Qaida). Until 26
@@ -85,7 +94,7 @@ Two places in the code describe single articles in a few words: the topic lists 
 | Teacher profiles, length of a course | CMS; last rewritten by `20261226010000_teachers_and_course_lengths.sql` |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
-| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql` |
+| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261226150000_quran_reading_guides.sql` |
 | Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
 | US advertising page | `public/usa-quran-classes/index.html` |
 

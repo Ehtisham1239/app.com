@@ -14,6 +14,8 @@ sources:
   - code: src/lib/guide-reading.js
   - code: src/app/(site)/authors/[slug]/page.jsx
   - code: src/components/site/location-page.jsx
+  - code: src/components/site/footer.jsx
+  - code: src/lib/article-resources.js
 verified_at: 9a7a55b
 ---
 
@@ -32,6 +34,9 @@ Every page also has a plain `/free-trial` link, which stays followable.
 
 `/courses/tajweed` is a learning page, not a CMS course record, so lists built from courses leave it out. The footer
 menu (`menu_items`) and the starting points on `/courses` link it by hand.
+
+The footer has a column "Free guides" with six articles that learners look up most (`FREE_GUIDES` in `src/components/site/footer.jsx`).
+It is in the code because it stands on every page; the menus above it come from the CMS.
 
 Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone
 out from the country and city.

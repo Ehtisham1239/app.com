@@ -2,20 +2,21 @@
 title: Colours in the Tajweed guides
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 sources:
   - code: src/lib/tajweed.js
   - code: src/lib/tajweed-html.js
   - code: src/app/globals.css
   - code: scripts/check-tajweed-colours.mjs
   - code: supabase/migrations/20261225180000_tajweed_guide_corrections.sql
+  - code: supabase/migrations/20261226150000_quran_reading_guides.sql
 verified_at: 8635e34
 ---
 
 # Colours in the Tajweed guides
 
-Six guides colour the letters of their Quran examples by rule: qalqalah, ikhfa, noon sakinah, heavy letters, stop signs and
-the beginners' guide. Nothing is stored in the CMS. The page works the colours out from the vowel signs each time it is built,
+Nine guides colour the letters of their Quran examples by rule: qalqalah, ikhfa, izhar, idgham, iqlab, noon sakinah, heavy letters,
+stop signs and the beginners' guide. Nothing is stored in the CMS. The page works the colours out from the vowel signs each time it is built,
 so an editor writes plain Arabic and gets them.
 
 `src/lib/tajweed.js` finds the rule at work in a word. It follows Hafs by the route of ash-Shatibiyyah, joins one word to the
@@ -40,7 +41,8 @@ They follow the printed colour-coded copies many learners own, moved towards the
 (github.com/cpfair/quran-tajweed) on the text of the npm package `quran-json`. Neither file is in the repository. On
 25 December 2026 ikhfa, iqlab, both kinds of idgham, the two meem rules, qalqalah and ghunnah agreed in every ayah but one:
 21:88 writes its noon as a small letter above the line, which the script does not read. The same run gave the counts in the
-guides. Heavy and light ra and the lam of Allah are not in that annotation; they were read through by group instead.
+guides. Izhar is not in that annotation: 6:26 writes its hamza over a joining line, the script did not see it as a letter, and the count
+was one short until 26 December 2026. Heavy and light ra and the lam of Allah are not in that annotation; they were read through by group instead.
 
 > ⚠️ The rules are read from the vowel signs. Arabic without them gets no colour, and a wrong sign gives a wrong colour.
 > `مِنْ قَبْلِ` with a written sukoon looks like izhar; the Madinah print leaves the noon bare. Copy examples from the text.

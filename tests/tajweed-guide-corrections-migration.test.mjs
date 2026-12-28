@@ -65,7 +65,9 @@ test("the new covers exist and carry the description of the picture; an editor's
   const covers = [...sql.matchAll(/\('([a-z-]+)', '([a-z0-9-]+\.webp)',\s*'([^']+)',\s*\$l\$(.*?)\$l\$\)/gs)];
   assert.equal(covers.length, 12);
   for (const [, slug, , url, alt] of covers) {
-    assert.equal(manifest.find((image) => image.url === url)?.alt, alt, slug);
+    // A chart that was redrawn later keeps its old address as an alias (makharij, 26 Dec 2026).
+    const cover = manifest.find((image) => image.url === url || image.previous_urls?.includes(url));
+    assert.ok(cover && (cover.url !== url || cover.alt === alt), slug);
     assert.ok(existsSync(new URL(`../public${url}`, import.meta.url)), url);
   }
   assert.equal((await run()).post["tajweed-rules-for-beginners"].cover_url, "/images/plates/chart-five-rules-v1-1200.webp");
