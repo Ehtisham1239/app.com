@@ -36,6 +36,14 @@ teacher's page to the thank-you page, and what got in the way was repaired.
 | No movement of the page while it loads; other articles do not load the finder | PASS |
 | Main phrase of all 192 sitemap pages in title, heading and first lines | PASS |
 
+**Released** on 28 December 2026 as #547 (`2d0e2ef`): the required checks, the production smoke test, the screen-size check and the
+performance check passed. The migration ran afterwards; the three rows equal the tested copy by digest. On the live site the letters were
+tapped on a phone and a desktop, the form was filled from a teacher's page (the save answered in the browser), and the chat launcher stayed
+hidden over it. IndexNow answered 200 and the hub 204.
+
+**Learned:** after the migration the feed and one page still showed the old text on the first visit. See the first warning in
+[[change-notices]]; the scripts now wait for the new copy.
+
 **Open**
 - A visitor's notes and the teacher asked for reach the admissions email and the admin panel, not the CRM. A change there needs the
   owner's yes.

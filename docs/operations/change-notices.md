@@ -2,15 +2,16 @@
 title: Telling search engines what changed
 type: operations
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - code: .github/workflows/oqc-indexnow.yml
   - code: scripts/indexnow.mjs
   - code: scripts/indexnow-select.mjs
   - code: scripts/websub.mjs
+  - code: scripts/lib/settled-fetch.mjs
   - code: src/lib/blog-seo.js
   - code: src/app/blog/feed.xml/route.js
-verified_at: 9e3defc
+verified_at: 2d0e2ef
 ---
 
 # Telling search engines what changed
@@ -36,5 +37,9 @@ node scripts/websub.mjs --submit
 ```
 
 Without `--submit` both only check and print.
+
+> ⚠️ A page is kept for an hour, and the first request after that still gets the old copy. Saving in the admin panel refreshes the site at
+> once; a change made with SQL does not. After running a migration that changes texts, open the changed pages twice, or run the workflow:
+> it reads every changed page before it tells anyone. `fetchSettled` does the same for the sitemap and the feed.
 
 > ⚠️ `websub.mjs` stops when the live feed does not name the hub. That means the release has not reached the site yet.

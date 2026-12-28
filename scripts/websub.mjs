@@ -4,6 +4,7 @@
 // --recent-days=N sends nothing when no article changed in the last N days.
 import assert from "node:assert/strict";
 import { FEED_HUB } from "../src/lib/blog-seo.js";
+import { fetchSettled } from "./lib/settled-fetch.mjs";
 
 const FEED = "https://www.onlinequrancollege.com/blog/feed.xml";
 const submit = process.argv.includes("--submit");
@@ -11,7 +12,7 @@ const window = process.argv.find((arg) => arg.startsWith("--recent-days="));
 const days = window ? Number(window.split("=")[1]) : null;
 assert.ok(days === null || (Number.isInteger(days) && days >= 1 && days <= 14), "--recent-days must be 1–14.");
 
-const live = await fetch(FEED, { redirect: "manual", signal: AbortSignal.timeout(20000) });
+const live = await fetchSettled(FEED, { redirect: "manual" });
 assert.equal(live.status, 200, "The live feed does not answer; nothing sent.");
 const xml = await live.text();
 assert.ok(xml.includes(`<atom:link href="${FEED_HUB}" rel="hub"/>`), "The live feed does not name the hub yet; deploy first.");

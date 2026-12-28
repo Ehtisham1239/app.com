@@ -2,6 +2,7 @@
 // This is a public host-ownership token, not a Google/Bing account credential.
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { fetchSettled } from "./lib/settled-fetch.mjs";
 const config = JSON.parse(readFileSync(new URL("../content/seo-agent/indexnow.json", import.meta.url)));
 assert.equal(config.origin, "https://www.onlinequrancollege.com");
 assert.equal(config.endpoint, "https://api.indexnow.org/indexnow");
@@ -12,11 +13,11 @@ const submit = process.argv.includes("--submit");
 const recentFlag = process.argv.find(arg => arg.startsWith("--recent-days="));
 let args = process.argv.slice(2).filter(arg => arg !== "--submit" && !arg.startsWith("--recent-days="));
 if (recentFlag) {
-  // Weekly mode: only sitemap URLs whose lastmod falls in the last N days (1–14), never the whole site.
+  // Scheduled mode: only sitemap URLs whose lastmod falls in the last N days (1–14), never the whole site.
   const days = Number(recentFlag.split("=")[1]);
   assert.ok(Number.isInteger(days) && days >= 1 && days <= 14, "--recent-days must be 1–14.");
   const { recentSitemapUrls } = await import("./indexnow-select.mjs");
-  const live = await fetch(config.origin + "/sitemap.xml", { signal: AbortSignal.timeout(20000) });
+  const live = await fetchSettled(config.origin + "/sitemap.xml");
   assert.equal(live.status, 200);
   args = recentSitemapUrls(await live.text(), { days });
   if (args.length === 0) { console.log(JSON.stringify({ checkedAt: new Date().toISOString(), mode: submit ? "SUBMIT" : "DRY_RUN", checkedUrls: 0, note: `No sitemap URL changed in the last ${days} days; nothing sent.` }, null, 2)); process.exit(0); }
