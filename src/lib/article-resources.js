@@ -8,15 +8,15 @@ export const PRACTICE_GUIDES = {
 // Editorial connections, not keyword-volume or ranking claims. Each link leads
 // to an existing course, guide or practical article with a different purpose.
 const topics = {
-  parents: { label: "For parents", guide: ["Quran classes for kids: a guide for parents", "/learn/quran-for-kids"], course: ["The Noorani Qaida course", "/courses/noorani-qaida"] },
+  parents: { label: "For parents", guide: ["Online Quran classes for kids: a guide for parents", "/learn/quran-for-kids"], course: ["The Noorani Qaida course", "/courses/noorani-qaida"] },
   reading: { label: "Where to begin", guide: ["Which course should you start with?", "/learn"], course: ["All Quran courses", "/courses"] },
   tajweed: { label: "Tajweed lessons", guide: ["Online Tajweed classes", "/courses/tajweed"], course: ["Quran reading with a teacher", "/courses/quran-nazara"] },
   hifz: { label: "Memorising with a teacher", guide: ["The Hifz course", "/courses/hifz-quran"], course: ["Ask us about Hifz", "/contact"] },
-  adults: { label: "For adult learners", guide: ["Learning the Quran as an adult beginner", "/learn/quran-for-adults"], course: ["All Quran courses", "/courses"] },
+  adults: { label: "For adult learners", guide: ["Online Quran classes for adults: where you begin", "/learn/quran-for-adults"], course: ["All Quran courses", "/courses"] },
   qaida: { label: "Learning to read", guide: ["The Noorani Qaida course", "/courses/noorani-qaida"], course: ["Quran reading with a teacher", "/courses/quran-nazara"] },
   understanding: { label: "Meaning and Arabic", guide: ["Quran translation and Tafseer", "/courses/quran-translation"], course: ["The Arabic course", "/courses/arabic-language"] },
-  women: { label: "Learning with a female teacher", guide: ["How to ask for a female Quran teacher", "/learn/female-quran-teacher"], course: ["Meet the teachers", "/teachers"] },
-  converts: { label: "For new Muslims", guide: ["Quran classes for new Muslims", "/learn/quran-for-reverts"], course: ["Start with Noorani Qaida", "/courses/noorani-qaida"] },
+  women: { label: "Learning with a female teacher", guide: ["Female Quran teacher online: how to ask for one", "/learn/female-quran-teacher"], course: ["Meet the teachers", "/teachers"] },
+  converts: { label: "For new Muslims", guide: ["Quran classes for reverts and new Muslims", "/learn/quran-for-reverts"], course: ["Start with Noorani Qaida", "/courses/noorani-qaida"] },
   international: { label: "Lesson hours and fees", guide: ["Find your country and time zone", "/locations"], course: ["Fees and plans", "/pricing"] },
 };
 
@@ -146,6 +146,9 @@ const articleTopics = {
   "juz-amma-surahs": "hifz",
   "hafiz-meaning": "hifz",
   "ijazah-and-hafs-an-asim": "tajweed",
+  // The same evening: one main page for each search (20261228190000_one_page_for_each_search.sql)
+  "most-common-words-in-the-quran": "understanding",
+  "quran-classes-near-me": "parents",
 };
 
 export function articleResources(post) {
@@ -166,6 +169,8 @@ const SERIES = [
   ["noorani-qaida-lessons", "arabic-harakat", "sun-and-moon-letters", "tanween-in-arabic", "how-long-to-learn-noorani-qaida", "noorani-qaida-or-quran-reading", "noorani-qaida-home-practice-checklist", "noorani-qaida-for-adults-online"],
   ["how-many-surahs-in-the-quran", "how-many-juz-in-the-quran", "juz-amma-surahs", "sajdah-in-the-quran", "quran-stop-signs"],
   ["hafiz-meaning", "juz-amma-surahs", "how-long-does-hifz-take-online", "sabaq-sabqi-manzil-explained", "is-my-child-ready-for-hifz", "memorization-techniques-for-beginners"],
+  ["most-common-words-in-the-quran", "arabic-for-quran-readers", "quranic-arabic-roadmap-first-year", "learn-quranic-arabic-online-beginners-guide", "how-many-surahs-in-the-quran"],
+  ["quran-classes-near-me", "online-quran-classes-or-mosque-classes", "online-quran-teacher-qualifications-child-safety-checks", "choose-online-quran-classes-kids", "private-quran-tutor-or-online-quran-academy-for-adult-learners"],
   ["ijazah-and-hafs-an-asim", "hafiz-meaning", "native-arabic-speaking-quran-teacher", "online-quran-teacher-qualifications-child-safety-checks"],
 ];
 const inOneSeries = (a, b) => SERIES.some((row) => row.includes(a) && row.includes(b));

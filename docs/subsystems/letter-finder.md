@@ -8,7 +8,7 @@ sources:
   - code: src/components/site/letter-finder.jsx
   - code: src/components/site/article-letter-finder.jsx
   - code: src/app/(site)/blog/[slug]/page.jsx
-  - code: supabase/migrations/20261228170000_makharij_sections.sql
+  - code: supabase/migrations/20261228200000_makharij_sections.sql
 verified_at: 5d341b8
 ---
 

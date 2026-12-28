@@ -1,11 +1,11 @@
 ---
-id: CHK-017
+id: CHK-018
 type: checkpoint
 date: 2026-12-28
 ---
-# CHK-017 The trial form on phones, and a letter finder
+# CHK-018 The trial form on phones, and a letter finder
 
-Hub: [[000-OQC-SEO-Hub]] · how-to: [[trial-form]], [[letter-finder]], [[change-notices]] · previous: [[CHK-016-reading-guides-2026-12-28]]
+Hub: [[000-OQC-SEO-Hub]] · how-to: [[trial-form]], [[letter-finder]], [[change-notices]] · previous: [[CHK-017-one-page-per-search-2026-12-28]]
 
 The owner asked for the open issues to be fixed and for improvements where the site needs them. The site was used on a phone from a
 teacher's page to the thank-you page, and what got in the way was repaired.
@@ -23,7 +23,7 @@ teacher's page to the thank-you page, and what got in the way was repaired.
 **Implemented**
 - A letter finder in the makharij guide: tap a letter, see its place in a drawing, a word from the Quran and its rules.
 - Bing hears about changed pages every day instead of once a week, and Google through the feed hub (WebSub).
-- `20261228170000_makharij_sections.sql` moves one exercise behind the chart, spells two letters as the other guides do and names the
+- `20261228200000_makharij_sections.sql` moves one exercise behind the chart, spells two letters as the other guides do and names the
   finder in the search description. It runs after the release.
 
 **Checked**

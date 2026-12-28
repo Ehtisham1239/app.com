@@ -33,6 +33,10 @@ numbers, Juz Amma, the places of sajdah, and what a hafiz and an ijazah are.
 - Quran words are copied from that text by surah, ayah and word number, never typed.
 - Signs that differ between prints are named as such: the shaddah after idgham in ya and waw, the tiny noon before a joining alif.
 
+**Released** 28 December 2026 with #544 (`5d341b8`)
+- Live: the twelve guides, their charts and questions, 192 addresses in the sitemap, the writer page open to crawlers. The page audit of the
+  live site found no failure on 192 pages. Bing and the other IndexNow engines were told about the changed pages.
+
 **Needs a person**
 - A Tajweed teacher of the college reads the twelve guides once. They were checked against the text and against published sources, not
   by a teacher.

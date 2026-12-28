@@ -68,7 +68,7 @@ test("only the guide to makharij shows the finder, after its first answer, and e
 });
 
 test("the makharij guide keeps every sentence, in a better order, and a later edit by staff stays", async () => {
-  const sql = read("supabase/migrations/20261228170000_makharij_sections.sql"), old = "9cdce01a3eddf443f91034ec58fc0480";
+  const sql = read("supabase/migrations/20261228200000_makharij_sections.sql"), old = "9cdce01a3eddf443f91034ec58fc0480";
   assert.ok(sql.includes(old), "guarded by the digest of the text it changes");
   const heading = (title, text) => `<h2>${title}</h2>\n<p>${text}</p>\n`;
   const intro = "<p><strong>Makharij</strong> are places. A teacher checks where each of your letters comes from, starting with one pair of similar sounds that beginners often confuse.</p>\n";

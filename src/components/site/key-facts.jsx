@@ -6,11 +6,11 @@ export function KeyFacts({ facts, label = "At a glance" }) {
   if (!facts?.length) return null;
   return (
     <section aria-label={label} className="page-wrap pt-8">
-      <dl className="surface grid gap-x-8 gap-y-4 p-6 sm:grid-cols-2 lg:grid-cols-3">
-        {facts.map(([term, value]) => (
+      <dl className={`surface grid gap-x-8 gap-y-4 p-6 sm:grid-cols-2 ${facts.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        {facts.map(([term, value, link]) => (
           <div key={term} className="min-w-0">
             <dt className="text-sm font-semibold text-mushaf-900">{term}</dt>
-            <dd className="mt-0.5 text-ink-soft">{value}</dd>
+            <dd className="mt-0.5 text-ink-soft">{value}{link && <Link href={link.href} className="flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{link.label}</Link>}</dd>
           </div>
         ))}
       </dl>

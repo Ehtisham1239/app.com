@@ -11,12 +11,14 @@ export const GUIDE_FAQS = {
   "quran-for-kids": [
     ["What age can a child start online Quran classes?", "Usually from about 4½ to 5 years old, once they can sit with a teacher for a short lesson and follow simple instructions. The teacher sees in the trial whether your child is ready, and it helps a young child to have a parent beside them."],
     ["Should my child start with Noorani Qaida?", "Yes, if the Arabic letters are new or your child can’t join them yet. Noorani Qaida teaches the letters, their sounds and how they join. A child who already reads can go to Quran reading with Tajweed once the teacher has heard them."],
+    ["How long is one lesson for a child?", "30 minutes, with a teacher for your child alone. Two lessons a week are a good start for most children, and there are plans with three and four."],
     ["How can parents help between lessons?", "Ask the teacher for one page and one correction to practise. Keep it short, do it on most days and listen while your child reads it back to you. If something was hard, tell the teacher at the next lesson."],
   ],
   "quran-for-adults": [
     ["Is it too late to learn Quran as an adult?", "No. Adults can start from the first letters with Noorani Qaida or return after a long break. Lessons are one-to-one and go at your pace, and you can ask for a female teacher if you prefer."],
     ["Where should an adult beginner start?", "If you cannot yet read Arabic letters, start with Noorani Qaida. If you can read but are unsure of rules, start with Quran reading with Tajweed. In the 3-day free trial the teacher hears you read and tells you which it should be."],
     ["How much time do adult learners need each week?", "Two to four lessons of 30 minutes, depending on the plan you choose, and a short practice in between. Ten minutes on most days usually helps more than one long session at the weekend."],
+    ["Do adults and children share a class?", "No. Every lesson is one-to-one, so you are the only learner in it. If your children learn with us as well, each of you has a lesson of your own."],
   ],
   "female-quran-teacher": [
     ["Can I choose a female Quran teacher?", "Yes. Choose “Female teacher” on the free-trial form. The coordinator tells you who is available for your course, your language and your hour before any lesson is booked."],

@@ -36,6 +36,7 @@ export async function GET() {
     "- [Country lesson guides: UK, USA, Canada, Australia, UAE](/locations)",
     ...(postSlugs.has("online-quran-classes-europe-time-zones") ? ["- [Planning lessons across European time zones](/blog/online-quran-classes-europe-time-zones): compare local lesson times and seasonal clock changes."] : []),
     ...(postSlugs.has("arabic-for-quran-readers") ? ["- [How to learn Arabic to understand the Quran](/blog/arabic-for-quran-readers): the most frequent small words of the Quran with counts, and a six-week plan."] : []),
+    ...(postSlugs.has("most-common-words-in-the-quran") ? ["- [The most common words in the Quran](/blog/most-common-words-in-the-quran): forty words with their counts by dictionary form, and how many words cover half, three quarters and 80 percent of the text."] : []),
     "- [Learning guides](/learn)",
     "- [Find an article by learning topic](/blog#blog-topics-heading)",
     "- [Plan an Australian lesson by state, city or territory](/locations/australia#australia-local-guide)",

@@ -45,7 +45,7 @@ try {
       assert.equal(await page.getByRole("link", { name: "Read the parent learning guide", exact: true }).getAttribute("href"), "/learn/quran-for-kids");
       await page.getByRole("link", { name: "Read the adult beginner guide", exact: true }).click();
       await page.waitForURL("**/learn/quran-for-adults");
-      await page.getByRole("heading", { name: "Quran Learning for Adult Beginners", exact: true }).waitFor();
+      await page.getByRole("heading", { name: "Online Quran classes for adults", exact: true }).waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       report.cases.push({ width, comparisonRows: details.rows, linkedResources: details.resourceLinks.length, schemaMatchesVisibleResources: true, validJumpLinks: true, tableKeyboardAccessible: true, trialDestination: "/free-trial", ukAdultGuideNavigation: true, overflow: false });
     } finally { await session.context.close(); }
