@@ -2,7 +2,7 @@
 // search for. The CMS course title stays the short name used on cards and menus.
 const HEADINGS = {
   "noorani-qaida": "Noorani Qaida online classes for kids and adults",
-  "quran-nazara": "Online Quran reading classes with Tajweed (Nazara)",
+  "quran-nazara": "Online Quran reading and recitation classes (Nazara)",
   "hifz-quran": "Online Hifz ul Quran classes",
   "arabic-language": "Learn Quranic Arabic online",
   "quran-translation": "Online Quran translation and Tafseer classes",

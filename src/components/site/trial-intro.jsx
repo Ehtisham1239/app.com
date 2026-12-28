@@ -50,7 +50,7 @@ export function TrialHeadingView({ eligible = true, planName, subjectName }) {
     <>
       {!eligible && <p className="eyebrow">{subjectName ? "Subject request" : "Package enquiry"}</p>}
       <h1 id="trial-title" className="mt-2 text-[clamp(1.9rem,4.6vw,3rem)] leading-[1.1] text-mushaf-900">{eligible ? "Book a free 3-day trial" : `Enquire about ${subjectName || planName}`}</h1>
-      <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-mushaf-900/85">{eligible ? "Tell us what you or your child can read and when you’re free. A coordinator will then agree a time with you for your live one-to-one lessons." : subjectName ? "Send a request for this subject. Admissions confirms the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "This package has no free trial. Ask the coordinator about its times and terms before you enrol."}</p>
+      <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-mushaf-900/85">{eligible ? "Three days of live one-to-one online Quran classes. Tell us what you or your child can read and when you’re free, and a coordinator agrees the time with you." : subjectName ? "Send a request for this subject. Admissions confirms the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "This package has no free trial. Ask the coordinator about its times and terms before you enrol."}</p>
     </>
   );
 }

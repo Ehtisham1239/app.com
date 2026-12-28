@@ -34,6 +34,14 @@ const FREE_GUIDES = [
   { label: "Quran stop signs", href: "/blog/quran-stop-signs" },
 ];
 
+// The main page for each kind of learner, also one click from every page.
+const LEARNERS = [
+  { label: "Quran classes for kids", href: "/learn/quran-for-kids" },
+  { label: "Quran classes for adults", href: "/learn/quran-for-adults" },
+  { label: "Classes for new Muslims", href: "/learn/quran-for-reverts" },
+  { label: "Female Quran teacher", href: "/learn/female-quran-teacher" },
+];
+
 export function SiteFooter({ settings, menus, marketingCookiesEnabled = false }) {
   const identity = settings["site.identity"] ?? {};
   const contact = settings["site.contact"] ?? {};
@@ -84,6 +92,7 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
         <div className="footer-navigation grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-8 lg:col-span-8">
           <div className="grid content-start gap-y-8">
             <FooterColumn title="Courses" items={menus.footer_courses} />
+            <FooterColumn title="Who we teach" items={LEARNERS} />
             <FooterColumn title="Free guides" items={FREE_GUIDES} />
           </div>
           <FooterColumn title="College" items={[...(menus.footer_company || []).filter((i) => i.href !== "/locations" && i.href !== reviewPage), { label: "Country guides", href: "/locations" }, ...(reviews.enabled ? [{ label: "Share your experience", href: reviewPage }] : [])]} />

@@ -23,6 +23,8 @@ sources:
   - code: supabase/migrations/20261226010000_teachers_and_course_lengths.sql
   - code: supabase/migrations/20261228150000_quran_reading_guides.sql
   - code: src/app/llms.txt/route.js
+  - code: src/lib/key-facts.js
+  - code: supabase/migrations/20261228190000_one_page_for_each_search.sql
 verified_at: bf923d9
 ---
 
@@ -82,6 +84,28 @@ article's tags (`COUNTRY_TAGS` in `src/lib/article-resources.js`), so an article
 Two places in the code describe single articles in a few words: the topic lists above the cards on `/blog`
 (`src/components/site/blog-index.jsx`) and `/llms.txt`. When an article gets another subject, change its line there too.
 
+## One main page for each search
+
+Google shows one page of ours for a search, and it picks for itself when several say the same. In December 2026 it picked articles about
+single countries for "online Quran classes for adults". So each of these searches has one page that carries its words in the heading, and the
+articles beside it take a narrower title and lead back to it.
+
+| Search | Main page | Articles beside it |
+| --- | --- | --- |
+| online Quran classes for adults | `/learn/quran-for-adults` | one for each country, work, flexible hours, private lessons |
+| online Quran classes for kids | `/learn/quran-for-kids` | one for each country, ages, one lesson, choosing |
+| Quran classes for reverts, new Muslims | `/learn/quran-for-reverts` | first steps, who can help |
+| female Quran teacher | `/learn/female-quran-teacher` and `/teachers` | women and girls, the USA, Australia |
+| Quran reading or recitation classes | `/courses/quran-nazara` | feedback, short surahs, comparing programmes |
+| Quran classes near me | `/blog/quran-classes-near-me`, city pages for their own city | mosque or online |
+| Quran vocabulary, words of the Quran | `/blog/most-common-words-in-the-quran` | eighteen small words, first year of Arabic |
+
+> ⚠️ A new article about adults or children needs a link to the main page in its text and must not take the main page's words as its title
+> without something narrower ("in Canada", "around shifts"). `tests/one-page-for-each-search.test.mjs` holds the headings and the links.
+
+> ⚠️ The heading of a guide lives in the CMS (`pages.title`) and in `src/lib/learning-guides.js`. Change both. The box below the heading
+> (`SEARCH_INTENTS`) must say something else.
+
 ## Where the words are
 
 | Words | Where |
@@ -94,7 +118,7 @@ Two places in the code describe single articles in a few words: the topic lists 
 | Teacher profiles, length of a course | CMS; last rewritten by `20261226010000_teachers_and_course_lengths.sql` |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
-| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261228150000_quran_reading_guides.sql` |
+| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261228150000_quran_reading_guides.sql`, two by `20261228190000_one_page_for_each_search.sql` |
 | Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
 | US advertising page | `public/usa-quran-classes/index.html` |
 

@@ -15,7 +15,7 @@ export const US_HUB = {
   pathsHeading: "Learn Quran online in the USA: kids, adults and new Muslims",
   paths: [
     { title: "Quran classes for kids", text: "Children start with Noorani Qaida, or go straight to reading if they know the letters. A parent sets up the lesson and can sit beside them.", href: "/learn/quran-for-kids", link: "Online Quran classes for kids" },
-    { title: "Online Quran classes for adults", text: "Start with the alphabet, or pick it up again after years away. You choose the hours, around work and family.", href: "/learn/quran-for-adults", link: "Adult beginner guide" },
+    { title: "Online Quran classes for adults", text: "Start with the alphabet, or pick it up again after years away. You choose the hours, around work and family.", href: "/learn/quran-for-adults", link: "Guide to Quran classes for adults" },
     { title: "Quran classes for new Muslims", text: "Learn the letters from the beginning, study the meaning in English and ask whatever you like. It is only you and the teacher.", href: "/learn/quran-for-reverts", link: "Guide for reverts" },
     { title: "Learning with a female teacher", text: "Sisters, girls and young children can ask for a female teacher on the trial form.", href: "/learn/female-quran-teacher", link: "Female teacher guide" },
   ],
@@ -27,6 +27,7 @@ export const US_HUB = {
     { label: "Tajweed rules for beginners, with examples", href: "/blog/tajweed-rules-for-beginners" },
     { label: "Online Tafseer classes: what you learn", href: "/blog/online-tafseer-classes-what-you-learn" },
     { label: "How long does it take to learn Noorani Qaida?", href: "/blog/how-long-to-learn-noorani-qaida" },
+    { label: "Quran classes near me: how to find one", href: "/blog/quran-classes-near-me" },
   ],
 };
 

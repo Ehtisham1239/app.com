@@ -3,7 +3,9 @@ import { ContentImage } from "@/components/site/content-image";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { PageHero } from "./chrome";
-import { ALL_POSTS_LIMIT, getCourse, getPage, getPosts } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getCourse, getPage, getPlans, getPosts } from "@/lib/site-data";
+import { KeyFacts } from "./key-facts";
+import { guideFacts } from "@/lib/key-facts";
 import { topicArticles } from "@/lib/article-resources";
 import { TopicArticles } from "./topic-articles";
 import { cleanHtml } from "@/lib/sanitize";
@@ -17,7 +19,7 @@ import { SITE_URL } from "@/lib/config";
 import { LEARNING_GUIDES } from "@/lib/learning-guides";
 import { courseSchema } from "@/lib/course-schema";
 export async function LearningGuidePage({ guide }) {
-  const [page, course, posts] = await Promise.all([getPage(guide.slug), getCourse(guide.course), getPosts(ALL_POSTS_LIMIT)]);
+  const [page, course, posts, plans] = await Promise.all([getPage(guide.slug), getCourse(guide.course), getPosts(ALL_POSTS_LIMIT), getPlans()]);
   if (!page) notFound();
   const intent = SEARCH_INTENTS[guide.path];
   const faqs = guideFaqs(guide.topic), reading = guideReading(guide.topic);
@@ -27,6 +29,7 @@ export async function LearningGuidePage({ guide }) {
   // Course data as the course pages; Tajweed is taught within the linked Quran reading packages (26 Dec 2026).
   const courseLd = guide.path.startsWith("/courses/") ? courseSchema({ slug: guide.path.slice("/courses/".length), title: page.title, summary: page.excerpt || intent?.intro, category: course?.category }, SITE_URL) : null;
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />{courseLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(courseLd) }} />}{faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />}<PageHero path={guide.path} mainEntity={courseLd?.["@id"]} modified={page.updated_at} published={page.published_at} title={page.title} intro={page.excerpt} visual={page.cover_url ? <ContentImage src={page.cover_url} alt={page.cover_alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" /> : undefined}>{page.updated_at && <p className="mt-4 text-[0.95rem] text-ink-soft">Updated <time dateTime={page.updated_at}>{formatDate(page.updated_at, "UTC")}</time>. <Link href="/editorial-standards" className="underline underline-offset-4">How we write</Link></p>}</PageHero>
+    <KeyFacts facts={guideFacts(guide.topic, plans)} label={`${page.title}: key facts`} />
     <section className="page-wrap article-layout">
       <div className="min-w-0 space-y-10">
         <nav aria-label="Breadcrumb" className="text-[0.95rem] text-leaf-700"><Link href="/learn">Learning guides</Link> / <span aria-current="page">{page.title}</span></nav>
