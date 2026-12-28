@@ -18,7 +18,7 @@ Hub: [[000-OQC-SEO-Hub]] · how-to: [[ramadan-pages]], [[site-voice]], [[public-
 **Implemented** (`20261228220000_ramadan_and_reading_time.sql` and the code)
 - The page `/ramadan-2027`, linked from the footer, the home page, "More from the college", eight articles and ten country and city pages.
 - The article `how-long-does-it-take-to-read-the-quran`: hours by speed, a way to time yourself on Al-Mulk, days, single surahs.
-- 18 articles and 24 country and city pages lead to the Ramadan page of their country. Eid on the Australian, British and UAE pages reads
+- 14 articles and 22 country, city and resource pages lead on, to the Ramadan page of their country or to the new article. Eid on the Australian, British and UAE pages reads
   "9 or 10 March".
 - A third link in the box beside an article ([[public-links]]).
 
