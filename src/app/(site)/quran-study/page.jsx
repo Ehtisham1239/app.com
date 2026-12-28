@@ -27,7 +27,7 @@ const resources = [
 ];
 
 const PRACTICE = [
-  ["Where each letter is made: a makharij chart", "/blog/makharij-explained-for-beginners"],
+  ["Makharij chart: tap a letter, see where it is formed", "/blog/makharij-explained-for-beginners#find-a-letter"],
   ["Noon sakinah and tanween", "/blog/noon-sakinah-and-tanween-rules"],
   ["The five letters that echo: qalqalah", "/blog/qalqalah-letters"],
   ["The seven heavy letters", "/blog/heavy-letters-in-arabic"],

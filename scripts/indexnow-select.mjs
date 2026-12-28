@@ -1,4 +1,4 @@
-// Picks the sitemap URLs changed in the last N days, for the weekly IndexNow run.
+// Picks the sitemap URLs changed in the last N days, for the daily and the Monday IndexNow run.
 // Pure function (no network) so it can be unit-tested; the caller fetches the live sitemap.
 export function recentSitemapUrls(xml, { now = new Date(), days = 7, limit = 250 } = {}) {
   const cutoff = now.getTime() - days * 864e5;

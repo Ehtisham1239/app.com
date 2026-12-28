@@ -13,6 +13,8 @@ import { AGE_BANDS, COUNTRIES } from "@/lib/constants";
 import { Check, CheckCircle2, Loader2, MessageCircle } from "@/components/site/icons";
 import { CALLING_CODES } from "@/lib/phone";
 import { AU_ADMISSIONS, US_ADMISSIONS, admissionsForTimeZone, trialWhatsAppHref } from "@/lib/admissions-contacts";
+import { useQuietChat } from "@/components/site/use-quiet-chat";
+import { trialNotes } from "@/lib/trial-notes";
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -66,7 +68,7 @@ function whatsappContact(country, browserTz) {
 
 const NO_PARAMS = new URLSearchParams();
 
-// Reads the page address (?course=, ?plan=, ?country=, booking preferences) in the browser. It sits in its own
+// Reads the page address (?course=, ?plan=, ?teacher=, ?country=, booking preferences) in the browser. It sits in its own
 // Suspense boundary and renders nothing, so the form itself is part of the page's HTML: calling useSearchParams
 // in the form would make Next.js leave the whole form out of the cached page until JavaScript ran (I-036).
 function AddressReader({ onChange }) {
@@ -77,7 +79,7 @@ function AddressReader({ onChange }) {
 }
 
 // What the address asks for, applied to the fields the visitor has not touched yet.
-function withAddress(current, params, { courses, plans, touched }) {
+function withAddress(current, params, { courses, touched }) {
   const next = { ...current };
   const free = (key) => !touched.has(key);
   const country = params.get("country");
@@ -91,8 +93,6 @@ function withAddress(current, params, { courses, plans, touched }) {
   if (free("zone_choice") && zonesFor(next.country).includes(zone)) next.zone_choice = zone;
   const course = params.get("course");
   if (free("course_id") && courses.some((c) => c.id === course)) next.course_id = course;
-  const planName = plans.find((p) => p.id === params.get("plan"))?.name;
-  if (free("notes") && planName && !current.notes) next.notes = `Package of interest: ${planName}`;
   return next;
 }
 
@@ -102,7 +102,7 @@ function FieldError({ id, children }) {
 }
 
 // One short step: only what the coordinator needs to call back and book a slot.
-export function QuickTrialForm({ courses = [], academic = [], plans = [], currencies = [], consentText, successText, whatsappHref }) {
+export function QuickTrialForm({ courses = [], academic = [], plans = [], teachers = [], currencies = [], consentText, successText, whatsappHref }) {
   // Empty on the server and in the first browser render, so both match; AddressReader fills it in after that.
   const [params, setParams] = useState(NO_PARAMS);
   const touched = useRef(new Set());
@@ -119,6 +119,8 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferenceKey]);
   const selectedPlan = plans.find(p => p.id === params.get("plan"));
+  // A teacher's own page links here with ?teacher=<slug>; the name travels with the request.
+  const askedTeacher = teachers.find((t) => t.slug === params.get("teacher"));
   const topRef = useRef(null);
   const successHeading = useRef(null);
   const submitting = useRef(false);
@@ -143,7 +145,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
   });
   const addressKey = params.toString();
   useEffect(() => {
-    if (addressKey) setForm((current) => withAddress(current, params, { courses, plans, touched: touched.current }));
+    if (addressKey) setForm((current) => withAddress(current, params, { courses, touched: touched.current }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addressKey]);
   useEffect(() => {
@@ -158,6 +160,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
     });
     return () => cancelAnimationFrame(frame);
   }, []);
+  useQuietChat(topRef);
   const set = (k, v) => { touched.current.add(k); setForm((f) => ({ ...f, [k]: v })); };
   // An academic subject carries no free-trial promise; admissions confirms trial eligibility per subject.
   const subject = academic.find((c) => c.id === form.course_id);
@@ -218,7 +221,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
       age_band: form.age_band,
       course_id: form.course_id || null,
       teacher_gender_pref: teacherGender,
-      notes: [form.notes.trim(), preferenceNotes, ["Female teacher", "Male teacher", "No preference"].includes(form.teacher_preference) ? `Teacher preference: ${form.teacher_preference}. Availability to be confirmed.` : ""].filter(Boolean).join("\n"),
+      notes: trialNotes({ plan: selectedPlan?.name, teacher: askedTeacher?.name, words: form.notes, preferences: preferenceNotes, teacherChoice: form.teacher_preference }),
       consent: form.consent,
       marketing_opt_in: false,
       source: utm.utm_source || "website",
@@ -265,13 +268,14 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
     <form ref={topRef} onSubmit={submit} noValidate aria-busy={state.sending} aria-label={eligible ? "Book a free trial" : subject ? "Subject request" : "Package enquiry"} className="surface trial-card @container min-w-0 scroll-mt-28 space-y-5 bg-white p-5 shadow-[var(--shadow-lift)] sm:space-y-6 sm:p-8">
       <Suspense fallback={null}><AddressReader onChange={setParams} /></Suspense>
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => set("website", e.target.value)} /></label></div>
-      <div className="border-b border-line pb-5">
+      {/* On phones and tablets the page heading stands right above the form and says the same, so the questions come first. */}
+      <div className={clsx("border-b border-line pb-5", eligible && "max-lg:hidden")}>
         <h2 className="text-2xl leading-tight text-mushaf-900">{eligible ? "Register for a 3-day free trial" : subject ? `Request ${subject.title}` : `Ask about ${selectedPlan.name}`}</h2>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-          {eligible ? "Tell us who’ll be learning and how to reach you. A coordinator will be in touch to find a time that suits you. No payment card needed." : subject ? "A coordinator will be in touch to confirm the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "A coordinator will be in touch about lesson times and fees. This plan has no free trial."}
+          {eligible ? "Tell us who will be learning and how to reach you." : subject ? "A coordinator will be in touch to confirm the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "A coordinator will be in touch about lesson times and fees. This plan has no free trial."}
         </p>
       </div>
-      {(selectedPlan || initialPreferenceNotes) && <div className="rounded-xl border border-leaf-100 bg-leaf-50 p-4 text-sm text-ink-soft" role="group" aria-label="Your enquiry preferences">{selectedPlan && <p>Selected package: <strong>{selectedPlan.name}</strong></p>}{initialPreferenceNotes && <p className="mt-1 whitespace-pre-line">{initialPreferenceNotes}</p>}</div>}
+      {(selectedPlan || askedTeacher || initialPreferenceNotes) && <div className="rounded-xl border border-leaf-100 bg-leaf-50 p-4 text-sm text-ink-soft" role="group" aria-label="Your enquiry preferences">{selectedPlan && <p>Selected package: <strong>{selectedPlan.name}</strong></p>}{askedTeacher && <p>Teacher you asked for: <strong className="text-mushaf-900">{askedTeacher.name}</strong>. The coordinator checks who is free at your hour and tells you before anything is arranged.</p>}{initialPreferenceNotes && <p className="mt-1 whitespace-pre-line">{initialPreferenceNotes}</p>}</div>}
 
       <fieldset className="min-w-0" aria-describedby={errors.age_band ? "q-age_band-error" : undefined}>
         <legend className="field-label">How old is the learner?</legend>
@@ -327,7 +331,7 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
       </div>
 
       <details className="trial-option rounded-xl border border-leaf-100 px-4">
-        <summary className="min-h-11 cursor-pointer rounded-lg py-3 font-semibold text-leaf-800">{form.course_id ? courses.find((course) => course.id === form.course_id)?.title || "Class preferences" : "Add class preferences"} <span className="ml-auto text-sm font-normal">(optional)</span></summary>
+        <summary className="min-h-11 cursor-pointer rounded-lg py-3 font-semibold text-leaf-800">{form.course_id ? courses.find((course) => course.id === form.course_id)?.title || "Class preferences" : "Add a course, teacher or notes"} <span className="ml-auto text-sm font-normal">(optional)</span></summary>
         <div className="space-y-4 pb-4">
           <div>
             <label htmlFor="q-course_id" className="field-label">Course <span className="font-normal text-ink-faint">(optional)</span></label>
@@ -348,6 +352,11 @@ export function QuickTrialForm({ courses = [], academic = [], plans = [], curren
             <label htmlFor="q-teacher_preference" className="field-label">Teacher preference <span className="font-normal text-ink-faint">(optional)</span></label>
             <select id="q-teacher_preference" className="select" value={form.teacher_preference} onChange={e => set("teacher_preference", e.target.value)}><option value="">Choose a preference</option>{["Female teacher", "Male teacher", "No preference"].map(value => <option key={value}>{value}</option>)}</select>
             <p className="mt-1 text-xs text-ink-faint">The coordinator confirms availability and teaching language.</p>
+          </div>
+          <div>
+            <label htmlFor="q-notes" className="field-label">Notes <span className="font-normal text-ink-faint">(optional)</span></label>
+            <textarea id="q-notes" className="textarea min-h-24" rows={3} maxLength={600} value={form.notes} onChange={(e) => set("notes", e.target.value)} aria-describedby="q-notes-hint" />
+            <p id="q-notes-hint" className="mt-1 text-xs text-ink-faint">For example a teacher’s name, the hours that suit you, or a brother or sister who is learning too.</p>
           </div>
         </div>
       </details>

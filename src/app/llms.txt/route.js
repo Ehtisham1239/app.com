@@ -45,6 +45,7 @@ export async function GET() {
     "- [Teachers](/teachers): public teacher profiles. Families can ask for a female teacher; Admissions confirms the language and who is available.",
     "- [About the college](/about)",
     "- [Free printable Quran trackers](/free-quran-learning-resources): 30-day Ramadan tracker, weekly Hifz tracker, Noorani Qaida log and Makharij pairs, free for non-commercial teaching.",
+    ...(postSlugs.has("makharij-explained-for-beginners") ? ["- [Makharij chart with a letter finder](/blog/makharij-explained-for-beginners#find-a-letter): choose an Arabic letter to see where it is formed, what it does in the rules of Tajweed and a word from the Quran."] : []),
     "- [Editorial standards](/editorial-standards): who writes the articles, how Quran and hadith references are checked, AI use, reviews and corrections.",
     "- [Contact the college](/contact)", "",
     // Facts the public pages already state, so an assistant can answer without guessing.

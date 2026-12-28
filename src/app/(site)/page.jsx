@@ -11,6 +11,7 @@ import { PriceList } from "@/components/site/pricing-cards";
 import { getQuranCourses, getFaqs, getPlans, getPosts, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { SITE_URL } from "@/lib/config";
 import { truncate } from "@/lib/format";
+import { fullReviews } from "@/lib/review-topics";
 import { normalizeSeoSettings } from "@/lib/search-settings";
 import { CmsPageSchema } from "@/components/site/custom-code";
 
@@ -158,7 +159,7 @@ export default async function HomePage() {
           <div className="page-wrap">
             <SectionHeading title="What families say" intro="Reviews sent through our website and shown with each reviewer’s permission (first name only)." />
             <div className="mt-9">
-              <Testimonials items={testimonials.slice(0, 9)} swipe />
+              <Testimonials items={fullReviews(testimonials, 9)} swipe />
             </div>
             <p className="mt-3">Already learning with us? <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/reviews">Share your experience</Link></p>
           </div>

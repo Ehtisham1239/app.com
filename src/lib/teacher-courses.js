@@ -10,6 +10,9 @@ const RULES = [
   [/hadith|islamic studies/i, "/courses/hadith-translation", "Hadith and Islamic studies"],
 ];
 
+/** The teachers whose profile names this course, in the order of the teachers page. */
+export const courseTeachers = (slug, teachers) => (teachers ?? []).filter((teacher) => teacherCourses(teacher).some(({ href }) => href === `/courses/${slug}`));
+
 export function teacherCourses(teacher) {
   const text = [teacher?.headline, ...(teacher?.specialties || [])].filter(Boolean).join(" ");
   const seen = new Set();

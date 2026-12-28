@@ -1,4 +1,5 @@
 export const PRACTICE_GUIDES = {
+  letters: { label: "See where each Arabic letter is formed", href: "/blog/makharij-explained-for-beginners#find-a-letter" },
   vocabulary: { label: "Learn eighteen small words of the Quran", href: "/blog/arabic-for-quran-readers#section-eighteen-words-you-will-meet-again-and-again" },
   siblings: { label: "See a sample timetable for siblings", href: "/blog/family-quran-learning-multiple-children#section-a-timetable-with-one-laptop" },
   pronunciation: { label: "Practise two similar Arabic sounds", href: "/blog/makharij-explained-for-beginners#section-what-to-do-when-and-sound-alike" },

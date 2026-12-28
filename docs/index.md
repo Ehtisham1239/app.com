@@ -23,11 +23,13 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 
 - [[lead-sync]] -- durable outbox delivering leads to HighLevel and admissions email
 - [[tracking]] -- Google tags, consent, and how a saved lead is counted once
+- [[trial-form]] -- what the trial form asks and sends, what its address can fill in, and the floating buttons
 - [[academic-subjects]] -- academic tuition category, its page and what it must not claim
 - [[assistant-facts]] -- /llms-full.txt facts file that trains the Hatchium chatbot
 - [[rich-tables]] -- tables, links and Arabic inside CMS text, and how they fit a phone
 - [[tajweed-colours]] -- how the Quran examples in the Tajweed guides get their colours, and how the rules were checked
 - [[lesson-plates]] -- the drawn charts and covers, and how to change or add one
+- [[letter-finder]] -- the letters to tap in the makharij guide: data, drawing and tests
 - [[site-look]] -- the board, the paper and the gold rules; which picture a page shows; reviews and the place search
 - [[site-voice]] -- how the site's words and articles are written, where each text lives, the eight categories and which phrases a page must keep
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
@@ -48,6 +50,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[mcp-servers]] -- free project MCP server (Chrome DevTools) for the SEO agent, and why paid ones are left out
 - [[meta-description-audit]] -- Bing title/description length audit and where each kind of description is fixed
 - [[package-updates]] -- how to take a security update safely, and what looks broken but is not
+- [[change-notices]] -- how Bing (IndexNow) and Google (WebSub) hear about changed pages
 - [[live-audit]] -- the read-only audit of the live site after each merge, and why a red run needs reading
 - [[semrush-export-triage]] -- which Semrush issues are real on this site, which are owner decisions, and the bare-domain redirect
 
