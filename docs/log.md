@@ -60,3 +60,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-28: [[site-voice]] (one main page for each search) and [[public-links]] updated; two articles (most common words, classes near me); new checkpoint `docs/brain/CHK-017`, release evidence in `CHK-016`
 
 - 2026-12-28: added [[trial-form]] (notes, `?teacher=`, the floating buttons on phones), [[letter-finder]] (letters to tap in the makharij guide) and [[change-notices]] (IndexNow every day, WebSub for Google); [[site-look]], [[public-links]] and [[package-updates]] updated; new checkpoint `docs/brain/CHK-018`
+
+- 2026-12-29: [[change-notices]] (the first visit after a change with SQL still gets the old copy) and [[live-audit]] (machines that get no answer in the middle of a run) updated; release evidence in `docs/brain/CHK-018`

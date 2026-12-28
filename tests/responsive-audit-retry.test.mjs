@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gotoWithRetry } from "../scripts/responsive-audit.mjs";
+import { gotoWithRetry, MachineLeftOut, pageLoader } from "../scripts/responsive-audit.mjs";
 
 const response = (status) => ({ status: () => status });
 
@@ -86,4 +86,26 @@ test('responsive navigation keeps a persistent 504 as a failure', async () => {
   const result = await gotoWithRetry(page, 'https://example.com', { retryDelays: [10, 20] });
   assert.equal(result.status(), 504);
   assert.equal(calls, 3);
+});
+
+test("the audit stops when three pages in a row give no usable answer, and says what the last one did", async () => {
+  // One entry per page: a status, an error, or [status, milliseconds].
+  const run = async (pages) => {
+    let clock = 0; const lines = [];
+    const load = pageLoader({
+      log: (line) => lines.push(line), now: () => clock,
+      goto: async () => { const [answer, took] = [pages.shift()].flat(); clock += took ?? 900; if (answer instanceof Error) throw answer; return response(answer); },
+    });
+    const statuses = [];
+    try { while (pages.length) statuses.push((await load({ async waitForTimeout() {} }, "https://example.com/a"))?.status() ?? null); }
+    catch (error) { return { statuses, lines, stopped: error instanceof MachineLeftOut ? error.message : error }; }
+    return { statuses, lines, stopped: false };
+  };
+  assert.deepEqual(await run([200, 200, 404, 200]), { statuses: [200, 200, 404, 200], lines: [], stopped: false });
+  const refused = new Error("page.goto: net::ERR_CONNECTION_TIMED_OUT\nCall log: …");
+  const blocked = await run([200, 429, refused, [200, 37_000], 200]);
+  assert.deepEqual(blocked.statuses, [200, 429, null]);
+  assert.match(blocked.stopped, /^3 pages in a row gave no usable answer, the last one https:\/\/example\.com\/a: slow \(37 s\)$/);
+  assert.deepEqual(blocked.lines.map((line) => line.replace("https://example.com/a: ", "")), ["HTTP 429 after every retry (1 s)", "page.goto: net::ERR_CONNECTION_TIMED_OUT (1 s)", "slow (37 s)"]);
+  assert.equal((await run([refused, refused, 200, refused, refused, 200])).stopped, false, "a page that opens starts the count again");
 });
