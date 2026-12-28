@@ -117,13 +117,13 @@ test("priority country hubs remain indexable while city pages stay noindex by de
 test("robots explicitly permits Perplexity search crawling on public pages and blocks private routes", async () => {
   const { default: robots } = await import("../src/app/robots.js");
   const config = robots();
-  const perplexity = config.rules.find((rule) => rule.userAgent === "PerplexityBot");
-  const wildcard = config.rules.find((rule) => rule.userAgent === "*");
+  const perplexity = config.rules.find((rule) => [].concat(rule.userAgent).includes("PerplexityBot"));
+  const wildcard = config.rules.find((rule) => [].concat(rule.userAgent).includes("*"));
   assert.ok(perplexity);
   assert.ok(perplexity.allow.includes("/"));
-  for (const path of ["/admin", "/auth", "/api/", "/parents"]) assert.ok(perplexity.disallow.includes(path), path);
+  for (const path of ["/admin", "/auth/", "/api/", "/parents"]) assert.ok(perplexity.disallow.includes(path), path);
   assert.ok(wildcard.allow.includes("/"));
-  for (const path of ["/admin", "/auth", "/api/", "/parents"]) assert.ok(wildcard.disallow.includes(path), path);
+  for (const path of ["/admin", "/auth/", "/api/", "/parents"]) assert.ok(wildcard.disallow.includes(path), path);
 });
 
 test("free-trial benefits render once and avoid an absolute data-sharing promise", async () => {
