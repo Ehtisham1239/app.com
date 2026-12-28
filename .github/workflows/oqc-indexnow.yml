@@ -1,15 +1,18 @@
-name: OQC IndexNow weekly notification
+name: OQC change notifications
 
 # Tells IndexNow search engines (Bing, Yandex, Seznam, Naver) about public pages
-# changed in the last 7 days, using scripts/indexnow.mjs and all its checks
-# (sitemap-listed, 200, indexable, self-canonical). Google does not use IndexNow.
+# that changed, using scripts/indexnow.mjs and all its checks (sitemap-listed, 200,
+# indexable, self-canonical): every day the changes of the last two days, on Mondays of
+# the last 7, so a run that GitHub skips or starts late is made up for. Google does not use
+# IndexNow; it hears through WebSub that the article feed changed (scripts/websub.mjs).
 on:
   schedule:
-    - cron: "17 3 * * 1" # Mondays 03:17 UTC (08:17 PKT)
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC (08:17 PKT): the last 7 days
+    - cron: "17 3 * * 0,2-6" # every other day: the last 2 days
   workflow_dispatch:
     inputs:
       submit:
-        description: "Send to IndexNow (unticked = dry run)"
+        description: "Send to IndexNow and to the feed hub (unticked = dry run)"
         type: boolean
         default: false
       paths:
@@ -52,6 +55,7 @@ jobs:
         if: steps.reach.outputs.reachable == 'yes'
         env:
           EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
           SUBMIT: ${{ inputs.submit }}
           PATHS: ${{ inputs.paths }}
           # Retry page checks that fail before any response; the IndexNow POST is never retried.
@@ -65,8 +69,21 @@ jobs:
             read -ra targets <<< "$PATHS"
             node scripts/indexnow.mjs "${targets[@]}" "${flags[@]}"
           else
-            node scripts/indexnow.mjs --recent-days=7 "${flags[@]}"
+            days=7
+            if [ "$EVENT_NAME" = "schedule" ] && [ "$SCHEDULE" != "17 3 * * 1" ]; then days=2; fi
+            node scripts/indexnow.mjs --recent-days="$days" "${flags[@]}"
           fi
+
+      - name: Tell the feed hub, which passes it on to Google
+        if: steps.reach.outputs.reachable == 'yes'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SUBMIT: ${{ inputs.submit }}
+        run: |
+          flags=()
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$SUBMIT" = "true" ]; then flags+=(--submit); fi
+          if [ "$EVENT_NAME" = "schedule" ]; then flags+=(--recent-days=2); fi
+          node scripts/websub.mjs "${flags[@]}"
 
   # Some GitHub machines cannot connect to the host at all. Another one runs the same steps, and fails if it cannot either.
   notify-second-machine:

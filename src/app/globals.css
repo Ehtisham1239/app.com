@@ -445,7 +445,7 @@
 }
 
 @media print {
-  .site-header, .site-announcement, .site-footer, [data-article-tools], [aria-label="Analytics preferences"], body > button, .article-sidebar, [data-article-related], [data-article-cta] { display: none !important; }
+  .site-header, .site-announcement, .site-footer, [data-article-tools], [aria-label="Analytics preferences"], body > button, .article-toc, .article-sidebar, [data-article-related], [data-article-cta] { display: none !important; }
   .article-layout { display: block; padding-block: 1rem; }
   .article-print-source { display: block !important; overflow-wrap: anywhere; }
   .article-body { max-width: none; }
@@ -588,6 +588,11 @@ main input:not([type="checkbox"]):not([type="radio"]), main select, main textare
 /* The marketing question sits above the trial bar, so the bar stays usable before a choice is made. */
 @media (max-width: 1023px) {
   .mobile-action-bar[data-shown="true"] ~ .marketing-question { bottom: calc(3.45rem + max(.6rem, env(safe-area-inset-bottom))); }
+}
+
+/* While a form is on a phone's screen the chat launcher (a third-party widget) steps off its fields and its send button. */
+@media (max-width: 639px) {
+  html[data-form-on-screen] #nf-bubble { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 }
 
 /* Phones: card rows scroll sideways with snapping instead of stacking into a very long page. */

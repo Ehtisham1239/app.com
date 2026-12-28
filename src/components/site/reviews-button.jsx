@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Loader2, MessageCircle } from "@/components/site/icons";
+import { Loader2, Star } from "@/components/site/icons";
 
 // The form lives in its own chunk: fetched on first intent and reused afterwards.
 let formChunk = null;
@@ -50,7 +50,8 @@ export function ReviewsButton({ config, consentText }) {
   const trigger = (
     <>
       <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mushaf-900 text-gold-300" aria-hidden="true">
-        <MessageCircle className="size-[1.1rem]" />
+        {/* A star, because two chat buttons already float on the right (28 Dec 2026). */}
+        <Star className="size-[1.1rem] fill-current" />
       </span>
       {/* Phones: icon only, so it does not cover content next to the action bar; the text stays for screen readers. */}
       <span className="flex min-w-0 flex-col leading-tight max-lg:sr-only">

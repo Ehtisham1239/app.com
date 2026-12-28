@@ -37,6 +37,7 @@ export default async function TeacherPage({ params }) {
   // Every other public teacher, so each profile is linked from all the rest.
   const others = (await getTeachers()).filter((x) => x.slug && x.slug !== t.slug);
   const first = t.display_name.split(" ").slice(-1)[0];
+  const trialHref = `/free-trial?${new URLSearchParams({ teacher: t.slug })}`;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Teachers", path: "/teachers" }, { name: t.display_name, path: `/teachers/${t.slug}` }], SITE_URL)) }} />
@@ -59,7 +60,7 @@ export default async function TeacherPage({ params }) {
           )}
           <h2>How lessons with {first} work</h2>
           <p>Every lesson is live and one-to-one over video, so {first} listens to each learner read and corrects mistakes as they happen. You agree regular class times with our coordinator, and lessons can be arranged for children or adults{t.languages?.length ? `, taught in ${t.languages.join(", ").replace(/,([^,]*)$/, " or$1")}` : ""}.</p>
-          <p>To learn with {first}, book a free trial and write “{t.display_name}” in the notes. The trial lasts 3 days and the Weekend plan is excluded. The coordinator confirms availability, timings and fees before you enrol.</p>
+          <p>To learn with {first}, <Link href={trialHref} className="font-semibold">ask for {t.display_name} on the trial form</Link>. The name goes with your request, and the coordinator checks whether {first} is free at your hour. The trial lasts 3 days and the Weekend plan is excluded. You hear about timings and fees before you enrol.</p>
           {courses.length > 0 && (
             <>
               <h2>Courses {first} teaches</h2>
@@ -80,8 +81,8 @@ export default async function TeacherPage({ params }) {
           )}
           <div className="surface p-6">
             <h2 className="text-xl font-bold text-mushaf-900">Learn with {first}</h2>
-            <p className="mt-2 text-ink-soft">Request this teacher in your free-trial booking notes.</p>
-            <Link href="/free-trial" className="btn btn-primary mt-4 w-full">
+            <p className="mt-2 text-ink-soft">The form carries {t.display_name}’s name, so the coordinator knows whom to ask first.</p>
+            <Link href={trialHref} className="btn btn-primary mt-4 w-full">
               Register for free
             </Link>
             <Link href="/trial-video" className="mt-3 block text-center text-sm text-leaf-700 underline">Watch the 15-second trial guide</Link>

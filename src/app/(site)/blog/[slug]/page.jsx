@@ -7,6 +7,8 @@ import { contentMetadata, publicImageUrl } from "@/lib/seo-metadata";
 import { articleNavigation } from "@/lib/article-navigation";
 import { articleResources, hubForPost, relatedArticles } from "@/lib/article-resources";
 import { ArticleTools } from "@/components/site/article-tools";
+import { ArticleLetterFinder } from "@/components/site/article-letter-finder";
+import { LETTER_FINDER } from "@/lib/makharij";
 import { articleDates, articleAuthor, authorPath, blogPosting } from "@/lib/blog-seo";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
@@ -66,6 +68,9 @@ export default async function PostPage({ params }) {
     : "/free-trial#trial-form";
   const text = markArabic(cleanHtml(post.body_html));
   const { html, headings } = articleNavigation(linkSources(colourTajweed(text, post.slug)));
+  // The guide to makharij answers first, then lets the reader tap a letter; the sections follow.
+  const finderAt = post.slug === LETTER_FINDER.slug ? html.search(/<h2\b/) : -1;
+  const contents = finderAt > 0 ? [{ id: LETTER_FINDER.id, title: LETTER_FINDER.title }, ...headings] : headings;
   const visual = { src: post.cover_url, alt: post.cover_alt }, dates = articleDates(post), author = articleAuthor(post.author_name);
   const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Articles", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }];
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I read your article and would like to book a free trial.");
@@ -85,26 +90,9 @@ export default async function PostPage({ params }) {
           <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-soft"><Link href={authorPath(post.author_name)} rel="author" className="underline underline-offset-4">{author.name}</Link>{dates.published && <span>Published <time dateTime={dates.published}>{formatDate(dates.published, "UTC")}</time></span>}{dates.showModified && <span>Updated <time dateTime={dates.modified}>{formatDate(dates.modified, "UTC")}</time></span>}{readingMinutes > 0 && <span>{readingMinutes} min read</span>}<Link href="/editorial-standards" className="underline underline-offset-4">How we write</Link></p>
         </PageHero>
         <div className="page-wrap article-layout">
-          <aside className="article-sidebar order-first min-w-0 lg:order-last" aria-label="Article navigation and learning resources">
-            {headings.length > 1 && <details className="article-toc px-5 py-3"><summary>In this article <span className="ml-auto mr-3 text-xs font-normal text-ink-soft">{headings.length} sections</span></summary><nav aria-label="In this article"><ol className="mt-2">{headings.map(heading => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}</ol></nav></details>}
-            <div className="article-learning-panel mt-5 rounded-lg bg-leaf-50 p-5">
-              <h2 className="mb-4 font-sans text-lg font-semibold">{resources.label}</h2>
-              {isAustraliaGuide ? (
-                <>
-                  <Link href="/locations/australia#australia-local-guide" className="article-resource">Find your Australian state, city and lesson time</Link>
-                  <Link href="/pricing?currency=AUD" className="article-resource">Compare estimated fees in AUD</Link>
-                </>
-              ) : (
-                <>
-                  {/* A country article links to its country page in plain words (owner, 27 Dec 2026). */}
-                  {market && COUNTRY_HUBS[market.slug] && <Link href={`/locations/${market.slug}`} className="article-resource">Online Quran classes in {COUNTRY_HUBS[market.slug].place}</Link>}
-                  {resources.links.map(link => <Link key={link.href} href={link.href} className="article-resource">{link.label}</Link>)}
-                </>
-              )}
-              <Link href={trialHref} className="btn btn-primary mt-3 w-full">Register for free</Link>
-            </div>
-          </aside>
           <div className="article-body min-w-0">
+          {/* The contents list stands with the text and the course panel after it, so on a phone the answer is not pushed down by links. */}
+          {contents.length > 1 && <details className="article-toc mb-8 max-w-[68ch] px-5 py-3"><summary>In this article <span className="ml-auto mr-3 text-xs font-normal text-ink-soft">{contents.length} sections</span></summary><nav aria-label="In this article"><ol className="mt-2">{contents.map(heading => <li key={heading.id}><a href={`#${heading.id}`}>{heading.title}</a></li>)}</ol></nav></details>}
           {quick && (
             <section aria-labelledby="quick-answer" className="mb-8 max-w-[68ch] rounded-lg bg-gold-50 p-5 sm:p-6">
               <h2 id="quick-answer" className="font-sans text-[1.15rem] font-bold text-mushaf-900">{quick.question}</h2>
@@ -113,7 +101,8 @@ export default async function PostPage({ params }) {
             </section>
           )}
           {post.excerpt && <p className="mb-8 max-w-[68ch] border-l-4 border-gold-500 pl-5 text-[1.12rem] leading-relaxed text-ink-soft">{post.excerpt}</p>}
-          <div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html }} />
+          {finderAt > 0 && <><div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(0, finderAt) }} /><ArticleLetterFinder /></>}
+          <div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: finderAt > 0 ? html.slice(finderAt) : html }} />
           {post.tags?.length > 0 && (
             <ul className="mt-10 flex flex-wrap gap-2">
               {post.tags.map((t) => (
@@ -130,6 +119,24 @@ export default async function PostPage({ params }) {
           </section>
           <p className="article-print-source hidden">Online Quran College · {SITE_URL}/blog/{post.slug}</p>
           </div>
+          <aside className="article-sidebar min-w-0" aria-label="Courses and free trial">
+            <div className="article-learning-panel rounded-lg bg-leaf-50 p-5">
+              <h2 className="mb-4 font-sans text-lg font-semibold">{resources.label}</h2>
+              {isAustraliaGuide ? (
+                <>
+                  <Link href="/locations/australia#australia-local-guide" className="article-resource">Find your Australian state, city and lesson time</Link>
+                  <Link href="/pricing?currency=AUD" className="article-resource">Compare estimated fees in AUD</Link>
+                </>
+              ) : (
+                <>
+                  {/* A country article links to its country page in plain words (owner, 27 Dec 2026). */}
+                  {market && COUNTRY_HUBS[market.slug] && <Link href={`/locations/${market.slug}`} className="article-resource">Online Quran classes in {COUNTRY_HUBS[market.slug].place}</Link>}
+                  {resources.links.map(link => <Link key={link.href} href={link.href} className="article-resource">{link.label}</Link>)}
+                </>
+              )}
+              <Link href={trialHref} className="btn btn-primary mt-3 w-full">Register for free</Link>
+            </div>
+          </aside>
         </div>
       </article>
       {more.length > 0 && (

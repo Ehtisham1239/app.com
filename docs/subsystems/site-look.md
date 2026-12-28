@@ -2,7 +2,7 @@
 title: How the site looks, and where its pictures come from
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-28
 sources:
   - code: src/app/globals.css
   - code: src/lib/covers.js
@@ -12,6 +12,7 @@ sources:
   - code: src/components/site/place-clock.jsx
   - code: src/components/site/hero.jsx
   - code: src/lib/review-topics.js
+  - code: src/lib/teacher-courses.js
   - code: src/lib/place-search.js
   - code: public/usa-quran-classes/index.html
   - code: public/usa-state-pages/state-pages.css
@@ -70,7 +71,16 @@ A teacher without a photograph is shown by the first letter of the name.
 
 Families can tap topics in the review form instead of writing. `splitReview` separates those words, and the page lists them as
 "Liked most". Only what a family wrote is set as a quotation. A long review opens with its first sentences, and the rest is
-one press away.
+one press away. Where a page shows only a few reviews (home, `/free-trial`, the Quran courses), `fullReviews` puts the ones written in
+whole sentences first and keeps the CMS order otherwise.
+
+A Quran course page also names the teachers whose profile lists the course (`courseTeachers` in `src/lib/teacher-courses.js`).
+
+## An article on a phone
+
+The answer comes first. The contents list stands closed above the text, and the panel with courses and the trial follows the article.
+Both used to stand before it, one and a half screens of links. On wide screens the panel is the right column. The makharij guide has
+the [[letter-finder]] after its first paragraph. The floating buttons are described in [[trial-form]].
 
 ## The search on /locations
 

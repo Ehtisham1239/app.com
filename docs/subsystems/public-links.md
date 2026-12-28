@@ -30,7 +30,7 @@ visitor points at, touches or focuses the link. `tests/navigation-link.test.mjs`
 > requests. Google renders a page on a very tall screen, so it sent all of them at once, and the server errors listed in
 > Search Console's crawl report were on those requests.
 
-Links to `/free-trial?country=…`, `?plan=…` and `?course=…` get `rel="nofollow"` from the same component. They open the
+Links to `/free-trial?country=…`, `?plan=…`, `?course=…` and `?teacher=…` get `rel="nofollow"` from the same component ([[trial-form]]). They open the
 one trial form with fields filled in, and search engines were fetching a copy for every country, city, plan and course.
 Every page also has a plain `/free-trial` link, which stays followable.
 

@@ -8,6 +8,7 @@ import { captureAttribution } from "@/lib/attribution";
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Send } from "@/components/site/icons";
 import { COUNTRIES } from "@/lib/constants";
+import { useQuietChat } from "@/components/site/use-quiet-chat";
 
 const SUBJECTS = ["Course enquiry", "Fees and payment", "Class timings", "Teacher request", "Existing student support", "Partnership", "Other"];
 
@@ -21,6 +22,7 @@ export function ContactForm({ id, consentText, alternateContact, careerSubject }
   const router = useRouter();
   const formRef = useRef(null);
   const submitting = useRef(false);
+  useQuietChat(formRef);
   const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", subject: careerSubject || SUBJECTS[0], role: "", qualification: "", skills: "", message: "", consent: false, website: "" });
   const [errors, setErrors] = useState({});
   const [state, setState] = useState({ sending: false, error: "" });

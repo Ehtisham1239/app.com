@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { CalendarCheck2, Clock3, HeartHandshake, ShieldCheck } from "@/components/site/icons";
 import { isTrialEligible } from "@/lib/trial-eligibility";
 
+const TRIAL_TITLE = "Free 3-day trial of online Quran classes";
+
 const PROMISES = [
   { icon: Clock3, title: "We contact you", text: "A coordinator writes to you on WhatsApp or by email and agrees a time." },
   { icon: HeartHandshake, title: "Ask for a female teacher", text: "Choose it on the form. Admissions checks who is free at your hour and in your language." },
@@ -49,8 +51,8 @@ export function TrialHeadingView({ eligible = true, planName, subjectName }) {
   return (
     <>
       {!eligible && <p className="eyebrow">{subjectName ? "Subject request" : "Package enquiry"}</p>}
-      <h1 id="trial-title" className="mt-2 text-[clamp(1.9rem,4.6vw,3rem)] leading-[1.1] text-mushaf-900">{eligible ? "Book a free 3-day trial" : `Enquire about ${subjectName || planName}`}</h1>
-      <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-mushaf-900/85">{eligible ? "Tell us what you or your child can read and when you’re free. A coordinator will then agree a time with you for your live one-to-one lessons." : subjectName ? "Send a request for this subject. Admissions confirms the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "This package has no free trial. Ask the coordinator about its times and terms before you enrol."}</p>
+      <h1 id="trial-title" className="mt-2 text-[clamp(1.9rem,4.6vw,3rem)] leading-[1.1] text-mushaf-900">{eligible ? TRIAL_TITLE : `Enquire about ${subjectName || planName}`}</h1>
+      <p className="mt-3 max-w-xl text-[1.02rem] leading-relaxed text-mushaf-900/85">{eligible ? "Live, with one teacher for one learner. Send the form and a coordinator agrees a time with you on WhatsApp or by email. No payment card needed." : subjectName ? "Send a request for this subject. Admissions confirms the tutor, the time, the fee and whether a trial class is available. Nothing is booked until admissions confirms it." : "This package has no free trial. Ask the coordinator about its times and terms before you enrol."}</p>
     </>
   );
 }
