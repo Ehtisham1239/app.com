@@ -10,8 +10,8 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 // https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/daylight-saving-time
 // https://www.alberta.ca/albertas-new-time-system-abt
 // https://www.gov.mb.ca/timechange/
-const PERMANENT_FROM = "2026-11-01";
-const PERMANENT_OFFSETS = { "America/Vancouver": -420, "America/Edmonton": -360, "America/Winnipeg": -300 };
+export const PERMANENT_FROM = "2026-11-01";
+export const PERMANENT_OFFSETS = { "America/Vancouver": -420, "America/Edmonton": -360, "America/Winnipeg": -300 };
 
 const clocks = new Map();
 function clock(ms, timeZone) {

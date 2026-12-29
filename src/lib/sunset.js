@@ -2,6 +2,7 @@
 // Maghrib begins at sunset. Times are rounded to five minutes and always shown as "about".
 import { CITY_COORDINATES } from "./city-coordinates.js";
 import { TIME_FACTS_YEAR } from "./location-time-facts.js";
+import { PERMANENT_FROM, PERMANENT_OFFSETS } from "./lesson-time.js";
 
 const rad = (degrees) => (degrees * Math.PI) / 180;
 const deg = (radians) => (radians * 180) / Math.PI;
@@ -42,11 +43,18 @@ function localMinutes(coordinates, clock, year, month, day) {
   return parts.hour * 60 + parts.minute + parts.second / 60 + (parts.day === day ? 0 : 1440);
 }
 const localClock = (timeZone) => new Intl.DateTimeFormat("en-GB", { timeZone, hourCycle: "h23", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" });
+// British Columbia, Alberta and Manitoba keep one clock all year since November 2026. A machine with older time-zone data
+// puts their winter sunsets an hour early, so the rule of the lesson planner counts here too (28 Dec 2026).
+function zoneOn(timeZone, year, month, day) {
+  const offset = PERMANENT_OFFSETS[timeZone];
+  if (offset === undefined || new Date(Date.UTC(year, month - 1, day)).toISOString() < PERMANENT_FROM) return timeZone;
+  return `Etc/GMT${offset < 0 ? "+" : "-"}${Math.abs(offset) / 60}`; // the sign of these zones is turned round
+}
 const toFive = (minutes) => Math.round(minutes / 5) * 5;
 
 /** Local clock minutes after midnight, rounded to five, or null where the sun does not set. */
 export function sunsetMinutes(coordinates, timeZone, year, month, day) {
-  const minutes = localMinutes(coordinates, localClock(timeZone), year, month, day);
+  const minutes = localMinutes(coordinates, localClock(zoneOn(timeZone, year, month, day)), year, month, day);
   return minutes === null ? null : toFive(minutes);
 }
 
@@ -93,7 +101,7 @@ export function citySunset(countrySlug, citySlug, timeZone, locale = "en-GB", ye
     const note = inRamadan ? (index === 1 ? "Ramadan is expected to begin" : "around the end of Ramadan") : "";
     return [{ date: longDate.format(new Date(Date.UTC(year, month - 1, day))), note, sunset: clockLabel(minutes), minutes, hint: lessonHint(minutes, inRamadan) }];
   });
-  const clock = localClock(timeZone);
+  const clock = localClock(zoneOn(timeZone, year, 1, 1));
   let earliest = null, latest = null;
   for (let n = 0; n < 365; n++) {
     const date = new Date(Date.UTC(year, 0, 1 + n));
