@@ -12,7 +12,7 @@ sources:
   - code: src/components/site/use-quiet-chat.js
   - code: src/components/site/whatsapp-float.jsx
   - code: src/components/site/reviews-button.jsx
-verified_at: 9e3defc
+verified_at: 2d0e2ef
 ---
 
 # The trial form, and the buttons that float around it

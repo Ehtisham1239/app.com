@@ -81,13 +81,34 @@ export async function gotoWithRetry(page, url, { retryDelays = RATE_LIMIT_RETRY_
   return response;
 }
 
-// Keep the existing full audit matrix, but pace requests so the audit does not
-// create its own rate-limit failures on the public production host.
-async function auditedGoto(page, url) {
-  const response = await gotoWithRetry(page, url);
-  await page.waitForTimeout(800);
-  return response;
+// In the middle of a run the host can stop answering one of GitHub's machines, or answer it very slowly, while the site is up for
+// everyone else. On 28 Dec 2026 three runs hung that way, all on Amazon's us-west-2 machines, until they were stopped after 45 minutes
+// without having printed a word. Three pages in a row without a usable answer therefore end the run with a warning.
+export class MachineLeftOut extends Error {}
+
+export function pageLoader({ goto = gotoWithRetry, slowMs = 20_000, limit = 3, now = () => performance.now(), log = console.log } = {}) {
+  let inARow = 0;
+  return async (page, url) => {
+    const started = now();
+    let response = null, problem = "";
+    try {
+      response = await goto(page, url);
+      if (RETRYABLE_STATUSES.has(response?.status())) problem = `HTTP ${response.status()} after every retry`;
+    } catch (error) {
+      problem = String(error.message).split("\n")[0];
+    }
+    const seconds = Math.round((now() - started) / 1000);
+    if (!problem && seconds * 1000 > slowMs) problem = "slow";
+    inARow = problem ? inARow + 1 : 0;
+    if (problem) log(`${url}: ${problem} (${seconds} s)`);
+    if (inARow >= limit) throw new MachineLeftOut(`${limit} pages in a row gave no usable answer, the last one ${url}: ${problem} (${seconds} s)`);
+    // Pace the requests, so the audit does not cause its own rate-limit failures on the public production host.
+    await page.waitForTimeout(800);
+    return response;
+  };
 }
+
+const auditedGoto = pageLoader();
 
 async function auditTableResponsiveness(page, width, failures) {
   const report = await page.evaluate(() => {
@@ -215,6 +236,24 @@ async function main() {
   if (shots) mkdirSync(shots, { recursive: true });
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
   const failures = [];
+  try {
+    const checks = await audit(browser, failures);
+    console.log(`Responsive audit: ${checks} checks on ${base} (${PAGES.length} pages × ${WIDTHS.length} widths, ${DEVICE_PAGES.length} pages on ${DEVICE_PROFILES.length} device profiles, hreflang on ${HUBS.length} hubs, ${CITY_PAGES.length} city-page checks)`);
+  } catch (error) {
+    if (!(error instanceof MachineLeftOut)) throw error;
+    console.log(`::warning title=The live site stopped answering this machine::${error.message}. The rest was not checked here. If production-smoke passes, the site is up; run this job again.`);
+    // What this machine could not load is not a finding about the page.
+    const unanswered = /: HTTP (undefined|429|502|503|504)$/;
+    failures.splice(0, failures.length, ...failures.filter((failure) => !unanswered.test(failure)));
+    if (!failures.length) return;
+  } finally {
+    await browser.close();
+  }
+  if (failures.length) { console.log(`FAIL (${failures.length}):\n- ${failures.join("\n- ")}`); process.exit(1); }
+  console.log("PASS: no sideways scrolling at any width; hreflang as expected; city pages stay on their own address");
+}
+
+async function audit(browser, failures) {
   let checks = 0;
   for (const width of WIDTHS) {
     const context = await blockAnalytics(await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 768, hasTouch: width < 768, deviceScaleFactor: 1 }));
@@ -236,6 +275,7 @@ async function main() {
       if (width === 390 && shots) await page.screenshot({ path: `${shots}/${(path.replace(/\//g, "_") || "_home")}-390.png`, fullPage: true });
     }
     await context.close();
+    console.log(`${width}px done after ${Math.round(performance.now() / 1000)} s`);
   }
   // Real browser device descriptors complement width-only desktop checks.
   // These exercise iOS Safari-like and Android touch/mobile viewports.
@@ -267,10 +307,7 @@ async function main() {
     checks++;
     if (new URL(page.url()).pathname !== hub) failures.push(`${path}: landed on ${new URL(page.url()).pathname}, expected ${hub}`);
   }
-  await browser.close();
-  console.log(`Responsive audit: ${checks} checks on ${base} (${PAGES.length} pages × ${WIDTHS.length} widths, ${DEVICE_PAGES.length} pages on ${DEVICE_PROFILES.length} device profiles, hreflang on ${HUBS.length} hubs, ${CITY_PAGES.length} city-page checks)`);
-  if (failures.length) { console.log(`FAIL (${failures.length}):\n- ${failures.join("\n- ")}`); process.exit(1); }
-  console.log("PASS: no sideways scrolling at any width; hreflang as expected; city pages stay on their own address");
+  return checks;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
