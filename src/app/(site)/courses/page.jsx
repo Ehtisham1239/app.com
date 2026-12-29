@@ -2,6 +2,7 @@ import { contentMetadata } from "@/lib/seo-metadata";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageHero } from "@/components/site/chrome";
 import CourseFinder from "@/components/site/course-finder";
+import { PracticeBox } from "@/components/site/article-practice";
 import { CourseCard, CoursesGrid, CtaBand } from "@/components/site/sections";
 import { getAcademicCourses, getQuranCourses, getSettings } from "@/lib/site-data";
 import { whatsappLink } from "@/lib/format";
@@ -79,6 +80,13 @@ export default async function CoursesPage() {
           </ul>
         </div>
       </section>}
+      <section id="check-your-level" className="page-wrap scroll-mt-24 pt-11 sm:pt-16" aria-labelledby="check-your-level-title">
+        <div className="max-w-[44rem]">
+          <h2 id="check-your-level-title" className="text-2xl text-mushaf-900 sm:text-3xl">Not sure? Check it in five short steps</h2>
+          <p className="mt-3 text-ink-soft">Read aloud and compare. The first step that doesn’t go well shows you where to begin.</p>
+          <div className="mt-5"><PracticeBox tool="start" path="/courses" /></div>
+        </div>
+      </section>
       <section id="all-courses" className="page-wrap scroll-mt-24 py-11 sm:py-16" aria-labelledby="all-courses-title">
         <h2 id="all-courses-title" className="mb-6 text-2xl text-mushaf-900 sm:text-3xl">All online Quran courses</h2>
         {goals.length ? <CourseFinder goals={goals} entries={entries} /> : <CoursesGrid courses={courses} />}

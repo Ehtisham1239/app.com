@@ -27,6 +27,12 @@ Hub: [[000-OQC-SEO-Hub]] · how-to: [[article-practice]], [[letter-finder]], [[t
 - The calculator gives every number of the article's own three tables.
 - Each tool was used by tapping at 360, 390 and 1280 pixels.
 
+**Production verified** (29 December 2026, commit `ecc245a`, #551)
+- The titles were changed at 04:35 UTC with a check of all eleven rows; the code was live at 04:37 UTC.
+- On the live site: 196 pages answer 200, 388 internal links and 1,265 links with `#` find their place, no picture is missing. Every tool
+  was used by tapping at 390 pixels and gave the tested answers.
+- The change notices for twelve addresses were accepted (IndexNow 200, WebSub 204).
+
 **Needs a person**
 - A Tajweed teacher of the college plays one round of each quiz and reads the reasons.
 

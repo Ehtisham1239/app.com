@@ -49,7 +49,7 @@ export default async function Page() {
       </nav>
       <section id="course-comparison" aria-labelledby="course-comparison-heading" className="scroll-mt-28 py-10">
         <h2 id="course-comparison-heading" className="text-3xl">Which Quran course should I start with?</h2>
-        <p className="mt-4 max-w-3xl text-ink-soft">If the Arabic letters are new to you, start with Noorani Qaida. If you know them already, Quran reading with Tajweed is usually the next step, and Hifz comes after that. Arabic and translation are about understanding what you read. If you are not sure, a teacher will hear you read in the trial and tell you where to begin.</p>
+        <p className="mt-4 max-w-3xl text-ink-soft">If the Arabic letters are new to you, start with Noorani Qaida. If you know them already, Quran reading with Tajweed is usually the next step, and Hifz comes after that. Arabic and translation are about understanding what you read. If you are not sure, <Link prefetch={false} className="font-semibold text-leaf-700 underline" href="/courses#check-your-level">check it in five short steps</Link>, or let a teacher hear you in the trial.</p>
         {courseChoices.length > 0 && <div role="region" aria-label="Quran course comparison" tabIndex={0} className="article-table-scroll">
           <table className="w-full min-w-[36rem] text-left">
             <caption className="sr-only">Compare your starting point with the focus of each available Quran course</caption>

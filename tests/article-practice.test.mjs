@@ -9,6 +9,8 @@ import { LETTER_TESTS, TEST_LETTERS, letterAnswer } from "../src/lib/practice/le
 import { PHRASES, QUIZZES, RULES, SIGNS, SIGN_MEANINGS } from "../src/lib/practice/quiz.js";
 import { SURAHS, pagePlace, surahPlace } from "../src/lib/practice/juz-finder.js";
 import { duration, readingTime } from "../src/lib/practice/reading-time.js";
+import { GOALS, PACES, hifzTime, juzWords, revisionADay, span } from "../src/lib/practice/hifz-time.js";
+import { START_RESULTS, START_STEPS } from "../src/lib/practice/start-check.js";
 import { JUZ_STARTS } from "../src/lib/juz.js";
 import { noonRule, tajweed } from "../src/lib/tajweed.js";
 import { FORM_LETTER } from "./helpers/plain-words.mjs";
@@ -16,22 +18,23 @@ import { FORM_LETTER } from "./helpers/plain-words.mjs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const folder = new URL("../supabase/migrations/", import.meta.url), files = readdirSync(folder).sort();
 const guides = files.map((file) => read(`supabase/migrations/${file}`)).join("\n");
-const TITLES = read("supabase/migrations/20261229090000_titles_for_the_tests.sql");
+const TITLES = read("supabase/migrations/20261229090000_titles_for_the_tests.sql"), MORE = read("supabase/migrations/20261229110000_where_to_start_and_hifz_time.sql");
+const titleRows = (sql) => [...sql.matchAll(/\('([a-z-]+)', '([^']+)', '([^']+)',\s*'([^']+)'\)/g)].map(([, slug, before, title, description]) => ({ slug, before, title, description }));
 const GROUPS = { ikhfa: 15, izhar: 6, idgham: 6, qalqalah: 5, heavy: 7, sun: 14 };
 
 test("every tool belongs to a published guide and has a place, a heading and a link of its own", () => {
-  assert.equal(Object.keys(ARTICLE_PRACTICE).length, 11);
+  assert.equal(Object.keys(ARTICLE_PRACTICE).length, 13);
   const wrapper = read("src/components/site/article-practice.jsx"), practicePage = read("src/app/(site)/quran-study/page.jsx");
   for (const [slug, { tool, set, id, title, invite, before }] of Object.entries(ARTICLE_PRACTICE)) {
     assert.ok(guides.includes(`'${slug}'`), slug); assert.ok(Number.isInteger(before) && before >= 0 && before <= 6, slug);
-    assert.match(wrapper, new RegExp(`${tool}: dynamic\\(\\(\\) => import\\(`)); assert.ok({ letters: LETTER_TESTS, quiz: QUIZZES }[tool]?.[set] || ["juz", "time"].includes(tool), slug);
+    assert.match(wrapper, new RegExp(`${tool}: dynamic\\(\\(\\) => import\\(`)); assert.ok({ letters: LETTER_TESTS, quiz: QUIZZES }[tool]?.[set] || ["juz", "time", "hifz", "start"].includes(tool), slug);
     for (const words of [title, invite]) assert.doesNotMatch(words, FORM_LETTER, slug);
     if (slug !== "iqlab-letter-and-examples") assert.ok(practicePage.includes(`"/blog/${slug}#${id}"`), `${slug} on the practice page`);
   }
   const page = read("src/app/(site)/blog/[slug]/page.jsx");
   assert.match(page, /headings\.toSpliced\(practice\.before, 0, \{ id: practice\.id, title: practice\.title \}\)/); assert.match(page, /href=\{`#\$\{practice\.id\}`\}/);
   // The code of a tool is loaded by its guide only, and the letters use the font that the verse of the page has loaded already.
-  for (const file of ["letter-test", "quiz", "juz-finder", "reading-time"]) { const source = read(`src/components/site/practice/${file}.jsx`); assert.match(source, /aria-live="polite"/, file); assert.doesNotMatch(source, /className="[^"]*\barabic\b/, file); }
+  for (const file of ["letter-test", "quiz", "juz-finder", "reading-time", "hifz-time", "start-check"]) { const source = read(`src/components/site/practice/${file}.jsx`); assert.match(source, /aria-live="polite"/, file); assert.doesNotMatch(source, /className="[^"]*\barabic\b/, file); }
 });
 
 test("each letter test asks for the letters of its rule and gives the right reason", () => {
@@ -112,14 +115,46 @@ test("the calculator gives the numbers of the article's own tables", () => {
 });
 
 test("the search title of each guide promises the tool, and a title changed by staff stays", async () => {
-  const rows = [...TITLES.matchAll(/\('([a-z-]+)', '([^']+)', '([^']+)',\s*'([^']+)'\)/g)].map(([, slug, before, title, description]) => ({ slug, before, title, description }));
+  const rows = [...titleRows(TITLES), ...titleRows(MORE)];
   assert.deepEqual(rows.map(({ slug }) => slug).sort(), Object.keys(ARTICLE_PRACTICE).sort());
   for (const { slug, before, title, description } of rows) {
-    assert.ok(guides.includes(`'${before}'`), `${slug}: the title before`); assert.match(title, /Test|Quiz|Finder|Calculator/, slug); assert.ok(title.length <= 60, title); assert.ok(description.length >= 110 && description.length <= 160, slug); assert.doesNotMatch(description, FORM_LETTER);
+    assert.ok(guides.includes(`'${before}'`), `${slug}: the title before`); assert.match(title, /Test|Quiz|Finder|Calculator|Check/, slug); assert.ok(title.length <= 60, title); assert.ok(description.length >= 110 && description.length <= 160, slug); assert.doesNotMatch(description, FORM_LETTER);
   }
   const db = new PGlite();
-  await db.exec("create table public.blog_posts (slug text unique, locale text default 'en', seo_title text, seo_description text);");
+  await db.exec("create table public.blog_posts (slug text unique, locale text default 'en', seo_title text, seo_description text); create table public.courses (slug text primary key, description_html text);");
+  const links = [...MORE.matchAll(/\('(hifz-quran|noorani-qaida)', '([^']+)',\s*'([^']+)'\)/g)]; assert.equal(links.length, 2);
+  for (const [, slug, before] of links) { assert.ok(guides.includes(before), `${slug}: the link before`); await db.query("insert into public.courses values ($1, $2)", [slug, `<p>Before. ${before} After.</p>`]); }
   for (const { slug, before } of rows) await db.query("insert into public.blog_posts (slug, seo_title, seo_description) values ($1, $2, 'old')", [slug, slug === "quran-stop-signs" ? "Written by staff" : before]);
-  await db.exec(TITLES); await db.exec(TITLES);
+  for (const sql of [TITLES, MORE, TITLES, MORE]) await db.exec(sql);
+  for (const [, slug, , after] of links) { assert.equal((await db.query("select description_html as text from public.courses where slug = $1", [slug])).rows[0].text, `<p>Before. ${after} After.</p>`); const [, path, id] = after.match(/href="\/blog\/([a-z-]+)#([a-z-]+)"/); assert.equal(ARTICLE_PRACTICE[path].id, id); }
   for (const row of (await db.query("select * from public.blog_posts")).rows) { const want = rows.find(({ slug }) => slug === row.slug); assert.deepEqual([row.seo_title, row.seo_description], row.slug === "quran-stop-signs" ? ["Written by staff", "old"] : [want.title, want.description]); }
 });
+
+test("the Hifz calculator starts from the article's table and then takes the weeks off into account", () => {
+  const article = read("supabase/migrations/20261225234500_older_articles.sql"), row = (label) => article.match(new RegExp(`<tr><td>${label}</td><td>About (\\d+) weeks</td><td>About ([^<]+)</td></tr>`));
+  const months = (text) => { const years = Number(text.match(/^(\d+)/)[1]); return years * 12 + (/half/.test(text) ? 6 : Number(text.match(/and (\d+) months/)?.[1] || 0)); };
+  for (const { label, lines } of PACES) { const [, juz, whole] = row(label), time = hifzTime({ lines, days: 5 }); assert.equal(Math.round(time.juzInWeeks), Number(juz), label); assert.ok(Math.abs((time.weeks / 52) * 12 - months(whole)) <= 2, `${label}: ${span(time.weeks)} and ${whole}`); }
+  assert.equal(span(hifzTime({ lines: 5, days: 5 }).weeks), "7 years"); assert.equal(span(hifzTime({ lines: 5, days: 5, weeksOff: 8 }).weeks), "8 years and 3 months"); assert.equal(span(hifzTime({ lines: 5, days: 5, juz: 1 }).weeks), "12 weeks");
+  assert.deepEqual([span(1), span(26), span(27), span(52), span(104), span(121)], ["1 week", "26 weeks", "6 months", "12 months", "2 years", "2 years and 4 months"]);
+  assert.deepEqual([juzWords(3.5), juzWords(1), juzWords(0.5), juzWords(0)], ["3½ juz", "1 juz", "½ juz", "less than half a juz"]); assert.equal(revisionADay(3.5), 10);
+  assert.equal(hifzTime({ lines: 5, days: 0 }), null); assert.equal(hifzTime({ lines: 5, days: 5, weeksOff: 52 }), null); assert.equal(hifzTime({ lines: 15, days: 7, juz: 1 }).knownAfterAYear, 1); assert.ok(GOALS.every(({ juz }) => juz >= 1 && juz <= 30));
+});
+
+test("the starting check uses the article's samples and leads to courses and guides that exist", () => {
+  const article = read("supabase/migrations/20261225230000_article_rewrites.sql"), letters = (text) => text.replace(/<[^>]+>/g, "").replace(/[,\s]+/g, " ").trim();
+  const samples = [...article.matchAll(/<tr><td>([123])<\/td><td>(.*?)<\/td><td>Qaida, [^<]+<\/td><\/tr>/g)].map(([, , text]) => letters(text));
+  assert.deepEqual(START_STEPS.slice(0, 3).map(({ show }) => show), samples);
+  // Copied from the Quran text by a script on 29 Dec 2026 and compared with a second source.
+  assert.deepEqual(START_STEPS.slice(3).map(({ show, verse }) => [show, verse]), [["\u0648\u064e\u0646\u064e\u0645\u064e\u0627\u0631\u0650\u0642\u064f \u0645\u064e\u0635\u0652\u0641\u064f\u0648\u0641\u064e\u0629\u064c", "88:15"], ["\u0645\u0650\u0646 \u0634\u064e\u0631\u0651\u0650 \u0645\u064e\u0627 \u062e\u064e\u0644\u064e\u0642\u064e", "113:2"]]);
+  assert.equal(noonRule("ش"), "nasal"); assert.ok(LETTER_TESTS.ikhfa.letters.includes("ش") && LETTER_TESTS.qalqalah.letters.includes("ق"));
+  assert.deepEqual([...START_STEPS.map(({ stuck }) => stuck), "done"].sort(), Object.keys(START_RESULTS).sort());
+  for (const [key, { title, text, courses, more }] of Object.entries(START_RESULTS)) {
+    for (const words of [title, text]) assert.doesNotMatch(words, FORM_LETTER, key);
+    for (const [slug] of courses) assert.ok(["noorani-qaida", "quran-nazara", "hifz-quran", "quran-translation"].includes(slug), slug);
+    const [, slug, id] = more[1].match(/^\/blog\/([a-z-]+)(?:#([a-z-]+))?$/); assert.ok(guides.includes(`'${slug}'`), slug); if (id) assert.equal(ARTICLE_PRACTICE[slug].id, id);
+  }
+  // The trial form understands the short name of a course, and the page hands it over.
+  assert.match(read("src/components/site/quick-trial-form.jsx"), /c\.id === course \|\| \(c\.slug && c\.slug === course\)/); assert.match(read("src/app/(site)/free-trial/page.jsx"), /courses=\{courses\.map\(\(\{ id, slug, title \}\)/);
+  assert.match(read("src/app/(site)/courses/page.jsx"), /<section id="check-your-level"[\s\S]*?<PracticeBox tool="start"/); for (const page of ["page.jsx", "learn/page.jsx"]) assert.ok(read(`src/app/(site)/${page}`).includes('href="/courses#check-your-level"'), page);
+});
+

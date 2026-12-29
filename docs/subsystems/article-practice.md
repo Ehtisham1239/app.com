@@ -9,14 +9,16 @@ sources:
   - code: src/components/site/practice
   - code: src/app/(site)/blog/[slug]/page.jsx
   - code: src/app/(site)/quran-study/page.jsx
+  - code: src/app/(site)/courses/page.jsx
   - code: supabase/migrations/20261229090000_titles_for_the_tests.sql
-verified_at: 65f775c
+  - code: supabase/migrations/20261229110000_where_to_start_and_hifz_time.sql
+verified_at: ecc245a
 ---
 
 # Tests, quizzes and calculators inside the guides
 
-Eleven guides let the reader do something: tap the letters of a rule, name the rule in ten words from the Quran, say what a stop sign
-means, find the juz of a page or a surah, or work out how long the Quran takes at their own speed. A search result can give an answer
+Thirteen guides let the reader do something: tap the letters of a rule, name the rule in ten words from the Quran, say what a stop sign
+means, find the juz of a page or a surah, work out how long reading or Hifz takes at their own pace, or check where to begin. A search result can give an answer
 away. It cannot give the reader a test, so the search titles of these guides name the test.
 
 | Guide | Tool | Address |
@@ -26,6 +28,8 @@ away. It cannot give the reader a test, so the search titles of these guides nam
 | `quran-stop-signs` | eight signs | `#test-yourself` |
 | `how-many-juz-in-the-quran` | juz finder | `#find-your-juz` |
 | `how-long-does-it-take-to-read-the-quran` | reading-time calculator | `#your-own-time` |
+| `how-long-does-hifz-take-online` | Hifz calculator | `#your-hifz-time` |
+| `noorani-qaida-or-quran-reading`, and the page `/courses` | five things to read aloud: where to begin | `#check-your-level` |
 
 `/quran-study` lists them all right under its first screen (`PRACTICE` in its `page.jsx`), and `/llms.txt` names them. A new tool needs a
 line in both.
@@ -40,6 +44,16 @@ line in both.
 - **Loading**: every tool is a file of its own, loaded by its guide only (`article-practice.jsx`). The first round of a quiz is the same
   for everybody, because the server writes it into the page; the next rounds are mixed anew.
 - **Without JavaScript** the lesson, the chart and the examples are all there; only the tapping is missing.
+
+## The two that lead to a course
+
+- **Where to begin** (`start-check.js`): the reader reads aloud, compares with the reading in Latin letters, and stops at the first step
+  that does not go well. Each step has one result: the Qaida from the first page, from the short vowels or from its second half, Quran
+  reading, reading with the rules, or Hifz and translation. The first three samples are the ones of the article's table; change both
+  together. The button leads to the trial form with the course filled in ([[trial-form]]).
+- **Hifz time** (`hifz-time.js`): the table in the article counts five days a week and no breaks. The calculator begins with eight weeks a
+  year without new lines, so its first answer is longer than the table's, and a line under it says why.
+- `PracticeBox` puts a tool on a page that is not an article.
 
 ## Rules
 

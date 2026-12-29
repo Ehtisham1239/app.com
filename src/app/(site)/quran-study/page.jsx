@@ -6,7 +6,7 @@ import { contentMetadata } from "@/lib/seo-metadata";
 export const revalidate = 3600;
 export const metadata = contentMetadata(
   { title: "Quran Practice Tools: Tajweed Quizzes and a Juz Finder", seo_noindex: false },
-  { path: "/quran-study", description: "Free Quran practice tools: letter tests and a quiz for Tajweed, a juz finder, a reading-time calculator, and two apps for reading and listening at home." }
+  { path: "/quran-study", description: "Free Quran practice tools: letter tests and quizzes for Tajweed, a juz finder, calculators for reading and Hifz, and two apps for listening at home." }
 );
 
 const resources = [
@@ -36,8 +36,10 @@ const PRACTICE = [
   ["Find the five letters that echo: qalqalah", "/blog/qalqalah-letters#test-yourself"],
   ["Find the seven heavy letters", "/blog/heavy-letters-in-arabic#test-yourself"],
   ["Find the 14 sun letters", "/blog/sun-and-moon-letters#test-yourself"],
+  ["Where should I start? Five things to read aloud", "/blog/noorani-qaida-or-quran-reading#check-your-level"],
   ["Which juz is my page or surah in?", "/blog/how-many-juz-in-the-quran#find-your-juz"],
   ["How long will the whole Quran take me?", "/blog/how-long-does-it-take-to-read-the-quran#your-own-time"],
+  ["How long would my Hifz take?", "/blog/how-long-does-hifz-take-online#your-hifz-time"],
   ["Printable practice trackers", "/free-quran-learning-resources"],
 ];
 
@@ -47,8 +49,8 @@ export default function QuranStudyPage() {
     <>
       <PageHero
         path="/quran-study"
-        title="Quran reading and recitation practice at home"
-        intro="Short tests of our own, two apps for reading and listening, and a way to use ten minutes a day. They help you practise; a teacher still has to hear you."
+        title="Quran practice tools: short Tajweed quizzes, a juz finder and more"
+        intro="Test yourself on the letters and the rules, find the juz of any page, and work out how long your reading or your Hifz will take. They help you practise at home; a teacher still has to hear you."
       >
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/free-trial" className="btn btn-gold">Read with a teacher</Link>

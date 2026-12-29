@@ -92,7 +92,9 @@ function withAddress(current, params, { courses, touched }) {
   const zone = params.get("lesson_timezone");
   if (free("zone_choice") && zonesFor(next.country).includes(zone)) next.zone_choice = zone;
   const course = params.get("course");
-  if (free("course_id") && courses.some((c) => c.id === course)) next.course_id = course;
+  // The course by its number or by its short name, as in /courses/hifz-quran.
+  const chosen = courses.find((c) => c.id === course || (c.slug && c.slug === course));
+  if (free("course_id") && chosen) next.course_id = chosen.id;
   return next;
 }
 
