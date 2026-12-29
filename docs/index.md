@@ -30,6 +30,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[tajweed-colours]] -- how the Quran examples in the Tajweed guides get their colours, and how the rules were checked
 - [[lesson-plates]] -- the drawn charts and covers, and how to change or add one
 - [[letter-finder]] -- the letters to tap in the makharij guide: data, drawing and tests
+- [[article-practice]] -- the tests, quizzes, juz finder and calculator inside eleven guides: where they stand and where their words come from
 - [[site-look]] -- the board, the paper and the gold rules; which picture a page shows; reviews and the place search
 - [[site-voice]] -- how the site's words and articles are written, where each text lives, the eight categories and which phrases a page must keep
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip

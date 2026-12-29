@@ -8,6 +8,8 @@ import { articleNavigation } from "@/lib/article-navigation";
 import { articleResources, hubForPost, relatedArticles } from "@/lib/article-resources";
 import { ArticleTools } from "@/components/site/article-tools";
 import { ArticleLetterFinder } from "@/components/site/article-letter-finder";
+import { ArticlePractice } from "@/components/site/article-practice";
+import { ARTICLE_PRACTICE } from "@/lib/practice";
 import { LETTER_FINDER } from "@/lib/makharij";
 import { articleDates, articleAuthor, authorPath, blogPosting } from "@/lib/blog-seo";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
@@ -70,7 +72,9 @@ export default async function PostPage({ params }) {
   const { html, headings } = articleNavigation(linkSources(colourTajweed(text, post.slug)));
   // The guide to makharij answers first, then lets the reader tap a letter; the sections follow.
   const finderAt = post.slug === LETTER_FINDER.slug ? html.search(/<h2\b/) : -1;
-  const contents = finderAt > 0 ? [{ id: LETTER_FINDER.id, title: LETTER_FINDER.title }, ...headings] : headings;
+  // Some guides have a test or a calculator between two of their sections (src/lib/practice).
+  const practice = ARTICLE_PRACTICE[post.slug], practiceAt = practice ? ([...html.matchAll(/<h2\b/g)][practice.before]?.index ?? -1) : -1;
+  const contents = finderAt > 0 ? [{ id: LETTER_FINDER.id, title: LETTER_FINDER.title }, ...headings] : practiceAt > 0 ? headings.toSpliced(practice.before, 0, { id: practice.id, title: practice.title }) : headings;
   const visual = { src: post.cover_url, alt: post.cover_alt }, dates = articleDates(post), author = articleAuthor(post.author_name);
   const breadcrumbs = [{ name: "Home", path: "/" }, { name: "Articles", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }];
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I read your article and would like to book a free trial.");
@@ -101,8 +105,10 @@ export default async function PostPage({ params }) {
             </section>
           )}
           {post.excerpt && <p className="mb-8 max-w-[68ch] border-l-4 border-gold-500 pl-5 text-[1.12rem] leading-relaxed text-ink-soft">{post.excerpt}</p>}
+          {practiceAt > 0 && <p className="-mt-3 mb-8"><a href={`#${practice.id}`} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{practice.invite}</a></p>}
+          {practiceAt > 0 && <><div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(0, practiceAt) }} /><ArticlePractice practice={practice} path={`/blog/${post.slug}`} /></>}
           {finderAt > 0 && <><div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(0, finderAt) }} /><ArticleLetterFinder /></>}
-          <div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: finderAt > 0 ? html.slice(finderAt) : html }} />
+          <div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(Math.max(finderAt, practiceAt, 0)) }} />
           {post.tags?.length > 0 && (
             <ul className="mt-10 flex flex-wrap gap-2">
               {post.tags.map((t) => (

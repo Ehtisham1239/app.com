@@ -14,7 +14,8 @@ export function markdownPathAllowed(path) {
 }
 
 const service = new TurndownService({ headingStyle: "atx", bulletListMarker: "-", codeBlockStyle: "fenced" });
-service.remove(["script", "style", "noscript", "svg", "iframe", "form", "button", "nav", "template"]);
+// Fields say nothing in a text: a menu of 114 surahs would become one long line.
+service.remove(["script", "style", "noscript", "svg", "iframe", "form", "button", "nav", "template", "fieldset", "label", "select", "input"]);
 
 /** Converts a page's HTML to Markdown: the <main> content, links made absolute, no scripts, nav or forms. */
 export function htmlToMarkdown(html, { url, origin }) {

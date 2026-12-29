@@ -5,8 +5,8 @@ import { contentMetadata } from "@/lib/seo-metadata";
 
 export const revalidate = 3600;
 export const metadata = contentMetadata(
-  { title: "Quran Reading & Recitation Practice Tools", seo_noindex: false },
-  { path: "/quran-study", description: "Explore Quran reading, listening and recitation practice resources, including the Tarteel app and Quran.com, to use alongside your teacher's guidance." }
+  { title: "Quran Practice Tools: Tajweed Quizzes and a Juz Finder", seo_noindex: false },
+  { path: "/quran-study", description: "Free Quran practice tools: letter tests and a quiz for Tajweed, a juz finder, a reading-time calculator, and two apps for reading and listening at home." }
 );
 
 const resources = [
@@ -28,10 +28,16 @@ const resources = [
 
 const PRACTICE = [
   ["Makharij chart: tap a letter, see where it is formed", "/blog/makharij-explained-for-beginners#find-a-letter"],
-  ["Noon sakinah and tanween", "/blog/noon-sakinah-and-tanween-rules"],
-  ["The five letters that echo: qalqalah", "/blog/qalqalah-letters"],
-  ["The seven heavy letters", "/blog/heavy-letters-in-arabic"],
-  ["What the stop signs mean", "/blog/quran-stop-signs"],
+  ["Quiz: which noon rule is it? Ten words from the Quran", "/blog/noon-sakinah-and-tanween-rules#test-yourself"],
+  ["Quiz: what do the stop signs tell you?", "/blog/quran-stop-signs#test-yourself"],
+  ["Find the 15 ikhfa letters", "/blog/ikhfa-letters#test-yourself"],
+  ["Find the six izhar letters", "/blog/izhar-letters#test-yourself"],
+  ["Find the six idgham letters", "/blog/idgham-letters#test-yourself"],
+  ["Find the five letters that echo: qalqalah", "/blog/qalqalah-letters#test-yourself"],
+  ["Find the seven heavy letters", "/blog/heavy-letters-in-arabic#test-yourself"],
+  ["Find the 14 sun letters", "/blog/sun-and-moon-letters#test-yourself"],
+  ["Which juz is my page or surah in?", "/blog/how-many-juz-in-the-quran#find-your-juz"],
+  ["How long will the whole Quran take me?", "/blog/how-long-does-it-take-to-read-the-quran#your-own-time"],
   ["Printable practice trackers", "/free-quran-learning-resources"],
 ];
 
@@ -42,7 +48,7 @@ export default function QuranStudyPage() {
       <PageHero
         path="/quran-study"
         title="Quran reading and recitation practice at home"
-        intro="Two apps for reading and listening between lessons, and a simple way to use them. They help you practise; a teacher still has to hear you."
+        intro="Short tests of our own, two apps for reading and listening, and a way to use ten minutes a day. They help you practise; a teacher still has to hear you."
       >
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/free-trial" className="btn btn-gold">Read with a teacher</Link>
@@ -62,9 +68,17 @@ export default function QuranStudyPage() {
         </figure>
       </div>
 
+      <section className="page-wrap pt-14 sm:pt-16" aria-labelledby="practice-guides">
+        <h2 id="practice-guides" className="text-3xl text-mushaf-900">Tests and tools on this site</h2>
+        <p className="mt-4 max-w-2xl text-ink-soft">They are free and you don’t need an account. Each one stands inside the guide that explains it, so the answer to a mistake is a few lines away. One rule a week is plenty.</p>
+        <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {PRACTICE.map(([label, href]) => <li key={href} className="border-t border-line-strong"><Link href={href} prefetch={false} className="flex min-h-12 items-center py-2 font-semibold text-leaf-700 underline underline-offset-4">{label}</Link></li>)}
+        </ul>
+      </section>
+
       <section className="page-wrap py-14 sm:py-20" aria-labelledby="practice-tools-heading">
         <SectionHeading
-          title={<span id="practice-tools-heading">Choose a tool for your practice</span>}
+          title={<span id="practice-tools-heading">Two apps for reading and listening</span>}
           intro="Neither belongs to us. Each link opens the maker’s own page."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -105,14 +119,6 @@ export default function QuranStudyPage() {
             ))}
           </ol>
         </div>
-      </section>
-
-      <section className="page-wrap pt-14 sm:pt-16" aria-labelledby="practice-guides">
-        <h2 id="practice-guides" className="text-3xl text-mushaf-900">What to practise</h2>
-        <p className="mt-4 max-w-2xl text-ink-soft">One rule a week is plenty. Each guide has a chart, examples from the Quran and a short drill.</p>
-        <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-          {PRACTICE.map(([label, href]) => <li key={href} className="border-t border-line-strong"><Link href={href} prefetch={false} className="flex min-h-12 items-center py-2 font-semibold text-leaf-700 underline underline-offset-4">{label}</Link></li>)}
-        </ul>
       </section>
 
       <section className="page-wrap py-14 sm:py-16">
