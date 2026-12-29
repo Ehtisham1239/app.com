@@ -36,5 +36,17 @@ completely, from the code too. The failed lines in Search Console are put right 
   address that redirects.
 - The choices reach the trial form by mouse, finger, keyboard, screen reader and in a new tab; without JavaScript the plain form opens.
 
+**Production verified** (29 December 2026, commits `ae9bf38`, #559, and `e10ddc2`, #562)
+- The CMS rows were opened at 13:03 UTC, the site was live at 13:07 UTC. No published page is marked hidden any more; the eight old state texts are in
+  `content_revisions`.
+- All 251 addresses of the live sitemap answer 200, name themselves as canonical and carry no noindex. The old addresses reach their page in one
+  stop on www, in one or two on the bare domain.
+- The addresses that Search Console listed under "Excluded by noindex" are open or lead to an open page. That check runs again in both properties, and
+  so does "Blocked by robots.txt".
+- What cannot pass there, because nothing is wrong: "Page with redirect" and "Alternative page with proper canonical tag" list addresses that lead
+  or point to the right page.
+- The two Ramadan pages for the USA and Australia got sections of their own the same evening ([[ramadan-pages]]).
+- The topic step of the live audit did not know the three Australian regions. It does now (`scripts/keyword-coverage.mjs`).
+
 **Next action:** after the release run "Validate fix" in both Search Console properties and ask for the most important new pages. On 26 January 2027 read
 the results of the opened places; nothing is hidden again.
