@@ -27,6 +27,13 @@ Hub: [[000-OQC-SEO-Hub]] · how-to: [[article-practice]], [[trial-form]] · prev
 - The first three samples are the article's own; the ayat 88:15 and 113:2 were copied by a script and agree in two sources.
 - All six results were reached by tapping at 360, 390 and 1280 pixels, and the form showed the right course each time.
 
+**Production verified** (29 December 2026, commit `ca30dae`, #554)
+- Two titles and two links were changed at 05:15 UTC with a check of all four rows; the code was live at 05:17 UTC.
+- On the live site: 196 pages answer 200, 388 internal links and 1,268 links with `#` find their place, no picture is missing. All six
+  results of the check, the Hifz sums and the chosen course in the trial form were tried by tapping at 390 pixels.
+- Google read `/ramadan-2027` at 04:41 UTC on the same day, 49 minutes after it went live. Several older articles are still unknown to
+  Google although they stand in the sitemap; the owner can ask for them in Search Console, about ten a day.
+
 **Needs a person**
 - A teacher of the college reads the six results once and says whether they would send a learner to the same place.
 
