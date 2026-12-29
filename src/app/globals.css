@@ -356,8 +356,11 @@
   }
   .article-table-scroll > table:not(:has(tr > :nth-child(3), [colspan]:not([colspan="1"]), [rowspan]:not([rowspan="1"]))) :where(th, td) {
     min-width: 4rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
+  /* A word in a table stays whole, also inside a link. "anywhere" lets a column shrink below its longest word, and a phone showed
+     "Februar" and "y 8" on two lines (29 Dec 2026). A table that needs more room scrolls. */
+  .article-table-scroll :where(th, td) :where(p, li, a) { overflow-wrap: break-word; }
   /* Three and four column tables wrap their text so the whole table fits a phone. A long word still scrolls. */
   .article-table-scroll > table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(5), [colspan]:not([colspan="1"]))) {
     width: 100%;

@@ -2,7 +2,7 @@
 title: CMS tables on public pages
 type: subsystem
 created: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-29
 sources:
   - code: src/app/globals.css
   - code: src/lib/sanitize.js
@@ -36,6 +36,9 @@ It uses Amiri Quran, which the verse at the top of the page already loads, and L
 > ⚠️ The CMS editor saves a pixel `width` on tables. It beats `width:100%`, so the cap needs `max-width: 100% !important`.
 
 `scripts/responsive-audit.mjs` checks the tables of the live Chicago page: each sits in its own wrapper and two-column tables fit a phone. It no longer pins their size, so staff can change the text.
+
+> ⚠️ Keep `overflow-wrap: break-word` in table cells, also for links and paragraphs inside them. `anywhere` lets a column shrink below its
+> longest word, and a phone showed "Februar" and "y 8" on two lines (eight pages, 29 December 2026). `tests/rich-text-tables.test.mjs` pins it.
 
 > ⚠️ A table that needs the last column on a phone (the makharij chart keeps its letters there) must stay at four columns or fewer. With five, the last column starts off screen.
 

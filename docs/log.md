@@ -85,4 +85,4 @@ Append-only. Newest entries at the bottom.
 
 - 2026-12-29: `docs/brain/CHK-023` updated (release evidence, how to write vowelled words in a statement that is copied by hand); the sitemap dates of the pages that changed today
 
-- 2026-12-29: [[location-pages]] (the first lines under a title keep its promise) and [[site-look]] (the clocks plate on the US trial page) updated
+- 2026-12-29: [[location-pages]] (the first lines under a title keep its promise), [[site-look]] (the clocks plate on the US trial page) and [[rich-tables]] (a word in a table stays whole) updated
