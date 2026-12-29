@@ -11,7 +11,7 @@ const base = (process.env.SMOKE_BASE_URL || "https://www.onlinequrancollege.com"
 const shots = process.env.RESPONSIVE_SHOTS_DIR || "";
 
 export const STATE_LANDING_PAGES = [
-  "/usa-quran-classes/states",
+  "/usa-quran-classes",
   "/locations/united-states/maryland",
   "/locations/united-states/massachusetts",
   "/locations/united-states/north-carolina",

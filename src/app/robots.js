@@ -1,7 +1,8 @@
 import { SITE_URL } from "../lib/config.js";
+import { PARENT_PORTAL_OPEN } from "../lib/parent-portal-open.js";
 
 // A rule matches everything that begins with it: "/auth" without the slash also blocked the writers under /authors.
-const PRIVATE_PATHS = ["/admin", "/auth/", "/api/", "/parents"];
+const PRIVATE_PATHS = ["/admin", "/auth/", "/api/", ...(PARENT_PORTAL_OPEN ? ["/parents"] : [])];
 
 // One group for everybody (owner, 28 Dec 2026). The search and AI search crawlers are named so that the policy can be
 // read line by line; all others, training crawlers included, come under "*". A crawler obeys only the group that names

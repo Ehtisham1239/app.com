@@ -1,7 +1,9 @@
 // Validate public database credentials before Next.js compiles client bundles.
 import "./src/lib/config.js";
 import { LOCATIONS, isLiveLocation, locationPath, locationCmsSlug, retiredLocationTarget } from "./src/lib/locations.js";
+import { AUSTRALIA_REGIONS, australiaRegionPath } from "./src/lib/australia-regions.js";
 import { US_STATES, usStatePath } from "./src/lib/us-states.js";
+import { PARENT_PORTAL_OPEN } from "./src/lib/parent-portal-open.js";
 import { LEARNING_GUIDES } from "./src/lib/learning-guides.js";
 import { readFileSync } from "node:fs";
 import { legacyImageRedirects } from "./src/lib/legacy-image-redirects.js";
@@ -53,10 +55,9 @@ const nextConfig = {
       { source: "/images/cms/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/images/islamic/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       { source: "/icons/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
-      // Static US landing pages (public/usa-quran-classes) answered with max-age=0 and no shared-cache lifetime, so every
+      // The static US landing page (public/usa-quran-classes) answered with max-age=0 and no shared-cache lifetime, so every
       // paid-click visit waited ~1 s for the origin (measured 25 Dec 2026). Let the edge keep them for an hour; browsers still revalidate.
       { source: "/usa-quran-classes", headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }] },
-      { source: "/usa-quran-classes/states", headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" }] },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store, max-age=0" }] },
       // The production alias (appcom-online-quran-college.vercel.app) serves the same pages as
       // www.onlinequrancollege.com. Keep every *.vercel.app host out of search indexes so only the
@@ -73,13 +74,11 @@ const nextConfig = {
       beforeFiles: [
         // Markdown for AI agents: only requests whose Accept header asks for text/markdown (browsers never do).
         { source: "/", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/md" },
-        { source: "/:path((?!_next/|api/|admin|auth|parents|login|md/|gone).+)", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/md/:path" },
+        { source: "/:path((?!_next/|api/|admin|auth|parents|md/|gone).+)", has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }], destination: "/md/:path" },
         // Crawlers and browsers request /favicon.ico regardless of <link rel="icon">; serve the generated brand icon instead of a 404.
         { source: "/favicon.ico", destination: "/icon" },
         { source: "/blog", has: [{ type: "query", key: "page" }], destination: "/blog/browse" },
         // USA Google Ads landing page: static, self-contained files in public/usa-quran-classes.
-        // Featured US states directory: a self-contained static page.
-        { source: "/usa-quran-classes/states", destination: "/usa-quran-classes/states/index.html" },
         { source: "/usa-quran-classes", destination: "/usa-quran-classes/index.html" },
         { source: "/usa-quran-classes/thank-you", destination: "/usa-quran-classes/thank-you/index.html" },
         // Old WordPress URLs with no equivalent page (Search Console 404/403 list, 18 Nov 2026):
@@ -116,6 +115,10 @@ const nextConfig = {
       // Places without a page of their own (RETIRED_COUNTRIES and RETIRED_CITIES; owner, 29 Dec 2026).
       ...LOCATIONS.flatMap((country) => [null, ...country.cities].filter((city) => !isLiveLocation(country, city)).map((city) => ({ source: locationPath(country, city), destination: retiredLocationTarget(country), permanent: true }))),
       ...LOCATIONS.flatMap((country) => [null, ...country.cities].map((city) => ({ source: `/${locationCmsSlug(country, city)}`, destination: isLiveLocation(country, city) ? locationPath(country, city) : retiredLocationTarget(country), permanent: true }))),
+      // An Australian state is answered by the page of its capital; Tasmania, the ACT and the NT have a page of their own.
+      ...AUSTRALIA_REGIONS.filter((region) => region.citySlug).map((region) => ({ source: `/locations/australia/states/${region.slug}`, destination: australiaRegionPath(region), permanent: true })),
+      // The parent portal is a draft: not blocked, not shown. A temporary redirect, because the address will be used again.
+      ...(PARENT_PORTAL_OPEN ? [] : ["/parents", "/parents/:path*"].map((source) => ({ source, destination: "/contact", permanent: false }))),
       ...LEARNING_GUIDES.map((guide) => ({ source: `/${guide.slug}`, destination: guide.path, permanent: true })),
       // The state pages moved under Locations → United States (owner, 4 Dec 2026).
       ...US_STATES.flatMap((state) => [`/${state.slug}-quran-classes`, `/${state.slug}-quran-classes/index.html`, `/locations-united-states-${state.slug}`].map((source) => ({ source, destination: usStatePath(state.slug), permanent: true }))),
@@ -148,9 +151,6 @@ const nextConfig = {
       { source: "/courses/quran-recitation", destination: "/courses/quran-nazara", permanent: true },
       // Teacher profile renamed in the CMS from ustadha-aisha to aisha; the old URL was a 404 in Search Console (17 Nov 2026).
       { source: "/teachers/ustadha-aisha", destination: "/teachers/aisha", permanent: true },
-      // /login serves its own noindex page (src/app/login/route.js): redirecting it to the
-      // robots-blocked /admin/login left it "indexed, though blocked by robots.txt" (18 Nov 2026).
-      { source: "/login.html", destination: "/login", permanent: true },
       { source: "/register", destination: "/free-trial", permanent: false },
       // None of these rules may touch the bare domain. src/proxy.js answers it with the final www page in one stop, and
       // with the Strict-Transport-Security header that redirects listed here do not carry (Semrush 205, 22 Dec 2026).

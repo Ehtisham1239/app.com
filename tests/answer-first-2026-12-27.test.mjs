@@ -30,13 +30,13 @@ test("course facts and the Quran path follow the order /learn gives", () => {
   assert.deepEqual(courseFacts({ slug: "arabic-language" }, PLANS).map(([k]) => k), ["Lessons", "Free trial"]);
 });
 
-test("location and course pages show the facts once; academic subjects do not", () => {
+test("location and course pages show the facts once", () => {
   const location = read("src/components/site/location-page.jsx");
   assert.match(location, /\["Lessons", `\$\{lessonFact\(plans\)\}, online`\],\n\s+\["Free trial", TRIAL_FACT\],/);
   assert.doesNotMatch(location, /<KeyFacts/);
   const course = read("src/app/(site)/courses/[slug]/page.jsx");
-  assert.match(course, /\{!academic && <KeyFacts facts=\{courseFacts\(course, plans\)\}/);
-  assert.match(course, /\{!academic && <QuranPath current=\{course\.slug\} courses=\{courses\} \/>\}/);
+  assert.match(course, /<KeyFacts facts=\{courseFacts\(course, plans\)\}/);
+  assert.match(course, /<QuranPath current=\{course\.slug\} courses=\{courses\} \/>/);
   assert.match(read("src/components/site/key-facts.jsx"), /<dl className=/);
 });
 

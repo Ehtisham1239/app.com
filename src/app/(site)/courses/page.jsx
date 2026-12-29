@@ -19,7 +19,7 @@ const internationalGuides = [
   ["/blog/online-quran-lessons-usa-time-zones", "the USA", "Six US time zones, and what daylight saving does to a lesson."],
   ["/blog/online-quran-lessons-canada-time-zones", "Canada", "Lesson times from Halifax to Vancouver, and the clock changes in 2027."],
   ["/blog/quran-lessons-australia-time-zones", "Australia", "Why Sydney and Brisbane are an hour apart in summer."],
-  ["/blog/online-quran-lessons-uae-families", "the UAE", "One clock all year, your own school week and a quote in dirhams."],
+  ["/blog/online-quran-lessons-uae-families", "the UAE", "Who sits with the child, which language, and your lesson hour in July."],
 ];
 
 const learningGoals = [

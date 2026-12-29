@@ -95,7 +95,8 @@ export default async function TeachersPage() {
               <p className="mt-2 leading-relaxed text-ink-soft">What does a month cost in my currency? What happens when we miss a class or need to move it? Does this plan start with the free trial? (The Weekend plan does not.)</p>
             </article>
           </div>
-          <Link href="/free-trial" className="mt-6 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Ask these in a free trial</Link>
+          <p className="mt-8 max-w-3xl leading-relaxed text-ink-soft">For adults there are <Link href="/blog/how-to-choose-an-online-quran-teacher-as-an-adult-learner" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">six questions, and what the answers tell you</Link>. For small children read <Link href="/blog/how-to-find-a-patient-and-experienced-quran-teacher-for-young-children" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">how to find a patient teacher</Link>. And once you have begun, compare your lessons with <Link href="/blog/online-quran-reading-lessons-for-adults-choosing-a-teacher" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">what the first three should look like</Link>.</p>
+          <Link href="/free-trial" className="mt-3 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">Ask these in a free trial</Link>
         </div>
       </section>
       <section aria-labelledby="teacher-questions" className="page-wrap pt-14">

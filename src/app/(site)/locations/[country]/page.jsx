@@ -1,12 +1,10 @@
-import { contentMetadata } from "@/lib/seo-metadata";
-import { placeVisual } from "@/lib/covers";
 import { notFound } from "next/navigation";
 import { LocationPage } from "@/components/site/location-page";
-import { getLocation, locationPath, locationCmsSlug, locationSearchTitle, locationLocale, locationSearchIntro, locationIndexRecord, locationHeading, INDEXED_MARKETS, LOCATIONS, isLiveLocation, marketHreflang } from "@/lib/locations";
+import { getLocation, locationCmsSlug, locationIndexRecord, INDEXED_MARKETS, LOCATIONS, isLiveLocation, marketHreflang } from "@/lib/locations";
+import { placeMetadata } from "@/lib/place-metadata";
 import { SITE_URL } from "@/lib/config";
 import { getPage } from "@/lib/site-data";
 import { shouldIncludeInSitemap } from "@/lib/seo";
-import { SEARCH_INTENTS } from "@/lib/search-intent";
 export const revalidate = 3600;
 // Live: the five market hubs and the other countries in RESTORED_LOCATION_PATHS. next.config.mjs redirects the retired ones.
 export function generateStaticParams() { return LOCATIONS.filter((c) => isLiveLocation(c, null)).map((c) => ({ country: c.slug })); }
@@ -23,7 +21,7 @@ async function indexableMarketLanguages(currentSlug, currentPage) {
     const path = new URL(url).pathname;
     const country = getLocation(path.split("/").at(-1));
     const page = country.slug === currentSlug ? currentPage : await getPage(locationCmsSlug(country));
-    return shouldIncludeInSitemap(locationIndexRecord(page, country, null), path, SITE_URL)
+    return shouldIncludeInSitemap(locationIndexRecord(page), path, SITE_URL)
       ? [language, url]
       : null;
   }));
@@ -35,10 +33,7 @@ async function indexableMarketLanguages(currentSlug, currentPage) {
 export async function generateMetadata({ params }) {
   const { country, city } = await resolve(params);
   const page = await getPage(locationCmsSlug(country, city));
-  const languages = INDEXED_MARKETS.includes(country.slug)
-    ? await indexableMarketLanguages(country.slug, page)
-    : undefined;
-  const image = placeVisual(country);
-  return contentMetadata({ ...locationIndexRecord(page, country, city), cover_url: page?.cover_url || image.src, cover_alt: page?.cover_url ? page.cover_alt : image.alt, seo_title: page?.seo_title || locationSearchTitle(country, city) }, { path: locationPath(country, city), locale: locationLocale(country), languages, title: locationHeading(country, city, page?.title), description: page?.seo_description || SEARCH_INTENTS[locationPath(country)]?.description || SEARCH_INTENTS[locationPath(country)]?.intro || locationSearchIntro(country, city) });
+  const languages = INDEXED_MARKETS.includes(country.slug) ? await indexableMarketLanguages(country.slug, page) : undefined;
+  return placeMetadata(country, city, { page, languages });
 }
 export default async function Page({ params }) { return <LocationPage {...await resolve(params)} />; }

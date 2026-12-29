@@ -2,7 +2,7 @@
 title: Academic subjects (school and college tuition)
 type: subsystem
 created: 2026-11-24
-updated: 2026-12-25
+updated: 2026-12-29
 sources:
   - code: src/lib/academic.js
   - code: src/lib/site-data.js
@@ -15,14 +15,14 @@ sources:
   - code: src/components/site/quick-trial-form.jsx
   - code: src/app/(site)/free-trial/page.jsx
   - code: tests/academic-subjects.test.mjs
-verified_at: fcfae20
+verified_at: 09b662a
 ---
 
 # Academic subjects
 
 Owner decision (24 Nov 2026, in chat): publish academic subjects (Mathematics, English, sciences and the
 other school and college subjects). They are CMS courses with category `academic`, shown on
-`/academic-subjects`, one line per subject: its name opens the subject page, **Book Now** opens the form (`/free-trial?course=<id>`). Quran
+`/academic-subjects`, one line per subject with **Book Now**, which opens the form (`/free-trial?course=<id>`). Quran
 and Islamic courses are unchanged. Programming and exam-preparation categories were not approved and are
 not published. Background: [[ai-admissions-audit-and-plan]].
 
@@ -31,10 +31,10 @@ CMS → Courses → set **Category** to "Academic subject" and publish. Set the 
 off the site (it disappears within about five minutes). The hub returns 404 when no academic subject is
 published.
 
-> ⚠️ Quran-facing pages (header menu, home, location pages, learn, CMS blocks, `/courses`, `llms.txt`) must
+> ⚠️ Quran-facing pages (header menu, home, location pages, learn, CMS blocks, `/courses`, `llms.txt`) and course pages must
 > call `getQuranCourses()`, never `getCourses()`. Otherwise academic subjects appear under "Quran courses"
-> in the menu and on every location page. `tests/academic-subjects.test.mjs` pins this. The free-trial form
-> and course detail pages deliberately use `getCourses()`.
+> in the menu and on every location page. `tests/academic-subjects.test.mjs` pins this. Only the free-trial form
+> uses `getCourses()`.
 
 > ⚠️ No fee, class length, schedule or free-trial claim is made for academic subjects: they have no
 > approved price, tutors or trial rule on record. The course schema leaves out the 30-minute weekly
@@ -42,20 +42,20 @@ published.
 > and `/llms-full.txt` tells the chatbot never to promise a trial. Admissions confirms tutor, time, fee and
 > trial eligibility.
 
-> ⚠️ Subject detail pages are `noindex` and stay out of the sitemap; only the hub is indexed (the sitemap
-> adds it once a subject is published). They are thin pages, and the Quran pages are the site's topical
-> focus. Turn `seo_noindex` off for one subject only when it has real content and an approved offer.
+A subject has no page of its own (owner, 29 December 2026: no page may be hidden from search). Each of the seventeen held two sentences
+and was `noindex`. `/courses/<subject>-tuition` now leads to the subject's line on the hub (`subjectPath` in `src/lib/academic.js`, a permanent
+redirect in `courses/[slug]/page.jsx`), and the sitemap lists the hub only. The CMS records stay: they fill the hub and the form.
+
+> ⚠️ Give a subject a page again only when it has real content and an approved offer. Then take the redirect out for it, not for all.
 
 > ⚠️ Academic pages use `ACADEMIC_HERO`, a drawn board with school work on it and no Quran text. The other
 > plates show Quran text or letters ([[lesson-plates]]).
 
 ## Live state (24 Nov 2026)
 
-The 17 subjects were inserted as published rows (slugs `<subject>-tuition`, sort order 100-116, `seo_noindex` true on detail pages) after the code deployed. The hub went live on its next revalidation. The duplicate course `quran-recitation` was archived the same day; its permanent redirect to `/courses/quran-nazara` stays in `next.config.mjs`, so old links still work and the sitemap no longer lists it.
+The 17 subjects were inserted as published rows (slugs `<subject>-tuition`, sort order 100-116) after the code deployed. The hub went live on its next revalidation. The duplicate course `quran-recitation` was archived the same day; its permanent redirect to `/courses/quran-nazara` stays in `next.config.mjs`, so old links still work and the sitemap no longer lists it.
 
 > ⚠️ Right after a deploy, the hub's `<head>` can show the old 404 title and `noindex` for up to two 5-minute revalidation cycles while the body is already correct. It clears itself; check again before treating it as a bug.
-
-> ⚠️ An academic course detail page must not render the global Quran FAQs (they answer "Is there a free trial? Yes, 3 days" and quote fees), the "before requesting a trial" family section, or the "Compare packages" link. `courses/[slug]/page.jsx` switches these off for `category = academic`; keep that when editing the page.
 
 > ⚠️ `TrialPromises` leaves out the entry marked `trial: true` for a subject. It used to look for the entry by its title, so changing
 > the words would have put the free trial back on the subject form.
@@ -69,5 +69,3 @@ Real booking and tutor availability (the availability tables are empty), pricing
 courses. See the plan.
 
 > ⚠️ Quran course JSON-LD carries an `AggregateOffer` built by `courseOffers()` from real published public monthly USD plan prices (never invented, never for academic subjects, never without price and currency: Semrush issue 45). `courseSchedule.repeatCount` is deliberately not set because classes per week vary by plan. Every JSON-LD `provider` needs `name` and `url`, not just an `@id`.
-
-Each academic detail page links back to `/academic-subjects` ("All academic subjects") where Quran courses show "Compare packages".

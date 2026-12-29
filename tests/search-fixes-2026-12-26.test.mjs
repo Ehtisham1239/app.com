@@ -7,6 +7,7 @@ import { guideReading } from "../src/lib/guide-reading.js";
 import { LEARNING_GUIDES } from "../src/lib/learning-guides.js";
 import { authorPath, blogPosting } from "../src/lib/blog-seo.js";
 import { FORM_LETTER } from "./helpers/plain-words.mjs";
+import { US_LOCAL_PAGES, US_STATES } from "../src/lib/us-states.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const sql = read("supabase/migrations/20261226120000_search_fixes.sql");
@@ -65,11 +66,14 @@ test("every sitemap entry of a fixed page carries a date", () => {
   assert.match(sitemap, /trial-video`, lastModified/);
 });
 
-test("the US page links only to US pages that are open to search, and to the directory", () => {
-  const page = read("src/components/site/location-page.jsx");
-  assert.doesNotMatch(page, /united-states\/(?:north-carolina|minnesota|arizona|wisconsin|missouri|connecticut|indiana|tennessee)/);
-  for (const path of ["/usa-quran-classes/states", "/usa-quran-classes", "/locations/united-states/maryland", "/locations/united-states/massachusetts"]) assert.ok(page.includes(`"${path}"`), path);
-  for (const city of ["new-york", "chicago", "houston", "dallas", "los-angeles"]) assert.ok(page.includes(`"${city}"`), city);
+// All fifteen have a text of their own since 29 Dec 2026 (tests/place-guides.test.mjs), so none is left out.
+test("the home page and the US page list every US city and state page once", () => {
+  const paths = US_LOCAL_PAGES.map(([, path]) => path);
+  assert.deepEqual([...paths].sort(), [...["new-york", "chicago", "houston", "dallas", "los-angeles"], ...US_STATES.map(({ slug }) => slug)].map((slug) => `/locations/united-states/${slug}`).sort());
+  for (const file of ["src/components/site/location-page.jsx", "src/app/(site)/page.jsx"]) {
+    assert.match(read(file), /US_LOCAL_PAGES\.map\(/, file);
+    assert.ok(read(file).includes('"/usa-quran-classes"'), file);
+  }
 });
 
 test("the reviews page shows the reviews, and the trial page shows three beside the form", () => {

@@ -1,12 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { AUSTRALIA_REGION_PLACES } from "../src/lib/australia-regions.js";
 import { LOCATIONS, RESTORED_LOCATION_PATHS, INDEXED_MARKETS, relatedLocationLinks, isLiveLocation } from "../src/lib/locations.js";
 
+const REGIONS = AUSTRALIA_REGION_PLACES.map((region) => `australia/${region.slug}`), PLACES = [...RESTORED_LOCATION_PATHS, ...REGIONS];
+const cityOf = (country, slug) => [...country.cities, ...AUSTRALIA_REGION_PLACES].find((c) => c.slug === slug);
+
 test("every restored page gets at least three related links, all to live pages, never to itself", () => {
-  const live = new Set([...INDEXED_MARKETS, ...RESTORED_LOCATION_PATHS].map((p) => `/locations/${p}`));
-  for (const path of RESTORED_LOCATION_PATHS) {
-    const [cs, ci] = path.split("/"); const country = LOCATIONS.find((c) => c.slug === cs); const city = ci ? country.cities.find((c) => c.slug === ci) : null;
+  const live = new Set([...INDEXED_MARKETS, ...PLACES].map((p) => `/locations/${p}`));
+  for (const path of PLACES) {
+    const [cs, ...ci] = path.split("/"); const country = LOCATIONS.find((c) => c.slug === cs); const city = ci.length ? cityOf(country, ci.join("/")) : null;
     const links = relatedLocationLinks(country, city);
     assert.ok(links.length >= 3, `${path} has ${links.length} links`);
     for (const l of links) { assert.ok(live.has(l.path), `${path} -> ${l.path} is not live`); assert.notEqual(l.path, `/locations/${path}`); }
@@ -14,11 +18,11 @@ test("every restored page gets at least three related links, all to live pages, 
 });
 test("hubs link to their live cities and every inbound link is counted at least once per restored page", () => {
   const inbound = new Map();
-  for (const country of LOCATIONS) for (const city of [null, ...country.cities]) {
-    if (!isLiveLocation(country, city)) continue;
+  for (const country of LOCATIONS) for (const city of [null, ...country.cities, ...(country.slug === "australia" ? AUSTRALIA_REGION_PLACES : [])]) {
+    if (!AUSTRALIA_REGION_PLACES.includes(city) && !isLiveLocation(country, city)) continue;
     for (const l of relatedLocationLinks(country, city)) inbound.set(l.path, (inbound.get(l.path) || 0) + 1);
   }
-  for (const p of RESTORED_LOCATION_PATHS) assert.ok((inbound.get(`/locations/${p}`) || 0) >= 3, p);
+  for (const p of PLACES) assert.ok((inbound.get(`/locations/${p}`) || 0) >= 3, p);
   const canada = LOCATIONS.find((c) => c.slug === "canada");
   assert.deepEqual(relatedLocationLinks(canada, null).map((l) => l.path).sort(), canada.cities.map((c) => `/locations/canada/${c.slug}`).sort());
 });

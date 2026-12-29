@@ -23,30 +23,52 @@ sources:
   - code: supabase/migrations/20261225210000_plain_copy.sql
   - code: supabase/migrations/20261229140000_retire_unused_place_pages.sql
   - code: tests/retired-places.test.mjs
-verified_at: b43a635
+  - code: src/lib/place-guides/index.js
+  - code: src/lib/place-metadata.js
+  - code: src/lib/australia-regions.js
+  - code: src/lib/us-states.js
+  - code: src/components/site/us-state-page.jsx
+  - code: src/app/(site)/locations/[country]/page.jsx
+  - code: src/app/(site)/locations/[country]/[city]/page.jsx
+  - code: src/app/(site)/locations/australia/states/[state]/page.jsx
+  - code: src/app/(site)/locations/page.jsx
+  - code: supabase/migrations/20261229190000_open_every_place_page.sql
+  - code: tests/place-guides.test.mjs
+verified_at: 09b662a
 ---
 
 # City, state and country pages
 
-Every page listed on `/locations` is live. Search engines may show only some of them, and the CMS row decides which
-(`pages.seo_noindex`): the five country hubs, sixteen cities with a guide of their own, Maryland and Massachusetts.
-`locationIndexRecord` in `src/lib/locations.js` feeds the robots tag and the sitemap from the same value. The owner's
-rules are in `AGENTS.md`. Maryland and Massachusetts carry their own school dates and sunset times since 25 December 2026;
-their questions must stay under a heading that begins "Questions about", or the page loses its question list and the markup.
+Every page listed on `/locations` is live and open to search engines (owner, 29 December 2026: no hidden pages). Staff can still close one
+with `pages.seo_noindex = true`; `locationIndexRecord` in `src/lib/locations.js` feeds the robots tag and the sitemap from the same value.
+The owner's rules are in `AGENTS.md`.
 
-Some places have no page at all. `RETIRED_COUNTRIES` and `RETIRED_CITIES` in `src/lib/locations.js` name them (owner, 29 December
-2026): they carried the template text only, were hidden from search, and nobody had come through them. An old link goes in one stop
-to the country page, or to the Europe section of `/locations`. The place search on `/locations` answers them with the trial form, where
-the country can still be chosen. Their CMS rows are archived. To bring one back, write text that is true for that place alone, take the
-place off the list and publish the row; `tests/retired-places.test.mjs` keeps the list, the redirects and the migration together.
+What keeps a page open is a text that is true for its place alone. It comes from one of two places, and the CMS wins:
 
-> ⚠️ A hidden page can still be in Google's index with an old copy. That was so for most of these: Google had not looked at them since
-> October. A hidden page that still brings visitors loses them on the day Google looks again, so write its guide before that day
-> ([[ADR-006-city-guides]]).
+| Text | Places |
+| --- | --- |
+| CMS (`pages.body_html`) | the five country hubs, sixteen cities, Maryland and Massachusetts |
+| `src/lib/place-guides`, shown by `withPlaceGuide` until the CMS page has a text | nineteen countries, twenty-four cities, eight US states, Tasmania, the ACT and the Northern Territory |
 
-What a city page shows, in this order: time planner, lesson times with the Maghrib table, the local guide (the CMS text,
-only when `seo_noindex` is false), courses, fees, questions, nearby places. A hidden place has no text of its own: the same
-paragraph stood on 143 of them and named currencies the college does not quote, so it was removed on 25 December 2026.
+`src/lib/place-metadata.js` takes the search title and description from the same order: CMS, guide, shared wording. When staff write a text
+in the CMS, the guide disappears by itself. The guides are written in a small Markdown (`##`, lists, tables, links, `{Arabic}`) that
+`guideHtml` turns into HTML.
+
+A place without a text of its own has no page. `RETIRED_COUNTRIES` and `RETIRED_CITIES` in `src/lib/locations.js` name them: they carried the
+template text only, were hidden from search, and nobody had come through them. An old link goes in one stop to the country page, or to
+the Europe section of `/locations`. The place search on `/locations` answers them with the trial form, where the country can still be
+chosen. To bring one back, write its guide, take the place off the list and publish the CMS row if there is one; `tests/place-guides.test.mjs`
+and `tests/retired-places.test.mjs` keep all of this together.
+
+- **The seven emirates** are one page. They share one clock and one set of lesson hours. City pages there need the owner's written approval.
+- **Australian states** are answered by the page of their capital (`citySlug` in `src/lib/australia-regions.js`), which shows the note on the
+  state's clock. Tasmania, the ACT and the Northern Territory have no city page, so they have their own under `/locations/australia/states/`,
+  built by the same component as a city.
+- **US states** end their text with a heading that begins "Questions about"; without it the page loses its question list and the markup.
+  All fifteen US pages are listed in `US_LOCAL_PAGES` (`src/lib/us-states.js`), on the home page and on the US page (`#us-states`).
+
+What a page shows, in this order: time planner, lesson times with the Maghrib table, its own text, courses, fees, questions, nearby places.
+The five hubs show their CMS text lower down, below their own sections.
 
 | Part | Where it comes from |
 | --- | --- |
@@ -56,20 +78,22 @@ paragraph stood on 143 of them and named currencies the college does not quote, 
 | The drawing of the year | `SunsetYear`: the sunset line from `sunsetCurve`, with the steps where the clocks change, the hours after school and Ramadan. SVG made on the server, without a script or a picture file; its description names the earliest and the latest sunset |
 | "The sun sets before 5 pm from … to …" | `before5` in `citySunset`: the weeks in which a half-hour lesson at 4:30 pm runs into Maghrib |
 | Questions on a city page | `cityQuestions` in `src/lib/city-questions.js`: the hour after school and iftar, worked out for that city; the Ramadan question leaves by itself after the month. Country pages keep the questions on fees, the trial and joining |
-| Local guide | `pages.body_html`; school dates were read on the school authorities' own sites on 25 Dec 2026 |
-| Nearby places | `relatedLocationLinks`; pages open to search leave out the ring described in [[ADR-001-location-link-ring]] |
+| Local guide | `pages.body_html` or `src/lib/place-guides`; school dates were read on 25 Dec 2026 on the authorities' own sites, and on 29 Dec 2026 on those or in several calendars that agree |
+| Nearby places | `relatedLocationLinks`: the country, its other cities, then the countries around it (`EUROPE_NEIGHBOURS`). Every page gets at least three links this way |
 
-The five country pages show the drawing for their largest city and a table with up to six cities (`CountrySunset`). Maryland shows Baltimore
-and Massachusetts shows Boston, under the section that plans lessons around Maghrib.
+Every country page shows the drawing for its first city and a table with up to six cities (`CountrySunsetFacts`; the five hubs under a heading of
+their own). A US state shows the city its text names (`STATE_SUNSET` in `src/lib/us-states.js`), under the section that plans lessons around
+Maghrib. Tasmania, the ACT and the Northern Territory show their capital.
 
 > ⚠️ The dates are for 2027. When `TIME_FACTS_YEAR` moves on, add that year's Ramadan to `RAMADAN` in `src/lib/sunset.js`
-> (without it the table falls back to 1 March) and rewrite the school dates in the sixteen guides.
+> (without it the table falls back to 1 March) and rewrite the school dates in the guides, both in the CMS and in `src/lib/place-guides`.
 
 > ⚠️ A new city needs an entry in `CITY_COORDINATES`, or its page falls back to the UK and US clock table and
 > `tests/city-sunset.test.mjs` fails.
 
-> ⚠️ Do not open a city by copying a guide and changing the name. That is how nine city pages came to say the same thing.
-> `tests/city-local-guides-migration.test.mjs` fails when two guides share more than 8% of their six-word phrases.
+> ⚠️ Do not write a guide by copying another and changing the name. That is how nine city pages came to say the same thing.
+> `tests/place-guides.test.mjs` fails when two guides share more than 8% of their six-word phrases. Ask of every paragraph: would it be
+> wrong for the next town? School dates, sunset, the languages at home, sounds the local language lacks, what people there search for.
 
 > ⚠️ `src/lib/lesson-time.js` runs in the browser on every location page, so it imports nothing: the date library and the full
 > list of places it once brought along were the largest avoidable part of these pages. `tests/lesson-time.test.mjs` checks its

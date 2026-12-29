@@ -78,3 +78,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: [[site-address]] and `docs/brain/CHK-022` updated (the old student profile and the old plugin's query lead to a page, release evidence)
 
 - 2026-12-29: [[site-voice]] (where a claim comes from), [[location-pages]] (the sunset of the year as a drawing) and [[site-look]] (teacher profiles, the trial video) updated; new checkpoint `docs/brain/CHK-023`
+
+- 2026-12-29: every page is open to search: [[location-pages]] rewritten (guides in the code, no hidden places), new page [[parent-portal-draft]], [[public-links]] (one address for the trial form), [[academic-subjects]] (no page per subject), [[site-address]], [[site-voice]] and [[assistant-facts]] updated; new checkpoint `docs/brain/CHK-024`; the ring in `ADR-001` is gone

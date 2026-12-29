@@ -1,6 +1,8 @@
 import { AustraliaWhatsApp } from "./australia-contact";
 import { OfficialProfileLinks } from "./social-links";
 import { AUSTRALIA_REGIONS, australiaRegionPath } from "@/lib/australia-regions";
+import { withPlaceGuide } from "@/lib/place-guides";
+import { US_LOCAL_PAGES } from "@/lib/us-states";
 import { MARKET_ARTICLES, MARKET_GUIDES, UK_CITY_BOOKING_TIPS, UK_CITY_GUIDES, familySources } from "@/lib/market-guides";
 import { UK_HUB, ukHubFaqs } from "@/lib/uk-hub";
 import { COUNTRY_HUBS } from "@/lib/country-hubs";
@@ -38,22 +40,16 @@ const US_CITY_STATES = {
   "new-york": "New York", "los-angeles": "California", chicago: "Illinois", houston: "Texas", dallas: "Texas",
 };
 
-// US pages with a guide of their own that are open to search. The other states stay in the directory (AGENTS.md, 25 Dec 2026).
-const US_LOCAL_PAGES = [
-  ...["new-york", "chicago", "houston", "dallas", "los-angeles"].map((slug) => [slug.replace(/(^|-)([a-z])/g, (_, gap, letter) => (gap ? " " : "") + letter.toUpperCase()), `/locations/united-states/${slug}`]),
-  ["Maryland", "/locations/united-states/maryland"],
-  ["Massachusetts", "/locations/united-states/massachusetts"],
-];
-
 export async function LocationPage({ country, city }) {
   const isAustralia = country.slug === "australia";
-  const region = isAustralia && city ? AUSTRALIA_REGIONS.find((item) => item.citySlug === city.slug) : null;
+  const region = isAustralia && city ? AUSTRALIA_REGIONS.find((item) => item.citySlug === city.slug || australiaRegionPath(item) === locationPath(country, city)) : null;
   const guide = !city ? MARKET_GUIDES[country.slug] : null;
   const article = !city ? MARKET_ARTICLES[country.slug] : null;
   // Country landing sections on the five indexed hubs; city pages keep the standard layout.
   const hub = !city ? COUNTRY_HUBS[country.slug] || null : null;
-  const [courses, plans, cms, fx, teachers, settings, testimonials, posts] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : [], hub ? getPosts(ALL_POSTS_LIMIT) : []]);
-  const query = new URLSearchParams({ country: country.name, currency: country.currency, ...(city ? { city: city.name } : {}) });
+  const [courses, plans, row, fx, teachers, settings, testimonials, posts] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : [], hub ? getPosts(ALL_POSTS_LIMIT) : []]);
+  const cms = withPlaceGuide(row, country.slug, city?.slug);
+  const query = new URLSearchParams({ country: country.name, currency: country.currency, ...(city ? { city: city.clock || city.name } : {}) });
   const breadcrumbs = locationBreadcrumbs(country, city);
   const places = schedulingLocations(country, city);
   const picture = ownPlacePicture(cms, country);
@@ -68,10 +64,13 @@ export async function LocationPage({ country, city }) {
   const localFee = hub ? feeAnswer(plans, fx, hub.currency, hub.place) : null;
   const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer, table: feeTable(plans, fx, hub.currency) };
   const cityGuide = country.slug === "united-kingdom" && city ? UK_CITY_GUIDES[city.slug] || null : null;
+  // "the Northern Territory"; a region keeps the clock of its capital.
+  const where = city ? `${/Territory$/.test(city.name) ? "the " : ""}${city.name}` : countryInName(country);
+  const clock = city?.clock || city?.name;
   // A city page answers with its own sunsets. Fees, the trial and joining are the same everywhere; they are in the facts above and the fee box.
   const faqs = city ? [
-    ...cityQuestions(city.name, citySunset(country.slug, city.slug, city.timezone || country.timezone, locationLocale(country).replace("_", "-"))),
-    { question: `How do I start lessons from ${city.name}?`, answer: `Send the trial form with what the learner can read and the hours that suit you, as the clock shows them in ${city.name}. The coordinator finds a teacher who is free then and sends you the link to the video class. A laptop, tablet or phone with a camera and a microphone is enough.` },
+    ...cityQuestions(clock, citySunset(country.slug, city.slug, city.timezone || country.timezone, locationLocale(country).replace("_", "-"))),
+    { question: `How do I start lessons from ${where}?`, answer: `Send the trial form with what the learner can read and the hours that suit you, as the clock shows them in ${clock}. The coordinator finds a teacher who is free then and sends you the link to the video class. A laptop, tablet or phone with a camera and a microphone is enough.` },
     ...(cityGuide?.faqs || []),
   ] : [
     { question: `How do I arrange Quran lessons in ${countryInName(country)}?`, answer: `Send the trial form with what the learner can read and the hours that suit you. ${zones.length > 1 ? `Choose your city in the planner on this page, because ${countryInName(country)} has more than one time zone.` : `Give the times on your own clock; the planner on this page allows for any clock change on the date you choose.`} The coordinator looks for a teacher who is free then and agrees the lesson with you.` },
@@ -86,11 +85,12 @@ export async function LocationPage({ country, city }) {
   ];
   const trustpilotProfile = trustpilotUrl(settings?.["site.social"]?.trustpilot) || "https://www.trustpilot.com/review/onlinequrancollege.com";
   const title = locationHeading(country, city, cms?.title);
-  const intro = (!city && SEARCH_INTENTS[locationPath(country)]?.intro) || locationSearchIntro(country, city);
+  const intro = cms?.place_intro || (!city && SEARCH_INTENTS[locationPath(country)]?.intro) || locationSearchIntro(country, city);
   const isUK = country.slug === "united-kingdom";
   const bookingTip = isUK && city ? UK_CITY_BOOKING_TIPS[city.slug] : null;
-  // City text approved for search (CMS: seo_noindex false) is the page's own content, so it is shown in full near the top.
-  const localGuide = city && cms?.seo_noindex === false ? cms.body_html : null;
+  // The text that belongs to this place alone is the page's own content, so it is shown in full near the top. The five market pages
+  // have sections of their own and show their CMS text further down.
+  const localGuide = hub ? null : cms?.body_html || null;
   return <div lang={locationLocale(country).replace("_", "-")}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />
@@ -120,7 +120,7 @@ export async function LocationPage({ country, city }) {
           <ul className="mt-5 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-4">
             {US_LOCAL_PAGES.map(([name, path]) => <li key={path}><Link href={path} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{name}</Link></li>)}
           </ul>
-          <p className="mt-3 text-ink-soft">Living somewhere else? See <Link href="/usa-quran-classes/states" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">all the states we have a page for</Link>, or start with <Link href="/usa-quran-classes" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">Quran classes for US families</Link>.</p>
+          <p className="mt-3 text-ink-soft">Living somewhere else? Lessons are the same in every state: choose your city in the planner below, or read about the <Link href="/usa-quran-classes" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">free three-day trial for US families</Link>.</p>
         </section>
       )}
       <LocationSchedule countryName={country.name} currency={country.currency} places={places} />
@@ -129,16 +129,16 @@ export async function LocationPage({ country, city }) {
           <h2 id="australia-local-guide" className="scroll-mt-24 text-2xl sm:text-3xl">{region ? `Planning lessons in ${region.name}` : "Choose a state or territory"}</h2>
           {region ? (
             <>
+              <p className="max-w-3xl leading-relaxed text-ink-soft">{region.zone}</p>
               <p className="max-w-3xl leading-relaxed text-ink-soft">{region.tip}</p>
-              <Link href={australiaRegionPath(region.slug)} prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">Read the {region.name} lesson guide</Link>
               <Link href="/locations/australia#australia-local-guide" prefetch={false} className="block font-semibold text-leaf-700 underline underline-offset-4">Browse all Australian locations</Link>
             </>
           ) : (
             <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
               {AUSTRALIA_REGIONS.map((item) => (
                 <li key={item.slug} className="border-t border-gold-300 pt-1">
-                  <Link href={australiaRegionPath(item.slug)} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{item.name}</Link>
-                  {item.citySlug && <Link href={`/locations/australia/${item.citySlug}`} prefetch={false} className="flex min-h-11 items-center text-leaf-700 underline underline-offset-4">{item.city} lesson guide</Link>}
+                  <Link href={australiaRegionPath(item)} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4">{item.name}</Link>
+                  <p className="text-ink-soft">{item.city}</p>
                 </li>
               ))}
             </ul>
@@ -162,7 +162,7 @@ export async function LocationPage({ country, city }) {
         </section>
       )}
       {!hub && <LocationTimeFacts country={country} city={city} />}
-      {localGuide && <section aria-label={`Local guide for ${city.name}`}><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide) }} /></section>}
+      {localGuide && <section aria-label={`Local guide for ${where}`}><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide) }} /></section>}
       {hub && <CountryLanding hub={hub} fee={hubFee} teachers={teachers} trialHref={`/free-trial?${query}`} trustpilotProfile={trustpilotProfile} testimonials={testimonials} />}
       {hub && <TopicArticles id="hub-country-articles" heading={`Every article for families in ${hub.place}`} links={countryArticles(country.slug, posts, hub.reading.map(({ href }) => href))} />}
       {guide && <section aria-labelledby="local-guide-title" className="space-y-5">
@@ -183,16 +183,14 @@ export async function LocationPage({ country, city }) {
         <Link prefetch={false} className="mt-4 inline-block font-semibold text-leaf-700 underline underline-offset-4" href="/learn#course-comparison">Compare Noorani Qaida, Quran reading and Hifz</Link>
       </section>}
 
-      <section aria-labelledby="local-courses"><div className="flex flex-wrap items-center justify-between gap-4"><h2 id="local-courses" className="scroll-mt-24 text-2xl sm:text-3xl">{city ? `Online Quran courses in ${city.name}` : `Online Quran courses in ${countryInName(country)}`}</h2><Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">All courses</Link></div><p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{city ? <>Not sure which one fits? <Link href="/learn#course-comparison" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">Compare the reading courses</Link>.</> : "Every course is live and one-to-one, for children and adults. Noorani Qaida is for anyone who can’t read Arabic yet. Quran reading with Tajweed comes next, and Hifz is for people who already read well. You can take Arabic or Quran translation at any reading level."}</p><ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{courses.map(course => <li key={course.slug}><Link href={`/courses/${course.slug}`} prefetch={false} className="editorial-card flex h-full items-center gap-4"><div className="w-32 shrink-0"><ContentImage src={course.cover_url} alt="" sizes="128px" className="block aspect-[4/3] w-full object-cover" /></div><div className="min-w-0 py-2 pr-4"><h3 className="font-bold leading-snug text-mushaf-900">{course.title}</h3><p className="mt-1 text-[0.95rem] text-ink-soft">{course.age_group || "Children and adults"}</p></div></Link></li>)}</ul></section>
+      <section aria-labelledby="local-courses"><div className="flex flex-wrap items-center justify-between gap-4"><h2 id="local-courses" className="scroll-mt-24 text-2xl sm:text-3xl">Online Quran courses in {where}</h2><Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">All courses</Link></div><p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{city ? <>Not sure which one fits? <Link href="/learn#course-comparison" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">Compare the reading courses</Link>.</> : "Every course is live and one-to-one, for children and adults. Noorani Qaida is for anyone who can’t read Arabic yet. Quran reading with Tajweed comes next, and Hifz is for people who already read well. You can take Arabic or Quran translation at any reading level."}</p><ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{courses.map(course => <li key={course.slug}><Link href={`/courses/${course.slug}`} prefetch={false} className="editorial-card flex h-full items-center gap-4"><div className="w-32 shrink-0"><ContentImage src={course.cover_url} alt="" sizes="128px" className="block aspect-[4/3] w-full object-cover" /></div><div className="min-w-0 py-2 pr-4"><h3 className="font-bold leading-snug text-mushaf-900">{course.title}</h3><p className="mt-1 text-[0.95rem] text-ink-soft">{course.age_group || "Children and adults"}</p></div></Link></li>)}</ul></section>
       <div className="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-gold-50 p-6 sm:p-8"><div><h2 id="local-fees" className="scroll-mt-24 text-2xl">What lessons cost</h2><p className="mt-2 max-w-2xl text-ink-soft">{lowest !== null ? `Monthly plans start at ${formatMoney(lowest, country.currency)}.` : approx !== null ? `Plans start at ${formatMoney(lowestUsd, "USD")} a month, about ${formatMoney(approx, country.currency)} at the latest available exchange rate. The coordinator confirms the fee in ${country.currency}.` : `Ask us for the fee in ${country.currency}.`} You choose how many lessons a week. Each one is 30 minutes long.</p></div><Link className="btn btn-outline" href={`/pricing?currency=${country.currency}`}>See all plans</Link></div>
       {hub && <CountrySunset country={country} place={hub.place} locale={locationLocale(country).replace("_", "-")} />}
-      {!localGuide && cms?.body_html && (hub
-        ? <section aria-label={`Local planning guide for ${countryInName(country)}`} className="surface p-6 sm:p-8"><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html) }} /></section>
-        : <details className="surface p-6" open={Boolean(city)}><summary className="cursor-pointer font-semibold text-leaf-700">More about lessons in {city?.name || countryInName(country)}</summary><article className="prose-oqc mt-5" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html) }} /></details>)}
+      {hub && cms?.body_html && <section aria-label={`Local planning guide for ${countryInName(country)}`} className="surface p-6 sm:p-8"><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html) }} /></section>}
 
-      <section><h2 className="mb-5 text-2xl sm:text-3xl">Questions about lessons in {city?.name || countryInName(country)}</h2><FaqList faqs={faqs} defaultOpen={-1} /></section>
-      <div className="board rounded-2xl px-6 py-9 sm:px-10 sm:py-12"><h2 className="text-3xl text-white">Start from {city?.name || countryInName(country)}</h2><p className="mt-3 text-white/85">{city ? "" : "Every plan except the Weekend plan starts with three free days. "}If the learner is a child, a parent or guardian fills in the form.</p><div className="mt-5 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free in {city?.name || countryInName(country)}</Link>{country.slug === "united-states" && <a className="btn btn-outline" href="tel:+17869645678">Call +1 (786) 964-5678</a>}{isUK && <a className="btn btn-outline" href={`tel:${UK_ADMISSIONS.phone}`}>Call {UK_ADMISSIONS.display}</a>}</div></div>
-      <LocationRelated country={country} city={city} approved={cms?.seo_noindex === false} />
+      <section><h2 className="mb-5 text-2xl sm:text-3xl">Questions about lessons in {where}</h2><FaqList faqs={faqs} defaultOpen={-1} /></section>
+      <div className="board rounded-2xl px-6 py-9 sm:px-10 sm:py-12"><h2 className="text-3xl text-white">Start from {where}</h2><p className="mt-3 text-white/85">{city ? "" : "Every plan except the Weekend plan starts with three free days. "}If the learner is a child, a parent or guardian fills in the form.</p><div className="mt-5 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free in {where}</Link>{country.slug === "united-states" && <a className="btn btn-outline" href="tel:+17869645678">Call +1 (786) 964-5678</a>}{isUK && <a className="btn btn-outline" href={`tel:${UK_ADMISSIONS.phone}`}>Call {UK_ADMISSIONS.display}</a>}</div></div>
+      <LocationRelated country={country} city={city} />
     </section>
   </div>;
 }

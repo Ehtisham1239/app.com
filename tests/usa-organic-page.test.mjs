@@ -1,26 +1,28 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { SEARCH_INTENTS } from "../src/lib/search-intent.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const landing = read("public/usa-quran-classes/index.html");
 
-// Owner, 26 Dec 2026 (answered in chat, choice of page left to the engineer): /locations/united-states is the one US page
-// for search. In Search Console (27 Nov-24 Dec 2026) it had 12 clicks and 651 impressions against 0 and 53 for
-// /usa-quran-classes, and both pages showed for "online quran classes usa". The Google Ads pages stay live for ads and
-// visitors, with noindex,follow and a self canonical, and out of the sitemap.
-test("the Google Ads pages are live but kept out of search", () => {
-  const landing = read("public/usa-quran-classes/index.html"), states = read("public/usa-quran-classes/states/index.html");
-  assert.match(landing, /<meta name="robots" content="noindex, follow, max-image-preview:large">/);
+// Owner, 29 Dec 2026 (written request in chat: no page may carry a noindex tag). /locations/united-states stays the US page for
+// "online quran classes usa"; /usa-quran-classes, the page of the Google Ads, is open as well and is about the free trial.
+// Two pages with the same title would compete with each other, as they did until 26 Dec 2026.
+test("the US trial page is open to search under an address, a title and a subject of its own", () => {
+  assert.match(landing, /<meta name="robots" content="index, follow, max-image-preview:large/);
   assert.match(landing, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes">/);
-  assert.match(states, /<meta name="robots" content="noindex,follow">/);
-  assert.match(states, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes\/states">/);
-  const config = read("next.config.mjs");
-  for (const source of ["/usa-quran-classes", "/usa-quran-classes/states"]) assert.ok(config.includes(`source: "${source}", destination:`), `${source} is still served`);
+  const title = landing.match(/<title>([^<]+)<\/title>/)[1], description = landing.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.match(title, /^Free 3-Day Trial/);
+  assert.ok(title.length <= 60 && description.length >= 120 && description.length <= 160, `${title.length} and ${description.length} characters`);
+  const hub = SEARCH_INTENTS["/locations/united-states"];
+  assert.match(hub.title ?? hub.heading, /^Online Quran Classes/i);
+  assert.notEqual(description, hub.description);
+  assert.ok(landing.includes('href="/locations/united-states"'), "it leads to the US page");
+  assert.ok(read("next.config.mjs").includes('source: "/usa-quran-classes", destination:'));
 });
 
-test("the sitemap leaves the Google Ads pages out and keeps the US hub", () => {
-  const sitemap = read("src/app/sitemap.js");
-  assert.doesNotMatch(sitemap, /"\/usa-quran-classes"/);
-  assert.doesNotMatch(sitemap, /\$\{SITE_URL\}\/usa-quran-classes/);
+test("the sitemap lists both", () => {
+  assert.match(read("src/app/sitemap.js"), /"\/usa-quran-classes"/);
   assert.match(read("src/lib/locations.js"), /INDEXED_MARKETS = \[[^\]]*"united-states"/);
 });

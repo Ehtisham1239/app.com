@@ -1,7 +1,7 @@
 ---
 id: ADR-001
 type: decision
-status: accepted
+status: superseded
 ---
 # ADR-001 Related-links ring for location pages
 
@@ -11,3 +11,5 @@ Consequence: every restored page gets at least 3 inbound links and at most 8 out
 Update 25 Dec 2026: city pages open to search no longer use the ring. New York sent readers to Vatican City and Albania. They link to their country and its cities, and the six European guides link to each other ([[ADR-006-city-guides]]).
 
 Update 29 Dec 2026: the ring runs over the places that still have a page. The retired ones ([[location-pages]]) left it.
+
+Update 29 Dec 2026, evening: **the ring is gone.** Every place has a text of its own, so a page links to its country, its other cities and the countries around it (`EUROPE_NEIGHBOURS` in `src/lib/locations.js`). Still at least three links to every page, now nine at most.

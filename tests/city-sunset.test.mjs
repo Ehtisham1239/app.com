@@ -1,14 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { AUSTRALIA_REGION_PLACES } from "../src/lib/australia-regions.js";
 import { LOCATIONS, locationTimeZone } from "../src/lib/locations.js";
 import { CITY_COORDINATES } from "../src/lib/city-coordinates.js";
 import { sunsetAt, sunsetMinutes, clockLabel, citySunset } from "../src/lib/sunset.js";
 
 const at = (city, zone, date) => clockLabel(sunsetMinutes(CITY_COORDINATES[city], zone, ...date.split("-").map(Number)));
 
-test("every city page has coordinates and a full table", () => {
-  const cities = LOCATIONS.flatMap((country) => country.cities.map((city) => [country, city]));
+test("every city page and every Australian region has coordinates and a full table", () => {
+  const cities = LOCATIONS.flatMap((country) => [...country.cities, ...(country.slug === "australia" ? AUSTRALIA_REGION_PLACES : [])].map((city) => [country, city]));
   assert.equal(Object.keys(CITY_COORDINATES).length, cities.length, "one entry per city, none left over");
   for (const [country, city] of cities) {
     const sunset = citySunset(country.slug, city.slug, locationTimeZone(country, city));

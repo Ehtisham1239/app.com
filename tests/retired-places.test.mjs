@@ -3,25 +3,30 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import nextConfig from "../next.config.mjs";
+import { AUSTRALIA_REGIONS } from "../src/lib/australia-regions.js";
 import robots from "../src/app/robots.js";
 import { COUNTRIES } from "../src/lib/constants.js";
 import { MOVED_ADDRESSES } from "../src/lib/moved-addresses.js";
+import { PLACE_GUIDES } from "../src/lib/place-guides/index.js";
 import { LOCATIONS, INDEXED_MARKETS, RETIRED_CITIES, RETIRED_COUNTRIES, RETIRED_LOCATION_PATHS, getLocation, isLiveLocation, locationCmsSlug, locationPath, retiredLocationTarget } from "../src/lib/locations.js";
 
 // Owner, 29 Dec 2026: pages that hold the site back may be removed completely.
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const redirects = new Map((await nextConfig.redirects()).map((rule) => [rule.source, rule]));
 const cityOf = (country, slug) => country.cities.find((city) => city.slug === slug) ?? null;
-const cmsSlugs = RETIRED_LOCATION_PATHS.map((path) => { const [c, city] = path.split("/"); return locationCmsSlug(getLocation(c), city ? cityOf(getLocation(c), city) : null); });
+// The seven emirates never had a CMS page.
+const cmsSlugs = RETIRED_LOCATION_PATHS.filter((path) => !path.startsWith("united-arab-emirates/")).map((path) => { const [c, city] = path.split("/"); return locationCmsSlug(getLocation(c), city ? cityOf(getLocation(c), city) : null); });
 
-test("the list names real places outside the five markets, each once", () => {
+test("the list names real places, each once, and in the five markets only the cities of the UAE", () => {
   assert.equal(new Set([...RETIRED_COUNTRIES, ...RETIRED_CITIES]).size, RETIRED_COUNTRIES.length + RETIRED_CITIES.length);
   for (const slug of RETIRED_COUNTRIES) { assert.ok(getLocation(slug), slug); assert.equal(INDEXED_MARKETS.includes(slug), false, slug); }
   for (const path of RETIRED_CITIES) {
     const [c, city] = path.split("/");
     assert.ok(getLocation(c) && cityOf(getLocation(c), city), path);
-    assert.equal(INDEXED_MARKETS.includes(c) || RETIRED_COUNTRIES.includes(c), false, path);
+    assert.equal((INDEXED_MARKETS.includes(c) && c !== "united-arab-emirates") || RETIRED_COUNTRIES.includes(c), false, path);
   }
+  // One clock and one set of lesson hours for all seven emirates: the UAE page answers for them. Opening one needs the owner's written approval.
+  assert.deepEqual(getLocation("united-arab-emirates").cities.filter((city) => isLiveLocation(getLocation("united-arab-emirates"), city)), []);
   const expected = RETIRED_COUNTRIES.reduce((n, slug) => n + 1 + getLocation(slug).cities.length, RETIRED_CITIES.length);
   assert.equal(RETIRED_LOCATION_PATHS.length, expected);
 });
@@ -69,8 +74,9 @@ test("the migration archives exactly these CMS rows and leaves a page that staff
 test("the temporary sitemap lists addresses that redirect, and nothing announces it but Search Console", () => {
   const paths = MOVED_ADDRESSES.map(([path]) => path);
   assert.equal(new Set(paths).size, paths.length);
-  for (const [path, changed] of MOVED_ADDRESSES) { assert.ok(redirects.has(path), `${path} is a page`); assert.match(changed, /^2026-1[12]-\d\d$/, path); assert.match(path, /^\/[a-z/-]+$/); }
-  for (const path of RETIRED_LOCATION_PATHS) assert.ok(paths.includes(`/locations/${path}`), path);
+  // The subjects are moved by their own route (tests/academic-subjects.test.mjs).
+  for (const [path, changed] of MOVED_ADDRESSES) { assert.ok(redirects.has(path) || /^\/courses\/[a-z-]+-tuition$/.test(path), `${path} is a page`); assert.match(changed, /^2026-1[12]-\d\d$/, path); assert.match(path, /^\/[a-z/-]+$/); }
+  for (const path of [...RETIRED_LOCATION_PATHS, ...AUSTRALIA_REGIONS.filter((region) => region.citySlug).map((region) => `australia/states/${region.slug}`)]) assert.ok(paths.includes(`/locations/${path}`), path);
   assert.equal(robots().sitemap.some((url) => url.includes("moved")), false);
   const route = read("src/app/sitemap-moved.xml/route.js");
   assert.match(route, /"X-Robots-Tag": "noindex"/);
@@ -79,6 +85,7 @@ test("the temporary sitemap lists addresses that redirect, and nothing announces
 
 test("nothing on the site links to a retired place", () => {
   const retired = new RegExp(`/locations/(?:${[...RETIRED_COUNTRIES, ...RETIRED_CITIES].join("|")})(?![a-z-])`);
-  for (const file of ["src/lib/market-guides.js", "src/lib/search-intent.js", "src/lib/us-states.js", "src/lib/ramadan.js", "src/components/site/chrome.jsx", "public/usa-quran-classes/index.html", "public/usa-quran-classes/states/index.html"]) assert.doesNotMatch(read(file), retired, file);
+  for (const file of ["src/lib/market-guides.js", "src/lib/search-intent.js", "src/lib/us-states.js", "src/lib/ramadan.js", "src/components/site/chrome.jsx", "public/usa-quran-classes/index.html"]) assert.doesNotMatch(read(file), retired, file);
+  for (const guide of Object.values(PLACE_GUIDES)) assert.doesNotMatch(guide.body, retired, guide.title);
   assert.equal(locationPath(getLocation("france"), cityOf(getLocation("france"), "paris")), "/locations/france/paris");
 });

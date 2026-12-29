@@ -33,9 +33,10 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[article-practice]] -- the tests, quizzes, calculators and the check where to begin: where they stand and where their words come from
 - [[site-look]] -- the board, the paper and the gold rules; which picture a page shows; reviews and the place search
 - [[site-voice]] -- how the site's words and articles are written, where each text lives, the eight categories and which phrases a page must keep
-- [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
+- [[public-links]] -- the shared link component: when it preloads, and how the trial form keeps one address for search engines
+- [[parent-portal-draft]] -- the parents' page is a draft: what that switches off, and how to open it again
 - [[ramadan-pages]] -- where the dates, iftar times and the calendar come from, and what to change when a council announces or the month is over
-- [[location-pages]] -- which places have a page, which of them search engines may show, the Maghrib table and the local guides
+- [[location-pages]] -- which places have a page, where the text comes from that keeps each one open to search, the Maghrib table
 - [[markdown-copies]] -- the Markdown version of public pages that AI assistants can ask for
 - [[teacher-excellence]] -- staff screen for teacher assessments and training, and who may read which rows
 

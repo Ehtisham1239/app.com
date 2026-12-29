@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/format";
 import { periodLabel } from "@/lib/progress/constants";
 import { ParentPortalNav } from "@/components/admin/parent-portal-nav";
 import { ParentPortalHealth } from "@/components/admin/parent-portal-health";
+import { PARENT_PORTAL_OPEN } from "@/lib/parent-portal-open";
 import { Card, EmptyState, ErrorState, Loading, PageHeader } from "@/components/admin/ui";
 export default function ParentPortalWorkspace() {
   const { can } = useAccess();
@@ -21,7 +22,7 @@ export default function ParentPortalWorkspace() {
     { perm: "results:read", href: "/admin/results/published", icon: BookOpen, title: "Assessment results", text: "Review the published marks sheets available in the parent portal." },
   ];
   return <>
-    <PageHeader title="Parent Portal" subtitle="One workspace for parent access, published result cards, certificates and lesson plans." actions={<a href="/parents" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm"><ExternalLink className="size-4" /> Open parent portal</a>} />
+    <PageHeader title="Parent Portal" subtitle="One workspace for parent access, published result cards, certificates and lesson plans." actions={PARENT_PORTAL_OPEN && <a href="/parents" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm"><ExternalLink className="size-4" /> Open parent portal</a>} />
     <ParentPortalNav />
     <ParentPortalHealth />
     {can("guardians:read") && <Card title="Parent–teacher meeting requests" className="mb-6">

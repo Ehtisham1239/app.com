@@ -8,7 +8,7 @@ import { FORM_LETTER } from "./helpers/plain-words.mjs";
 // Owner, 25 Dec 2026: the site should read as if people wrote it (docs/subsystems/site-voice.md).
 // The phrases in helpers/plain-words.mjs are the ones the old pages repeated on every screen. Say what happens instead.
 const root = fileURLToPath(new URL("..", import.meta.url));
-const PUBLIC = ["src/app/(site)", "src/app/llms.txt", "src/components/site", "public/usa-quran-classes/index.html",
+const PUBLIC = ["src/app/(site)", "src/app/llms.txt", "src/components/site", "src/lib/place-guides", "public/usa-quran-classes/index.html",
   ...["search-intent", "market-guides", "country-hubs", "us-hub", "uk-hub", "guide-faqs", "course-support", "course-reading", "article-resources", "default-settings", "fee-answer", "learning-decisions"].map((name) => `src/lib/${name}.js`)];
 // The words under a video have to match what the video says.
 const SPOKEN = "src/app/(site)/trial-video/page.jsx";

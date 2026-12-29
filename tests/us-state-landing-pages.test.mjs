@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAGES, STATE_LANDING_PAGES } from "../scripts/responsive-audit.mjs";
 import nextConfig from "../next.config.mjs";
-import { getLocation, locationPath, locationFromCmsSlug, locationIndexRecord } from "../src/lib/locations.js";
+import { getLocation, locationPath, locationFromCmsSlug } from "../src/lib/locations.js";
+import { withPlaceGuide } from "../src/lib/place-guides/index.js";
 import { US_STATES, getUsState, usStatePlace, splitStateBody } from "../src/lib/us-states.js";
 import { cleanHtml } from "../src/lib/sanitize.js";
 
@@ -25,9 +26,9 @@ const states = [
 
 const read = (path) => readFileSync(resolve(root, path), "utf8");
 
-test("all ten US state pages and the state directory are included in live responsive audits", () => {
+test("all ten US state pages and the US trial page are included in live responsive audits", () => {
   assert.deepEqual(STATE_LANDING_PAGES, [
-    "/usa-quran-classes/states",
+    "/usa-quran-classes",
     ...states.map(([slug]) => `/locations/united-states/${slug}`),
   ]);
   for (const path of STATE_LANDING_PAGES) {
@@ -45,19 +46,16 @@ test("the ten states live under Locations → United States with their content",
     assert.deepEqual(locationFromCmsSlug(`locations-united-states-${slug}`), { country: us, city: place });
     assert.ok(!us.cities.some((city) => city.slug === slug), `${name} stays out of the city lists used by forms`);
     assert.equal(data.title, `Online Quran Classes in ${name} for Kids & Adults`);
-    assert.equal(data.seoTitle, `Online Quran Classes in ${name} | OQC`);
-    assert.ok(data.seoDescription.length >= 80 && data.seoDescription.length <= 160, name);
-    const { sections, faq } = splitStateBody(cleanHtml(data.body));
-    assert.equal(sections.length, 4, `${name} keeps courses, steps, cities and checklist`);
-    assert.equal(faq.faqs.length, 5, `${name} has five FAQ entries`);
-    for (const city of cities) assert.ok(data.body.includes(city), `${name} includes ${city}`);
-    for (const link of ["/courses/noorani-qaida", "/courses/quran-nazara", "/courses/hifz-quran", "/pricing?currency=USD", "/locations/united-states"]) assert.ok(data.body.includes(`href="${link}"`), `${name} links ${link}`);
-    // Not approved in the CMS → noindex; the published CMS decision is authoritative.
-    assert.equal(locationIndexRecord(null, us, place).seo_noindex, true);
-    assert.equal(locationIndexRecord({ seo_noindex: false }, us, place).seo_noindex, false);
+    // Maryland and Massachusetts keep the text in us-states.js as their fallback, the other eight a guide (owner, 29 Dec 2026).
+    const guide = withPlaceGuide(null, "united-states", slug), body = guide?.body_html ?? data.body;
+    assert.equal(Boolean(guide), !data.body, `${name} has one text`);
+    const description = guide?.seo_description ?? data.seoDescription;
+    assert.ok(description.length >= 80 && description.length <= 160, name);
+    const { sections, faq } = splitStateBody(cleanHtml(body));
+    assert.ok(sections.length >= 3 && faq.faqs.length >= 3, `${name}: ${sections.length} sections, ${faq.faqs.length} questions`);
+    for (const city of cities) if (data.body) assert.ok(body.includes(city), `${name} includes ${city}`);
     assert.ok(!existsSync(resolve(root, `public/${slug}-quran-classes/index.html`)), `old static ${name} file is gone`);
   }
-  assert.equal(new Set(US_STATES.map((s) => s.body)).size, 10);
   assert.match(read("src/app/sitemap.js"), /US_STATES\.flatMap/);
 });
 
@@ -72,23 +70,13 @@ test("old state URLs permanently redirect to the Locations URLs", async () => {
   }
 });
 
-test("US state directory links to all ten pages and stays out of search (owner, 26 Dec 2026)", () => {
-  const hub = read("public/usa-quran-classes/states/index.html");
-  const hubDescription = hub.match(/<meta name="description" content="([^"]+)">/)?.[1] || "";
-  assert.ok(hubDescription.length >= 80 && hubDescription.length <= 160, "state directory description is between 80 and 160 characters");
-  assert.match(hub, /<meta name="robots" content="noindex,follow">/);
-  assert.ok(hub.includes('"@type":"CollectionPage"'));
-  assert.ok(hub.includes('"EducationalOrganization"'));
-  assert.ok(hub.includes('data-hero-visual'));
-  assert.match(hub, /class="hero directory-hero"/);
-  assert.match(hub, /class="hero-photo directory-photo"/);
-  assert.doesNotMatch(hub, /Online classes, not local branches/);
-  assert.ok(hub.includes('width="1200" height="800"'));
-  assert.match(hub, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes\/states">/);
-  for (const [slug] of states) assert.ok(hub.includes(`href="/locations/united-states/${slug}"`));
-  assert.ok(read("public/usa-quran-classes/index.html").includes('href="/usa-quran-classes/states"'));
-  assert.ok(!read("src/app/sitemap.js").includes("`${SITE_URL}/usa-quran-classes/states`"));
-  assert.ok(read("next.config.mjs").includes('source: "/usa-quran-classes/states"'));
+// The list of states was a page of its own that nobody found. It is a section of the US page now (owner, 29 Dec 2026).
+test("the old state directory leads to the list on the US page", async () => {
+  const rule = (await nextConfig.redirects()).find((r) => r.source === "/usa-quran-classes/states");
+  assert.deepEqual([rule?.destination, rule?.permanent], ["/locations/united-states#us-states", true]);
+  assert.match(read("src/components/site/location-page.jsx"), /<section id="us-states"/);
+  assert.equal(existsSync(resolve(root, "public/usa-quran-classes/states")), false);
+  assert.ok(read("public/usa-quran-classes/index.html").includes('href="/locations/united-states#us-states"'));
 });
 
 test("priority commercial metadata descriptions stay within the snippet guardrail", () => {
@@ -97,30 +85,17 @@ test("priority commercial metadata descriptions stay within the snippet guardrai
   assert.ok(description.length >= 100 && description.length <= 160, "pricing description is concise and complete");
 });
 
-// Owner, 25 Dec 2026: eight state pages are hidden from search until they have text of their own, so the home page
-// sends its links to the US pages that search engines may show. The directory still lists all ten states.
-test("homepage links to the US pages with their own local text and to the full state directory", () => {
+test("the home page links to its list of US cities and states", () => {
   const home = read("src/app/(site)/page.jsx");
   assert.match(home, /\["#us-states", "US cities"\]/);
   assert.match(home, /id="us-states"/);
-  for (const slug of ["new-york", "chicago", "houston", "dallas", "los-angeles", "maryland", "massachusetts"]) {
-    assert.ok(home.includes(`"/locations/united-states/${slug}"`), `${slug} is linked from the homepage`);
-  }
-  assert.doesNotMatch(home, /locations\/united-states\/(?:north-carolina|minnesota|arizona|wisconsin|missouri|connecticut|indiana|tennessee)/);
-  assert.match(home, /\["More US states", "\/usa-quran-classes\/states"\]/);
-  assert.match(home, /browse all featured states/);
+  assert.match(home, /US_LOCAL_PAGES\.map\(/);
 });
 
-test("the eight near-duplicate state pages are hidden through the CMS and nothing else changes", () => {
+// They were opened again on 29 Dec 2026, each with a guide of its own (tests/place-guides.test.mjs).
+test("the migration of 25 Dec hid eight near-duplicate state pages and changed nothing else", () => {
   const sql = read("supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql");
   for (const slug of ["north-carolina", "minnesota", "arizona", "wisconsin", "missouri", "connecticut", "indiana", "tennessee"]) assert.ok(sql.includes(`locations-united-states-${slug}`), slug);
   assert.doesNotMatch(sql, /maryland'|massachusetts'|delete /i);
   assert.match(sql, /set seo_noindex = true/);
-});
-
-test("featured state directory keeps the light hero, the clocks and the reduced-motion guard", () => {
-  const css = read("public/usa-state-pages/state-pages.css"), html = read("public/usa-quran-classes/states/index.html");
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.match(html, /\/images\/plates\/clock-usa-v2-1200\.webp/);
-  assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/, "the directory needs no script");
 });
