@@ -5,6 +5,9 @@
 export const BARE_HOST = "onlinequrancollege.com";
 export const WWW_ORIGIN = "https://www.onlinequrancollege.com";
 
+// The page builder of the old site added this to page addresses (?jkit-ajax-request=…). Today the page itself answers.
+export const OLD_PLUGIN_QUERY = "jkit-ajax-request";
+
 export const OLD_COURSE_NAMES = ["noorani-qaida", "quran-nazara", "hifz-quran", "arabic-language", "quran-translation", "hadith-translation"];
 export const OLD_UK_CITIES = ["london", "birmingham", "manchester", "leeds", "bradford", "leicester"];
 
@@ -34,6 +37,7 @@ export const OLD_ADDRESSES = {
   "/noorani-qaida-quiz": "/blog/noorani-qaida-or-quran-reading#check-your-level",
   ...Object.fromEntries(["quiz", "quiz-2", "quran-quiz", "islamic-quiz"].map((quiz) => [`/${quiz}`, "/quran-study"])),
   "/sign-in": "/login",
+  "/lp-profile": "/login",
   // Old WordPress pages still in the search index (2 Nov 2026 site: check) that now 404.
   // Only exact-intent targets: /ramzan-course has no current equivalent and stays a 404.
   "/quran-nazara-course": "/courses/quran-nazara",
@@ -63,5 +67,6 @@ export function wwwAddress(pathname, search = "") {
   const url = new URL(Object.hasOwn(OLD_ADDRESSES, path) ? OLD_ADDRESSES[path] : "/", WWW_ORIGIN);
   if (!Object.hasOwn(OLD_ADDRESSES, path)) url.pathname = path;
   url.search = search;
+  if (url.searchParams.has(OLD_PLUGIN_QUERY)) url.searchParams.delete(OLD_PLUGIN_QUERY);
   return url;
 }

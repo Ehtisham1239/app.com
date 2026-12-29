@@ -16,7 +16,7 @@ sources:
   - code: tests/redirects.test.mjs
   - code: tests/proxy-csp.test.mjs
   - code: tests/legacy-gone.test.mjs
-verified_at: 9c92f62
+verified_at: 760a8d3
 ---
 
 # One address for the site (www)
@@ -49,13 +49,14 @@ starts with `http://`. Patterns such as `/category/…` are not in the list and 
 
 | Address | Answer | Why |
 | --- | --- | --- |
-| old quiz, `.html` page, campaign page, `/sign-in` | redirect to the page or test that replaced it | the visitor finds what the link promised |
+| old quiz, `.html` page, landing page, `/sign-in`, `/lp-profile` | redirect to the page or test that replaced it | the visitor finds what the link promised |
+| a page with the old plugin's `?jkit-ajax-request=…` | redirect to the same page without it (`src/proxy.js`) | the page is still there |
 | retired country or city ([[location-pages]]) | redirect to the country, or to Europe on `/locations` | the same lessons, one level up |
-| WordPress files, `/lp-profile`, `/api-test`, two old articles, posts of 2012-13 that were never ours | 410 from `src/app/gone/route.js` | nothing here replaces them |
+| WordPress files, `/api-test`, two old articles, posts of 2012-13 that were never ours | 410 from `src/app/gone/route.js` | nothing here replaces them |
 | anything else | 404 | it never existed |
 
 Search Console counts 410 as "Not found (404)", and says "Validation failed" as long as one address in the list still answers so. For
-the third and fourth row that is the right answer. Sending them to the home page would only turn them into "soft 404" and tie the spam
+the last two rows that is the right answer. Sending them to the home page would only turn them into "soft 404" and tie the spam
 to it. The list also names other hosts of the domain (`email.`, `hiring.`), which this project does not serve.
 
 `/sitemap-moved.xml` lists addresses that Google still showed on 29 December 2026 although they only redirect. With the day of the change

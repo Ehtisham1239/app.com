@@ -84,7 +84,7 @@ const nextConfig = {
         { source: "/usa-quran-classes/thank-you", destination: "/usa-quran-classes/thank-you/index.html" },
         // Old WordPress URLs with no equivalent page (Search Console 404/403 list, 18 Nov 2026):
         // answer 410 Gone instead of a vague 404. Equivalent pages are 301-redirected below instead.
-        { source: "/:slug(lp-profile|api-test|importance-of-hajj-and-the-steps-of-hajj-2024|the-quran-a-guide-for-humanity)", destination: "/gone" },
+        { source: "/:slug(api-test|importance-of-hajj-and-the-steps-of-hajj-2024|the-quran-a-guide-for-humanity)", destination: "/gone" },
         { source: "/:dir(wp-content|wp-json|wp-admin|wp-includes)/:path*", destination: "/gone" },
         // The asterisk is meant: Google took "/wp-*.php" from the old site's robots.txt for an address.
         { source: "/:file(wp-[a-z*-]+\\.php|xmlrpc\\.php)", destination: "/gone" },

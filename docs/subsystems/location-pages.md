@@ -21,7 +21,7 @@ sources:
   - code: supabase/migrations/20261225210000_plain_copy.sql
   - code: supabase/migrations/20261229140000_retire_unused_place_pages.sql
   - code: tests/retired-places.test.mjs
-verified_at: 9c92f62
+verified_at: 760a8d3
 ---
 
 # City, state and country pages

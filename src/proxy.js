@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_KEY, SUPABASE_URL, SUPABASE_CONFIGURED } from "@/lib/config";
 import { staffContentSecurityPolicy } from "@/lib/staff-csp";
-import { BARE_HOST, wwwAddress } from "@/lib/old-addresses";
+import { BARE_HOST, OLD_PLUGIN_QUERY, wwwAddress } from "@/lib/old-addresses";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot"];
 
@@ -18,10 +18,12 @@ function apexRedirect(request) {
 export async function proxy(request) {
   const apex = apexRedirect(request);
   if (apex) return apex;
-  // Page-builder plugin requests (?jkit-ajax-request=...) are not pages and the plugin is gone.
-  // Google indexed one on 3 Nov 2026; 410 Gone removes it from the index (18 Nov 2026, owner).
-  if (request.nextUrl.searchParams.has("jkit-ajax-request")) {
-    return new NextResponse("Gone", { status: 410, headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
+  // The address goes on to the page it names, without the old plugin's query. From 18 Nov to 29 Dec 2026 it answered 410, until
+  // Google had dropped the one it had indexed; since then the 410 only stood in Search Console's list of 404 errors.
+  if (request.nextUrl.searchParams.has(OLD_PLUGIN_QUERY)) {
+    const url = new URL(request.url);
+    url.searchParams.delete(OLD_PLUGIN_QUERY);
+    return NextResponse.redirect(url, 308);
   }
   if (request.nextUrl.pathname === "/blog") {
     // Next rewrites can collapse duplicate keys before the page validates them.

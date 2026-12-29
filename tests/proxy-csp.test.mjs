@@ -64,11 +64,11 @@ test('the removed blog category filter 301s to the plain blog index', async () =
   }
 });
 
-test('plugin ajax URLs (?jkit-ajax-request) return 410 Gone and noindex', async () => {
-  for (const url of ['https://college.test/?jkit-ajax-request=jkit_elements', 'https://college.test/blog?jkit-ajax-request=x']) {
-    const gone = await proxy(new NextRequest(url));
-    assert.equal(gone.status, 410);
-    assert.equal(gone.headers.get('x-robots-tag'), 'noindex, nofollow');
+test("an address with the old plugin's query (?jkit-ajax-request) goes to the page itself, keeping the rest of the query", async () => {
+  for (const [from, to] of [['/?jkit-ajax-request=jkit_elements', '/'], ['/blog?jkit-ajax-request=x&page=2', '/blog?page=2'], ['/pricing?utm_source=a&jkit-ajax-request=x&jkit-ajax-request=y', '/pricing?utm_source=a']]) {
+    const answer = await proxy(new NextRequest('https://college.test' + from));
+    assert.equal(answer.status, 308, from);
+    assert.equal(answer.headers.get('location'), 'https://college.test' + to, from);
   }
   const home = await proxy(new NextRequest('https://college.test/blog?page=2'));
   assert.equal(home.status, 200);
@@ -78,7 +78,7 @@ test('the bare domain goes to the final www page in one stop, with HSTS', async 
   const ask = (path, host = 'onlinequrancollege.com') => proxy(new NextRequest(`https://${host}${path}`, { headers: { host } }));
   for (const [path, page] of [
     ['/', '/'], ['/courses/', '/courses'], ['/blog/quran-stop-signs', '/blog/quran-stop-signs'], ['/sitemap.xml', '/sitemap.xml'], ['/robots.txt', '/robots.txt'],
-    ['/book-now/', '/free-trial'], ['/online-quran-classes-london/', '/locations/united-kingdom/london'], ['/our-blogs/?utm_source=old', '/blog?utm_source=old'],
+    ['/book-now/', '/free-trial'], ['/online-quran-classes-london/', '/locations/united-kingdom/london'], ['/our-blogs/?utm_source=old', '/blog?utm_source=old'], ['/?jkit-ajax-request=jkit_elements', '/'],
   ]) {
     const answer = await ask(path);
     assert.equal(answer.status, 308, path);
