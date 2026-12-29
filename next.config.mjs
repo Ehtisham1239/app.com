@@ -5,6 +5,7 @@ import { US_STATES, usStatePath } from "./src/lib/us-states.js";
 import { LEARNING_GUIDES } from "./src/lib/learning-guides.js";
 import { readFileSync } from "node:fs";
 import { legacyImageRedirects } from "./src/lib/legacy-image-redirects.js";
+import { BARE_HOST, OLD_ADDRESSES, OLD_COURSE_NAMES, OLD_UK_CITIES } from "./src/lib/old-addresses.js";
 const imageManifest = JSON.parse(readFileSync(new URL("./src/lib/image-manifest.json", import.meta.url), "utf8"));
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
@@ -39,6 +40,9 @@ const nextConfig = {
     minimumCacheTTL: 2678400,
   },
   reactStrictMode: true,
+  // redirects() below removes the slash at the end of an address. The rule built into Next.js runs before
+  // src/proxy.js and gave every old link to the bare domain an extra stop.
+  skipTrailingSlashRedirect: true,
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
@@ -90,21 +94,21 @@ const nextConfig = {
   },
   // Keep links from the previous WordPress site working
   async redirects() {
-    const courses = ["noorani-qaida", "quran-nazara", "hifz-quran", "arabic-language", "quran-translation", "hadith-translation"];
-    const ukAliases = ["london", "birmingham", "manchester", "leeds", "bradford", "leicester"].map((slug) => [`online-quran-classes-${slug}`, `/locations/united-kingdom/${slug}`]);
+    const ukAliases = OLD_UK_CITIES.map((slug) => [`online-quran-classes-${slug}`, `/locations/united-kingdom/${slug}`]);
     // Owner decision (18 Nov 2026): every country and city page is live. No location page redirects; the Monaco,
     // San Marino and Vatican City city URLs are live pages of their own (owner, 20 Nov 2026).
     const retiredLocationTarget = (country) => (isLiveLocation(country, null) ? locationPath(country) : "/courses");
     const oldRelativeLinks = [
       ...["about", "contact", "pricing", "careers"].map((slug) => [slug, `/${slug}`]),
-      ...courses.map((slug) => [slug, `/courses/${slug}`]),
+      ...OLD_COURSE_NAMES.map((slug) => [slug, `/courses/${slug}`]),
       ...ukAliases,
       ["online-quran-classes-uk", "/locations/united-kingdom"],
       ["terms-conditions", "/terms-and-conditions"],
     ];
     return [
-      // The bare domain moves to www in src/proxy.js: redirects listed here are sent without the
-      // headers() above, so that answer had no Strict-Transport-Security (Semrush 205, 22 Dec 2026).
+      { source: "/:path+/", destination: "/:path+", permanent: true },
+      // Names of the old WordPress site.
+      ...Object.entries(OLD_ADDRESSES).map(([source, destination]) => ({ source, destination, permanent: true })),
       // Short customer-review link (/review). /copoloit was shared briefly on 2 Nov 2026; keep it working.
       { source: "/review", destination: "/reviews", permanent: true },
       { source: "/copoloit", destination: "/reviews", permanent: true },
@@ -117,36 +121,16 @@ const nextConfig = {
       ...LEARNING_GUIDES.map((guide) => ({ source: `/${guide.slug}`, destination: guide.path, permanent: true })),
       // The state pages moved under Locations → United States (owner, 4 Dec 2026).
       ...US_STATES.flatMap((state) => [`/${state.slug}-quran-classes`, `/${state.slug}-quran-classes/index.html`, `/locations-united-states-${state.slug}`].map((source) => ({ source, destination: usStatePath(state.slug), permanent: true }))),
-      { source: "/online-quran-classes-usa", destination: "/locations/united-states", permanent: true },
-      { source: "/online-quran-classes-australia", destination: "/locations/australia", permanent: true },
-      { source: "/online-quran-classes-uk", destination: "/locations/united-kingdom", permanent: true },
-      // Old WordPress city URLs still rank in Search Console. Send each to its own city page.
-      ...ukAliases.map(([slug, destination]) => ({ source: `/${slug}`, destination, permanent: true })),
       // Recover relative links from the old public pages reported as 404 in Search Console.
       ...oldRelativeLinks.map(([slug, destination]) => ({ source: `/:section(about|contact|pricing|privacy-policy)/${slug}`, destination, permanent: true })),
-      { source: "/book-now", destination: "/free-trial", permanent: true },
-      { source: "/op/book-now-online-quran-free-classes", destination: "/free-trial", permanent: true },
-      { source: "/noorani-qaida-course", destination: "/courses/noorani-qaida", permanent: true },
-      { source: "/hadith-translation-course", destination: "/courses/hadith-translation", permanent: true },
-      { source: "/our-blogs", destination: "/blog", permanent: true },
-      // Old WordPress feed, archive and sitemap URLs that crawlers still request (17 Nov 2026
+      // Old WordPress archive and sitemap URLs that crawlers still request (17 Nov 2026
       // live check found them 404). Each goes to its current equivalent.
-      { source: "/feed", destination: "/blog/feed.xml", permanent: true },
-      { source: "/blog/feed", destination: "/blog/feed.xml", permanent: true },
-      { source: "/comments/feed", destination: "/blog/feed.xml", permanent: true },
       { source: "/category/:slug*", destination: "/blog", permanent: true },
       { source: "/tag/:slug*", destination: "/blog", permanent: true },
       { source: "/author/:slug*", destination: "/about", permanent: true },
       { source: "/blog/page/:n(\\d+)", destination: "/blog", permanent: true },
       { source: "/page/:n(\\d+)", destination: "/blog", permanent: true },
       { source: "/:name(sitemap_index|wp-sitemap|sitemap-index|post-sitemap|page-sitemap|category-sitemap|wp-sitemap-posts-post-1|wp-sitemap-posts-page-1).xml", destination: "/sitemap.xml", permanent: true },
-      { source: "/index.php", destination: "/", permanent: true },
-      { source: "/faqs", destination: "/faq", permanent: true },
-      // Duplicate CMS pages retired (18 Nov 2026, owner): an empty page, a noindex copy of /trial-video,
-      // and the old WordPress Perth URL whose canonical was already the Perth city page.
-      { source: "/online-quran-academy", destination: "/", permanent: true },
-      { source: "/free-trial-video-guide", destination: "/trial-video", permanent: true },
-      { source: "/online-quran-classes-in-perth-australia", destination: "/locations/australia/perth", permanent: true },
       // Mistyped city links inside the CMS body of /locations/australia (found by the 19 Nov 2026 crawl;
       // they returned 404). Send them to the real city pages until the CMS text is corrected.
       { source: "/locations/australia/australia-melbourne", destination: "/locations/australia/melbourne", permanent: true },
@@ -161,27 +145,18 @@ const nextConfig = {
       // Bodies corrected by migration 20261222050000; keep any old copy of those links working.
       // (Three of the four slugs became published articles on 23 Dec 2026 - what-to-look-for-in-one-to-one-online-tajweed-lessons, female-quran-teachers-for-online-reading-and-tajweed-lessons and online-quran-recitation-classes-with-personalised-feedback - so they have no redirect.)
       { source: "/blog/online-quran-learning-for-adults-returning-after-a-long-break", destination: "/blog/returning-to-quran-study-adults", permanent: true },
-      ...courses.map((slug) => ({ source: `/${slug}`, destination: `/courses/${slug}`, permanent: true })),
-      { source: "/hifz-ul-quran-course", destination: "/courses/hifz-quran", permanent: true },
       // Duplicate course (17 Nov 2026, owner): "Quran Recitation" repeated the Nazara course's
       // intent (fluent recitation with Tajweed). Nazara is kept; the duplicate is unpublished.
       { source: "/courses/quran-recitation", destination: "/courses/quran-nazara", permanent: true },
-      // Old WordPress pages still in the search index (2 Nov 2026 site: check) that now 404.
-      // Only exact-intent targets: /ramzan-course has no current equivalent and stays a 404.
-      { source: "/quran-nazara-course", destination: "/courses/quran-nazara", permanent: true },
-      { source: "/services", destination: "/courses", permanent: true },
-      // Recovered original articles reviewed in the 31 October migration proposal.
-      { source: "/how-to-learn-quran-by-heart-2", destination: "/blog/memorization-techniques-for-beginners", permanent: true },
-      { source: "/start-teaching-the-quran-to-your-children", destination: "/blog/help-your-kids-learn-quran-online", permanent: true },
-      { source: "/teaching-the-quran-to-your-children-2", destination: "/blog/help-your-kids-learn-quran-online", permanent: true },
-      { source: "/terms-conditions", destination: "/terms-and-conditions", permanent: true },
       // Teacher profile renamed in the CMS from ustadha-aisha to aisha; the old URL was a 404 in Search Console (17 Nov 2026).
       { source: "/teachers/ustadha-aisha", destination: "/teachers/aisha", permanent: true },
       // /login serves its own noindex page (src/app/login/route.js): redirecting it to the
       // robots-blocked /admin/login left it "indexed, though blocked by robots.txt" (18 Nov 2026).
       { source: "/login.html", destination: "/login", permanent: true },
       { source: "/register", destination: "/free-trial", permanent: false },
-    ];
+      // None of these rules may touch the bare domain. src/proxy.js answers it with the final www page in one stop, and
+      // with the Strict-Transport-Security header that redirects listed here do not carry (Semrush 205, 22 Dec 2026).
+    ].map((rule) => ({ ...rule, missing: [{ type: "host", value: BARE_HOST }] }));
   },
 };
 
