@@ -12,7 +12,7 @@ sources:
   - code: src/app/(site)/courses/page.jsx
   - code: supabase/migrations/20261229090000_titles_for_the_tests.sql
   - code: supabase/migrations/20261229110000_where_to_start_and_hifz_time.sql
-verified_at: ecc245a
+verified_at: 9ca58ff
 ---
 
 # Tests, quizzes and calculators inside the guides

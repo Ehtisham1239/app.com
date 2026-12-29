@@ -4,21 +4,33 @@ import {readFileSync} from 'node:fs';
 import nextConfig from '../next.config.mjs';
 import {LOCATIONS,INDEXED_MARKETS,locationCmsSlug,locationPath,isLiveLocation,RESTORED_LOCATION_PATHS} from '../src/lib/locations.js';
 import {LEARNING_GUIDES} from '../src/lib/learning-guides.js';
+import {BARE_HOST,OLD_ADDRESSES,WWW_ORIGIN,wwwAddress} from '../src/lib/old-addresses.js';
 
-const allRedirects=await nextConfig.redirects();
-// Host-canonical rules (bare domain -> www) are the only absolute targets; path rules stay internal.
-const hostRules=allRedirects.filter(r=>r.has?.some(h=>h.type==='host'));
-const redirects=allRedirects.filter(r=>!hostRules.includes(r));
+const redirects=await nextConfig.redirects();
 const bySource=new Map(redirects.map(r=>[r.source,r]));
 
-test('host rules only send the bare domain to the canonical www origin',()=>{
-  // The rule lives in src/proxy.js (22 Dec 2026) so the redirect carries HSTS; config must not repeat it.
-  assert.equal(hostRules.length,0);
-  const source=readFileSync(new URL('../src/proxy.js',import.meta.url),'utf8');
-  assert.match(source,/const APEX_HOST = "onlinequrancollege\.com";/);
-  assert.match(source,/!== APEX_HOST\) return null;/);
-  assert.match(source,/new URL\("https:\/\/www\.onlinequrancollege\.com"\)/);
-  assert.match(source,/status: 308/);
+test('no rule in the config touches the bare domain: src/proxy.js answers it alone',()=>{
+  // There the redirect carries HSTS (22 Dec 2026) and goes to the final page in one stop (29 Dec 2026).
+  assert.equal(BARE_HOST,'onlinequrancollege.com');assert.equal(WWW_ORIGIN,'https://www.onlinequrancollege.com');
+  for(const rule of redirects){assert.deepEqual(rule.missing,[{type:'host',value:BARE_HOST}],rule.source);assert.equal(rule.has?.some(h=>h.type==='host')??false,false,rule.source);}
+});
+
+test('the slash at the end of an address is removed by our own first rule, not by Next.js',()=>{
+  // The built-in rule runs before src/proxy.js, so https://onlinequrancollege.com/book-now/ took three stops.
+  assert.equal(nextConfig.skipTrailingSlashRedirect,true);
+  assert.equal(redirects[0].source,'/:path+/');assert.equal(redirects[0].destination,'/:path+');assert.equal(redirects[0].permanent,true);
+});
+
+test('an old address on the bare domain leads to the final www page in one stop',()=>{
+  assert.ok(Object.keys(OLD_ADDRESSES).length>=35);
+  for(const [old,page] of Object.entries(OLD_ADDRESSES)){
+    assert.equal(bySource.get(old)?.destination,page,old);assert.equal(bySource.get(old).permanent,true,old);
+    assert.equal(bySource.has(page),false,`${old} would stop once more at ${page}`);
+    for(const form of [old,old+'/'])assert.equal(wwwAddress(form).href,WWW_ORIGIN+page,form);
+  }
+  for(const [from,to] of [['/','/'],['/courses','/courses'],['/courses/','/courses'],['/robots.txt','/robots.txt'],['/sitemap.xml','/sitemap.xml'],['/2013/03/09/some-post/','/2013/03/09/some-post'],['/constructor','/constructor'],['/caf%C3%A9/','/caf%C3%A9']])assert.equal(wwwAddress(from).href,WWW_ORIGIN+to,from);
+  assert.equal(wwwAddress('/book-now/','?utm_source=x&gclid=a%20b').href,WWW_ORIGIN+'/free-trial?utm_source=x&gclid=a%20b');
+  for(const path of ['//evil.example/','//evil.example','/\\evil.example/','/@evil.example/'])assert.equal(wwwAddress(path).origin,WWW_ORIGIN,path);
 });
 
 test('homepage and canonical learning/location pages are not redirect sources',()=>{

@@ -55,6 +55,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[change-notices]] -- how Bing (IndexNow) and Google (WebSub) hear about changed pages
 - [[live-audit]] -- the read-only audit of the live site after each merge, and why a red run needs reading
 - [[semrush-export-triage]] -- which Semrush issues are real on this site, which are owner decisions, and the bare-domain redirect
+- [[site-address]] -- why every address is on www, and how the bare domain, a slash at the end and the old WordPress names lead there
 
 ## history
 

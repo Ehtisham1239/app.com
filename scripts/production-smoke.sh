@@ -41,6 +41,14 @@ grep -Fq "rel=\"canonical\" href=\"$base/pricing\"" "$work/pricing.html" || fail
 page /courses/noorani-qaida "$work/course.html"
 grep -Fq 'href="/locations/united-arab-emirates"' "$work/course.html" || fail "The course page lost its country links"
 
+echo "== An old link to the bare domain reaches its page on www in one stop"
+for attempt in $(seq 1 30); do
+  old_link=$(curl -sS --connect-timeout 10 --max-time 30 -o /dev/null -w '%{http_code} %{redirect_url}' "https://onlinequrancollege.com/book-now/" || true)
+  if [ "$old_link" = "308 $base/free-trial" ]; then break; fi
+  sleep 10
+done
+test "$old_link" = "308 $base/free-trial" || fail "https://onlinequrancollege.com/book-now/ -> $old_link"
+
 echo "== Review short links lead to the review page"
 for path in /review /copoloit; do
   result=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$base$path")
