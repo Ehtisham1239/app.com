@@ -2,7 +2,7 @@
 title: How the site looks, and where its pictures come from
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - code: src/app/globals.css
   - code: src/lib/covers.js
@@ -30,6 +30,7 @@ The look comes from a Quran lesson: paper with a faint star lattice, a green wri
 | Paper with the lattice | `.home-hero`, `.page-hero`; the pattern is `--lattice` |
 | Lists and steps | a gold rule above each entry; `.step-mark` is an eight-pointed star and is only for real sequences |
 | Cards that open a page | `.editorial-card` with a plate on top |
+| Covers and article pictures | `ContentImage` applies the same cream-and-gold frame to editor uploads and drawn lesson plates; charts keep a quieter framed finish |
 | Clocks on place pages | `PlaceClock`, set by `lessonClocks` in `src/lib/lesson-time.js` |
 
 No small label stands above a page heading, apart from "Policy", "Blog" and an article's category. The words themselves are
