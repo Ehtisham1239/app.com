@@ -36,8 +36,9 @@ export default async function sitemap() {
   const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/at-a-glance", "/glossary", ...(courses.some((c) => c.category === "academic") ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
   // Ramadan 2027: pages for the USA and Australia (owner, 26 Dec 2026) and the general page above them (28 Dec 2026).
   const ramadan = [RAMADAN_HUB, ...RAMADAN_PATHS].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: RAMADAN_CHECKED, changeFrequency: "weekly", priority: 0.7 }));
-  // The Google Ads pages /usa-quran-classes and /usa-quran-classes/states are noindex and stay out (owner, 26 Dec 2026):
-  // /locations/united-states is the one US page for search.
+  // The US landing page is open to search again beside /locations/united-states: Google shows it higher for the main US
+  // searches. The list of states, /usa-quran-classes/states, stays noindex and out of the sitemap.
+  const usLanding = { url: `${SITE_URL}/usa-quran-classes`, lastModified: "2026-12-29", changeFrequency: "monthly", priority: 0.7 };
   const locationPages = new Map(pages.map((p) => [p.slug, p]));
   const locationEntries = [...INDEXED_MARKETS.map((slug) => [slug, null]), ...RESTORED_LOCATION_PATHS.map((p) => p.split("/"))];
   const locations = locationEntries.flatMap(([countrySlug, citySlug]) => {
@@ -59,5 +60,5 @@ export default async function sitemap() {
   const trialVideo = { url: `${SITE_URL}/trial-video`, lastModified: newest(STATIC_PAGES_REVIEWED, shown["/trial-video"]), videos: [videoSitemapEntry(pageVideo(TRIAL_GUIDE_VIDEO))] };
   const writers = [...new Set(posts.map((post) => authorPath(post.author_name)))].filter((path) => path.startsWith("/authors/"))
     .map((path) => ({ url: `${SITE_URL}${path}`, lastModified: lastChange(posts.filter((post) => authorPath(post.author_name) === path)), priority: 0.4 }));
-  return [...fixed, ...ramadan, trialVideo, ...writers, ...locations, ...usStates, ...content(courses, "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers.map((row) => ({ ...row, updated_at: newest(row.updated_at, TEACHER_PROFILE_CHANGED) })), "/teachers", 0.5)];
+  return [...fixed, ...ramadan, trialVideo, usLanding, ...writers, ...locations, ...usStates, ...content(courses, "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers.map((row) => ({ ...row, updated_at: newest(row.updated_at, TEACHER_PROFILE_CHANGED) })), "/teachers", 0.5)];
 }

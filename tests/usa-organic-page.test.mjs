@@ -4,13 +4,13 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-// Owner, 26 Dec 2026 (answered in chat, choice of page left to the engineer): /locations/united-states is the one US page
-// for search. In Search Console (27 Nov-24 Dec 2026) it had 12 clicks and 651 impressions against 0 and 53 for
-// /usa-quran-classes, and both pages showed for "online quran classes usa". The Google Ads pages stay live for ads and
-// visitors, with noindex,follow and a self canonical, and out of the sitemap.
-test("the Google Ads pages are live but kept out of search", () => {
+// 26 Dec 2026: /usa-quran-classes was closed to search, because /locations/united-states had the clicks. 29 Dec 2026: since
+// 21 Dec Google shows the landing page higher than the country page for the main US searches, in every country, so it is open
+// again. Both pages keep a canonical of their own. The list of states stays noindex.
+test("the US landing page is open to search, the list of states is not", () => {
   const landing = read("public/usa-quran-classes/index.html"), states = read("public/usa-quran-classes/states/index.html");
-  assert.match(landing, /<meta name="robots" content="noindex, follow, max-image-preview:large">/);
+  assert.match(landing, /<meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1">/);
+  assert.equal(landing.match(/name="robots"/g).length, 1);
   assert.match(landing, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes">/);
   assert.match(states, /<meta name="robots" content="noindex,follow">/);
   assert.match(states, /<link rel="canonical" href="https:\/\/www\.onlinequrancollege\.com\/usa-quran-classes\/states">/);
@@ -18,9 +18,10 @@ test("the Google Ads pages are live but kept out of search", () => {
   for (const source of ["/usa-quran-classes", "/usa-quran-classes/states"]) assert.ok(config.includes(`source: "${source}", destination:`), `${source} is still served`);
 });
 
-test("the sitemap leaves the Google Ads pages out and keeps the US hub", () => {
+test("the sitemap lists the landing page and the US hub, not the list of states", () => {
   const sitemap = read("src/app/sitemap.js");
-  assert.doesNotMatch(sitemap, /"\/usa-quran-classes"/);
-  assert.doesNotMatch(sitemap, /\$\{SITE_URL\}\/usa-quran-classes/);
+  assert.match(sitemap, /url: `\$\{SITE_URL\}\/usa-quran-classes`, lastModified: "2026-12-29"/);
+  assert.match(sitemap, /trialVideo, usLanding,/);
+  assert.doesNotMatch(sitemap, /\$\{SITE_URL\}\/usa-quran-classes\/states/);
   assert.match(read("src/lib/locations.js"), /INDEXED_MARKETS = \[[^\]]*"united-states"/);
 });
