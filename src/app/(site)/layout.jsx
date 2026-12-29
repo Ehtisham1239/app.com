@@ -50,7 +50,7 @@ export default async function SiteLayout({ children }) {
   const courseLinks = courses.map(({ slug, title, age_group }) => ({ slug, title, age_group }));
   const footerMenus = {
     ...menus,
-    footer_company: [...(menus.footer_company || []), ...[{ label: "College at a glance", href: "/at-a-glance" }, { label: "Learning guides", href: "/learn" }, { label: "Glossary of Quran lesson words", href: "/glossary" }, { label: "Quran practice tools", href: "/quran-study" }, { label: "Ramadan 2027 in the USA", href: "/ramadan-2027/united-states" }, { label: "Ramadan 2027 in Australia", href: "/ramadan-2027/australia" }, { label: "Careers", href: "/careers" }, { label: "Parent portal (results)", href: "/parents" }].filter(link => !(menus.footer_company || []).some(item => item.href === link.href))],
+    footer_company: [...(menus.footer_company || []), ...[{ label: "College at a glance", href: "/at-a-glance" }, { label: "Learning guides", href: "/learn" }, { label: "Glossary of Quran lesson words", href: "/glossary" }, { label: "Quran practice tools", href: "/quran-study" }, { label: "Ramadan 2027: dates and calendar", href: "/ramadan-2027" }, { label: "Ramadan 2027 in the USA", href: "/ramadan-2027/united-states" }, { label: "Ramadan 2027 in Australia", href: "/ramadan-2027/australia" }, { label: "Careers", href: "/careers" }, { label: "Parent portal (results)", href: "/parents" }].filter(link => !(menus.footer_company || []).some(item => item.href === link.href))],
     footer_courses: menus.footer_courses?.length ? menus.footer_courses : courseLinks.map((c) => ({ label: c.title, href: `/courses/${c.slug}` })),
   };
 

@@ -7,6 +7,7 @@
 import { CITY_COORDINATES } from "./city-coordinates.js";
 import { clockLabel, sunsetMinutes } from "./sunset.js";
 import { LOCATIONS, locationTimeZone } from "./locations.js";
+import { JUZ_STARTS } from "./juz.js";
 
 export const RAMADAN_YEAR = 2027;
 export const RAMADAN_SOURCE = { label: "The National, 6 Oct 2026", href: "https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/" };
@@ -35,6 +36,22 @@ export const RAMADAN_MARKETS = {
 };
 
 export const RAMADAN_PATHS = Object.keys(RAMADAN_MARKETS).map((slug) => `/ramadan-2027/${slug}`);
+/** The general page above the two country pages: dates for everybody, iftar in ten cities and a calendar with the juz of each day. */
+export const RAMADAN_HUB = "/ramadan-2027";
+// The day the dates were last compared with the councils' pages: readers see it on the page, search engines in the
+// structured data and the sitemap. Change it only when somebody has compared them again.
+export const RAMADAN_CHECKED = "2026-12-28T00:00:00.000Z";
+
+// Who fixes the date, read on 28 Dec 2026. North America: the Fiqh Council has declared 8 February and 9 March together with
+// the European Council for Fatwa and Research and Diyanet. Australia: the Fatwa Council goes by the birth of the new moon
+// before sunset and the time the moon sets, and announces about a week before (13 Feb for 19 Feb, 13 Mar for 20 Mar 2026).
+export const FCNA_DECLARATION = { label: "declaration of the Fiqh Council of North America", href: "https://fiqhcouncil.org/ramadan-2027-announcement/" };
+export const FCNA_CALENDAR = { label: "calendar of the Fiqh Council", href: "https://fiqhcouncil.org/calendar/" };
+export const AUSTRALIA_RULE = { label: "statement for 2026", href: "https://anic.org.au/commencement-of-the-holy-month-of-ramadan-1447h-2026/" };
+export const UK_MOSQUES = { label: "The National, February 2026", href: "https://www.thenationalnews.com/news/2026/02/17/will-local-moon-sighting-end-uks-disagreements-over-islamic-calendar" };
+// The evening of Monday 8 March 2027, worked out with PyEphem and Astropy (28 Dec 2026, city centres, sea level); the two
+// agree to the minute. New moon 09:29 UT. Minutes are moonset minus sunset, so a minus means the moon is down first.
+export const MOON_8_MARCH = { bornSydney: "8:29 pm", sydney: -16, perth: -13, dubai: 7, london: 27, newYork: 34, losAngeles: 37 };
 
 // The first expected fast, then a week apart, ending on 8 March (the last fast if the month has 29 days).
 const TABLE_DAYS = [[2, 8], [2, 15], [2, 22], [3, 1], [3, 8]];
@@ -82,4 +99,51 @@ export function iftarTable(countrySlug) {
     }];
   });
   return { dates, rows };
+}
+
+const DAY = 86400000;
+const FIRST_FAST = Date.UTC(RAMADAN_YEAR, 1, 8);
+const dayOf = (offset, options) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...options }).format(new Date(FIRST_FAST + offset * DAY)).replace(",", "");
+const longDay = (offset) => dayOf(offset, { weekday: "long", day: "numeric", month: "long" });
+
+/**
+ * The days people ask for, for a first fast on 8 February and for one on 9 February. A night belongs to the day after it,
+ * so the 27th night is the evening before the 27th fast.
+ */
+export function ramadanKeyDates() {
+  const rows = [["First Taraweeh", -1, "evening"], ["First fast", 0], ["The last ten nights begin", 19, "evening"], ["The 27th night", 25, "evening"], ["Last fast", 28, "or"], ["Eid al-Fitr", 29, "or"]];
+  const weekday = (offset) => dayOf(offset, { weekday: "long", day: "numeric" }).replace(/^(\d+) (\w+)$/, "$2 $1");
+  const cell = (offset, kind) => (kind === "or" ? `${weekday(offset)} or ${longDay(offset + 1)}` : `${longDay(offset)}${kind === "evening" ? ", evening" : ""}`);
+  return rows.map(([name, offset, kind]) => ({ name, dates: [cell(offset, kind), cell(offset + 1, kind)] }));
+}
+
+/** The evenings before the 21st, 23rd, 25th, 27th and 29th fast, for a first fast on 8 February. */
+export const oddNights = () => [21, 23, 25, 27, 29].map((fast) => dayOf(fast - 2, { day: "numeric", month: "long" }));
+
+/** Thirty days with the juz that belongs to each, for a first fast on 8 February. */
+export function ramadanCalendar() {
+  return JUZ_STARTS.map(([surah, verse, page], index) => ({ fast: index + 1, date: dayOf(index, { weekday: "short", day: "numeric", month: "short" }), start: `${surah} ${verse}`, page }));
+}
+
+const WORLD_CITIES = [["united-states", "new-york"], ["united-states", "los-angeles"], ["canada", "toronto"], ["canada", "vancouver"], ["united-kingdom", "london"], ["united-kingdom", "glasgow"], ["united-arab-emirates", "dubai"], ["australia", "sydney"], ["australia", "melbourne"], ["australia", "perth"]];
+/** Iftar (sunset, rounded to five minutes) in ten cities on the first day, two weeks later and on 8 March. */
+export function iftarWorld() {
+  const days = [[2, 8], [2, 22], [3, 8]];
+  const rows = WORLD_CITIES.map(([countrySlug, citySlug]) => {
+    const country = LOCATIONS.find((c) => c.slug === countrySlug), city = country.cities.find((c) => c.slug === citySlug);
+    return { name: city.name, times: days.map(([month, day]) => clockLabel(sunsetMinutes(CITY_COORDINATES[`${countrySlug}/${citySlug}`], locationTimeZone(country, city), RAMADAN_YEAR, month, day))) };
+  });
+  return { dates: ["8 February", "22 February", "8 March"], rows };
+}
+
+/** How far away the first fast is on a given day, in words that carry their own date (the page is rebuilt every hour). */
+export function ramadanCountdown(now = new Date()) {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const days = Math.round((FIRST_FAST - today) / DAY);
+  const date = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(today));
+  if (days > 1) return `${days} days, counted on ${date}. The first fast is expected on Monday 8 February.`;
+  if (days === 1) return `One day, counted on ${date}. The first fast is expected tomorrow.`;
+  if (days === -29) return `Ramadan is over or in its last day. ${date} is Eid al-Fitr after 29 fasts, and the 30th fast for those who still wait for the new moon.`;
+  if (days > -29) return `Ramadan is here. ${date} is expected to be day ${1 - days} for those who began on 8 February.`;
+  return "Ramadan 2027 is over. It was expected from 8 February to 8 or 9 March.";
 }

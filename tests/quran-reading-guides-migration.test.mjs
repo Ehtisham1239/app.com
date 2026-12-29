@@ -50,7 +50,7 @@ test("twelve guides are published, each with a chart, search texts and a subject
     assert.ok(cover && existsSync(new URL(`../public${cover.url}`, import.meta.url)), x.cover_url);
     assert.equal(x.cover_alt, cover.alt, x.slug);
     assert.match(read("src/lib/article-resources.js"), new RegExp(`"${x.slug}": "`), `${x.slug} has a subject for the links beside it`);
-    assert.ok(articleResources(x).links.length === 2);
+    assert.equal(articleResources(x).links.length, 3, `${x.slug}: two links of its subject, and the glossary or practice at home`);
   }
 });
 

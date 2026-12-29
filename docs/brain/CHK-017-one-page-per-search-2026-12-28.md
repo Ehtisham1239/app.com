@@ -41,5 +41,9 @@ Hub: [[000-OQC-SEO-Hub]] · how-to: [[site-voice]], [[public-links]] · previous
 - The audit warns that the first picture of `/teachers`, `/locations`, `/free-trial` and `/verify-certificate` loads late. The first two
   are small pictures under a heading, and the others are not shown on phones, where an early load would only cost data.
 
+**Released** 28 December 2026 with #546 (`9e3defc`)
+- Live: 194 addresses in the sitemap, all open; no broken link among 386 internal ones; the page audit found no failure. Bing and the other
+  IndexNow engines were told about the 45 changed pages.
+
 **Next action:** around 11 January 2027 check that Google has read the two guides and the two articles again; around 25 January look which
 page comes up for "online Quran classes for adults" and "for kids". If an article still wins, make that article shorter, not the guide longer.

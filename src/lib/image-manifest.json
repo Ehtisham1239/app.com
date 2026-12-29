@@ -14583,5 +14583,89 @@
         "bytes": 16438
       }
     ]
+  },
+  {
+    "name": "plate-chart-ramadan-dates",
+    "url": "/images/plates/chart-ramadan-dates-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Ramadan 2027 at a glance: first fast Monday 8 February, last ten nights from Saturday 27 February, 27th night Friday 5 March, Eid al-Fitr 9 or 10 March",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-ramadan-dates-v1-400.webp",
+        "width": 400,
+        "bytes": 20066
+      },
+      {
+        "url": "/images/plates/chart-ramadan-dates-v1-800.webp",
+        "width": 800,
+        "bytes": 51716
+      },
+      {
+        "url": "/images/plates/chart-ramadan-dates-v1-1200.webp",
+        "width": 1200,
+        "bytes": 81106
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-ramadan-dates-v1-400.avif",
+        "width": 400,
+        "bytes": 12362
+      },
+      {
+        "url": "/images/plates/chart-ramadan-dates-v1-800.avif",
+        "width": 800,
+        "bytes": 27137
+      },
+      {
+        "url": "/images/plates/chart-ramadan-dates-v1-1200.avif",
+        "width": 1200,
+        "bytes": 32531
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-reading-time",
+    "url": "/images/plates/chart-reading-time-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the hours it takes to read the whole Quran aloud: 10 at one minute a page, 20 at two minutes, 30 at three minutes and 50 at five minutes",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-reading-time-v1-400.webp",
+        "width": 400,
+        "bytes": 17406
+      },
+      {
+        "url": "/images/plates/chart-reading-time-v1-800.webp",
+        "width": 800,
+        "bytes": 44772
+      },
+      {
+        "url": "/images/plates/chart-reading-time-v1-1200.webp",
+        "width": 1200,
+        "bytes": 71280
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-reading-time-v1-400.avif",
+        "width": 400,
+        "bytes": 10980
+      },
+      {
+        "url": "/images/plates/chart-reading-time-v1-800.avif",
+        "width": 800,
+        "bytes": 28200
+      },
+      {
+        "url": "/images/plates/chart-reading-time-v1-1200.avif",
+        "width": 1200,
+        "bytes": 28606
+      }
+    ]
   }
 ]

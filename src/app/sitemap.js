@@ -4,7 +4,7 @@ import { guideForSlug } from "@/lib/learning-guides";
 import { INDEXED_MARKETS, RESTORED_LOCATION_PATHS, getLocation, locationPath, locationCmsSlug, locationIndexRecord, locationLastModified } from "@/lib/locations";
 import { MARKET_GUIDES } from "@/lib/market-guides";
 import { US_STATES, usStatePath, usStatePlace } from "@/lib/us-states";
-import { RAMADAN_PATHS } from "@/lib/ramadan";
+import { RAMADAN_CHECKED, RAMADAN_HUB, RAMADAN_PATHS } from "@/lib/ramadan";
 import { getPublishedPageVideos, getPublishedSlugs } from "@/lib/site-data";
 import { SITE_URL } from "@/lib/config";
 import { shouldIncludeInSitemap, STATIC_PAGES_REVIEWED } from "@/lib/seo";
@@ -26,11 +26,13 @@ const lastChange = (rows) => newest(...rows.map((row) => row.updated_at));
 
 export default async function sitemap() {
   const [{ courses, posts, pages, teachers }, videoPages] = await Promise.all([getPublishedSlugs(), getPublishedPageVideos()]);
-  const shown = { "": lastChange([...posts, ...courses]), "/courses": lastChange(courses), "/teachers": lastChange(teachers), "/blog": lastChange(posts), "/learn": lastChange(pages.filter((page) => guideForSlug(page.slug))) };
+  const shown = { "": lastChange([...posts, ...courses]), "/courses": lastChange(courses), "/teachers": lastChange(teachers), "/blog": lastChange(posts), "/learn": lastChange(pages.filter((page) => guideForSlug(page.slug))),
+    // Changed after STATIC_PAGES_REVIEWED.
+    ...Object.fromEntries(["/glossary", "/verify-certificate", "/free-trial", "/trial-video"].map((path) => [path, "2026-12-28"])) };
   const videos = new Map(videoPages.filter((page) => page.template === "standard" && isVideoPageSlug(page.slug) && !guideForSlug(page.slug)).map((page) => [page.slug, pageVideo(page.video)]));
   const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/at-a-glance", "/glossary", ...(courses.some((c) => c.category === "academic") ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
-  // Ramadan 2027 pages for the USA and Australia (owner, 26 Dec 2026).
-  const ramadan = RAMADAN_PATHS.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: "2026-12-26T00:00:00.000Z", changeFrequency: "weekly", priority: 0.7 }));
+  // Ramadan 2027: pages for the USA and Australia (owner, 26 Dec 2026) and the general page above them (28 Dec 2026).
+  const ramadan = [RAMADAN_HUB, ...RAMADAN_PATHS].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: RAMADAN_CHECKED, changeFrequency: "weekly", priority: 0.7 }));
   // The Google Ads pages /usa-quran-classes and /usa-quran-classes/states are noindex and stay out (owner, 26 Dec 2026):
   // /locations/united-states is the one US page for search.
   const locationPages = new Map(pages.map((p) => [p.slug, p]));
@@ -51,7 +53,7 @@ export default async function sitemap() {
     const cover = row.cover_url;
     return shouldIncludeInSitemap(row, path, SITE_URL) ? [{ url: `${SITE_URL}${path}`, lastModified: row.updated_at, ...(cover ? { images: [imageUrl(cover)] } : {}), ...(video?.primary ? { videos: [videoSitemapEntry(video)] } : {}), priority }] : [];
   });
-  const trialVideo = { url: `${SITE_URL}/trial-video`, lastModified: STATIC_PAGES_REVIEWED, videos: [videoSitemapEntry(pageVideo(TRIAL_GUIDE_VIDEO))] };
+  const trialVideo = { url: `${SITE_URL}/trial-video`, lastModified: newest(STATIC_PAGES_REVIEWED, shown["/trial-video"]), videos: [videoSitemapEntry(pageVideo(TRIAL_GUIDE_VIDEO))] };
   const writers = [...new Set(posts.map((post) => authorPath(post.author_name)))].filter((path) => path.startsWith("/authors/"))
     .map((path) => ({ url: `${SITE_URL}${path}`, lastModified: lastChange(posts.filter((post) => authorPath(post.author_name) === path)), priority: 0.4 }));
   return [...fixed, ...ramadan, trialVideo, ...writers, ...locations, ...usStates, ...content(courses, "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers, "/teachers", 0.5)];

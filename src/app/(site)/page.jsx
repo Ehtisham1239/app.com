@@ -101,6 +101,7 @@ export default async function HomePage() {
               <li><Link href="/learn/quran-for-kids" className="inline-flex min-h-11 items-center underline underline-offset-4">Online Quran classes for kids</Link></li>
               <li><Link href="/learn/quran-for-adults" className="inline-flex min-h-11 items-center underline underline-offset-4">Online Quran classes for adults</Link></li>
               <li><Link href="/learn/female-quran-teacher" className="inline-flex min-h-11 items-center underline underline-offset-4">Learning with a female Quran teacher</Link></li>
+              <li><Link href="/ramadan-2027" className="inline-flex min-h-11 items-center underline underline-offset-4">Ramadan 2027: dates and a juz for each day</Link></li>
             </ul>
           </nav>
         </div>

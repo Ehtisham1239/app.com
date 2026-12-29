@@ -38,6 +38,15 @@ test("times follow local clock changes, late northern evenings and the page's da
   assert.equal(citySunset("australia", "perth", "Australia/Perth", "en-AU").rows[1].date, "8 February");
 });
 
+// British Columbia and Alberta stopped changing their clocks in 2026. The rule stands in the code, because a machine with older
+// time-zone data puts their winter sunsets an hour early: the Node 20 job in the pipeline did (28 Dec 2026).
+test("winter sunsets in Vancouver and Calgary keep to the one clock since November 2026, on any machine", () => {
+  const dates = ["2025-12-21", "2026-12-21", "2027-02-08", "2027-06-21"];
+  assert.deepEqual(dates.map((date) => at("canada/vancouver", "America/Vancouver", date)), ["4:15 pm", "5:15 pm", "6:20 pm", "9:20 pm"]);
+  assert.deepEqual(dates.map((date) => at("canada/calgary", "America/Edmonton", date)), ["4:30 pm", "5:30 pm", "6:40 pm", "9:55 pm"]);
+  assert.equal(citySunset("canada", "vancouver", "America/Vancouver", "en-CA").rows[1].sunset, "6:20 pm");
+});
+
 test("the year-round sentence never promises an hour that touches Maghrib", () => {
   for (const country of LOCATIONS) for (const city of country.cities) {
     const { yearRound, earliest, latest } = citySunset(country.slug, city.slug, locationTimeZone(country, city));
