@@ -4,7 +4,7 @@ export const CANADA = {
   "canada/toronto": {
     title: "Online Quran Classes in Toronto – Kids & Adults | OQC",
     description: "Online Quran classes in Toronto and the GTA, one-to-one: a long weekend as Ramadan 2027 begins, March Break after Eid, and lessons grandparents can hear.",
-    intro: "One-to-one Quran lessons at home in Toronto and the GTA. Saturday at nine is the hour when a grandmother in Karachi can listen before supper.",
+    intro: "One-to-one Quran lessons at home for children and adults in Toronto and the GTA. Saturday at nine is the hour when a grandmother in Karachi can listen before supper.",
     body: `
 ## Let the grandparents listen
 
@@ -37,7 +37,7 @@ We are online only and have no centre in Toronto. Teachers explain in English, a
   "canada/ottawa": {
     title: "Online Quran Classes in Ottawa – Kids & Adults | OQC",
     description: "Online Quran classes in Ottawa, one-to-one: Arabic beside French immersion, PA days and March Break 2027, and lesson hours for a long, dark winter.",
-    intro: "English, French immersion and now Arabic? Many children in Ottawa manage three. One-to-one Quran lessons at home, paced for a child who is already busy.",
+    intro: "English, French immersion and now Arabic? Many children in Ottawa manage three. One-to-one Quran lessons at home, paced for a child who is already busy, or for an adult after work.",
     body: `
 ## A third alphabet for an immersion child
 
@@ -77,7 +77,7 @@ At home. We have no centre in Ottawa or Gatineau. Teachers explain in English, A
   "canada/montreal": {
     title: "Online Quran Classes in Montreal – Kids & Adults | OQC",
     description: "Online Quran classes in Montreal, one-to-one: the 2027 semaine de relâche falls in the last ten nights of Ramadan, plus winter hours and languages.",
-    intro: "In 2027 Montreal’s school break falls in the last days of Ramadan. One-to-one Quran lessons at home, by day, so that the nights are free.",
+    intro: "In 2027 Montreal’s school break falls in the last days of Ramadan. Children and adults can have their one-to-one Quran lessons at home by day then, so that the nights are free.",
     body: `
 ## Relâche and the last ten nights
 
@@ -114,7 +114,7 @@ We have no classroom in Montreal, Laval or Longueuil. If relatives in Toronto or
   "canada/calgary": {
     title: "Online Quran Classes in Calgary – Kids & Adults | OQC",
     description: "Online Quran classes in Calgary, one-to-one: what Alberta’s year-round clock means for lessons, Maghrib and family in Toronto, with 2027 school dates.",
-    intro: "Alberta stopped changing its clocks in 2026. For Quran lessons in Calgary that means one hour, all year, and a sunset you need to look at again.",
+    intro: "Alberta stopped changing its clocks in 2026. For Quran lessons in Calgary that means one hour all year, for children and adults alike, and a sunset you need to look at again.",
     body: `
 ## One clock, new sunsets
 
@@ -153,7 +153,7 @@ We are online, and we have no centre in Calgary. Teachers explain in English, Ar
   "canada/vancouver": {
     title: "Online Quran Classes in Vancouver – Kids & Adults | OQC",
     description: "Online Quran classes in Vancouver, one-to-one: British Columbia’s new year-round clock, spring vacation after Eid 2027, and lessons in Urdu or Hindi.",
-    intro: "One-to-one Quran lessons at home in Vancouver, Surrey and Burnaby, on a clock that no longer changes in spring and autumn.",
+    intro: "One-to-one Quran lessons at home in Vancouver, Surrey and Burnaby, for adults as well as children, on a clock that no longer changes in spring and autumn.",
     body: `
 ## The clock stays, the neighbours move
 

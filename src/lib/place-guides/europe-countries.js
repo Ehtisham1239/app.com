@@ -36,7 +36,7 @@ We have no classroom in Austria and none of our teachers lists German at the mom
   belgium: {
     title: "Online Quran Classes in Belgium for Kids & Adults | OQC",
     description: "Online Quran classes in Belgium for children and adults. Plan Hifz and Qaida around the French- or Dutch-language school year, and find your city.",
-    intro: "One teacher for one learner, online, from Ostend to Arlon. Choose the hour first, then the course, and tell us which school calendar your family follows.",
+    intro: "Online Quran classes for children and adults from Ostend to Arlon, one teacher for one learner. Choose the hour first, then the course, and tell us which school calendar your family follows.",
     body: `
 ## A year made of blocks
 
@@ -142,7 +142,7 @@ In June the sun sets in Copenhagen at about 10 pm. Every hour after school is fr
   finland: {
     title: "Online Quran Classes in Finland for Kids & Adults | OQC",
     description: "Online Quran classes in Finland, live and one-to-one: why Finnish speakers hear long vowels well, lesson hours in the dark months and Ramadan 2027.",
-    intro: "Tuli, tuuli, tulli: a Finnish child already hears what many learners of the Quran find hardest. One-to-one lessons at home, from Hanko to Utsjoki.",
+    intro: "Quran lessons at home for children and adults from Hanko to Utsjoki, one-to-one. Tuli, tuuli, tulli: whoever speaks Finnish already hears what many learners of the Quran find hardest.",
     body: `
 ## Finnish ears are an advantage
 
@@ -173,7 +173,7 @@ We have no classroom in Finland. Teachers explain in English, Arabic or Urdu. Th
   france: {
     title: "Online Quran Classes in France for Kids & Adults | OQC",
     description: "Online Quran classes in France, one-to-one: zones A, B and C against Ramadan 2027, Wednesday lessons, and Hafs, Warsh or Qalun at home.",
-    intro: "Live Quran lessons at home in France, in English, Arabic or Urdu. Before you book, check your school zone and which reading your family uses.",
+    intro: "Live Quran lessons at home in France, for a child or an adult, in English, Arabic or Urdu. Before you book, check your school zone and which reading your family uses.",
     body: `
 ## Your zone decides how Ramadan feels
 
@@ -208,7 +208,7 @@ We have no classroom in France, and at the moment no teacher of ours lists Frenc
   germany: {
     title: "Online Quran Classes in Germany for Kids & Adults | OQC",
     description: "Online Quran classes in Germany, one-to-one: what to do after Elifba at the mosque, a habit German speakers must drop, and 2027 school holidays.",
-    intro: "Quran lessons at home in Germany, one learner at a time. They work beside the weekend class at the mosque, or on their own if there is none near you.",
+    intro: "Quran lessons at home in Germany for children and adults, one learner at a time. They work beside the weekend class at the mosque, or on their own if there is none near you.",
     body: `
 ## Üstün, esre, ötre
 
@@ -246,7 +246,7 @@ We teach online only and have no classroom in Germany. Teachers explain in Engli
   ireland: {
     title: "Online Quran Classes in Ireland for Kids & Adults | OQC",
     description: "Online Quran classes in Ireland, one-to-one: one school calendar for the whole country, sunset from Dublin to Galway, and sounds you know from Irish.",
-    intro: "One-to-one Quran classes at home in Ireland, in a city estate or at the end of a boreen. All you need is a phone or laptop and a quiet half hour.",
+    intro: "One-to-one Quran classes at home in Ireland, in a city estate or at the end of a boreen. Child or adult, all you need is a phone or laptop and a quiet half hour.",
     body: `
 ## Irish has already taught you two letters
 
@@ -277,7 +277,7 @@ Teachers explain in English, and some also in Arabic or Urdu. You can ask for a 
   italy: {
     title: "Online Quran Classes in Italy for Kids & Adults | OQC",
     description: "Online Quran classes in Italy, live and one-to-one: double letters Italians already hear, Carnival and Ramadan 2027, and lessons around Saturday school.",
-    intro: "Live Quran lessons for families in Italy, from Milan to Palermo. One teacher, one learner, at home, in English, Arabic or Urdu.",
+    intro: "Live Quran lessons for families in Italy, from Milan to Palermo. One teacher at a time for one child or one adult, at home, in English, Arabic or Urdu.",
     body: `
 ## Nono and nonno
 
@@ -309,7 +309,7 @@ Families here come from Morocco, Egypt, Bangladesh, Pakistan, Albania and Senega
   malta: {
     title: "Online Quran Classes in Malta for Kids & Adults | OQC",
     description: "Online Quran classes in Malta, one-to-one and in English: words Maltese shares with the Quran, school days off as Ramadan 2027 begins, and lesson hours.",
-    intro: "No other language in the European Union is as close to the Arabic of the Quran as Maltese. Learn to read it at home in Malta, with one teacher.",
+    intro: "No other language in the European Union is as close to the Arabic of the Quran as Maltese. Children and adults in Malta can learn to read it at home, with one teacher.",
     body: `
 ## Words you already know
 
@@ -349,7 +349,7 @@ Families from Libya usually read Qalun, while our course material follows Hafs. 
   netherlands: {
     title: "Online Quran Classes in the Netherlands: Kids & Adults | OQC",
     description: "Online Quran classes in the Netherlands, one-to-one: spring break in north, middle and south against Ramadan 2027, and a Dutch habit to unlearn.",
-    intro: "Quran lessons at home in the Netherlands, live with one teacher. Tell us your school region, the languages at home and what the learner reads now.",
+    intro: "Quran lessons at home in the Netherlands, live with one teacher, for children and adults. Tell us your school region, the languages at home and what the learner reads now.",
     body: `
 ## Melk is not mellek
 
@@ -382,7 +382,7 @@ Many Hindustani families from Suriname have kept Urdu for religious lessons, eve
   norway: {
     title: "Online Quran Classes in Norway for Kids & Adults | OQC",
     description: "Online Quran classes in Norway, one-to-one: lesson hours when the sun sets at three or not at all, teachers who explain in Urdu, and Ramadan 2027.",
-    intro: "From Kristiansand to Alta, the lesson is the same: one teacher, one learner, on a screen at home. What changes is the light, so plan the hour with care.",
+    intro: "Online Quran lessons for children and adults from Kristiansand to Alta: one teacher, one learner, on a screen at home. What changes with the place is the light, so plan the hour with care.",
     body: `
 ## Two kinds of r
 
@@ -414,7 +414,7 @@ We have no classroom in Norway. If you want company for your child as well, a we
   poland: {
     title: "Online Quran Classes in Poland for Kids & Adults | OQC",
     description: "Online Quran classes in Poland, live and one-to-one: the sounds Polish speakers know, early winter sunsets, Ramadan 2027, and a tradition 300 years old.",
-    intro: "One-to-one Quran lessons at home in Poland, for families in Warsaw, Kraków or Wrocław and for anyone who lives far from a mosque.",
+    intro: "One-to-one Quran lessons at home in Poland, for children and adults in Warsaw, Kraków or Wrocław and for anyone who lives far from a mosque.",
     body: `
 ## The Quran in Podlasie
 
@@ -444,7 +444,7 @@ We teach online only, have no centre in Poland, and none of our teachers lists P
   russia: {
     title: "Online Quran Classes in Russia for Kids & Adults | OQC",
     description: "Online Quran classes in Russia, one-to-one: which of eleven time zones to write, how to pay and stay in touch, and the sounds Russian speakers know.",
-    intro: "Live Quran lessons in English, Arabic or Urdu for families in Russia. Give us the city, because the country has eleven time zones.",
+    intro: "Live Quran lessons in English, Arabic or Urdu for children and adults in Russia. Give us the city, because the country has eleven time zones.",
     body: `
 ## Write the city, not only the hour
 
@@ -520,7 +520,7 @@ We have no classroom in Spain, and no teacher lists Spanish. The [Barcelona page
   sweden: {
     title: "Online Quran Classes in Sweden for Kids & Adults | OQC",
     description: "Online Quran classes in Sweden, one-to-one: what mother-tongue Arabic at school already covers, sportlov by region in Ramadan 2027, and lesson hours.",
-    intro: "Does your child have Arabic at school in Sweden? Then the Qaida may take half the time. Live one-to-one Quran lessons at home, wherever you live.",
+    intro: "Live one-to-one Quran lessons at home for children and adults, wherever you live in Sweden. Does your child have Arabic at school? Then the Qaida may take half the time.",
     body: `
 ## If your child has Arabic at school
 
@@ -560,7 +560,7 @@ We have no classroom in Sweden. Lessons are explained in English, Arabic or Urdu
   switzerland: {
     title: "Online Quran Classes in Switzerland for Kids & Adults | OQC",
     description: "Online Quran classes in Switzerland, one-to-one: canton holidays in Ramadan 2027, the free Wednesday afternoon, and what Swiss German does for one letter.",
-    intro: "Four national languages, twenty-six school calendars and one Quran. Live one-to-one lessons at home in Switzerland, planned around your canton.",
+    intro: "Four national languages, twenty-six school calendars and one Quran. Live one-to-one lessons at home in Switzerland, for children and adults, planned around your canton.",
     body: `
 ## Chuchichäschtli
 
@@ -595,7 +595,7 @@ Teachers explain in English, Arabic or Urdu. None lists German, French, Italian 
   turkey: {
     title: "Online Quran Classes in Turkey for Kids & Adults | OQC",
     description: "Online Quran classes in Turkey in English, Arabic or Urdu: one Turkish letter for four Arabic ones, hifz the Turkish way, and school dates for 2027.",
-    intro: "For foreign residents, and for Turkish families who want lessons in English or Arabic: one-to-one Quran classes at home, on a clock that never changes.",
+    intro: "For foreign residents, and for Turkish families who want lessons in English or Arabic: one-to-one Quran classes at home for children and adults, on a clock that never changes.",
     body: `
 ## One Turkish letter, up to four Arabic ones
 
@@ -632,7 +632,7 @@ We teach online only and have no centre in Turkey. None of our teachers lists Tu
   ukraine: {
     title: "Online Quran Classes in Ukraine for Kids & Adults | OQC",
     description: "Online Quran classes in Ukraine and for Ukrainian families abroad: lessons that survive a power cut, sounds Ukrainian speakers already have, Ramadan 2027.",
-    intro: "One-to-one Quran lessons for learners in Ukraine, and for families from Ukraine who live somewhere else for now. Plan for the day the lights go out.",
+    intro: "One-to-one Quran lessons for children and adults in Ukraine, and for families from Ukraine who live somewhere else for now. Plan for the day the lights go out.",
     body: `
 ## A lesson that survives a power cut
 

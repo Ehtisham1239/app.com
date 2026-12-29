@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 import nextConfig from "../next.config.mjs";
+import { plateVisual } from "../src/lib/plates.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const landing = read("public/usa-quran-classes/index.html");
@@ -189,6 +190,21 @@ test("the US page shows no generated scene and keeps the brand greens", () => {
   assert.doesNotMatch(landing, /\/images\/(?:learning|hero|islamic)\//);
   assert.match(css, /--lattice: url\("data:image\/svg\+xml/);
   assert.match(css, /#0D4A1C/i, "deep green");
+});
+
+// The page is plain HTML and names the file itself, so a redrawn plate has to be changed here too.
+test("the US page shows the current clocks plate with its description, and loads it after the first screen", () => {
+  const { src, alt } = plateVisual("clock-usa"), image = landing.match(/<img src="\/images\/plates\/[^>]+>/)?.[0] ?? "";
+  assert.ok(image.includes(`src="${src.replace("-1200.", "-800.")}"`) && image.includes(`alt="${alt}"`), image);
+  assert.match(image, /width="800" height="533" loading="lazy"/);
+  for (const [, file] of landing.matchAll(/(\/images\/plates\/[^\s"]+)/g)) assert.ok(existsSync(new URL(`../public${file}`, import.meta.url)), file);
+});
+
+test("the course question starts on “Not sure yet”, like the trial form of the site, and never holds the form back", () => {
+  const [select, value, label] = landing.match(/<select id="f-course"[^>]*>\s*<option value="([^"]*)">([^<]*)</);
+  assert.deepEqual([value, label], ["not-sure", "Not sure yet"]);
+  assert.doesNotMatch(select, /required/);
+  assert.equal(landing.match(/value="not-sure"/g).length, 1);
 });
 
 // 25 Dec 2026: after a missing answer was corrected, the first press on the trial button did nothing. The message under the

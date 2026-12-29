@@ -95,6 +95,10 @@ Maghrib. Tasmania, the ACT and the Northern Territory show their capital.
 > `tests/place-guides.test.mjs` fails when two guides share more than 8% of their six-word phrases. Ask of every paragraph: would it be
 > wrong for the next town? School dates, sunset, the languages at home, sounds the local language lacks, what people there search for.
 
+> ⚠️ The title of a guide says "Kids & Adults" because people search for both, and the `intro` under the heading is the only text a phone
+> shows before the first scroll. So the `intro` names both as well, and the Quran, in words of its own. On 29 Dec 2026, 35 places had
+> promised both and spoke of one or of neither. `tests/place-guides.test.mjs` fails when an `intro` leaves one out.
+
 > ⚠️ `src/lib/lesson-time.js` runs in the browser on every location page, so it imports nothing: the date library and the full
 > list of places it once brought along were the largest avoidable part of these pages. `tests/lesson-time.test.mjs` checks its
 > results against Luxon around every clock change and fails when an import comes back. A time the clocks skip gives no result,

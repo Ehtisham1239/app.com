@@ -37,7 +37,7 @@ Everything is online: we have no centre in London. Teachers explain in English, 
   "united-kingdom/birmingham": {
     title: "Online Quran Classes in Birmingham – Kids & Adults | OQC",
     description: "Online Quran classes in Birmingham, one-to-one: learn to read the surahs of the city’s famous manuscript, with 2027 term dates and lesson hours.",
-    intro: "One of the oldest pages of the Quran in the world is kept in Birmingham. Learn to read those surahs yourself, at home, with one teacher.",
+    intro: "One of the oldest pages of the Quran in the world is kept in Birmingham. Learn to read those surahs yourself, as a child or as an adult, at home with one teacher.",
     body: `
 ## A goal that belongs to this city
 
@@ -144,7 +144,7 @@ There is no classroom behind this page, in Leeds or elsewhere. Teachers explain 
   "united-kingdom/glasgow": {
     title: "Online Quran Classes in Glasgow – Kids & Adults | OQC",
     description: "Online Quran classes in Glasgow, one-to-one: Scottish school holidays in 2027, very short and very long evenings, and why “loch” helps with Arabic.",
-    intro: "A child who can say “loch” is already halfway to one of the hardest Arabic letters. Live one-to-one Quran lessons at home in Glasgow.",
+    intro: "Child or adult, if you can say “loch” you are already halfway to one of the hardest Arabic letters. Live one-to-one Quran lessons at home in Glasgow.",
     body: `
 ## Loch, and other Scottish advantages
 
@@ -176,7 +176,7 @@ We are an online college with no centre in Scotland. Teachers explain in English
   "united-kingdom/bradford": {
     title: "Online Quran Classes in Bradford – Kids & Adults | OQC",
     description: "Online Quran classes in Bradford, one-to-one: read from the mushaf your family owns, South Asian or Madinah print, with 2027 term dates and lesson hours.",
-    intro: "Zabar, zer, pesh, or fatha, kasra, damma? Quran lessons at home in Bradford that go on from the book your family already uses.",
+    intro: "Zabar, zer, pesh, or fatha, kasra, damma? Quran lessons at home in Bradford, for children and adults, that go on from the book your family already uses.",
     body: `
 ## Which mushaf is on your shelf?
 
@@ -211,7 +211,7 @@ We have no centre in Bradford. The lesson is online, with one teacher for one le
   "united-kingdom/leicester": {
     title: "Online Quran Classes in Leicester – Kids & Adults | OQC",
     description: "Online Quran classes in Leicester, one-to-one: an early summer break from 12 July 2027, a listener for Hifz pupils, and lessons that follow tarawih.",
-    intro: "Leicester’s schools break up before nearly everybody else’s. One-to-one Quran lessons at home can use those quiet weeks, and the rest of the year too.",
+    intro: "Leicester’s schools break up before nearly everybody else’s. One-to-one Quran lessons at home can use those quiet weeks for the children, and the rest of the year for adults too.",
     body: `
 ## A second pair of ears for Hifz
 
@@ -255,7 +255,7 @@ We teach online and have no centre in Leicester. If your child has not begun to 
   "united-kingdom/wolverhampton": {
     title: "Online Quran Classes in Wolverhampton: Kids & Adults | OQC",
     description: "Quran classes for Wolverhampton families, live online: compare an evening madrasah, a home tutor and one-to-one lessons, and see dates for 2027.",
-    intro: "Looking for Quran classes in Wolverhampton? Here is an honest comparison of the three kinds you will find, and what a one-to-one lesson at home is like.",
+    intro: "An honest comparison of the three kinds of Quran classes you will find in Wolverhampton, for children and for adults, and what a one-to-one lesson at home is like.",
     body: `
 ## Three kinds of class, side by side
 
