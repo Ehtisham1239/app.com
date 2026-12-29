@@ -25,6 +25,10 @@ test("CMS hero and image-text sections use responsive AVIF/WebP image variants",
   assert.match(styles, /img\[data-oqc-image-frame\]/);
   assert.match(styles, /data-image-kind="chart"/);
   assert.match(styles, /a\.editorial-card:hover img\[data-oqc-image-frame\]/);
+  assert.match(styles, /\.article-preview > div:first-child::after/);
+  assert.match(styles, /\.article-preview:hover img\[data-oqc-image-frame\]/);
+  assert.match(styles, /\.prose-oqc :where\(figure > img\)/);
+  assert.match(styles, /prefers-reduced-motion: no-preference/);
   assert.match(hero, /max-w-\[440px\]/);
   assert.match(hero, /const HERO_SIZES = "\(max-width: 471px\) calc\(100vw - 48px\), \(min-width: 768px\) and \(max-width: 1023px\) calc\(45vw - 61px\), 424px"/);
   assert.match(hero, /preload\("\/brand\/oqc-home-hero-v3-440\.avif", \{\s*as: "image",\s*type: "image\/avif",\s*imageSrcSet: HERO_AVIF,\s*imageSizes: HERO_SIZES,\s*media: "\(min-width: 1024px\)",\s*fetchPriority: "high"/);
