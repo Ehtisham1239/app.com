@@ -49,19 +49,19 @@ export function SunsetYear({ name, coordinates, timeZone, locale = "en-GB" }) {
 
 const When = ({ time, month }) => <><span className="block whitespace-nowrap">{time}</span><span className="block text-[0.9rem] text-ink-soft"><span className="sr-only">in </span>{month}</span></>;
 
-/** A country hub: the drawing for its largest city, and the earliest and latest sunset of up to six cities in a table. */
-export function CountrySunset({ country, place, locale }) {
+/** A country: the drawing for its first city, and the earliest and latest sunset of up to six cities in a table. */
+export function CountrySunsetFacts({ country, place, locale, otherwise = null }) {
   const rows = country.cities.flatMap((city) => {
     const timeZone = locationTimeZone(country, city);
     const sunset = citySunset(country.slug, city.slug, timeZone, locale);
     return sunset ? [{ city, timeZone, sunset }] : [];
   }).slice(0, 6);
-  if (!rows.length) return null;
+  if (!rows.length) return otherwise;
   const [first] = rows;
+  const more = rows.length > 2 ? " and the table has more cities" : rows.length === 2 ? ` and the table also has ${rows[1].city.name}` : "";
   return (
-    <section aria-labelledby="hub-sunset" className="space-y-5">
-      <h2 id="hub-sunset" className="text-2xl sm:text-3xl">Maghrib and lesson hours in {place}</h2>
-      <p className="max-w-3xl leading-relaxed text-ink-soft">Maghrib begins at sunset, and the hour moves with the season. The drawing shows {first.city.name} and the table has more cities. The last column is for a half-hour lesson at 4:30 pm: in the weeks when the sun sets before 5 pm, it runs into Maghrib.</p>
+    <>
+      <p className="max-w-3xl leading-relaxed text-ink-soft">Maghrib begins at sunset, and the hour moves with the season. The drawing shows {first.city.name}{more}. The last column is for a half-hour lesson at 4:30 pm: in the weeks when the sun sets before 5 pm, it runs into Maghrib.</p>
       <SunsetYear name={first.city.name} coordinates={CITY_COORDINATES[`${country.slug}/${first.city.slug}`]} timeZone={first.timeZone} locale={locale} />
       <div className="article-table-scroll" role="region" aria-label={`Sunset in the cities of ${place}`} tabIndex={0}><table>
         <caption className="mb-2 text-left text-ink-soft">Sunset in {first.sunset.year}, rounded to five minutes</caption>
@@ -69,6 +69,16 @@ export function CountrySunset({ country, place, locale }) {
         <tbody>{rows.map(({ city, sunset }) => <tr key={city.slug} className="border-b border-line/60"><th scope="row" className="py-2 pr-4 font-semibold">{city.name}</th><td className="py-2 pr-4"><When {...sunset.earliest} /></td><td className="py-2 pr-4 max-sm:hidden"><When {...sunset.latest} /></td><td className="py-2 pr-4">{sunset.before5 ? sunset.before5.short.map(joined).join(" to ") : "Never"}</td></tr>)}</tbody>
       </table></div>
       <p className="max-w-3xl text-[0.93rem] text-ink-soft">Worked out from the position of the sun for the middle of each city. For the prayer itself, follow your local mosque’s timetable.</p>
+    </>
+  );
+}
+
+/** The same with a heading of its own, for the five country hubs. */
+export function CountrySunset({ country, place, locale }) {
+  return (
+    <section aria-labelledby="hub-sunset" className="space-y-5">
+      <h2 id="hub-sunset" className="text-2xl sm:text-3xl">Maghrib and lesson hours in {place}</h2>
+      <CountrySunsetFacts country={country} place={place} locale={locale} />
     </section>
   );
 }

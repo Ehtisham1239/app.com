@@ -19,7 +19,8 @@ sources:
   - code: src/lib/constants.js
   - code: src/components/site/blog-index.jsx
   - code: src/lib/australia-regions.js
-  - code: public/usa-quran-classes/states/index.html
+  - code: src/lib/place-guides/index.js
+  - code: supabase/migrations/20261229200000_two_uae_articles.sql
   - code: supabase/migrations/20261226010000_teachers_and_course_lengths.sql
   - code: supabase/migrations/20261228150000_quran_reading_guides.sql
   - code: src/app/llms.txt/route.js
@@ -27,7 +28,7 @@ sources:
   - code: supabase/migrations/20261228190000_one_page_for_each_search.sql
   - code: supabase/migrations/20261229170000_sources_where_the_claim_stands.sql
   - code: scripts/check-quran-quotes.mjs
-verified_at: b43a635
+verified_at: 09b662a
 ---
 
 # How the site's words are written, and where they live
@@ -116,6 +117,7 @@ articles beside it take a narrower title and lead back to it.
 | Quran classes for reverts, new Muslims | `/learn/quran-for-reverts` | first steps, who can help |
 | female Quran teacher | `/learn/female-quran-teacher` and `/teachers` | women and girls, the USA, Australia |
 | Quran reading or recitation classes | `/courses/quran-nazara` | feedback, short surahs, comparing programmes |
+| online Quran classes USA | `/locations/united-states` | `/usa-quran-classes` is about the free trial for US families |
 | Quran classes near me | `/blog/quran-classes-near-me`, city pages for their own city | mosque or online |
 | Quran vocabulary, words of the Quran | `/blog/most-common-words-in-the-quran` | eighteen small words, first year of Arabic |
 | when is Ramadan 2027, Ramadan calendar | `/ramadan-2027` ([[ramadan-pages]]) | the pages for the USA and Australia, the family plan |
@@ -134,14 +136,14 @@ articles beside it take a narrower title and lead back to it.
 | Introductions of courses, learning guides and the five countries | `src/lib/search-intent.js` |
 | Country guides, steps and questions | `market-guides.js`, `country-hubs.js`, `us-hub.js`, `uk-hub.js` in `src/lib` |
 | Text shared by all country and city pages | `location-page.jsx`; see [[location-pages]] |
+| Countries, cities, US states and Australian regions without a CMS text | `src/lib/place-guides`; see [[location-pages]] |
 | Clock and advice for the Australian states | `src/lib/australia-regions.js` |
-| The US page and the list of US states | plain HTML in `public/usa-quran-classes`; the headings behind `?v=` belong to Google Ads groups |
+| The US trial page (Google Ads) | plain HTML in `public/usa-quran-classes`; the headings behind `?v=` belong to Google Ads groups |
 | Teacher profiles, length of a course | CMS; last rewritten by `20261226010000_teachers_and_course_lengths.sql` |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
-| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261228150000_quran_reading_guides.sql`, two by `20261228190000_one_page_for_each_search.sql`; sources and examples in 104 of them by `20261229170000_sources_where_the_claim_stands.sql` |
+| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261228150000_quran_reading_guides.sql`, two by `20261228190000_one_page_for_each_search.sql`; sources and examples in 104 of them by `20261229170000_sources_where_the_claim_stands.sql`; two on the UAE written again by `20261229200000_two_uae_articles.sql` |
 | Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
-| US advertising page | `public/usa-quran-classes/index.html` |
 
 > ⚠️ Every page has a topic that must stay in its visible text. When the home page subtitle was shortened, "learn Quran online"
 > disappeared with it, and only the audit after the merge noticed ([[live-audit]]). Before merging a change of wording, run

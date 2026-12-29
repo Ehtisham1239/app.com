@@ -1,3 +1,4 @@
+import { AUSTRALIA_REGION_PLACES } from "./australia-regions.js";
 import { getUsState, usStatePlace } from "./us-states.js";
 export const LOCATIONS = [
   {
@@ -895,11 +896,13 @@ export const LOCATIONS = [
 
 export const getLocation = (slug) => LOCATIONS.find((country) => country.slug === slug);
 export const locationPath = (country, city) => `/locations/${country.slug}${city ? `/${city.slug}` : ""}`;
-export const locationCmsSlug = (country, city) => `locations-${country.slug}${city ? `-${city.slug}` : ""}`;
+export const locationCmsSlug = (country, city) => `locations-${country.slug}${city ? `-${city.slug.replace("/", "-")}` : ""}`;
 
 export function locationFromCmsSlug(slug) {
   const state = getUsState(/^locations-united-states-(.+)$/.exec(slug || "")?.[1]);
   if (state) return { country: getLocation("united-states"), city: usStatePlace(state) };
+  const australia = getLocation("australia"), region = AUSTRALIA_REGION_PLACES.find((place) => slug === locationCmsSlug(australia, place));
+  if (region) return { country: australia, city: region };
   for (const country of LOCATIONS) {
     if (slug === locationCmsSlug(country)) return { country, city: null };
     const city = country.cities.find((c) => slug === locationCmsSlug(country, c));
@@ -936,12 +939,9 @@ export function locationSearchIntro(country, city) {
   return `Online Quran and Arabic classes in ${city?.name || countryInName(country)} for kids and adults, live and one-to-one: Noorani Qaida, Tajweed, Hifz and Quranic Arabic, ${city ? `on ${city.name} time` : "at an hour on your own clock"}.`;
 }
 
-// Pathway decision (26–28 Oct 2026): only the country hubs for approved markets
-// are indexed by default. City pages and other countries stay noindex,follow
-// unless the CMS row explicitly says otherwise (after local proof is added).
 // Last substantive change to the shared location-page template (guides, FAQs, intros,
 // schema). Update when that code changes so sitemap lastmod reflects the visible page.
-export const LOCATION_TEMPLATE_UPDATED = "2026-12-25";
+export const LOCATION_TEMPLATE_UPDATED = "2026-12-29";
 export const locationLastModified = (page, guideUpdatedAt) => [page?.updated_at, LOCATION_TEMPLATE_UPDATED, guideUpdatedAt].filter(Boolean).map((d) => new Date(d)).filter((d) => !Number.isNaN(d.getTime())).sort((a, b) => b - a)[0].toISOString();
 export const INDEXED_MARKETS = ["united-kingdom", "united-states", "australia", "canada", "united-arab-emirates"];
 // hreflang for the five country hubs: same service, one English page per market, so
@@ -953,62 +953,47 @@ export function marketHreflang(siteUrl) {
   const languages = Object.fromEntries(INDEXED_MARKETS.map((slug) => [MARKET_HREFLANG[slug], `${siteUrl}/locations/${slug}`]));
   return { ...languages, "x-default": `${siteUrl}/locations` };
 }
-export const defaultLocationNoindex = (country, city) => Boolean(city) || !INDEXED_MARKETS.includes(country.slug);
 // Places without a page of their own (owner, 29 Dec 2026: remove the pages that hold the site back). Nobody found these
 // through search or registered from them, and their text was the shared template. next.config.mjs sends an old link to
 // the country page, or to Europe on /locations when the whole country is on this list. The places stay in LOCATIONS, so
 // a family there can still choose its country on the forms. To bring a page back: take it off this list and publish its
 // CMS row (locations-{country}[-{city}]) again.
 export const RETIRED_COUNTRIES = ["albania", "andorra", "belarus", "bosnia-and-herzegovina", "bulgaria", "croatia", "cyprus", "estonia", "greece", "hungary", "iceland", "kosovo", "latvia", "liechtenstein", "lithuania", "luxembourg", "moldova", "monaco", "montenegro", "north-macedonia", "portugal", "romania", "san-marino", "serbia", "slovakia", "slovenia", "vatican-city"];
-export const RETIRED_CITIES = ["austria/graz", "czechia/brno", "czechia/prague", "denmark/copenhagen", "finland/tampere", "france/lyon", "france/marseille", "france/paris", "france/toulouse", "germany/berlin", "germany/hamburg", "italy/milan", "italy/rome", "malta/valletta", "netherlands/amsterdam", "norway/bergen", "norway/oslo", "poland/krakow", "poland/warsaw", "russia/saint-petersburg", "spain/madrid", "sweden/gothenburg", "turkey/ankara", "ukraine/kyiv", "ukraine/lviv"];
+export const RETIRED_CITIES = ["austria/graz", "czechia/brno", "czechia/prague", "denmark/copenhagen", "finland/tampere", "france/lyon", "france/marseille", "france/paris", "france/toulouse", "germany/berlin", "germany/hamburg", "italy/milan", "italy/rome", "malta/valletta", "netherlands/amsterdam", "norway/bergen", "norway/oslo", "poland/krakow", "poland/warsaw", "russia/saint-petersburg", "spain/madrid", "sweden/gothenburg", "turkey/ankara", "ukraine/kyiv", "ukraine/lviv",
+  // The UAE page answers for the seven emirates: one clock and one set of lesson hours for all of them. City pages there need the
+  // owner's written approval (AGENTS.md).
+  "united-arab-emirates/dubai", "united-arab-emirates/abu-dhabi", "united-arab-emirates/sharjah", "united-arab-emirates/ajman", "united-arab-emirates/ras-al-khaimah", "united-arab-emirates/fujairah", "united-arab-emirates/umm-al-quwain"];
 const isRetired = (path) => RETIRED_COUNTRIES.includes(path.split("/")[0]) || RETIRED_CITIES.includes(path);
 const LOCATION_PATHS = LOCATIONS.flatMap((country) => [
   ...(INDEXED_MARKETS.includes(country.slug) ? [] : [country.slug]),
   ...country.cities.map((city) => `${country.slug}/${city.slug}`),
 ]).sort();
 export const RETIRED_LOCATION_PATHS = LOCATION_PATHS.filter(isRetired);
-// Every other country and city has a live page at its own address. Being live and being open to search are separate: the
-// five target-market hubs are indexable by default, any other page only after the CMS says seo_noindex=false, which needs
-// text that is true for that place alone. The rest stays noindex and out of the sitemap. Every page says that classes
-// are online and claims no local branch.
+// Every other country and city has a page at its own address, open to search, with a text that is true for that place alone: the CMS
+// page's own, or a guide in src/lib/place-guides (owner, 29 Dec 2026: no page is hidden from search). A place without such a text
+// belongs on the lists above. Every page says that classes are online and claims no local branch.
 export const RESTORED_LOCATION_PATHS = LOCATION_PATHS.filter((path) => !isRetired(path));
 const RESTORED_SET = new Set(RESTORED_LOCATION_PATHS);
-export const isRestoredLocation = (country, city) => RESTORED_SET.has(`${country.slug}${city ? `/${city.slug}` : ""}`);
-export const isLiveLocation = (country, city) => (!city && INDEXED_MARKETS.includes(country.slug)) || isRestoredLocation(country, city);
+export const isLiveLocation = (country, city) => (!city && INDEXED_MARKETS.includes(country.slug)) || RESTORED_SET.has(`${country.slug}${city ? `/${city.slug}` : ""}`);
 /** The page that answers for a retired place. Every retired country is in Europe. */
 export const retiredLocationTarget = (country) => (isLiveLocation(country, null) ? locationPath(country) : "/locations#europe-lessons");
-export const APPROVED_CITY_PAGES = [];
-export const isApprovedCityPage = (country, city) => Boolean(city) && APPROVED_CITY_PAGES.includes(`${country.slug}/${city.slug}`);
-export const locationIndexRecord = (page, country, city) => ({
-  ...(page || {}),
-  // The published CMS decision is authoritative. Without an explicit approval,
-  // city and non-hub country pages default to noindex; the five market hubs default
-  // to indexable. This same record is used by page metadata and sitemap generation.
-  seo_noindex: page?.seo_noindex ?? defaultLocationNoindex(country, city),
-});
+/** The CMS row of a place as metadata and the sitemap read it. Staff can still close a page with seo_noindex = true. */
+export const locationIndexRecord = (page) => ({ ...(page || {}), seo_noindex: page?.seo_noindex ?? false });
 
-// Internal links between live location pages so none depends on a single inbound link: the parent country,
-// the live cities of the same country, and the next three pages in the sorted restored list (a ring, so
-// every restored page receives at least three extra links). Hubs link to their live cities only.
-// City pages open to search (`ring: false`, 25 Dec 2026) leave the ring out: it sent New York readers to Vatican City
-// and Albania. In Europe they link to the other cities that have their own guide.
-const EUROPE_CITY_GUIDES = ["ireland/dublin", "belgium/brussels", "belgium/antwerp", "austria/vienna", "sweden/stockholm", "spain/barcelona"];
-export function relatedLocationLinks(country, city, { ring = true } = {}) {
-  const self = `${country.slug}${city ? `/${city.slug}` : ""}`;
-  const toLink = (path) => {
-    const [cs, ci] = path.split("/");
-    const c = getLocation(cs), ct = ci ? c?.cities.find((x) => x.slug === ci) : null;
-    return c && (!ci || ct) ? { name: ct ? `${ct.name}, ${c.name}` : c.name, path: locationPath(c, ct) } : null;
-  };
-  const live = (c, ct) => isLiveLocation(c, ct);
-  const paths = [];
-  if (city && live(country, null)) paths.push(country.slug);
-  paths.push(...RESTORED_LOCATION_PATHS.filter((p) => p.startsWith(`${country.slug}/`) && p !== self));
-  if (!ring && EUROPE_CITY_GUIDES.includes(self)) paths.push(...EUROPE_CITY_GUIDES);
-  if (ring && isRestoredLocation(country, city)) {
-    const i = RESTORED_LOCATION_PATHS.indexOf(self);
-    for (let k = 1; k <= 3; k++) paths.push(RESTORED_LOCATION_PATHS[(i + k) % RESTORED_LOCATION_PATHS.length]);
-  }
-  const seen = new Set([self]);
-  return paths.filter((p) => !seen.has(p) && seen.add(p)).map(toLink).filter(Boolean).slice(0, 8);
+// Where a family looks next: the country, its other cities, then the countries around it. No page hangs on a single link.
+const EUROPE_NEIGHBOURS = {
+  austria: ["germany", "switzerland", "czechia", "italy"], belgium: ["netherlands", "ireland", "france", "germany"], czechia: ["germany", "austria", "poland", "ukraine"],
+  denmark: ["sweden", "norway", "germany"], finland: ["sweden", "norway", "denmark"], france: ["belgium", "switzerland", "spain", "italy"],
+  germany: ["austria", "netherlands", "switzerland", "denmark", "poland"], ireland: ["united-kingdom", "netherlands", "belgium"], italy: ["switzerland", "austria", "malta", "france"],
+  malta: ["italy", "spain", "united-kingdom"], netherlands: ["belgium", "ireland", "germany", "denmark"], norway: ["sweden", "denmark", "finland"],
+  poland: ["germany", "czechia", "ukraine"], russia: ["turkey", "finland", "germany"], spain: ["france", "italy", "malta"], sweden: ["norway", "denmark", "finland"],
+  switzerland: ["germany", "france", "austria", "italy"], turkey: ["germany", "austria", "russia", "ukraine"], ukraine: ["poland", "czechia", "turkey"],
+};
+export function relatedLocationLinks(country, city) {
+  const here = [...country.cities.filter((other) => isLiveLocation(country, other)), ...(country.slug === "australia" ? AUSTRALIA_REGION_PLACES : [])]
+    .filter((other) => other.slug !== city?.slug).map((other) => [country, other]);
+  const around = (EUROPE_NEIGHBOURS[country.slug] ?? []).map(getLocation);
+  const nearCities = INDEXED_MARKETS.includes(country.slug) ? [] : around.filter((near) => !INDEXED_MARKETS.includes(near.slug)).flatMap((near) => near.cities.filter((other) => isLiveLocation(near, other)).map((other) => [near, other]));
+  return [...(city ? [[country, null]] : []), ...here, ...around.map((near) => [near, null]), ...nearCities].slice(0, 9)
+    .map(([c, place]) => ({ name: place ? `${place.name}, ${c.name}` : c.name, path: locationPath(c, place) }));
 }

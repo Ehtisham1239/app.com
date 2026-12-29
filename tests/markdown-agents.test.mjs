@@ -21,7 +21,7 @@ test("conversion keeps main content, drops scripts, nav and forms, and makes lin
 test("rewrite fires only for Accept: text/markdown and skips staff and API areas", () => {
   const cfg = readFileSync("next.config.mjs", "utf8");
   assert.match(cfg, /key: "accept", value: "\.\*text\/markdown\.\*"/);
-  assert.match(cfg, /\(\?!_next\/\|api\/\|admin\|auth\|parents\|login\|md\/\|gone\)/);
+  assert.match(cfg, /\(\?!_next\/\|api\/\|admin\|auth\|parents\|md\/\|gone\)/);
 });
 
 test("the Markdown route is never cached and is noindex", () => {

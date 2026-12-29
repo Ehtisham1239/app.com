@@ -34,7 +34,7 @@ test("location services carry the page's own opening sentence and a stable @id",
   assert.equal("description" in locationServiceSchema({ country: { name: "Australia" }, placeName: "Australia", url, siteUrl: site }), false);
   assert.match(read("src/components/site/location-page.jsx"), /siteUrl: SITE_URL, description: intro \}/);
   assert.match(read("src/components/site/location-page.jsx"), /mainEntity=\{`\$\{SITE_URL\}\$\{locationPath\(country, city\)\}#service`\}/);
-  assert.match(read("src/components/site/us-state-page.jsx"), /description: cms\?\.excerpt \|\| state\.intro \}/);
+  assert.match(read("src/components/site/us-state-page.jsx"), /const intro = cms\?\.excerpt \|\| cms\?\.place_intro \|\| state\.intro;[\s\S]*description: intro \}/);
 });
 
 test("each page node points at what the page is about", () => {

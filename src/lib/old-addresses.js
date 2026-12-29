@@ -14,6 +14,8 @@ export const OLD_UK_CITIES = ["london", "birmingham", "manchester", "leeds", "br
 /** Old address → the page that replaced it. Never point one at another old address: each has to be the last stop. */
 export const OLD_ADDRESSES = {
   "/online-quran-classes-usa": "/locations/united-states",
+  // The list of US states is part of the US page (owner, 29 Dec 2026).
+  "/usa-quran-classes/states": "/locations/united-states#us-states",
   "/online-quran-classes-australia": "/locations/australia",
   "/online-quran-classes-uk": "/locations/united-kingdom",
   // Old WordPress city URLs still rank in Search Console. Send each to its own city page.
@@ -36,8 +38,8 @@ export const OLD_ADDRESSES = {
   "/tajweed-quiz": "/blog/noon-sakinah-and-tanween-rules#test-yourself",
   "/noorani-qaida-quiz": "/blog/noorani-qaida-or-quran-reading#check-your-level",
   ...Object.fromEntries(["quiz", "quiz-2", "quran-quiz", "islamic-quiz"].map((quiz) => [`/${quiz}`, "/quran-study"])),
-  "/sign-in": "/login",
-  "/lp-profile": "/login",
+  // The old site let people sign in. Staff use /admin; nobody else has an account (owner, 29 Dec 2026).
+  ...Object.fromEntries(["login", "login.html", "sign-in", "lp-profile"].map((name) => [`/${name}`, "/contact"])),
   // Old WordPress pages still in the search index (2 Nov 2026 site: check) that now 404.
   // Only exact-intent targets: /ramzan-course has no current equivalent and stays a 404.
   "/quran-nazara-course": "/courses/quran-nazara",

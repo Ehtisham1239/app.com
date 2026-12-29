@@ -14,6 +14,7 @@ import { truncate } from "@/lib/format";
 import { fullReviews } from "@/lib/review-topics";
 import { normalizeSeoSettings } from "@/lib/search-settings";
 import { CmsPageSchema } from "@/components/site/custom-code";
+import { US_LOCAL_PAGES } from "@/lib/us-states";
 
 export const revalidate = 3600;
 
@@ -24,18 +25,6 @@ const COUNTRY_GUIDES = [
   { href: "/locations/australia", plate: "clock-australia", title: "Quran classes in Australia", text: "Lesson times for your city and approximate fees in AUD." },
   { href: "/locations/united-arab-emirates", plate: "clock-uae", title: "Quran classes in the UAE", text: "Gulf Standard Time, courses and AED quotes." },
   { href: "/blog/online-quran-classes-europe-time-zones", plate: "clock-europe", title: "Quran classes across Europe", text: "Local lesson times, clock changes and a guide to arranging your trial." },
-];
-
-// Pages with their own local text. The other state pages stay one click away in the directory (25 Dec 2026).
-const US_PAGES = [
-  ["New York", "/locations/united-states/new-york"],
-  ["Chicago", "/locations/united-states/chicago"],
-  ["Houston", "/locations/united-states/houston"],
-  ["Dallas", "/locations/united-states/dallas"],
-  ["Los Angeles", "/locations/united-states/los-angeles"],
-  ["Maryland", "/locations/united-states/maryland"],
-  ["Massachusetts", "/locations/united-states/massachusetts"],
-  ["More US states", "/usa-quran-classes/states"],
 ];
 
 // What the published questions and answers say about a lesson.
@@ -209,13 +198,13 @@ export default async function HomePage() {
           <div id="us-states" className="mt-14 scroll-mt-24" aria-labelledby="us-states-heading">
             <SectionHeading
               title={<span id="us-states-heading">Quran classes by US city and state</span>}
-              intro="The city pages list school holidays, Ramadan 2027 dates and sunset times, so you can choose a lesson hour that lasts."
+              intro="Each page has the school holidays, sunset times and Ramadan 2027 dates of that place, so you can choose a lesson hour that lasts."
             />
             <ul className="mt-6 grid grid-cols-2 gap-x-8 lg:grid-cols-4">
-              {US_PAGES.map(([name, href]) => <li key={href} className="border-t border-gold-300"><Link href={href} prefetch={false} className="flex min-h-12 items-center text-[1.05rem] font-semibold text-mushaf-900">{name}</Link></li>)}
+              {US_LOCAL_PAGES.map(([name, href]) => <li key={href} className="border-t border-gold-300"><Link href={href} prefetch={false} className="flex min-h-12 items-center text-[1.05rem] font-semibold text-mushaf-900">{name}</Link></li>)}
             </ul>
             <p className="mt-6 text-ink-soft">
-              Looking for another US area? <Link href="/usa-quran-classes" className="font-semibold text-leaf-700 underline underline-offset-4">Visit our USA Quran classes guide</Link> or <Link href="/usa-quran-classes/states" className="font-semibold text-leaf-700 underline underline-offset-4">browse all featured states</Link>.
+              Living somewhere else in the USA? Lessons are the same in every state. Plan them <Link href="/locations/united-states" className="font-semibold text-leaf-700 underline underline-offset-4">by your time zone</Link>, or read about the <Link href="/usa-quran-classes" className="font-semibold text-leaf-700 underline underline-offset-4">free three-day trial for US families</Link>.
             </p>
           </div>
         </div>

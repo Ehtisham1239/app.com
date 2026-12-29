@@ -2,9 +2,12 @@
 title: Links on public pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - code: src/components/site/navigation-link.jsx
+  - code: src/lib/plain-choice-link.js
+  - code: src/lib/us-states.js
+  - code: src/app/(site)/teachers/page.jsx
   - code: src/app/(site)/courses/page.jsx
   - code: supabase/migrations/20261225120000_footer_tajweed_link.sql
   - code: supabase/migrations/20261225160000_article_internal_links.sql
@@ -19,7 +22,7 @@ sources:
   - code: src/lib/glossary.js
   - code: src/app/robots.js
   - code: src/components/site/key-facts.jsx
-verified_at: 2d0e2ef
+verified_at: 09b662a
 ---
 
 # Links on public pages
@@ -31,9 +34,14 @@ visitor points at, touches or focuses the link. `tests/navigation-link.test.mjs`
 > requests. Google renders a page on a very tall screen, so it sent all of them at once, and the server errors listed in
 > Search Console's crawl report were on those requests.
 
-Links to `/free-trial?country=…`, `?plan=…`, `?course=…` and `?teacher=…` get `rel="nofollow"` from the same component ([[trial-form]]). They open the
-one trial form with fields filled in, and search engines were fetching a copy for every country, city, plan and course.
-Every page also has a plain `/free-trial` link, which stays followable.
+Links to `/free-trial?country=…`, `?plan=…`, `?course=…`, `?teacher=…` and `/pricing?currency=…` open one page with fields filled in ([[trial-form]]).
+Search engines fetched a copy for every country, city, plan and course and listed them as pages they could not index. Until 29 December 2026
+such links had `rel="nofollow"`; now the page shows the plain address, and `NavigationLink` puts the choices back when a visitor points at the
+link, touches it, reaches it with the keyboard or clicks it from a screen reader. Without JavaScript the plain form opens and works out the
+country from the clock. Links typed in the CMS lose the choices in `cleanHtml`. Both use `plainChoiceLink` (`src/lib/plain-choice-link.js`); an address with
+any other parameter, such as `utm_source`, is left alone.
+
+> ⚠️ Write such a link the usual way (`/free-trial?country=…`) and use `NavigationLink`. A plain `<a>` in the code would show the long address again.
 
 `/courses/tajweed` is a learning page, not a CMS course record, so lists built from courses leave it out. The footer
 menu (`menu_items`) and the starting points on `/courses` link it by hand.
@@ -49,9 +57,8 @@ pages had one and two pages leading to them before.
 Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone
 out from the country and city.
 
-The home page and the US country page link to the US pages that are open to search (see [[location-pages]]) and to the state
-directory, not to all ten states. The list on the country page is `US_LOCAL_PAGES` in `location-page.jsx`: add a page there
-when it opens.
+The home page and the US country page list all fifteen US city and state pages from `US_LOCAL_PAGES` in `src/lib/us-states.js` (see
+[[location-pages]]): add a page there when it opens.
 
 Articles link to each other inside sentences. Every published article has a link from at least one other article, and
 all but four from two or more. Check a new article the same way: two or three places in older articles where a reader

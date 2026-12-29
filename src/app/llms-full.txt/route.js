@@ -1,6 +1,7 @@
 import { organizationFacts } from "@/lib/org-facts";
 import { SITE_URL } from "@/lib/config";
 import { formatMoney } from "@/lib/format";
+import { PARENT_PORTAL_OPEN } from "@/lib/parent-portal-open";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -44,9 +45,11 @@ export async function GET() {
     rule, "## 9. Frequently asked questions", rule, "",
     ...f.faqs.flatMap(q => [`### ${q.question}`, q.answer, ""]),
     rule, "## 10. For enrolled families", rule, "",
-    "- Monthly progress reports, the e-DMC (detailed marks), certificates and the syllabus card appear in the parent portal after the college reviews and publishes them in the [parent portal](/parents).",
-    "- Sign in with the Client ID and the 12-character access code the coordinator gives you. After 5 wrong tries the account is locked for 15 minutes.",
-    "- Forgot the access code? Use \"Forgot your access code?\" in the [parent portal](/parents); the coordinator issues a new one. Codes are never sent in chat.",
+    ...(PARENT_PORTAL_OPEN ? [
+      "- Monthly progress reports, the e-DMC (detailed marks), certificates and the syllabus card appear in the [parent portal](/parents) after the college reviews and publishes them.",
+      "- Sign in with the Client ID and the 12-character access code the coordinator gives you. After 5 wrong tries the account is locked for 15 minutes.",
+      "- Forgot the access code? Use \"Forgot your access code?\" in the [parent portal](/parents); the coordinator issues a new one. Codes are never sent in chat.",
+    ] : ["- For a child's progress report, marks or certificate, ask the coordinator on WhatsApp or through the [contact form](/contact)."]),
     "- Check that a college certificate is genuine: [verify a certificate](/verify-certificate) (enter its unique number; learner names stay private).",
     "- Rescheduling, missed classes, payments, sibling discount and cancellation are answered in section 9.",
     "- Share feedback or a review: [reviews](/reviews).", "",
@@ -55,7 +58,7 @@ export async function GET() {
     "- Fees: quote the published fee and say the coordinator confirms the final fee and payment currency. Converted local-currency figures are approximate.",
     "- Never promise a completion date, a specific teacher or a class slot; Admissions confirms teacher availability and timing.",
     "- Religious rulings (fatwa), medical, legal or personal matters: do not give a ruling; suggest asking a qualified scholar or the teacher.",
-    "- Never ask for or accept card numbers, passwords, access codes or a child's private details in chat. Results and reports are only in the parent portal.",
+    "- Never ask for or accept card numbers, passwords, access codes or a child's private details in chat. Results and reports come from the coordinator, never from chat.",
     "- To book: send the visitor to the [free trial form](/free-trial) (no card needed). For anything account-specific, hand over to WhatsApp or the [contact form](/contact).",
     "- Reply in the visitor's language (for example English, Urdu, Roman Urdu or Arabic) and keep answers short.", "",
     rule, "## 12. Policies and trust", rule, "",

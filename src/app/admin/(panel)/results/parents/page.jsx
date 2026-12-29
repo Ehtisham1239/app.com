@@ -11,6 +11,7 @@ import { ParentPortalNav } from "@/components/admin/parent-portal-nav";
 import { ParentAccessRequests } from "@/components/admin/parent-access-requests";
 import { BulkCodes } from "@/components/admin/parent-codes";
 import { parentSignInMessage } from "@/lib/parent-portal-health";
+import { PARENT_PORTAL_OPEN } from "@/lib/parent-portal-open";
 import { Badge, Card, ConfirmButton, EmptyState, ErrorState, Field, Loading, Modal, PageHeader, Pagination, SearchInput } from "@/components/admin/ui";
 
 const PAGE = 20;
@@ -153,7 +154,7 @@ export default function ParentAccessPage() {
       <PageHeader title="Parent portal management" subtitle="Each parent signs in to the parent portal with their Client ID and a one-time issued access code, and sees only their own children’s published results."
         back={{ href: "/admin/parent-portal", label: "Parent Portal" }}
         actions={<>
-          <a href="/parents" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Open parent portal</a>
+          {PARENT_PORTAL_OPEN && <a href="/parents" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Open parent portal</a>}
           {can("progress:read") && <Link href="/admin/progress" className="btn btn-outline btn-sm">Results & learning plans</Link>}
           {can("guardians:update") && <BulkCodes label="Codes for all without one" onDone={list.reload} />}
           {can("guardians:create") && <Link href="/admin/results/parents/import" className="btn btn-outline btn-sm"><FileUp className="size-4" /> Bulk upload</Link>}

@@ -55,7 +55,7 @@ test("the migration leaves indexing to the CMS", () => {
 });
 
 test("hub pages show the guide openly and list only sources a family can use", () => {
-  assert.match(page, /cms\?\.body_html && \(hub\s*\? <section aria-label=/);
+  assert.match(page, /\{hub && cms\?\.body_html && <section aria-label=/);
   assert.match(page, /familySources\(guide\)\.map/);
   for (const [slug, guide] of Object.entries(MARKET_GUIDES)) {
     const shown = familySources(guide);

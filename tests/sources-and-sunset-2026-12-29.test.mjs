@@ -10,6 +10,7 @@ import { cityQuestions } from "../src/lib/city-questions.js";
 import { LOCATIONS, locationTimeZone } from "../src/lib/locations.js";
 import { citySunset, sunsetCurve, sunsetMinutes } from "../src/lib/sunset.js";
 import { oneSpelling, quranExamples } from "../scripts/check-quran-quotes.mjs";
+import { STATE_SUNSET, US_STATES } from "../src/lib/us-states.js";
 import { FORM_LETTER } from "./helpers/plain-words.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -125,14 +126,16 @@ test("a city page answers with the sunsets of that city, and the Ramadan questio
   assert.match(read("src/components/site/location-page.jsx"), /const faqs = city \? \[\s+\.\.\.cityQuestions\(/);
 });
 
-test("city pages, the five country pages and the two open state pages show the drawing with words beside it", () => {
+test("every city, country, US state and Australian region shows the drawing with words beside it", () => {
   const chart = read("src/components/site/sunset-year.jsx");
   assert.match(chart, /role="img" aria-label=\{label\}/);
   assert.match(chart, /<figcaption/);
   assert.doesNotMatch(chart, /"use client"|useState|<img/, "drawn on the server, no script and no picture file");
-  assert.match(read("src/components/site/location-time-facts.jsx"), /<SunsetYear name=\{city\.name\}/);
+  const facts = read("src/components/site/location-time-facts.jsx");
+  assert.match(facts, /<SunsetYear name=\{clock\}/); assert.match(facts, /: <CountrySunsetFacts country=\{country\}/);
   assert.match(read("src/components/site/location-page.jsx"), /\{hub && <CountrySunset /);
-  assert.match(read("src/components/site/us-state-page.jsx"), /maryland: \{ name: "Baltimore"[\s\S]*massachusetts: \{ name: "Boston"/);
+  assert.deepEqual(Object.keys(STATE_SUNSET).sort(), US_STATES.map(({ slug }) => slug).sort());
+  for (const { slug, timezone } of US_STATES) assert.ok(sunsetCurve(STATE_SUNSET[slug].coordinates, timezone, 2027), slug);
 });
 
 test("a teacher's profile shows the outline of that teacher's own courses", () => {

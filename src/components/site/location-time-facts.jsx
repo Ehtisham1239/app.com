@@ -1,8 +1,8 @@
 import { timeFacts, TIME_FACTS_YEAR } from "@/lib/location-time-facts";
 import { citySunset } from "@/lib/sunset";
 import { CITY_COORDINATES } from "@/lib/city-coordinates";
-import { SunsetYear } from "@/components/site/sunset-year";
-import { locationLocale } from "@/lib/locations";
+import { CountrySunsetFacts, SunsetYear } from "@/components/site/sunset-year";
+import { countryInName, locationLocale } from "@/lib/locations";
 
 const CELL = "py-2 pr-4";
 // Keeps "5" and "pm" on one line in narrow table columns.
@@ -38,14 +38,18 @@ export function LocationTimeFacts({ country, city }) {
   const locale = locationLocale(country).replace("_", "-");
   const f = timeFacts(timeZone, locale);
   const sunset = city ? citySunset(country.slug, city.slug, timeZone, locale) : null;
-  const placeName = city ? `${city.name}, ${country.name}` : country.name;
+  const clock = city?.clock || city?.name; // a region is shown on the clock of its capital
+  const placeName = city ? `${clock}, ${country.name}` : country.name;
+  const heading = city ? (sunset ? `Lesson times and Maghrib in ${clock}` : `Lesson times for ${placeName}`) : `Lesson times and Maghrib in ${countryInName(country)}`;
+  const comparison = <ComparisonTable name={placeName} conversions={f.conversions} />;
   return <section aria-labelledby="time-facts-title" className="space-y-4">
-    <h2 id="time-facts-title" className="text-2xl sm:text-3xl">{sunset ? `Lesson times and Maghrib in ${city.name}` : `Lesson times for ${placeName}`}</h2>
+    <h2 id="time-facts-title" className="text-2xl sm:text-3xl">{heading}</h2>
     <p className="max-w-3xl text-ink-soft">{placeName} uses the {timeZone.replaceAll("_", " ")} time zone: {f.jan} in January and {f.jul} in July.{" "}
       {f.observesDst
         ? `In ${TIME_FACTS_YEAR} the clocks change on ${f.changes.map((c) => c.date).join(" and ")}. Other countries change on other dates, so check a converted lesson time again in those weeks.`
         : "The clocks do not change during the year, so your lesson hour stays the same. Family in a country that does change its clocks will see the hour move."}
     </p>
-    {sunset ? <SunsetTable name={city.name} sunset={sunset}><SunsetYear name={city.name} coordinates={CITY_COORDINATES[`${country.slug}/${city.slug}`]} timeZone={timeZone} locale={locale} /></SunsetTable> : <ComparisonTable name={placeName} conversions={f.conversions} />}
+    {sunset ? <SunsetTable name={clock} sunset={sunset}><SunsetYear name={clock} coordinates={CITY_COORDINATES[`${country.slug}/${city.slug}`]} timeZone={timeZone} locale={locale} /></SunsetTable>
+      : city ? comparison : <CountrySunsetFacts country={country} place={countryInName(country)} locale={locale} otherwise={comparison} />}
   </section>;
 }

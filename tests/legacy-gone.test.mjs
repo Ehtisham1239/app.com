@@ -24,12 +24,13 @@ test("an old quiz leads to the test that replaced it", async () => {
   assert.equal(dest("/tajweed-quiz"), "/blog/noon-sakinah-and-tanween-rules#test-yourself");
   assert.equal(dest("/noorani-qaida-quiz"), "/blog/noorani-qaida-or-quran-reading#check-your-level");
   for (const quiz of ["/quiz", "/quiz-2", "/quran-quiz", "/islamic-quiz"]) assert.equal(dest(quiz), "/quran-study", quiz);
-  for (const profile of ["/sign-in", "/lp-profile"]) assert.equal(dest(profile), "/login", profile);
-  for (const path of ["/tajweed-quiz", "/noorani-qaida-quiz", "/quiz", "/quiz-2", "/quran-quiz", "/islamic-quiz", "/sign-in", "/lp-profile"]) assert.equal(matches(path), false, path);
+  // The old site had accounts for everybody. Staff use /admin now, so the old sign-in pages lead to the people (owner, 29 Dec 2026).
+  for (const profile of ["/login", "/login.html", "/sign-in", "/lp-profile"]) assert.equal(dest(profile), "/contact", profile);
+  for (const path of ["/tajweed-quiz", "/noorani-qaida-quiz", "/quiz", "/quiz-2", "/quran-quiz", "/islamic-quiz", "/login", "/sign-in", "/lp-profile"]) assert.equal(matches(path), false, path);
 });
 
 test("real pages are never rewritten to 410", () => {
-  for (const path of ["/", "/courses", "/pricing", "/blog", "/blog/tajweed-rules-for-beginners", "/teachers/aisha", "/locations/canada", "/login", "/free-trial", "/learn/quran-for-reverts", "/editorial-standards"]) assert.equal(matches(path), false, path);
+  for (const path of ["/", "/courses", "/pricing", "/blog", "/blog/tajweed-rules-for-beginners", "/teachers/aisha", "/locations/canada", "/free-trial", "/learn/quran-for-reverts", "/editorial-standards"]) assert.equal(matches(path), false, path);
 });
 
 test("the duplicate parenting article maps to the same blog guide as its sibling", async () => {

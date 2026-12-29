@@ -1,4 +1,5 @@
-// City centre coordinates [latitude, longitude] for every city page, used only to calculate sunset times.
+// City centre coordinates [latitude, longitude] for every city page, used only to calculate sunset times. The pages of three
+// Australian regions show the sunsets of their capital: Hobart, Canberra and Darwin.
 // Source: GeoNames (geonames.org, CC BY 4.0), rounded to two decimals. Add a line here when a city is added to
 // LOCATIONS; tests/city-sunset.test.mjs fails until it has one.
 export const CITY_COORDINATES = {
@@ -125,4 +126,7 @@ export const CITY_COORDINATES = {
   "united-arab-emirates/ras-al-khaimah": [25.79, 55.94],
   "united-arab-emirates/fujairah": [25.12, 56.34],
   "united-arab-emirates/umm-al-quwain": [25.56, 55.56],
+  "australia/states/tasmania": [-42.88, 147.33],
+  "australia/states/australian-capital-territory": [-35.28, 149.13],
+  "australia/states/northern-territory": [-12.46, 130.84],
 };

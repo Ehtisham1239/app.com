@@ -27,11 +27,11 @@ export default async function AcademicSubjectsPage() {
         intro={`Live one-to-one online lessons with a tutor in ${subjects.length} subjects, alongside our Quran and Islamic courses. Choose a subject and send a request. Before lessons begin, Admissions tells you which tutor is free, what it costs and whether there is a trial class.`} />
       <section className="page-wrap py-11 sm:py-16" aria-labelledby="subjects-title">
         <h2 id="subjects-title" className="text-2xl sm:text-3xl">Choose a subject</h2>
-        <p className="mt-2 max-w-2xl text-ink-soft">Every subject is taught live, one tutor to one student. Open a subject to read more, or send your request straight away.</p>
+        <p className="mt-2 max-w-2xl text-ink-soft">Every subject is taught live, one tutor to one student, at the learner’s school level.</p>
         <ul className="mt-7 grid gap-x-12 sm:grid-cols-2">
           {subjects.map((course) => (
-            <li key={course.id} className="flex items-center justify-between gap-4 border-t border-line-strong py-2">
-              <h3 className="font-sans text-[1.1rem] tracking-normal"><Link href={`/courses/${course.slug}`} className="inline-flex min-h-11 items-center underline decoration-gold-400 underline-offset-4 hover:text-leaf-700">{course.title}</Link></h3>
+            <li key={course.id} id={course.slug} className="flex scroll-mt-24 items-center justify-between gap-4 border-t border-line-strong py-2">
+              <h3 className="font-sans text-[1.1rem] tracking-normal">{course.title}</h3>
               <Link href={`/free-trial?course=${course.id}`} className="btn btn-outline btn-sm shrink-0" aria-label={`Book Now: ${course.title}`}>Book Now</Link>
             </li>
           ))}

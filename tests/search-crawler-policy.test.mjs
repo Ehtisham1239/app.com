@@ -26,7 +26,7 @@ test("search and AI search crawlers are named, and every crawler may read the pu
 
 test("no crawler may read the private paths, whichever group it follows (28 Dec 2026)", () => {
   for (const bot of [...NAMED, ...UNNAMED]) {
-    for (const path of ["/admin", "/admin/leads", "/auth/callback", "/api/lead-notification", "/parents", "/parents/results"]) assert.equal(mayCrawl(bot, path), false, `${bot} ${path}`);
+    for (const path of ["/admin", "/admin/leads", "/auth/callback", "/api/lead-notification"]) assert.equal(mayCrawl(bot, path), false, `${bot} ${path}`);
   }
 });
 

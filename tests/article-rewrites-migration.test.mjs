@@ -8,6 +8,7 @@ import { articleNavigation } from "../src/lib/article-navigation.js";
 import { PRACTICE_GUIDES } from "../src/lib/article-resources.js";
 import { ARTICLE_CATEGORIES } from "../src/lib/constants.js";
 import { LOCATIONS } from "../src/lib/locations.js";
+import { plainChoiceLink } from "../src/lib/plain-choice-link.js";
 import { cleanHtml } from "../src/lib/sanitize.js";
 import { FORM_LETTER } from "./helpers/plain-words.mjs";
 
@@ -75,7 +76,7 @@ test("the rewritten articles are short, different from each other and well forme
     assert.ok(title.length <= 95 && excerpt.length <= 170, slug);
     assert.ok(!seo_title || seo_title.length <= 60, `${slug}: search title`);
     assert.ok(seo_description.length >= 100 && seo_description.length <= 160, `${slug}: ${seo_description.length} characters`);
-    assert.equal(cleanHtml(body_html).replace(/<div class="article-table-scroll"[^>]*>|<\/div>| target="_blank" rel="noopener noreferrer"/g, ""), body_html, `${slug}: the sanitizer keeps every tag`);
+    assert.equal(cleanHtml(body_html).replace(/<div class="article-table-scroll"[^>]*>|<\/div>| target="_blank" rel="noopener noreferrer"/g, ""), body_html.replace(/(?<=href=")[^"]+/g, (href) => (plainChoiceLink(href.replace(/&amp;/g, "&")).includes("?") ? href : plainChoiceLink(href.replace(/&amp;/g, "&")))), `${slug}: the sanitizer keeps every tag`);
     const text = plain(`${title}. ${excerpt} ${seo_description} ${body_html}`);
     assert.doesNotMatch(text, FORM_LETTER, slug);
     assert.doesNotMatch(text, /according to|manageable|AI-generated|100%|guaranteed/i, slug);

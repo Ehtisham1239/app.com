@@ -16,7 +16,8 @@ sources:
   - code: tests/redirects.test.mjs
   - code: tests/proxy-csp.test.mjs
   - code: tests/legacy-gone.test.mjs
-verified_at: 760a8d3
+  - code: src/lib/parent-portal-open.js
+verified_at: 09b662a
 ---
 
 # One address for the site (www)
@@ -49,7 +50,11 @@ starts with `http://`. Patterns such as `/category/…` are not in the list and 
 
 | Address | Answer | Why |
 | --- | --- | --- |
-| old quiz, `.html` page, landing page, `/sign-in`, `/lp-profile` | redirect to the page or test that replaced it | the visitor finds what the link promised |
+| old quiz, `.html` page, landing page | redirect to the page or test that replaced it | the visitor finds what the link promised |
+| `/login`, `/sign-in`, `/lp-profile` | redirect to `/contact` | the old site had accounts for everybody; today staff use `/admin`, and nobody else has one |
+| `/parents` | temporary redirect to `/contact` ([[parent-portal-draft]]) | the portal is a draft |
+| a school subject (`/courses/…-tuition`) | redirect to its line on `/academic-subjects` ([[academic-subjects]]) | the page held two sentences |
+| `/usa-quran-classes/states`, five Australian states ([[location-pages]]) | redirect to the US page, to the page of the capital | the same facts, one page |
 | a page with the old plugin's `?jkit-ajax-request=…` | redirect to the same page without it (`src/proxy.js`) | the page is still there |
 | retired country or city ([[location-pages]]) | redirect to the country, or to Europe on `/locations` | the same lessons, one level up |
 | WordPress files, `/api-test`, two old articles, posts of 2012-13 that were never ours | 410 from `src/app/gone/route.js` | nothing here replaces them |
@@ -65,7 +70,7 @@ delete `src/app/sitemap-moved.xml`, `src/lib/moved-addresses.js` and its test, a
 
 A sitemap line with the bare domain (asked for on 28 Dec 2026) would gain nothing: that address only leads to the one on www, and
 every page in the file is on www. In Search Console the domain property covers both hosts, and "Page with redirect" for bare,
-`http` and slash addresses is correct.
+`http` and slash addresses is correct: such an address can never pass "Validate fix", because it is not meant to be a page.
 
 By hand: `curl -sI https://onlinequrancollege.com/book-now/` shows one 308 to `https://www.onlinequrancollege.com/free-trial`.
 `production-smoke` repeats this after every merge ([[live-audit]]).

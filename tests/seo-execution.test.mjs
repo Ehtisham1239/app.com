@@ -32,7 +32,7 @@ test("every learning guide has direct, cautious FAQ answers rendered with FAQPag
 test("the UAE snippet fits in search results", () => {
   const uae = SEARCH_INTENTS["/locations/united-arab-emirates"];
   assert.ok(uae.description.length <= 160, `${uae.description.length} characters`);
-  assert.match(read("src/app/(site)/locations/[country]/page.jsx"), /\?\.description \|\| SEARCH_INTENTS/);
+  assert.match(read("src/lib/place-metadata.js"), /page\?\.seo_description \|\| state\?\.seoDescription \|\| SEARCH_INTENTS\[path\]\?\.description/);
 });
 
 test("pricing and free-trial pages stay cacheable: no server-side searchParams", () => {

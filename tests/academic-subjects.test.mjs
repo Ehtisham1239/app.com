@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ACADEMIC_CATEGORY, isAcademicCourse } from "../src/lib/academic.js";
+import { ACADEMIC_CATEGORY, isAcademicCourse, subjectPath } from "../src/lib/academic.js";
 import { courseSchema } from "../src/lib/course-schema.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -40,9 +40,9 @@ test("Quran-facing pages read only Quran courses", () => {
   assert.match(site, /getAcademicCourses = cache\(async \(\) => \(await getCourses\(\)\)\.filter\(isAcademicCourse\)\)/);
 });
 
-test("the free-trial form still offers every published course, and detail pages relate like with like", () => {
+test("the free-trial form still offers every published course; course pages list only Quran courses", () => {
   assert.match(read("src/app/(site)/free-trial/page.jsx"), /getCourses\(\)/);
-  assert.match(read("src/app/(site)/courses/[slug]/page.jsx"), /isAcademicCourse\(c\) === isAcademicCourse\(course\)/);
+  assert.doesNotMatch(read("src/app/(site)/courses/[slug]/page.jsx"), /getCourses\(\)/);
 });
 
 test("academic page: one Book Now per subject opens the form with that subject, and nothing unconfirmed is promised", () => {
@@ -65,7 +65,7 @@ test("academic page metadata fits the Bing audit limits", () => {
 });
 
 test("sitemap lists the hub only once academic subjects are published; the CMS can set the category", () => {
-  assert.match(read("src/app/sitemap.js"), /courses\.some\(\(c\) => c\.category === "academic"\) \? \["\/academic-subjects"\] : \[\]/);
+  assert.match(read("src/app/sitemap.js"), /courses\.some\(isAcademicCourse\) \? \["\/academic-subjects"\] : \[\]/);
   const resources = read("src/lib/admin/resources.js");
   assert.match(resources, /name: "category", label: "Category", type: "select"[\s\S]{0,400}value: "academic", label: "Academic subject"/);
 });
@@ -83,12 +83,15 @@ test("hub share image is the neutral academic hero, not the default Quran lesson
   assert.match(page, /cover_url: ACADEMIC_HERO\.src, cover_alt: ACADEMIC_HERO\.alt/);
 });
 
-test("academic detail pages carry no generic Quran FAQs, trial wording or package links", () => {
-  const page = read("src/app/(site)/courses/[slug]/page.jsx");
-  assert.match(page, /const generalFaqs = academic \? \[\] : faqs\.filter/);
-  assert.match(page, /\{academic \? "Send a request" : "Register for free"\}/);
-  assert.match(page, /\{!academic && <section className="surface mt-10 space-y-3 p-6"><h2 className="text-2xl">Lesson hours where you live/);
-  assert.match(page, /\{!academic && \(\s*<Link href="\/pricing"/);
+// Each subject had a page with two sentences that was hidden from search. The hub holds them all (owner, 29 Dec 2026).
+test("a subject has no page of its own: its address leads to its line on the hub", () => {
+  const page = read("src/app/(site)/courses/[slug]/page.jsx"), hub = read("src/app/(site)/academic-subjects/page.jsx");
+  assert.equal(subjectPath({ slug: "mathematics-tuition" }), "/academic-subjects#mathematics-tuition");
+  assert.match(page, /if \(isAcademicCourse\(course\)\) permanentRedirect\(subjectPath\(course\)\);/);
+  assert.match(page, /courses\.filter\(\(c\) => !isAcademicCourse\(c\)\)\.map\(\(c\) => \(\{ slug: c\.slug \}\)\)/);
+  assert.match(hub, /<li key=\{course\.id\} id=\{course\.slug\}/);
+  assert.doesNotMatch(hub, /href=\{`\/courses\//);
+  assert.match(read("src/app/sitemap.js"), /content\(courses\.filter\(\(course\) => !isAcademicCourse\(course\)\), "\/courses"/);
 });
 
 test("free-trial page does not promise a trial for an academic subject", () => {

@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { plainChoiceLink } from "../src/lib/plain-choice-link.js";
+import { cleanHtml } from "../src/lib/sanitize.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -21,7 +23,7 @@ test("public pages use the shared link, which preloads only the page a visitor p
   assert.deepEqual(direct, [], 'import { NavigationLink as Link } from "@/components/site/navigation-link" instead');
 });
 
-test("a shared link starts without a preload and keeps search engines off prefilled trial forms", async () => {
+test("a shared link starts without a preload and shows search engines the trial form and the fees under one address each", async () => {
   const link = `import { createElement } from "react";
     export default function Link({ prefetch, ...props }) { return createElement("a", { ...props, "data-prefetch": String(prefetch) }); }
     export const useLinkStatus = () => ({ pending: false });`;
@@ -36,6 +38,7 @@ test("a shared link starts without a preload and keeps search engines off prefil
       },
     }],
   });
+  const source = readFileSync(`${root}src/components/site/navigation-link.jsx`, "utf8");
   const compiled = { exports: {} };
   new Function("module", "exports", "require", bundle.outputFiles[0].text)(compiled, compiled.exports, createRequire(import.meta.url));
   const render = (props) => renderToStaticMarkup(createElement(compiled.exports.NavigationLink, props, "x"));
@@ -43,6 +46,18 @@ test("a shared link starts without a preload and keeps search engines off prefil
   assert.equal(render({ href: "/pricing" }), '<a href="/pricing" data-prefetch="false">x</a>');
   assert.equal(render({ href: "/free-trial" }), '<a href="/free-trial" data-prefetch="false">x</a>');
   assert.equal(render({ href: "/free-trial#trial-form" }), '<a href="/free-trial#trial-form" data-prefetch="false">x</a>');
-  assert.match(render({ href: "/free-trial?country=Canada&currency=USD" }), / rel="nofollow"/);
-  assert.match(render({ href: "/free-trial?plan=1", rel: "noopener" }), / rel="noopener"/, "an explicit rel wins");
+  // The choices join the address when a visitor points at the link, so a crawler never sees one address per country or plan.
+  assert.equal(render({ href: "/free-trial?country=Canada&currency=USD" }), '<a href="/free-trial" data-prefetch="false">x</a>');
+  assert.equal(render({ href: "/free-trial?plan=1#trial-form", rel: "noopener" }), '<a rel="noopener" href="/free-trial#trial-form" data-prefetch="false">x</a>');
+  assert.equal(render({ href: "/pricing?currency=AUD" }), '<a href="/pricing" data-prefetch="false">x</a>');
+  assert.equal(render({ href: "/free-trial?utm_source=partner" }), '<a href="/free-trial?utm_source=partner" data-prefetch="false">x</a>', "a campaign link is left alone");
+  assert.match(source, /onPointerDown=\{event => \{ setIntent\(true\)/, "a finger or a mouse button brings the choices before the click");
+});
+
+test("a link written in the CMS loses the choices, and nothing else", () => {
+  for (const [href, shown] of [
+    ["/free-trial?country=Canada&currency=USD", "/free-trial"], ["/pricing?currency=AED#plans", "/pricing#plans"], ["/free-trial?plan=1&utm_source=mail", "/free-trial?plan=1&utm_source=mail"],
+    ["/free-trial", "/free-trial"], ["/blog?category=Hifz", "/blog?category=Hifz"], ["https://example.test/pricing?currency=USD", "https://example.test/pricing?currency=USD"],
+  ]) assert.equal(plainChoiceLink(href), shown, href);
+  assert.equal(cleanHtml('<a href="https://www.onlinequrancollege.com/free-trial/?country=Canada&amp;currency=USD">Try</a>'), '<a href="/free-trial">Try</a>');
 });

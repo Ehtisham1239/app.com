@@ -2,7 +2,7 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { analyzeSeo, validCanonical, canonicalUrl, duplicateMetadata, shouldIncludeInSitemap, safeJsonLd, organizationPostalAddress } from "../src/lib/seo.js";
-import { locationFromCmsSlug, locationPath, getLocation, defaultLocationNoindex, locationIndexRecord } from "../src/lib/locations.js";
+import { locationFromCmsSlug, locationPath, getLocation } from "../src/lib/locations.js";
 test("canonical validation rejects unsafe schemes, fragments and credentials", () => {
   for (const value of ["javascript:alert(1)", "//outside.test/x", "https://user:pass@example.com/", "/page#section", "/two words", "<script>"]) assert.equal(validCanonical(value), false, value);
   for (const value of ["", "/courses/quran", "https://example.com/course"]) assert.equal(validCanonical(value), true, value);
@@ -104,16 +104,6 @@ test("organization schema never turns a country-only setting into a postal addre
   });
 });
 
-test("priority country hubs remain indexable while city pages stay noindex by default", () => {
-  for (const slug of ["united-kingdom", "united-states", "australia", "united-arab-emirates"]) {
-    const country = getLocation(slug);
-    assert.ok(country, slug);
-    assert.equal(defaultLocationNoindex(country, null), false, slug);
-    assert.equal(locationIndexRecord(null, country, null).seo_noindex, false, slug);
-    assert.equal(defaultLocationNoindex(country, country.cities[0]), true, `${slug} city`);
-  }
-});
-
 test("robots explicitly permits Perplexity search crawling on public pages and blocks private routes", async () => {
   const { default: robots } = await import("../src/app/robots.js");
   const config = robots();
@@ -121,9 +111,9 @@ test("robots explicitly permits Perplexity search crawling on public pages and b
   const wildcard = config.rules.find((rule) => [].concat(rule.userAgent).includes("*"));
   assert.ok(perplexity);
   assert.ok(perplexity.allow.includes("/"));
-  for (const path of ["/admin", "/auth/", "/api/", "/parents"]) assert.ok(perplexity.disallow.includes(path), path);
+  for (const path of ["/admin", "/auth/", "/api/"]) assert.ok(perplexity.disallow.includes(path), path);
   assert.ok(wildcard.allow.includes("/"));
-  for (const path of ["/admin", "/auth/", "/api/", "/parents"]) assert.ok(wildcard.disallow.includes(path), path);
+  for (const path of ["/admin", "/auth/", "/api/"]) assert.ok(wildcard.disallow.includes(path), path);
 });
 
 test("free-trial benefits render once and avoid an absolute data-sharing promise", async () => {
@@ -248,11 +238,11 @@ test("CMS link counts distinguish internal routes, external references and unsaf
 });
 
 
-test("sitemap lists the five market hubs plus the 52 restored pages, with market-guide lastmod on hubs", async () => {
+test("sitemap lists the five market hubs, every other live place and the Australian regions, with the date of their guide", async () => {
   const sitemap = readFileSync(new URL("../src/app/sitemap.js", import.meta.url), "utf8");
-  assert.match(sitemap, /INDEXED_MARKETS\.map\(\(slug\) => \[slug, null\]\)/);
-  assert.match(sitemap, /RESTORED_LOCATION_PATHS\.map/);
-  assert.match(sitemap, /MARKET_GUIDES\[country\.slug\]\?\.updatedAt/);
+  assert.match(sitemap, /\[\.\.\.INDEXED_MARKETS, \.\.\.RESTORED_LOCATION_PATHS\]\.map\(/);
+  assert.match(sitemap, /AUSTRALIA_REGION_PLACES\.map\(/);
+  assert.match(sitemap, /PLACE_GUIDES_UPDATED : MARKET_GUIDES\[city \? "" : country\.slug\]\?\.updatedAt/);
 });
 
 test("thank-you page titles name the brand once (the layout template adds it)", async () => {

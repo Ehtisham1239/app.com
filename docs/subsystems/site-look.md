@@ -15,8 +15,7 @@ sources:
   - code: src/lib/teacher-courses.js
   - code: src/lib/place-search.js
   - code: public/usa-quran-classes/index.html
-  - code: public/usa-state-pages/state-pages.css
-verified_at: 2d0e2ef
+verified_at: 09b662a
 ---
 
 # How the site looks, and where its pictures come from
@@ -62,8 +61,8 @@ A teacher without a photograph is shown by the first letter of the name.
 > ⚠️ The verse in the home hero gets its colour from a background cut to the text. Keep the padding of `.verse-word` and the
 > spaces between the words, or vowel marks vanish and the ayah reads as one word (`tests/hero-verse.test.mjs`).
 
-> ⚠️ `/usa-quran-classes` and `/usa-quran-classes/states` are plain HTML with their own styles. A change to the board or the
-> lattice has to be made there too, with a new `?v=` on the style sheet.
+> ⚠️ `/usa-quran-classes` and its thank-you page are plain HTML with their own styles inside. A change to the board or the
+> lattice has to be made there too.
 
 > ⚠️ The home page shows `site.hero.subtitle` only up to 150 characters; a longer text is replaced by the standard line.
 

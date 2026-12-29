@@ -69,7 +69,9 @@ test('existing country, city, course and guide aliases retain their intended des
   for(const city of ['london','birmingham','manchester','leeds','bradford','leicester'])assert.equal(bySource.get('/online-quran-classes-'+city)?.destination,'/locations/united-kingdom/'+city);
   for(const course of ['noorani-qaida','quran-nazara','hifz-quran','arabic-language','quran-translation','hadith-translation'])assert.equal(bySource.get('/'+course)?.destination,'/courses/'+course);
   for(const guide of LEARNING_GUIDES)assert.equal(bySource.get('/'+guide.slug)?.destination,guide.path);
-  assert.equal(bySource.get('/login.html')?.destination,'/login');assert.equal(bySource.has('/login'),false,'/login must serve its own noindex page, not redirect to the robots-blocked /admin/login');assert.equal(bySource.get('/register')?.destination,'/free-trial');
+  // Never to the robots-blocked /admin/login: that left /login "indexed, though blocked by robots.txt" (18 Nov 2026).
+  for(const old of ['/login','/login.html'])assert.equal(bySource.get(old)?.destination,'/contact',old);
+  assert.equal(bySource.get('/register')?.destination,'/free-trial');
 });
 
 
@@ -159,10 +161,10 @@ test('mistyped blog links in CMS bodies reach the published article in one hop',
   assert.equal(bySource.has('/blog/how-to-keep-children-engaged-during-online-quran-lessons'),false);
 });
 
-test('static US landing pages are cacheable at the edge but revalidated by browsers',async()=>{
+test('the static US trial page is cacheable at the edge but revalidated by browsers',async()=>{
   const {default:config}=await import('../next.config.mjs');
   const rules=await config.headers();
-  for(const source of ['/usa-quran-classes','/usa-quran-classes/states']){
+  for(const source of ['/usa-quran-classes']){
     const rule=rules.find((r)=>r.source===source);
     const value=rule?.headers.find((h)=>h.key==='Cache-Control')?.value||'';
     assert.match(value,/max-age=0/,source);

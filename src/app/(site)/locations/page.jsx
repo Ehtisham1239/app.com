@@ -4,6 +4,7 @@ import { placeVisual } from "@/lib/covers";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { LocationDirectory } from "@/components/site/location-directory";
 import { STATIC_PAGES_REVIEWED } from "@/lib/seo";
+import { AUSTRALIA_REGION_PLACES } from "@/lib/australia-regions";
 import { US_STATES, usStatePath } from "@/lib/us-states";
 import { PageHero } from "@/components/site/chrome";
 import { INDEXED_MARKETS, LOCATIONS, getLocation, isLiveLocation, locationPath } from "@/lib/locations";
@@ -19,9 +20,9 @@ const markets = INDEXED_MARKETS.map(getLocation).map((country) => {
   return { name: country.name, path: locationPath(country), detail: `Lessons in your local time, fees in ${country.currency}`, image: { ...plate, variants: asset?.variants, avif: asset?.avif } };
 });
 
-// Every country with the cities that have a page of their own, in alphabetical order.
+// Every country with the cities and Australian regions that have a page of their own, in alphabetical order.
 const index = LOCATIONS.filter((country) => isLiveLocation(country, null))
-  .map((country) => ({ country, cities: country.cities.filter((city) => isLiveLocation(country, city)) }))
+  .map((country) => ({ country, cities: [...country.cities.filter((city) => isLiveLocation(country, city)), ...(country.slug === "australia" ? AUSTRALIA_REGION_PLACES : [])] }))
   .sort((a, b) => a.country.name.localeCompare(b.country.name, "en"));
 
 const places = [
@@ -70,7 +71,7 @@ export default function LocationsPage() {
       </section>
       <section id="united-states-states" className="page-wrap scroll-mt-24 pt-12 sm:pt-14" aria-labelledby="united-states-states-heading">
         <h2 id="united-states-states-heading" className="text-2xl sm:text-3xl">United States: lessons by state</h2>
-        <p className="mt-2 text-ink-soft">Each state page shows its time zone and what the hour is elsewhere.</p>
+        <p className="mt-2 text-ink-soft">Each state page shows which clock the state keeps and the hours that suit a lesson there.</p>
         <ul className="mt-3 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-5">{US_STATES.map((state) => <li key={state.slug}><Link prefetch={false} className={LINK} href={usStatePath(state.slug)}>{state.name}</Link></li>)}</ul>
       </section>
       <section className="page-wrap pt-12 sm:pt-14" aria-labelledby="more-places">
