@@ -298,6 +298,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .card-action:hover { color: var(--leaf-800); }
 
 /* Why */
+.head-with-plate { display: grid; gap: 0 3rem; align-items: center; margin-bottom: 2.5rem; }
+.head-with-plate .section-head { margin-bottom: 1.75rem; }
+@media (min-width: 900px) { .head-with-plate { grid-template-columns: 1fr 26rem; } .head-with-plate .section-head { margin-bottom: 0; } }
+.plate { margin: 0; }
+.plate img { display: block; width: 100%; height: auto; border: 1px solid var(--gold-300); border-radius: 1rem; }
+.plate figcaption { margin-top: .6rem; font-size: .875rem; line-height: 1.45; color: var(--ink-soft); }
 .why-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 2.5rem; }
 @media (min-width: 640px) { .why-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .why-list { grid-template-columns: repeat(3, 1fr); } }
@@ -766,15 +772,14 @@ window.OQC_LP_CONFIG = {
                 </div>
                 <div class="field">
                   <label for="f-course">Course</label>
-                  <select id="f-course" name="course" required aria-describedby="e-course">
-                    <option value="">Select</option>
+                  <select id="f-course" name="course" aria-describedby="e-course">
+                    <option value="not-sure">Not sure yet</option>
                     <option value="qaida">Noorani Qaida</option>
                     <option value="tajweed">Quran Reading with Tajweed</option>
                     <option value="hifz">Hifz-ul-Quran</option>
                     <option value="tafseer">Quran Translation &amp; Tafseer</option>
                     <option value="arabic">Arabic Language</option>
                     <option value="islamic-studies">Islamic Studies</option>
-                    <option value="not-sure">Not sure yet</option>
                   </select>
                   <span class="err" id="e-course" aria-live="polite"></span>
                 </div>
@@ -906,9 +911,18 @@ window.OQC_LP_CONFIG = {
 
   <section class="section" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="why-title">Why Online Quran College</h2>
-        <p>A Quran class that fits a US family’s week, with a teacher who knows your child and a team that keeps you informed.</p>
+      <div class="head-with-plate">
+        <div class="section-head">
+          <h2 id="why-title">Why Online Quran College</h2>
+          <p>A Quran class that fits a US family’s week, with a teacher who knows your child and a team that keeps you informed.</p>
+        </div>
+        <figure class="plate">
+          <picture>
+            <source type="image/avif" srcset="/images/plates/clock-usa-v2-400.avif 400w, /images/plates/clock-usa-v2-800.avif 800w" sizes="(max-width: 899px) 92vw, 416px">
+            <img src="/images/plates/clock-usa-v2-800.webp" srcset="/images/plates/clock-usa-v2-400.webp 400w, /images/plates/clock-usa-v2-800.webp 800w" sizes="(max-width: 899px) 92vw, 416px" alt="Four digital clocks showing the same moment in New York, Chicago, Denver and Los Angeles: 5, 4, 3 and 2 pm" width="800" height="533" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>One lesson on four US clocks. We confirm yours in your own time zone.</figcaption>
+        </figure>
       </div>
       <ul class="why-list">
         <li><h3>Your child’s own teacher</h3><p>One teacher works with one student, so every lesson moves at your child’s pace.</p></li>

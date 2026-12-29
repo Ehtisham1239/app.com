@@ -97,7 +97,7 @@ We have no classroom in Frankfurt. Teachers explain in English, Arabic or Urdu, 
   "germany/munich": {
     title: "Online Quran Classes in Munich – Kids & Adults | OQC",
     description: "Online Quran classes in Munich, one-to-one: the 2027 Faschingsferien open Ramadan, and each of Bavaria’s four breaks has its own use for a young reader.",
-    intro: "Bavaria’s school year has four breaks before the summer is out, and in 2027 the first one meets the first week of Ramadan. Lessons at home, one-to-one.",
+    intro: "Bavaria’s school year has four breaks before the summer is out, and in 2027 the first one meets the first week of Ramadan. Quran lessons at home for children and adults, one-to-one.",
     body: `
 ## Four breaks, four uses
 
@@ -129,7 +129,7 @@ There is no classroom in Munich and no waiting list for one: we are an online co
   "ireland/cork": {
     title: "Online Quran Classes in Cork – Kids & Adults | OQC",
     description: "Online Quran classes in Cork, one-to-one: a winter lesson that ends before Maghrib, 2027 school breaks, and hours for hospital staff and UCC students.",
-    intro: "Quran lessons at home in Cork city and county, live with one teacher. The evening is a little longer here than in Dublin, and that is worth using.",
+    intro: "Quran lessons at home for children and adults in Cork city and county, live with one teacher. The evening is a little longer here than in Dublin, and that is worth using.",
     body: `
 ## The 3:45 lesson
 
@@ -164,7 +164,7 @@ We have no centre in Cork. If you are looking for a room with other learners, as
   "malta/sliema": {
     title: "Online Quran Classes in Sliema – Kids & Adults | OQC",
     description: "Online Quran classes in Sliema and St Julian’s, one-to-one: for people who moved to Malta for work, with lesson hours for shifts and three-month summers.",
-    intro: "Most people in Sliema came from somewhere else, and many will move again. A one-to-one online Quran lesson is one thing that can come along.",
+    intro: "Many people in Sliema came from somewhere else, and some will move again. A one-to-one online Quran lesson, for a child or an adult, is one thing that can come along.",
     body: `
 ## For people who work here for a few years
 
@@ -262,7 +262,7 @@ We have no centre in Moscow. How to pay from Russia, and what to do if WhatsApp 
   "switzerland/geneva": {
     title: "Online Quran Classes in Geneva – Kids & Adults | OQC",
     description: "Online Quran classes in Geneva, one-to-one: the canton’s 2027 holidays, lessons for international families, and the French zone A across the border.",
-    intro: "Families in Geneva often live between two countries and three languages. One-to-one Quran lessons at home, in English, Arabic or Urdu, fit in between.",
+    intro: "Families in Geneva often live between two countries and three languages. One-to-one Quran lessons at home, for the children or for you as adults, fit in between, in English, Arabic or Urdu.",
     body: `
 ## The canton’s calendar in 2027
 
@@ -333,7 +333,7 @@ No classroom in Zurich, no group, and no teacher who lists German or Albanian. E
   "turkey/istanbul": {
     title: "Online Quran Classes in Istanbul – Kids & Adults | OQC",
     description: "Online Quran classes in Istanbul in English, Arabic or Urdu, one-to-one: for children who speak Arabic but don’t read it, and hours that hold all year.",
-    intro: "One-to-one Quran lessons at home in Istanbul for families who live here with another language: English, Arabic or Urdu.",
+    intro: "One-to-one Quran lessons at home in Istanbul, for children and adults who live here with another language: English, Arabic or Urdu.",
     body: `
 ## Speaks Arabic, reads Turkish
 

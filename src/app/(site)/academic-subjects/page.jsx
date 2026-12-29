@@ -45,7 +45,7 @@ export default async function AcademicSubjectsPage() {
             <li>Tell us the learner’s level, time zone and preferred times. For a child, a parent or guardian should complete the request.</li>
             <li>Admissions contacts you to confirm the tutor, the time, the fee and whether a trial class is available for this subject. Nothing is booked until admissions confirms it.</li>
           </ol>
-          <p className="text-ink-soft">Looking for Quran, Tajweed, Hifz or Arabic instead? See the <Link href="/courses" className="font-semibold text-leaf-700 underline">Quran courses</Link>.</p>
+          <p className="text-ink-soft">Looking for the Quran or Arabic instead? See the <Link href="/courses" className="font-semibold text-leaf-700 underline">Quran courses</Link>, the <Link href="/courses/arabic-language" className="font-semibold text-leaf-700 underline">Arabic course</Link> and our guide to <Link href="/learn/islamic-studies-for-kids" className="font-semibold text-leaf-700 underline">Islamic studies for children</Link>.</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/free-trial" className="btn btn-gold">Send a request</Link>
             {wa && <a href={wa} className="btn btn-outline" rel="noopener noreferrer">Ask on WhatsApp</a>}

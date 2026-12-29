@@ -52,6 +52,12 @@ test("each guide has a title, a description and a length that fit, in plain word
   }
 });
 
+// 29 Dec 2026: 35 pages promised "Kids & Adults" in the title and spoke of only one of them, or of neither, on the first screen.
+test("the first lines under the title keep its promise: Quran lessons, for children and for adults", () => {
+  const missing = guides.filter(({ intro }) => ![/quran/i, /\b(?:child|children|kids)\b/i, /\b(?:adults?|parents?|students?)\b/i].every((word) => word.test(intro)));
+  assert.deepEqual(missing.filter(({ title }) => title.includes("Kids & Adults")).map(({ place }) => place), []);
+});
+
 test("no two guides share their sentences", () => {
   const phrases = new Map(guides.map(({ place, html }) => { const list = words(html); return [place, new Set(list.slice(5).map((_, i) => list.slice(i, i + 6).join(" ")))]; }));
   for (const [a, one] of phrases) for (const [b, other] of phrases) if (a < b) {

@@ -84,6 +84,15 @@ test("public and CMS tables have horizontal scroll containers for narrow screens
   assert.match(publicStyles, /table:not\(:has\(tr > :nth-child\(3\)[^}]*width: 100%/s);
 });
 
+// 29 Dec 2026: "overflow-wrap: anywhere" let the first column shrink below its longest word, and a phone showed "Februar" and "y 8".
+test("a word in a table is never cut in two on a phone", () => {
+  const screen = publicStyles.slice(0, publicStyles.indexOf(".article-print-source"));
+  const cells = [...screen.matchAll(/([^{}]*:where\((?:th, td|td, th)\)[^{}]*)\{([^}]*)\}/g)].filter(([, selector]) => selector.includes("article-table-scroll"));
+  assert.ok(cells.length >= 4);
+  for (const [, selector, rules] of cells) assert.doesNotMatch(rules, /overflow-wrap: anywhere|word-break: break-all/, selector.trim());
+  assert.match(screen, /\.article-table-scroll :where\(th, td\) :where\(p, li, a\) \{ overflow-wrap: break-word; \}/, "links in a cell follow the cell, not the text around the table");
+});
+
 
 test("tables with more than two columns retain spans, authored formatting and nested structure", () => {
   const source = '<table><caption>Plans</caption><tbody><tr><th colspan="3" scope="colgroup">Weekly lessons</th></tr><tr><td rowspan="2" style="text-align:center;background-color:#f1f9ec"><em>Plan A</em></td><td>Two lessons</td><td><table><tr><td>Included</td></tr></table></td></tr><tr><td>Three lessons</td><td>Optional</td></tr></tbody></table><p>More information follows.</p>';

@@ -82,3 +82,7 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: every page is open to search: [[location-pages]] rewritten (guides in the code, no hidden places), new page [[parent-portal-draft]], [[public-links]] (one address for the trial form), [[academic-subjects]] (no page per subject), [[site-address]], [[site-voice]] and [[assistant-facts]] updated; new checkpoint `docs/brain/CHK-024`; the ring in `ADR-001` is gone
 
 - 2026-12-29: [[ramadan-pages]] updated (the pages for the USA and Australia have sections and questions of their own)
+
+- 2026-12-29: `docs/brain/CHK-023` updated (release evidence, how to write vowelled words in a statement that is copied by hand); the sitemap dates of the pages that changed today
+
+- 2026-12-29: [[location-pages]] (the first lines under a title keep its promise), [[site-look]] (the clocks plate on the US trial page) and [[rich-tables]] (a word in a table stays whole) updated

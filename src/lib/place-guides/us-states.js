@@ -16,7 +16,11 @@ A dugsi does something that a screen can’t. Children hear each other, compete 
 
 Minneapolis Public Schools have no classes on Wednesday, March 10, 2027, for Eid al-Fitr. The feast is expected on March 9 or 10, so the day may fall on the first or the second day of Eid. Other districts have their own calendars. Check yours, and tell the coordinator which day you want free.
 
-[Ramadan is expected to begin](/ramadan-2027/united-states) on February 8. Iftar in Minneapolis moves from about 5:30 pm on the first evening to 6:10 pm on March 8. Spring break is April 5 to 9, and the last day of school is June 11.
+| 2027 | In Minneapolis |
+| February 8 | [Ramadan is expected to begin](/ramadan-2027/united-states), iftar at about 5:30 pm |
+| March 8 | Iftar at about 6:10 pm |
+| April 5 to 9 | Spring break: keep the hour, or ask for a morning |
+| June 11 | Last day of school |
 
 ## Lesson hours for a northern winter
 
@@ -44,7 +48,7 @@ No. We have no classroom in Minnesota. Every lesson is a live video call with on
   "united-states/north-carolina": {
     title: "Online Quran Classes in North Carolina: Kids & Adults | OQC",
     description: "Online Quran classes in North Carolina, one-to-one: using track-out weeks at year-round schools, Wake and Charlotte dates for 2027, and lesson hours.",
-    intro: "Quran lessons at home in Charlotte, Raleigh, Durham, Cary and Greensboro, one-to-one, planned around traditional and year-round schools.",
+    intro: "Quran lessons at home for children and adults in Charlotte, Raleigh, Durham, Cary and Greensboro, one-to-one, planned around traditional and year-round schools.",
     body: `
 ## Track-out weeks
 
@@ -143,7 +147,7 @@ No, we have no center there. You meet your teacher on a live video call, one lea
   "united-states/wisconsin": {
     title: "Online Quran Classes in Wisconsin – Kids & Adults | OQC",
     description: "Online Quran classes in Wisconsin, one-to-one: how many lessons a week make sense, early Milwaukee sunsets, Ramadan 2027, and help for a slow start.",
-    intro: "One-to-one Quran lessons at home in Milwaukee, Madison, Green Bay and small towns with no Quran class for miles.",
+    intro: "One-to-one Quran lessons at home in Milwaukee, Madison, Green Bay and small towns with no Quran class for miles, for adults as well as children.",
     body: `
 ## One lesson a week, or three?
 
@@ -190,7 +194,7 @@ No classroom in Milwaukee or anywhere in Wisconsin. All lessons are online and o
   "united-states/missouri": {
     title: "Online Quran Classes in Missouri – Kids & Adults | OQC",
     description: "Online Quran classes in Missouri, one-to-one: going on from the Bosnian Sufara, sunset in St. Louis and Kansas City, and lessons for changing shifts.",
-    intro: "Quran lessons at home from St. Louis to Kansas City, one learner at a time. Good for families who read from a Sufara, and for parents whose shifts change.",
+    intro: "Online Quran lessons at home for children and adults in Missouri, from St. Louis to Kansas City, one learner at a time. Good for families who read from a Sufara, and for parents whose shifts change.",
     body: `
 ## From the Sufara to the Quran
 
@@ -240,7 +244,7 @@ No, we have no center in Missouri. We teach on live video calls only.
   "united-states/connecticut": {
     title: "Online Quran Classes in Connecticut: Kids & Adults | OQC",
     description: "Online Quran classes in Connecticut, one-to-one: New Haven schools closed for Eid on March 10, 2027, two recesses to use, and hours for commuters.",
-    intro: "Small towns, good trains and early sunsets. One-to-one Quran lessons at home in Hartford, New Haven, Stamford, Bridgeport and everywhere between.",
+    intro: "Small towns, good trains and early sunsets. One-to-one Quran lessons at home for children and adults in Hartford, New Haven, Stamford, Bridgeport and everywhere between.",
     body: `
 ## Eid in the school calendar
 

@@ -4,7 +4,7 @@ export const AUSTRALIA = {
   "australia/states/tasmania": {
     title: "Online Quran Classes in Tasmania – Kids & Adults | OQC",
     description: "Online Quran classes in Tasmania, one-to-one: the longest fasts in Australia in Ramadan 2027, Hobart’s school terms, and lessons far from a mosque.",
-    intro: "One-to-one Quran lessons at home in Hobart, Launceston, Burnie and Devonport, on Hobart time, with a teacher who has only one learner to listen to.",
+    intro: "One-to-one Quran lessons at home in Hobart, Launceston, Burnie and Devonport, on Hobart time, for children and adults, with a teacher who has only one learner to listen to.",
     body: `
 ## Ramadan starts on the third day of school
 

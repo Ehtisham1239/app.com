@@ -34,6 +34,18 @@ The owner asked for the open points of the site check to be worked through and t
 - The migration was run on a copy of the live texts, twice; the second run changed nothing, and a single changed letter stops it.
 - Sunset times agree with the table on the same page, whose method was compared with a second library on 25 December.
 
+**Production verified** (29 December 2026, commit `09b662a`, #558)
+- The texts went into the CMS in six parts between 12:38 and 12:43 UTC. Every part compares a fingerprint of all published articles with the
+  rehearsal and keeps nothing when one letter differs. That happened once: in three Quran words the shadda and the vowel had changed places
+  while the statement was copied. Words with vowel signs are now written by code number (`U&'\0671\0644…'`) in a statement that somebody copies
+  by hand; the second try matched.
+- The site was live at 12:45 UTC. The check of all 196 pages in the sitemap found no open point, and the program found all 318 Quran examples of
+  the live articles and guides in their verses. The smoke test and the speed audit after the release passed.
+- 151 changed pages were announced to the search engines at 12:47 UTC. The sitemap gives the teacher profiles, the place pages, `/trial-video` and
+  `/verify-certificate` the day on which they really changed.
+- From the build machine a browser gets the host's check page instead of the site, so the pictures of the phone view come from the preview of
+  the same build, not from the live address.
+
 **Needs a person**
 - A Tajweed teacher reads the classical lines and the new examples once ([[article-practice]] names the guides).
 - One article keeps a single source on purpose: `/blog/noorani-qaida-or-quran-reading` is the college's own advice.

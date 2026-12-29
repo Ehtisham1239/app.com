@@ -2,7 +2,7 @@
 title: How the site looks, and where its pictures come from
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - code: src/app/globals.css
   - code: src/lib/covers.js
@@ -62,7 +62,8 @@ A teacher without a photograph is shown by the first letter of the name.
 > spaces between the words, or vowel marks vanish and the ayah reads as one word (`tests/hero-verse.test.mjs`).
 
 > ⚠️ `/usa-quran-classes` and its thank-you page are plain HTML with their own styles inside. A change to the board or the
-> lattice has to be made there too.
+> lattice has to be made there too. The trial page also names the files of the clocks plate itself (since 29 Dec 2026): when `clock-usa` is
+> redrawn under a new version, change the four addresses there. `tests/usa-landing.test.mjs` fails until that is done.
 
 > ⚠️ The home page shows `site.hero.subtitle` only up to 150 characters; a longer text is replaced by the standard line.
 
