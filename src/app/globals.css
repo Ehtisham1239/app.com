@@ -489,6 +489,25 @@ main section[id], main [id^="c-"], main [id^="t-"] { scroll-margin-top: 7rem; }
   .prose-oqc, .prose { overflow-wrap: anywhere; }
 }
 img { max-width: 100%; }
+/* A shared cream-and-gold frame gives CMS covers and lesson plates one calm, consistent finish. */
+img[data-oqc-image-frame] {
+  border: 1px solid rgb(201 161 59 / .42);
+  border-radius: .9rem;
+  background: var(--color-cream);
+  box-shadow: 0 14px 30px -24px rgb(13 74 28 / .62), 0 2px 5px rgb(13 74 28 / .08);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+img[data-oqc-image-frame][data-image-kind="chart"] {
+  border-color: rgb(201 161 59 / .55);
+  background: linear-gradient(135deg, var(--color-cream), var(--color-leaf-50));
+  box-shadow: 0 10px 24px -22px rgb(13 74 28 / .5);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.editorial-card:hover img[data-oqc-image-frame] {
+    border-color: var(--color-gold-500);
+    box-shadow: 0 16px 30px -22px rgb(13 74 28 / .58);
+  }
+}
 .editorial-card {
   min-width: 0;
   overflow: hidden;
