@@ -30,6 +30,11 @@ Hub: [[000-OQC-SEO-Hub]] · how-to: [[ramadan-pages]], [[site-voice]], [[public-
   their pages agree with the Quran.com data.
 - The verse in the hero is copied from the text by a script that first had to reproduce the ten verses already on the site letter by letter.
 
+**Production verified** (29 December 2026, commit `2f45a6a`, #548)
+- The database change was applied at 03:50 UTC and compared itself with the tested texts, 37 rows; the code was live at 03:52 UTC.
+- All 196 pages of the sitemap answer 200, 388 internal links lead somewhere, no picture is missing. The calendar has 30 rows.
+- The change notices were accepted: 41 addresses by IndexNow, the article feed by the WebSub hub.
+
 **Needs a person**
 - Somebody looks at the site of the Australian Fatwa Council in the last days of January and again around 1 March, and changes the pages if
   its date differs ([[ramadan-pages]]).

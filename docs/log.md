@@ -64,3 +64,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-28: new page [[ramadan-pages]]; [[site-voice]] and [[public-links]] updated (general Ramadan page, reading-time article, third link beside an article); new checkpoint `docs/brain/CHK-019`, release evidence in `CHK-017`
 
 - 2026-12-29: [[change-notices]] (the first visit after a change with SQL still gets the old copy) and [[live-audit]] (machines that get no answer in the middle of a run) updated; release evidence in `docs/brain/CHK-018`
+
+- 2026-12-29: added [[article-practice]] (tests, quizzes, a juz finder and a calculator inside eleven guides); [[markdown-copies]] updated (no form fields in the copy); new checkpoint `docs/brain/CHK-020`, release evidence in `CHK-019`

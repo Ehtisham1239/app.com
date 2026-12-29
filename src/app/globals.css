@@ -696,7 +696,7 @@ main input:not([type="checkbox"]):not([type="radio"]), main select, main textare
   #main[data-site-motion] .blog-article :is(.article-toc summary, .article-toc a, .article-resource):hover {
     background-color: var(--color-leaf-100);
   }
-  .blog-article :is(.long-article-copy a, [data-article-tools] a):hover {
+  .blog-article :is(.long-article-copy a, [data-article-tools] a):not(.btn):hover {
     color: var(--color-leaf-800);
     background-color: var(--color-gold-50);
   }

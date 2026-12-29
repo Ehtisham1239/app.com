@@ -9,13 +9,13 @@ test("only plain public page paths get a Markdown copy", () => {
 });
 
 test("conversion keeps main content, drops scripts, nav and forms, and makes links absolute", () => {
-  const html = `<html><head><title>About &amp; Us | OQC</title><script>evil()</script></head><body><nav><a href="/x">menu</a></nav><main><h1>About</h1><p>We teach <a href="/courses">courses</a> online.</p><ul><li>One</li></ul><form><input name="a"></form><script>track()</script></main><footer>foot</footer></body></html>`;
+  const html = `<html><head><title>About &amp; Us | OQC</title><script>evil()</script></head><body><nav><a href="/x">menu</a></nav><main><h1>About</h1><p>We teach <a href="/courses">courses</a> online.</p><ul><li>One</li></ul><form><input name="a"></form><label>Pick<select><option>first choice</option></select></label><script>track()</script></main><footer>foot</footer></body></html>`;
   const md = htmlToMarkdown(html, { url: "https://www.example.org/about", origin: "https://www.example.org" });
   assert.match(md, /^# About & Us \| OQC/);
   assert.match(md, /Source: https:\/\/www\.example\.org\/about/);
   assert.match(md, /\[courses\]\(https:\/\/www\.example\.org\/courses\)/);
   assert.match(md, /-\s+One/);
-  for (const gone of ["evil", "track", "menu", "foot", "<input"]) assert.doesNotMatch(md, new RegExp(gone));
+  for (const gone of ["evil", "track", "menu", "foot", "<input", "Pick", "first choice"]) assert.doesNotMatch(md, new RegExp(gone));
 });
 
 test("rewrite fires only for Accept: text/markdown and skips staff and API areas", () => {
