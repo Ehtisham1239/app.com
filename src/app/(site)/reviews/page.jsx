@@ -11,10 +11,16 @@ import { safeJsonLd } from "@/lib/seo";
 export const revalidate = 3600;
 
 // People look for this page to read reviews as well as to write one, so it does both (26 Dec 2026).
+const TITLE = "Online Quran College Reviews: Read or Share Yours";
 export const metadata = {
-  title: { absolute: "Online Quran College Reviews: Read or Share Yours" },
+  title: { absolute: TITLE },
   description: "Read what families say about Online Quran College lessons, in their own words, or tell us how your classes are going. Private feedback or a public review.",
   alternates: { canonical: "/reviews" },
+};
+// A shared link names its www address, as on every other page (29 Dec 2026: this one was missing).
+metadata.openGraph = {
+  type: "website", siteName: "Online Quran College", locale: "en_GB", title: TITLE, description: metadata.description, url: "/reviews",
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Online Quran College: learn the Quran online, one-to-one, beside a page of Surah Al-Falaq with Tajweed colours" }],
 };
 
 const PROMISES = [

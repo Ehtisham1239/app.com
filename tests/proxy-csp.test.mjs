@@ -15,7 +15,7 @@ const result = await build({
     builder.onLoad({ filter: /.*/, namespace: 'auth-fixture' }, args => ({ contents: args.path === '@/lib/config'
       ? 'export const SUPABASE_URL="https://college.supabase.co", SUPABASE_KEY="public-test-placeholder", SUPABASE_CONFIGURED=true'
       : 'export function createServerClient(url,key,{cookies}) { return {auth:{async getUser(){ cookies.setAll([{name:"test-session",value:"refreshed",options:{httpOnly:true,sameSite:"lax",path:"/"}}]); return {data:{user:globalThis.__OQC_PROXY_TEST_USER || null}} }}} }' }));
-    builder.onResolve({ filter: /^@\/lib\/staff-csp$/ }, () => ({ path: root + 'src/lib/staff-csp.js' }));
+    builder.onResolve({ filter: /^@\/lib\/(?:staff-csp|old-addresses)$/ }, args => ({ path: root + 'src/' + args.path.slice(2) + '.js' }));
   } }],
 });
 const { proxy } = await import('data:text/javascript;base64,' + Buffer.from(result.outputFiles[0].text).toString('base64'));
@@ -72,4 +72,19 @@ test('plugin ajax URLs (?jkit-ajax-request) return 410 Gone and noindex', async 
   }
   const home = await proxy(new NextRequest('https://college.test/blog?page=2'));
   assert.equal(home.status, 200);
+});
+
+test('the bare domain goes to the final www page in one stop, with HSTS', async () => {
+  const ask = (path, host = 'onlinequrancollege.com') => proxy(new NextRequest(`https://${host}${path}`, { headers: { host } }));
+  for (const [path, page] of [
+    ['/', '/'], ['/courses/', '/courses'], ['/blog/quran-stop-signs', '/blog/quran-stop-signs'], ['/sitemap.xml', '/sitemap.xml'], ['/robots.txt', '/robots.txt'],
+    ['/book-now/', '/free-trial'], ['/online-quran-classes-london/', '/locations/united-kingdom/london'], ['/our-blogs/?utm_source=old', '/blog?utm_source=old'],
+  ]) {
+    const answer = await ask(path);
+    assert.equal(answer.status, 308, path);
+    assert.equal(answer.headers.get('location'), `https://www.onlinequrancollege.com${page}`, path);
+    assert.equal(answer.headers.get('strict-transport-security'), 'max-age=63072000', path);
+  }
+  // www and look-alike hosts are never redirected here, or every page would loop.
+  for (const host of ['www.onlinequrancollege.com', 'onlinequrancollege.com.example.org']) assert.notEqual((await ask('/blog?page=2', host)).status, 308, host);
 });

@@ -11,7 +11,8 @@ test("the bare domain redirects permanently to www, keeping the path", async () 
   // Handled in src/proxy.js so the redirect itself can carry HSTS (config redirects skip headers()).
   const proxy = read("src/proxy.js");
   assert.match(proxy, /"source": "\/:path\*", "has": \[\{ "type": "host", "value": "onlinequrancollege\.com" \}\]/);
-  assert.match(proxy, /new URL\("https:\/\/www\.onlinequrancollege\.com"\)/);
+  assert.match(proxy, /!== BARE_HOST\) return null;/);
+  assert.match(proxy, /wwwAddress\(request\.nextUrl\.pathname, request\.nextUrl\.search\)/);
   assert.match(proxy, /status: 308, headers: \{ "Strict-Transport-Security": "max-age=63072000" \}/);
   // www itself must never match, or every page would loop.
   assert.equal(rules.some((rule) => rule.has?.some((h) => h.type === "host" && /www\.onlinequrancollege\.com/.test(h.value))), false);

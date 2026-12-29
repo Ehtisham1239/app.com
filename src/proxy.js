@@ -2,18 +2,15 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_KEY, SUPABASE_URL, SUPABASE_CONFIGURED } from "@/lib/config";
 import { staffContentSecurityPolicy } from "@/lib/staff-csp";
+import { BARE_HOST, wwwAddress } from "@/lib/old-addresses";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/forgot"];
 
-const APEX_HOST = "onlinequrancollege.com";
-
-// Canonical host: the bare domain always moves to www, keeping path and query. The answer carries HSTS for
+// Canonical host: the bare domain always moves to www, in one stop and with its query. The answer carries HSTS for
 // the bare domain itself; includeSubDomains is left out so no other subdomain is affected.
 function apexRedirect(request) {
-  if ((request.headers.get("host") || "").toLowerCase().split(":")[0] !== APEX_HOST) return null;
-  const url = new URL("https://www.onlinequrancollege.com");
-  url.pathname = request.nextUrl.pathname;
-  url.search = request.nextUrl.search;
+  if ((request.headers.get("host") || "").toLowerCase().split(":")[0] !== BARE_HOST) return null;
+  const url = wwwAddress(request.nextUrl.pathname, request.nextUrl.search);
   return NextResponse.redirect(url, { status: 308, headers: { "Strict-Transport-Security": "max-age=63072000" } });
 }
 
