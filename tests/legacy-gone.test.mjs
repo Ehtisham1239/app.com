@@ -11,7 +11,7 @@ const matches = (path) => toGone.some((r) => new RegExp("^" + r.source
   .replace(/:path\*|:slug\*/g, ".*") + "$").test(path));
 
 test("old WordPress URLs without an equivalent answer 410", async () => {
-  for (const path of ["/lp-profile", "/api-test",
+  for (const path of ["/api-test",
     "/importance-of-hajj-and-the-steps-of-hajj-2024", "/the-quran-a-guide-for-humanity", "/wp-json/elementskit/v1", "/wp-content/uploads/x.png",
     "/wp-login.php", "/wp-*.php", "/2012/10/17/kod-pocztowy", "/2013/01/23/komplety-erotyczne"]) assert.ok(matches(path), path);
   for (const res of [GET(), HEAD()]) { assert.equal(res.status, 410); assert.match(res.headers.get("x-robots-tag"), /noindex/); }
@@ -24,8 +24,8 @@ test("an old quiz leads to the test that replaced it", async () => {
   assert.equal(dest("/tajweed-quiz"), "/blog/noon-sakinah-and-tanween-rules#test-yourself");
   assert.equal(dest("/noorani-qaida-quiz"), "/blog/noorani-qaida-or-quran-reading#check-your-level");
   for (const quiz of ["/quiz", "/quiz-2", "/quran-quiz", "/islamic-quiz"]) assert.equal(dest(quiz), "/quran-study", quiz);
-  assert.equal(dest("/sign-in"), "/login");
-  for (const path of ["/tajweed-quiz", "/noorani-qaida-quiz", "/quiz", "/quiz-2", "/quran-quiz", "/islamic-quiz", "/sign-in"]) assert.equal(matches(path), false, path);
+  for (const profile of ["/sign-in", "/lp-profile"]) assert.equal(dest(profile), "/login", profile);
+  for (const path of ["/tajweed-quiz", "/noorani-qaida-quiz", "/quiz", "/quiz-2", "/quran-quiz", "/islamic-quiz", "/sign-in", "/lp-profile"]) assert.equal(matches(path), false, path);
 });
 
 test("real pages are never rewritten to 410", () => {
