@@ -916,18 +916,20 @@ export const locationTimeZone = (country, city) => city?.timezone || country.tim
 export const locationLocale = (country) => ({ "united-states": "en_US", "united-kingdom": "en_GB", canada: "en_CA", australia: "en_AU", "united-arab-emirates": "en_AE" }[country.slug] || "en_GB");
 // "in the United Kingdom", "in the Netherlands", but "in Canada".
 export const countryInName = (country) => `${/^(United |Netherlands$|Czech Republic$)/.test(country.name) ? "the " : ""}${country.name}`;
+// "in Sydney", but "in the Northern Territory".
+export const placeInName = (country, city) => city ? `${/Territory$/.test(city.name) ? "the " : ""}${city.name}` : countryInName(country);
 // The 22 Oct 2026 location seed saved "Online Quran classes in United Kingdom"
 // (no article) as the CMS title. Only that exact generated text is corrected;
 // a title staff have rewritten is shown as saved.
 export function locationHeading(country, city, cmsTitle) {
-  const place = city ? `${city.name}, ${country.name}` : countryInName(country);
-  const generated = `Online Quran classes in ${city ? place : country.name}`;
+  const place = city ? `${placeInName(country, city)}, ${country.name}` : countryInName(country);
+  const generated = `Online Quran classes in ${city ? `${city.name}, ` : ""}${country.name}`;
   return !cmsTitle || cmsTitle === generated ? `Online Quran classes in ${place}` : cmsTitle;
 }
 export function locationSearchTitle(country, city) {
   // Search Console (18 Nov 2026): location pages rank for "arabic classes near me" and city queries
   // but earn few clicks, so the title names both services the page offers.
-  return `${city ? "Quran & Arabic Classes" : "Online Quran & Arabic Classes"} in ${city?.name || countryInName(country)} | OQC`;
+  return `${city ? "Quran & Arabic Classes" : "Online Quran & Arabic Classes"} in ${placeInName(country, city)} | OQC`;
 }
 export function locationBreadcrumbs(country, city) {
   return [{ name: "Countries & cities", path: "/locations" },
@@ -936,7 +938,7 @@ export function locationBreadcrumbs(country, city) {
 }
 
 export function locationSearchIntro(country, city) {
-  return `Online Quran and Arabic classes in ${city?.name || countryInName(country)} for kids and adults, live and one-to-one: Noorani Qaida, Tajweed, Hifz and Quranic Arabic, ${city ? `on ${city.name} time` : "at an hour on your own clock"}.`;
+  return `Online Quran and Arabic classes in ${placeInName(country, city)} for kids and adults, live and one-to-one: Noorani Qaida, Tajweed, Hifz and Quranic Arabic, ${city ? `on ${city.name} time` : "at an hour on your own clock"}.`;
 }
 
 // Last substantive change to the shared location-page template (guides, FAQs, intros,

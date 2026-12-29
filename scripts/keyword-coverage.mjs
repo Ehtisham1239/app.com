@@ -1,8 +1,9 @@
 // Visible-topic coverage, not search-volume or ranking measurement. Owned public GETs only.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SEARCH_INTENTS } from '../src/lib/search-intent.js';
-import { getLocation, countryInName } from '../src/lib/locations.js';
+import { getLocation, countryInName, placeInName } from '../src/lib/locations.js';
 import { getUsState } from '../src/lib/us-states.js';
+import { AUSTRALIA_REGION_PLACES } from '../src/lib/australia-regions.js';
 import { textContent } from '../src/lib/seo.js';
 import { auditOrigin } from './lib/audit-origin.mjs';
 
@@ -24,9 +25,10 @@ await Promise.all(Array.from({ length: 3 }, async () => {
       let phrase = SEARCH_INTENTS[path]?.phrase, source = 'Curated offering-matched topic';
       if (!phrase && path.startsWith('/locations/')) {
         const [, , countrySlug, citySlug] = path.split('/'), country = getLocation(countrySlug), city = country?.cities.find(c => c.slug === citySlug);
-        const state = countrySlug === 'united-states' ? getUsState(citySlug) : null;
+        // US states, and the Australian regions that have a page of their own (/locations/australia/states/tasmania).
+        const state = countrySlug === 'united-states' ? getUsState(citySlug) : countrySlug === 'australia' ? AUSTRALIA_REGION_PLACES.find(r => path === `/locations/australia/${r.slug}`) : null;
         if (!country || (citySlug && !city && !state)) throw Error('Unknown location in sitemap');
-        phrase = `online Quran classes in ${state ? state.name : city ? `${city.name}, ${country.name}` : countryInName(country)}`; source = 'Existing local service and scheduling context';
+        phrase = `online Quran classes in ${state ? placeInName(country, state) : city ? `${city.name}, ${country.name}` : countryInName(country)}`; source = 'Existing local service and scheduling context';
       }
       if (!phrase) { phrase = heading || title.replace(/\s*[|·—]\s*(?:OQC|Online Quran College)\s*$/i, '').trim(); source = 'Published page topic; preserve original article, profile or policy intent'; }
       const placements = [['title', title], ['h1', heading], ['main', main]].filter(([, value]) => normal(value).includes(normal(phrase))).map(([key]) => key);

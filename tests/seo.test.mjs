@@ -53,6 +53,9 @@ test("seeded location headings gain the article; staff-edited headings are kept"
   assert.equal(locationHeading(canada, null, "Online Quran classes in Canada"), "Online Quran classes in Canada");
   assert.equal(locationHeading(uk, london, "Online Quran classes in London, United Kingdom"), "Online Quran classes in London, United Kingdom");
   assert.equal(locationHeading(uk, null, "Quran lessons for UK families"), "Quran lessons for UK families");
+  // "in the Northern Territory" (29 Dec 2026), but "in Tasmania".
+  const { AUSTRALIA_REGION_PLACES } = await import("../src/lib/australia-regions.js");
+  assert.deepEqual(AUSTRALIA_REGION_PLACES.map((region) => locationHeading(getLocation("australia"), region)), ["Online Quran classes in Tasmania, Australia", "Online Quran classes in the Australian Capital Territory, Australia", "Online Quran classes in the Northern Territory, Australia"]);
 });
 test("404 pages override the layout's index robots with noindex", async () => {
   const { readFile } = await import("node:fs/promises");

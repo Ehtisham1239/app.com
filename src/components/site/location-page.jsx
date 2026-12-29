@@ -25,7 +25,7 @@ import { FaqList } from "@/components/site/sections";
 import { ALL_POSTS_LIMIT, getPosts, getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { countryArticles } from "@/lib/article-resources";
 import { TopicArticles } from "@/components/site/topic-articles";
-import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, locationHeading, countryInName } from "@/lib/locations";
+import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, locationHeading, countryInName, placeInName } from "@/lib/locations";
 import { ownPlacePicture } from "@/lib/covers";
 import { PlaceClock } from "@/components/site/place-clock";
 import { CountrySunset } from "@/components/site/sunset-year";
@@ -64,8 +64,8 @@ export async function LocationPage({ country, city }) {
   const localFee = hub ? feeAnswer(plans, fx, hub.currency, hub.place) : null;
   const hubFee = localFee && { question: hub.feeQuestion, answer: localFee.answer, table: feeTable(plans, fx, hub.currency) };
   const cityGuide = country.slug === "united-kingdom" && city ? UK_CITY_GUIDES[city.slug] || null : null;
-  // "the Northern Territory"; a region keeps the clock of its capital.
-  const where = city ? `${/Territory$/.test(city.name) ? "the " : ""}${city.name}` : countryInName(country);
+  const where = placeInName(country, city);
+  // A region keeps the clock of its capital.
   const clock = city?.clock || city?.name;
   // A city page answers with its own sunsets. Fees, the trial and joining are the same everywhere; they are in the facts above and the fee box.
   const faqs = city ? [
@@ -94,7 +94,7 @@ export async function LocationPage({ country, city }) {
   return <div lang={locationLocale(country).replace("_", "-")}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(locationServiceSchema({ country, city, placeName: city ? `${city.name}, ${country.name}` : countryInName(country), url: `${SITE_URL}${locationPath(country, city)}`, siteUrl: SITE_URL, description: intro })) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(locationServiceSchema({ country, city, placeName: city ? `${where}, ${country.name}` : where, url: `${SITE_URL}${locationPath(country, city)}`, siteUrl: SITE_URL, description: intro })) }} />
     <PageHero path={locationPath(country, city)} mainEntity={`${SITE_URL}${locationPath(country, city)}#service`} title={title} intro={intro} visual={picture ? <ContentImage src={picture.src} alt={picture.alt} priority sizes="(max-width: 1023px) 90vw, 600px" className="aspect-[3/2] w-full object-cover" /> : <PlaceClock places={places} />}><div className="mt-6 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free</Link>{!isAustralia && <a className="btn btn-primary" data-cta-placement="location_hero_whatsapp" href={trialWhatsAppHref(admissionsForCountry(country.slug), city ? `${city.name}, ${country.name}` : country.name)} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-5" aria-hidden="true" />WhatsApp us now</a>}</div><p className="mt-3 max-w-xl text-[0.97rem] leading-relaxed text-ink-soft">{country.slug === "united-states" ? "3-day free trial with Packages 1 to 4 and Leisure, and no card is needed. Only the Weekend plan is excluded." : "3-day free trial, and no card is needed. Only the Weekend plan is excluded."}</p>{country.slug === "united-states" && <div className="mt-4 flex flex-wrap items-center gap-3"><a className="btn btn-outline-light" href="tel:+17869645678">Call our US team · +1 (786) 964-5678</a><Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/contact">Can’t call? Write to us</Link></div>}{isUK && <a className="btn btn-outline-light mt-4" href={`tel:${UK_ADMISSIONS.phone}`}>Call our UK team: {UK_ADMISSIONS.display}</a>}{isAustralia && <div className="mt-4"><AustraliaWhatsApp /></div>}</PageHero>
     <section className="page-wrap space-y-12 py-8 sm:space-y-14 sm:py-12">
       <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-[0.95rem] text-leaf-700">{breadcrumbs.map((item, index) => <span key={item.path} className="inline-flex gap-2">{index > 0 && <span aria-hidden="true">/</span>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{item.name}</span> : <Link href={item.path} prefetch={item.path === "/" ? false : undefined}>{item.name}</Link>}</span>)}</nav>
@@ -126,7 +126,7 @@ export async function LocationPage({ country, city }) {
       <LocationSchedule countryName={country.name} currency={country.currency} places={places} />
       {isAustralia && (
         <section aria-labelledby="australia-local-guide" className="space-y-4">
-          <h2 id="australia-local-guide" className="scroll-mt-24 text-2xl sm:text-3xl">{region ? `Planning lessons in ${region.name}` : "Choose a state or territory"}</h2>
+          <h2 id="australia-local-guide" className="scroll-mt-24 text-2xl sm:text-3xl">{region ? `Planning lessons in ${placeInName(country, region)}` : "Choose a state or territory"}</h2>
           {region ? (
             <>
               <p className="max-w-3xl leading-relaxed text-ink-soft">{region.zone}</p>
