@@ -24,7 +24,7 @@ export default async function AcademicSubjectsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Academic subjects", path: "/academic-subjects" }], SITE_URL)) }} />
       <PageHero path="/academic-subjects" imageOverride={ACADEMIC_HERO} title="Online tuition for school and college subjects"
-        intro="Live one-to-one online lessons with a tutor, alongside our Quran and Islamic courses. Choose a subject and send a request. Before lessons begin, Admissions tells you which tutor is free, what it costs and whether there is a trial class." />
+        intro={`Live one-to-one online lessons with a tutor in ${subjects.length} subjects, alongside our Quran and Islamic courses. Choose a subject and send a request. Before lessons begin, Admissions tells you which tutor is free, what it costs and whether there is a trial class.`} />
       <section className="page-wrap py-11 sm:py-16" aria-labelledby="subjects-title">
         <h2 id="subjects-title" className="text-2xl sm:text-3xl">Choose a subject</h2>
         <p className="mt-2 max-w-2xl text-ink-soft">Every subject is taught live, one tutor to one student. Open a subject to read more, or send your request straight away.</p>

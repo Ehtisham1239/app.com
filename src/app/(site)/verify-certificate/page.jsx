@@ -24,6 +24,10 @@ export default function VerifyPage() {
             </ol>
           </div>
           <div>
+            <h2 className="text-2xl text-mushaf-900">What the number tells you</h2>
+            <p className="mt-3">The first 4 digits are the year the certificate was issued, and the next 4 digits are a running number for that year. Certificates issued since 2 November 2026 also end in 4 letters or digits, so that nobody can find a number by counting. An older certificate has no such ending and is just as valid.</p>
+          </div>
+          <div>
             <h2 className="text-2xl text-mushaf-900">What the result means</h2>
             <p className="mt-3">“Verified certificate” means the number belongs to a certificate issued by Online Quran College. “No issued certificate found” means the number is not in our records as typed. Letters and digits such as O and 0 are easy to mix up, so check each one and try again.</p>
           </div>

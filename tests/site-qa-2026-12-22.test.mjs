@@ -32,7 +32,9 @@ test("the certificate page puts the number box before the picture on phones", ()
   const hero = read("src/components/site/chrome.jsx");
   assert.match(hero, /visualOnMobile = true(, [a-zA-Z, ]+)? \}\) \{/);
   assert.match(hero, /visualOnMobile \? "" : " max-lg:hidden"/);
-  assert.match(hero, /priority=\{visualOnMobile\}/);
+  // The picture is hidden on phones, so a phone must not download it; a wide screen shows it first and loads it at once.
+  assert.match(hero, /priority wideOnly=\{!visualOnMobile\}/);
+  assert.match(read("src/components/site/content-image.jsx"), /\{wideOnly && <source media="\(max-width: 1023px\)" srcSet=\{POINT\} \/>\}/);
   assert.match(read("src/app/(site)/verify-certificate/page.jsx"), /<PageHero path="\/verify-certificate" visualOnMobile=\{false\}/);
 });
 

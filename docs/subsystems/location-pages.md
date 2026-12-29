@@ -13,6 +13,8 @@ sources:
   - code: src/lib/place-search.js
   - code: src/lib/location-schedule.js
   - code: src/lib/sunset.js
+  - code: src/components/site/sunset-year.jsx
+  - code: src/lib/city-questions.js
   - code: src/lib/city-coordinates.js
   - code: src/lib/location-time-facts.js
   - code: src/lib/locations.js
@@ -21,7 +23,7 @@ sources:
   - code: supabase/migrations/20261225210000_plain_copy.sql
   - code: supabase/migrations/20261229140000_retire_unused_place_pages.sql
   - code: tests/retired-places.test.mjs
-verified_at: 760a8d3
+verified_at: b43a635
 ---
 
 # City, state and country pages
@@ -51,8 +53,14 @@ paragraph stood on 143 of them and named currencies the college does not quote, 
 | Clocks in the hero | `PlaceClock`: 5 pm in the first city and the same moment in the others, one clock for each time in the country. A picture an editor uploads replaces them |
 | Time planner | `schedulingLocations` picks the places on the server; `schedulePreview` in `src/lib/lesson-time.js` converts the time in the browser |
 | Maghrib table and the "all year" sentence | `citySunset` in `src/lib/sunset.js`, from `CITY_COORDINATES` and the clock rules of the server's time-zone data |
+| The drawing of the year | `SunsetYear`: the sunset line from `sunsetCurve`, with the steps where the clocks change, the hours after school and Ramadan. SVG made on the server, without a script or a picture file; its description names the earliest and the latest sunset |
+| "The sun sets before 5 pm from … to …" | `before5` in `citySunset`: the weeks in which a half-hour lesson at 4:30 pm runs into Maghrib |
+| Questions on a city page | `cityQuestions` in `src/lib/city-questions.js`: the hour after school and iftar, worked out for that city; the Ramadan question leaves by itself after the month. Country pages keep the questions on fees, the trial and joining |
 | Local guide | `pages.body_html`; school dates were read on the school authorities' own sites on 25 Dec 2026 |
 | Nearby places | `relatedLocationLinks`; pages open to search leave out the ring described in [[ADR-001-location-link-ring]] |
+
+The five country pages show the drawing for their largest city and a table with up to six cities (`CountrySunset`). Maryland shows Baltimore
+and Massachusetts shows Boston, under the section that plans lessons around Maghrib.
 
 > ⚠️ The dates are for 2027. When `TIME_FACTS_YEAR` moves on, add that year's Ramadan to `RAMADAN` in `src/lib/sunset.js`
 > (without it the table falls back to 1 March) and rewrite the school dates in the sixteen guides.

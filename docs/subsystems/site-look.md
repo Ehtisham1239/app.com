@@ -75,6 +75,11 @@ one press away. Where a page shows only a few reviews (home, `/free-trial`, the 
 whole sentences first and keeps the CMS order otherwise.
 
 A Quran course page also names the teachers whose profile lists the course (`courseTeachers` in `src/lib/teacher-courses.js`).
+A teacher's profile shows the published outline of that teacher's own courses, so two profiles differ in more than the name. Nothing about a
+person is added there: name, qualifications and experience come from the CMS alone.
+
+The trial video has one page, `/trial-video`, with the player, its structured data, the three steps and four questions. Other pages show its
+picture and lead there (`TrialVideoLink`).
 
 ## An article on a phone
 

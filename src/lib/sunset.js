@@ -84,8 +84,43 @@ function yearRound(earliest, latest) {
   return "No single after-school hour is clear of Maghrib all year, so agree one for the short days and one for the long days.";
 }
 
+// A half-hour lesson at 4:30 pm ends at 5 pm. On the days when the sun sets before that, it runs into Maghrib.
+const LESSON_END = 1020;
+/** First and last day of that season, or null. North of the equator it runs over the turn of the year. */
+function earlySeason(days) {
+  const first = days.indexOf(true);
+  if (first < 0) return null;
+  if (!days[0] || !days.at(-1)) return [first, days.lastIndexOf(true)];
+  return days.includes(false) ? [days.lastIndexOf(false) + 1, days.indexOf(false) - 1] : [0, days.length - 1];
+}
+
+/**
+ * The line of a chart: sunset through one year as [day of the year, minutes after midnight], in parts that break where the clocks
+ * change. Returns null where the sun does not set on some day.
+ */
+export function sunsetCurve(coordinates, timeZone, year = TIME_FACTS_YEAR, step = 6) {
+  const clock = localClock(zoneOn(timeZone, year, 1, 1));
+  const days = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
+  const parts = [[]], months = [];
+  let before = null;
+  for (let day = 0; day < days; day++) {
+    const date = new Date(Date.UTC(year, 0, 1 + day));
+    const minutes = localMinutes(coordinates, clock, year, date.getUTCMonth() + 1, date.getUTCDate());
+    if (minutes === null) return null;
+    if (before !== null && Math.abs(minutes - before) > 30) {
+      if (parts.at(-1).at(-1)[0] !== day - 1) parts.at(-1).push([day - 1, before]);
+      parts.push([[day, minutes]]);
+    } else if (day % step === 0 || day === days - 1) parts.at(-1).push([day, minutes]);
+    if (date.getUTCDate() === 15) months.push(minutes);
+    before = minutes;
+  }
+  const all = parts.flat();
+  const end = (compare) => all.reduce((best, point) => (compare(point[1], best[1]) ? point : best));
+  return { year, days, parts, months, earliest: end((a, b) => a < b), latest: end((a, b) => a > b) };
+}
+
 // Expected dates; moon sighting can move them by a day. Add the next year together with TIME_FACTS_YEAR.
-const RAMADAN = { 2027: { first: [2, 8], last: [3, 8] } };
+export const RAMADAN = { 2027: { first: [2, 8], last: [3, 8] } };
 
 /** Sunset through the year for one city page, or null when the city has no coordinates. */
 export function citySunset(countrySlug, citySlug, timeZone, locale = "en-GB", year = TIME_FACTS_YEAR) {
@@ -103,14 +138,19 @@ export function citySunset(countrySlug, citySlug, timeZone, locale = "en-GB", ye
   });
   const clock = localClock(zoneOn(timeZone, year, 1, 1));
   let earliest = null, latest = null;
+  const early = [];
   for (let n = 0; n < 365; n++) {
     const date = new Date(Date.UTC(year, 0, 1 + n));
     const minutes = localMinutes(coordinates, clock, year, date.getUTCMonth() + 1, date.getUTCDate());
+    early.push(minutes !== null && minutes < LESSON_END);
     if (minutes === null) continue;
     if (!earliest || minutes < earliest.minutes) earliest = { minutes, date };
     if (!latest || minutes > latest.minutes) latest = { minutes, date };
   }
   const month = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", month: "long" });
   const extreme = ({ minutes, date }) => ({ minutes: toFive(minutes), time: clockLabel(toFive(minutes)), month: month.format(date) });
-  return { year, rows, earliest: extreme(earliest), latest: extreme(latest), yearRound: yearRound(toFive(earliest.minutes), toFive(latest.minutes)) };
+  const on = (day, format = longDate) => format.format(new Date(Date.UTC(year, 0, 1 + day)));
+  const shortDate = new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "short" });
+  const season = earlySeason(early);
+  return { year, rows, earliest: extreme(earliest), latest: extreme(latest), before5: season && { from: on(season[0]), to: on(season[1]), short: season.map((day) => on(day, shortDate)) }, yearRound: yearRound(toFive(earliest.minutes), toFive(latest.minutes)) };
 }

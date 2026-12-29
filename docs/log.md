@@ -76,3 +76,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: [[location-pages]] and [[site-address]] updated (unused place pages retired, old quizzes and `.html` links lead to today's pages, what a 404 in Search Console means here, a temporary sitemap of moved addresses); new checkpoint `docs/brain/CHK-022`
 
 - 2026-12-29: [[site-address]] and `docs/brain/CHK-022` updated (the old student profile and the old plugin's query lead to a page, release evidence)
+
+- 2026-12-29: [[site-voice]] (where a claim comes from), [[location-pages]] (the sunset of the year as a drawing) and [[site-look]] (teacher profiles, the trial video) updated; new checkpoint `docs/brain/CHK-023`

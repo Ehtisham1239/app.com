@@ -2,7 +2,7 @@
 title: How the site's words are written, and where they live
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - code: src/lib/search-intent.js
   - code: src/lib/market-guides.js
@@ -25,7 +25,9 @@ sources:
   - code: src/app/llms.txt/route.js
   - code: src/lib/key-facts.js
   - code: supabase/migrations/20261228190000_one_page_for_each_search.sql
-verified_at: bf923d9
+  - code: supabase/migrations/20261229170000_sources_where_the_claim_stands.sql
+  - code: scripts/check-quran-quotes.mjs
+verified_at: b43a635
 ---
 
 # How the site's words are written, and where they live
@@ -84,6 +86,23 @@ article's tags (`COUNTRY_TAGS` in `src/lib/article-resources.js`), so an article
 Two places in the code describe single articles in a few words: the topic lists above the cards on `/blog`
 (`src/components/site/blog-index.jsx`) and `/llms.txt`. When an article gets another subject, change its line there too.
 
+## Where a claim comes from
+
+A teacher of ours can say what happens in lessons. Anything beyond that (how long a habit takes, how much sleep a child needs, when the
+clocks change, how many places of articulation there are) links to the place it comes from. Since 29 December 2026 nearly every article
+has at least two such links.
+
+- Link the original: the authority, the study by its DOI, the hadith by collection and number, the poem itself. Another blog is not a source.
+- Say no more than the source says. A study of school lessons stays a study of school lessons, and the sentence beside it may say that
+  nobody has counted this for Tajweed.
+- The words of the link say what stands there ("9 to 12 hours of sleep"), not "source" or "here".
+- References in the form "(94:5)" and "Sahih al-Bukhari 5027" become links on their own (`src/lib/source-links.js`).
+- Lines of al-Jazariyyah and Tuhfat al-Atfal are copied from the files of the Open Islamicate Texts Initiative. Quran examples are copied by
+  a script. Neither is typed.
+
+> ⚠️ `/editorial-standards` says how many Quran examples were compared with the Hafs text, and on which day. After adding or changing
+> examples run `node scripts/check-quran-quotes.mjs quran.json` and change the number and the date on that page.
+
 ## One main page for each search
 
 Google shows one page of ours for a search, and it picks for itself when several say the same. In December 2026 it picked articles about
@@ -120,7 +139,7 @@ articles beside it take a narrower title and lead back to it.
 | Teacher profiles, length of a course | CMS; last rewritten by `20261226010000_teachers_and_course_lengths.sql` |
 | Course texts, questions, About, learning guides, two state pages | CMS; last rewritten by `20261225210000_plain_copy.sql` |
 | Two questions per course when the CMS has none | `src/lib/course-support.js`, the same words as the CMS rows |
-| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261228150000_quran_reading_guides.sql`, two by `20261228190000_one_page_for_each_search.sql` |
+| Articles | CMS; 92 last rewritten by `20261225230000_article_rewrites.sql` and `20261225234500_older_articles.sql`; twelve added by `20261228150000_quran_reading_guides.sql`, two by `20261228190000_one_page_for_each_search.sql`; sources and examples in 104 of them by `20261229170000_sources_where_the_claim_stands.sql` |
 | Links beside an article | `src/lib/article-resources.js`; every article has a subject there |
 | US advertising page | `public/usa-quran-classes/index.html` |
 

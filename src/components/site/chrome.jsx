@@ -108,7 +108,7 @@ export function PageHero({ eyebrow, title, intro, children, arabic, visual, path
           {children}
           <HeroAyah path={path || title} />
         </div>
-        <div data-hero-visual className={`inner-hero-visual min-w-0 overflow-hidden${visualOnMobile ? "" : " max-lg:hidden"}`}>{visual || <ContentImage src={image.src} alt={image.alt} priority={visualOnMobile} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}</div>
+        <div data-hero-visual className={`inner-hero-visual min-w-0 overflow-hidden${visualOnMobile ? "" : " max-lg:hidden"}`}>{visual || <ContentImage src={image.src} alt={image.alt} priority wideOnly={!visualOnMobile} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}</div>
       </div>
     </section>
   );

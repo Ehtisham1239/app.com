@@ -2,6 +2,7 @@ import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { PageHero } from "@/components/site/chrome";
 import { CtaBand, FaqList } from "@/components/site/sections";
+import { TrialVideoLink } from "@/components/site/trial-video-link";
 import { getFaqs, getSettings } from "@/lib/site-data";
 import { whatsappLink } from "@/lib/format";
 import { safeJsonLd, STATIC_PAGES_REVIEWED } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default async function FaqPage() {
             </article>
           ))}
         </div>
+        <TrialVideoLink className="mt-10" />
       </section>
       <section id="faq-topics" aria-label="Frequently asked questions by topic" className="page-wrap grid scroll-mt-28 gap-10 py-16 sm:py-20 lg:grid-cols-[14rem_1fr]">
         {entries.length > 1 && (
