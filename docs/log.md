@@ -70,3 +70,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: new page [[site-address]] (one address on www; links to the bare domain reach their page in one stop); [[semrush-export-triage]] links to it
 
 - 2026-12-29: [[article-practice]] (the check where to begin, the Hifz calculator) and [[trial-form]] (`?course=` by short name) updated; new checkpoint `docs/brain/CHK-021`, release evidence in `CHK-020`
+
+- 2026-12-29: release evidence for the starting check and the Hifz calculator in `docs/brain/CHK-021`
