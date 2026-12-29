@@ -68,3 +68,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: added [[article-practice]] (tests, quizzes, a juz finder and a calculator inside eleven guides); [[markdown-copies]] updated (no form fields in the copy); new checkpoint `docs/brain/CHK-020`, release evidence in `CHK-019`
 
 - 2026-12-29: new page [[site-address]] (one address on www; links to the bare domain reach their page in one stop); [[semrush-export-triage]] links to it
+
+- 2026-12-29: [[article-practice]] (the check where to begin, the Hifz calculator) and [[trial-form]] (`?course=` by short name) updated; new checkpoint `docs/brain/CHK-021`, release evidence in `CHK-020`

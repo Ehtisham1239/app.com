@@ -64,7 +64,7 @@ export default async function FreeTrialPage() {
         </div>
         <div id="trial-form" tabIndex={-1} className="min-w-0 scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {/* The form is in the cached HTML; only its small address reader waits for the browser (I-036). */}
-          <QuickTrialForm academic={academic} currencies={quoteCurrencies(plans)} courses={courses.map(({ id, title }) => ({ id, title }))} plans={planList} teachers={teachers.map(({ slug, display_name }) => ({ slug, name: display_name }))} consentText={forms.consent_text} successText={forms.trial_success} whatsappHref={wa} />
+          <QuickTrialForm academic={academic} currencies={quoteCurrencies(plans)} courses={courses.map(({ id, slug, title }) => ({ id, slug, title }))} plans={planList} teachers={teachers.map(({ slug, display_name }) => ({ slug, name: display_name }))} consentText={forms.consent_text} successText={forms.trial_success} whatsappHref={wa} />
         </div>
         <div className="space-y-4 lg:col-start-1 lg:row-start-2">
           <Link className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href="/trial-video">Watch the 15-second trial guide</Link>

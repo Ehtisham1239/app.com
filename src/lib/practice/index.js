@@ -14,5 +14,7 @@ export const ARTICLE_PRACTICE = {
   "iqlab-letter-and-examples": { tool: "quiz", set: "noon", before: 2, id: "test-yourself", title: "Test yourself: iqlab or another rule?", invite: "Know the rule? Try ten words from the Quran" },
   "quran-stop-signs": { tool: "quiz", set: "signs", before: 1, id: "test-yourself", title: "Test yourself: what does the sign tell you?", invite: "Know the signs? Try eight of them" },
   "how-many-juz-in-the-quran": { tool: "juz", before: 0, id: "find-your-juz", title: "Which juz is my page or surah in?", invite: "Find the juz of a page or a surah" },
+  "how-long-does-hifz-take-online": { tool: "hifz", before: 1, id: "your-hifz-time", title: "Work out your own Hifz time", invite: "Work out how long it would take you" },
+  "noorani-qaida-or-quran-reading": { tool: "start", before: 1, id: "check-your-level", title: "Take the check step by step", invite: "Take the check step by step" },
   "how-long-does-it-take-to-read-the-quran": { tool: "time", before: 1, id: "your-own-time", title: "Work out your own time", invite: "Work out your own time" },
 };

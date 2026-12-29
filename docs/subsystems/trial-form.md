@@ -2,7 +2,7 @@
 title: The trial form, and the buttons that float around it
 type: subsystem
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - code: src/components/site/quick-trial-form.jsx
   - code: src/lib/trial-notes.js
@@ -12,7 +12,7 @@ sources:
   - code: src/components/site/use-quiet-chat.js
   - code: src/components/site/whatsapp-float.jsx
   - code: src/components/site/reviews-button.jsx
-verified_at: 2d0e2ef
+verified_at: 9ca58ff
 ---
 
 # The trial form, and the buttons that float around it
@@ -22,7 +22,7 @@ On phones the form starts right under the page heading, and its own heading is h
 
 | In the address | What it does |
 | --- | --- |
-| `?course=<id>` | chooses the course |
+| `?course=<id>` or `?course=hifz-quran` | chooses the course, by its number or by its short name |
 | `?plan=<id>` | names the package above the questions and in the first line of the notes |
 | `?teacher=<slug>` | names the teacher above the questions and in the notes; the teacher pages link this way |
 | `?country=`, `?city=`, `?timezone=` | choose the country, the city and the zone |

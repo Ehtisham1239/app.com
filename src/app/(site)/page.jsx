@@ -98,6 +98,7 @@ export default async function HomePage() {
           <nav aria-label="Find Quran lessons for your needs" className="mt-8">
             <ul className="flex flex-wrap gap-x-8 gap-y-1 font-semibold text-leaf-700">
               <li><Link href="/courses" className="inline-flex min-h-11 items-center underline underline-offset-4">All courses</Link></li>
+              <li><Link href="/courses#check-your-level" className="inline-flex min-h-11 items-center underline underline-offset-4">Not sure which one? Check it in five steps</Link></li>
               <li><Link href="/learn/quran-for-kids" className="inline-flex min-h-11 items-center underline underline-offset-4">Online Quran classes for kids</Link></li>
               <li><Link href="/learn/quran-for-adults" className="inline-flex min-h-11 items-center underline underline-offset-4">Online Quran classes for adults</Link></li>
               <li><Link href="/learn/female-quran-teacher" className="inline-flex min-h-11 items-center underline underline-offset-4">Learning with a female Quran teacher</Link></li>
