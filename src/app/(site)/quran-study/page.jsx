@@ -72,7 +72,7 @@ export default function QuranStudyPage() {
 
       <section className="page-wrap pt-14 sm:pt-16" aria-labelledby="practice-guides">
         <h2 id="practice-guides" className="text-3xl text-mushaf-900">Tests and tools on this site</h2>
-        <p className="mt-4 max-w-2xl text-ink-soft">They are free and you don’t need an account. Each one stands inside the guide that explains it, so the answer to a mistake is a few lines away. One rule a week is plenty.</p>
+        <p className="mt-4 max-w-2xl text-ink-soft">There are {PRACTICE.length} of them. They are free and you don’t need an account. Each one stands inside the guide that explains it, so the answer to a mistake is a few lines away. The juz finder covers all 30 juz by surah or by page, in the 604-page Madinah print. One rule a week is plenty.</p>
         <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {PRACTICE.map(([label, href]) => <li key={href} className="border-t border-line-strong"><Link href={href} prefetch={false} className="flex min-h-12 items-center py-2 font-semibold text-leaf-700 underline underline-offset-4">{label}</Link></li>)}
         </ul>

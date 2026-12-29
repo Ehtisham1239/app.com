@@ -5,6 +5,7 @@ import { ContentImage } from "@/components/site/content-image";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageHero } from "@/components/site/chrome";
 import { CtaBand } from "@/components/site/sections";
+import { TrialVideoLink } from "@/components/site/trial-video-link";
 import { PageSections } from "@/components/site/page-sections";
 import { cleanHtml } from "@/lib/sanitize";
 import { formatDate, slugify, whatsappLink } from "@/lib/format";
@@ -87,6 +88,7 @@ export async function CmsPage({ page }) {
               </div>
             ))}
           </div>
+          <TrialVideoLink className="mt-10" />
         </section>
       )}
       {isAbout && html && (

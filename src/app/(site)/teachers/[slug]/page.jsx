@@ -1,10 +1,13 @@
+import { Fragment } from "react";
 import { ContentImage } from "@/components/site/content-image";
 import { teacherInitial } from "@/components/site/teacher-initial";
 import { PageHero } from "@/components/site/chrome";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
-import { getPublishedSlugs, getQuranCourses, getTeacher, getTeachers } from "@/lib/site-data";
+import { getCourse, getPage, getPlans, getPublishedSlugs, getTeacher, getTeachers } from "@/lib/site-data";
+import { LEARNING_GUIDES } from "@/lib/learning-guides";
+import { lessonFact } from "@/lib/key-facts";
 import { teacherCourses } from "@/lib/teacher-courses";
 import { truncate } from "@/lib/format";
 import { teacherDescription } from "@/lib/teacher-description";
@@ -32,10 +35,17 @@ export default async function TeacherPage({ params }) {
   const t = await getTeacher(slug);
   if (!t) notFound();
   const person = teacherPerson(t, SITE_URL);
-  const summaries = new Map((await getQuranCourses()).map((course) => [`/courses/${course.slug}`, course.summary]));
-  const courses = teacherCourses(t).map((course) => ({ ...course, summary: summaries.get(course.href) }));
   // Every other public teacher, so each profile is linked from all the rest.
   const others = (await getTeachers()).filter((x) => x.slug && x.slug !== t.slug);
+  // What a learner works on, from the published course outline, so that profiles differ in more than the name (29 Dec 2026).
+  // A teacher of several courses shows the outline only where no other profile has it. Tajweed is a guide without an outline.
+  const own = teacherCourses(t), elsewhere = new Set(others.flatMap((other) => teacherCourses(other).map(({ href }) => href)));
+  const [plans, courses] = await Promise.all([getPlans(), Promise.all(own.map(async (course) => {
+    const guide = LEARNING_GUIDES.find((item) => item.path === course.href);
+    if (guide) return { ...course, summary: (await getPage(guide.slug))?.excerpt, modules: [] };
+    const record = await getCourse(course.href.split("/").pop());
+    return { ...course, summary: record?.summary, modules: own.length === 1 || !elsewhere.has(course.href) ? record?.course_modules ?? [] : [] };
+  }))]);
   const first = t.display_name.split(" ").slice(-1)[0];
   const trialHref = `/free-trial?${new URLSearchParams({ teacher: t.slug })}`;
   return (
@@ -58,15 +68,21 @@ export default async function TeacherPage({ params }) {
               <p>{t.qualifications}</p>
             </>
           )}
-          <h2>How lessons with {first} work</h2>
-          <p>Every lesson is live and one-to-one over video, so {first} listens to each learner read and corrects mistakes as they happen. You agree regular class times with our coordinator, and lessons can be arranged for children or adults{t.languages?.length ? `, taught in ${t.languages.join(", ").replace(/,([^,]*)$/, " or$1")}` : ""}.</p>
-          <p>To learn with {first}, <Link href={trialHref} className="font-semibold">ask for {t.display_name} on the trial form</Link>. The name goes with your request, and the coordinator checks whether {first} is free at your hour. The trial lasts 3 days and the Weekend plan is excluded. You hear about timings and fees before you enrol.</p>
           {courses.length > 0 && (
             <>
-              <h2>Courses {first} teaches</h2>
-              <ul>{courses.map((c) => <li key={c.href}><Link href={c.href}>{c.label}</Link>{c.summary ? `: ${c.summary}` : null}</li>)}</ul>
+              <h2>What you learn with {first}</h2>
+              {courses.map((c) => (
+                <Fragment key={c.href}>
+                  <h3><Link href={c.href}>{c.label}</Link></h3>
+                  {c.summary && <p>{c.summary}</p>}
+                  {c.modules.length > 0 && <ul>{c.modules.map((m) => <li key={m.id}><strong>{m.title}.</strong> {m.objectives}</li>)}</ul>}
+                </Fragment>
+              ))}
             </>
           )}
+          <h2>How lessons with {first} work</h2>
+          <p>{lessonFact(plans)}{t.languages?.length ? `, in ${t.languages.join(", ").replace(/,([^,]*)$/, " or$1")}` : ""}. A lesson is a video call between {first} and one learner, a child or an adult, so a mistake is put right while you are still on it.</p>
+          <p><Link href={trialHref} className="font-semibold">Ask for {t.display_name} on the trial form</Link>. The coordinator checks whether {first} is free at your hour and tells you the fee before you enrol. The trial lasts 3 days and the Weekend plan is excluded.</p>
         </div>
         <aside className="space-y-4">
           {t.specialties?.length > 0 && (
@@ -81,7 +97,6 @@ export default async function TeacherPage({ params }) {
           )}
           <div className="surface p-6">
             <h2 className="text-xl font-bold text-mushaf-900">Learn with {first}</h2>
-            <p className="mt-2 text-ink-soft">The form carries {t.display_name}’s name, so the coordinator knows whom to ask first.</p>
             <Link href={trialHref} className="btn btn-primary mt-4 w-full">
               Register for free
             </Link>

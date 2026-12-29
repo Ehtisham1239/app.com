@@ -1,6 +1,7 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageHero } from "@/components/site/chrome";
 import { Benefits, FaqList, Steps } from "@/components/site/sections";
+import { TrialVideoLink } from "@/components/site/trial-video-link";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { organizationFacts } from "@/lib/org-facts";
 import { breadcrumbSchema, safeJsonLd, STATIC_PAGES_REVIEWED } from "@/lib/seo";
@@ -35,10 +36,11 @@ export default async function Page() {
         <p className="mt-4 max-w-3xl text-ink-soft">Every plan except the Weekend plan starts with a 3-day free trial, and no card is needed. Before you enrol, a coordinator agrees the lesson time and the teacher with you and confirms the fee and the currency.{f.familyDiscount ? ` Each additional child from the same family gets ${f.familyDiscount}% off the monthly fee.` : ""}</p>
         <ul className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">{f.plans.map(p => <li key={p.name} className={entry}><h3 className="text-xl font-bold text-mushaf-900">{p.name}</h3>{p.tagline && <p className="text-ink-soft">{p.tagline}</p>}<ul className="mt-3 list-disc space-y-1 pl-5 text-ink-soft marker:text-gold-500">{p.features.map(x => <li key={x}>{x}</li>)}</ul></li>)}</ul>
         <p className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-primary" href="/free-trial" prefetch={false}>Register for free</Link><Link className="btn btn-outline" href="/pricing" prefetch={false}>See fees</Link></p>
+        <TrialVideoLink className="mt-7" />
       </section>
       {f.teachers.length > 0 && <section id="teachers" aria-labelledby="teachers-h" className="scroll-mt-28 pt-10 sm:pt-12">
         <h2 id="teachers-h" className="text-3xl">Teachers</h2>
-        <p className="mt-4 max-w-3xl text-ink-soft">You can ask for a female teacher when you book. Admissions confirms availability for your course, language and hour.</p>
+        <p className="mt-4 max-w-3xl text-ink-soft">You can ask for a female teacher when you book. Admissions confirms availability for your course, language and hour. What families say about their lessons is on the <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/reviews" prefetch={false}>reviews page</Link>.</p>
         <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">{f.teachers.map(t => <li key={t.path} className={entry}><Link className="text-lg font-bold text-leaf-700 underline underline-offset-4" href={t.path} prefetch={false}>{t.name}</Link>{t.headline && <p className="mt-1 text-ink-soft">{t.headline}</p>}</li>)}</ul>
       </section>}
       <section id="countries" aria-labelledby="countries-h" className="scroll-mt-28 pt-10 sm:pt-12">

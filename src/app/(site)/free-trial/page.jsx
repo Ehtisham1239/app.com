@@ -59,7 +59,7 @@ export default async function FreeTrialPage() {
         <div className="text-mushaf-900">
           <Suspense fallback={<TrialHeadingView />}><TrialHeading plans={planList} academic={academic} /></Suspense>
           <div data-hero-visual className="inner-hero-visual mt-7 hidden overflow-hidden lg:block">
-            <ContentImage src={COVER.src} alt={COVER.alt} sizes="560px" className="aspect-[3/2] w-full object-cover" />
+            <ContentImage src={COVER.src} alt={COVER.alt} priority wideOnly sizes="560px" className="aspect-[3/2] w-full object-cover" />
           </div>
         </div>
         <div id="trial-form" tabIndex={-1} className="min-w-0 scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
