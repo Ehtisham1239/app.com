@@ -31,3 +31,11 @@ test("the search finds countries, cities and US states by name or everyday short
   assert.match(page, /index\.flatMap\(\(\{ country, cities \}\)/, "cities are part of the search");
   assert.match(page, /\.\.\.US_STATES\.map/, "so are the US states");
 });
+
+// 29 Dec 2026: Berlin has no page any more, Germany has one.
+test("a city without a page is found through its country", () => {
+  const names = (query) => placeSearch([{ name: "Germany", path: "/locations/germany", also: "Berlin Hamburg" }, { name: "Munich", country: "Germany", path: "/locations/germany/munich" }])(query).map((place) => place.name);
+  assert.deepEqual(names("berlin"), ["Germany"]);
+  assert.deepEqual(names("germany"), ["Germany", "Munich"]);
+  assert.match(readFileSync(new URL("../src/app/(site)/locations/page.jsx", import.meta.url), "utf8"), /also: country\.cities\.filter\(\(city\) => !isLiveLocation\(country, city\)\)/);
+});

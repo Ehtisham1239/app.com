@@ -28,7 +28,8 @@ export default async function sitemap() {
   const [{ courses, posts, pages, teachers }, videoPages] = await Promise.all([getPublishedSlugs(), getPublishedPageVideos()]);
   const shown = { "": lastChange([...posts, ...courses]), "/courses": lastChange(courses), "/teachers": lastChange(teachers), "/blog": lastChange(posts), "/learn": lastChange(pages.filter((page) => guideForSlug(page.slug))),
     // Changed after STATIC_PAGES_REVIEWED.
-    ...Object.fromEntries(["/glossary", "/verify-certificate", "/free-trial", "/trial-video"].map((path) => [path, "2026-12-28"])) };
+    ...Object.fromEntries(["/glossary", "/verify-certificate", "/free-trial", "/trial-video"].map((path) => [path, "2026-12-28"])),
+    ...Object.fromEntries(["/locations", "/quran-study"].map((path) => [path, "2026-12-29"])) };
   const videos = new Map(videoPages.filter((page) => page.template === "standard" && isVideoPageSlug(page.slug) && !guideForSlug(page.slug)).map((page) => [page.slug, pageVideo(page.video)]));
   const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/at-a-glance", "/glossary", ...(courses.some((c) => c.category === "academic") ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
   // Ramadan 2027: pages for the USA and Australia (owner, 26 Dec 2026) and the general page above them (28 Dec 2026).

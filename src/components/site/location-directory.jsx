@@ -45,8 +45,8 @@ export function LocationDirectory({ markets, places }) {
       )}
       {term && matches.length === 0 && (
         <div className="mt-6 border-t border-gold-300 pt-6">
-          <h2 className="text-xl">No matching location</h2>
-          <p className="mt-2 text-ink-soft">Try a country name or <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/contact">ask us about classes in your time zone</Link>.</p>
+          <h2 className="text-xl">We have no page for that place</h2>
+          <p className="mt-2 text-ink-soft">You can still join from there, because every lesson is online. <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/free-trial">Register for free</Link> and choose your country on the form, or <Link className="font-semibold text-leaf-700 underline underline-offset-4" href="/contact">ask us about lesson hours on your clock</Link>.</p>
         </div>
       )}
       {matches.length > 0 && (

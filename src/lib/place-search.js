@@ -3,7 +3,7 @@ const ALIASES = { "/locations/united-kingdom": "uk britain england scotland wale
 
 /** Builds the search text of each place once and returns the search itself, so typing stays quick. */
 export function placeSearch(places) {
-  const texts = places.map(({ name, country, path }) => `${name} ${country || ""} ${ALIASES[path] || ""}`.toLocaleLowerCase());
+  const texts = places.map(({ name, country, path, also }) => `${name} ${country || ""} ${also || ""} ${ALIASES[path] || ""}`.toLocaleLowerCase());
   return (query) => {
     const term = query.trim().toLocaleLowerCase();
     return term ? places.filter((place, index) => texts[index].includes(term)) : [];

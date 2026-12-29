@@ -35,9 +35,8 @@ export const PAGES = [
 // A city guide with its own table. Editors change these texts, so the check looks at how tables behave, not at their size.
 const TABLE_PAGE = "/locations/united-states/chicago";
 const HUBS = ["/locations/united-kingdom", "/locations/united-states", "/locations/canada", "/locations/australia", "/locations/united-arab-emirates"];
-// Every city page is live on its own address and none redirects, city-states included
-// (owner decisions 18 and 20 Nov 2026, #367).
-const CITY_PAGES = [["/locations/united-states/houston", "/locations/united-states/houston"], ["/locations/united-kingdom/london", "/locations/united-kingdom/london"], ["/locations/monaco/monaco", "/locations/monaco/monaco"]];
+// A live city page answers on its own address. Retired places redirect (owner, 29 Dec 2026): Berlin to Germany.
+const CITY_PAGES = [["/locations/united-states/houston", "/locations/united-states/houston"], ["/locations/united-kingdom/london", "/locations/united-kingdom/london"], ["/locations/germany/munich", "/locations/germany/munich"], ["/locations/germany/berlin", "/locations/germany"]];
 const DEVICE_PAGES = ["/", "/pricing", "/free-trial", "/courses", ...STATE_LANDING_PAGES];
 
 // Runs in the page: elements that stick out past the right edge and are not

@@ -1,6 +1,6 @@
 import { timeFacts, TIME_FACTS_YEAR } from "@/lib/location-time-facts";
 import { citySunset } from "@/lib/sunset";
-import { isCityState, locationLocale } from "@/lib/locations";
+import { locationLocale } from "@/lib/locations";
 
 const CELL = "py-2 pr-4";
 // Keeps "5" and "pm" on one line in narrow table columns.
@@ -35,7 +35,7 @@ export function LocationTimeFacts({ country, city }) {
   const locale = locationLocale(country).replace("_", "-");
   const f = timeFacts(timeZone, locale);
   const sunset = city ? citySunset(country.slug, city.slug, timeZone, locale) : null;
-  const placeName = city && !isCityState(country, city) ? `${city.name}, ${country.name}` : country.name;
+  const placeName = city ? `${city.name}, ${country.name}` : country.name;
   return <section aria-labelledby="time-facts-title" className="space-y-4">
     <h2 id="time-facts-title" className="text-2xl sm:text-3xl">{sunset ? `Lesson times and Maghrib in ${city.name}` : `Lesson times for ${placeName}`}</h2>
     <p className="max-w-3xl text-ink-soft">{placeName} uses the {timeZone.replaceAll("_", " ")} time zone: {f.jan} in January and {f.jul} in July.{" "}

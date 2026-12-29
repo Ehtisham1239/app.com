@@ -35,7 +35,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[site-voice]] -- how the site's words and articles are written, where each text lives, the eight categories and which phrases a page must keep
 - [[public-links]] -- the shared link component: when it preloads, and which links search engines should skip
 - [[ramadan-pages]] -- where the dates, iftar times and the calendar come from, and what to change when a council announces or the month is over
-- [[location-pages]] -- which city and state pages search engines may show, the Maghrib table and the local guides
+- [[location-pages]] -- which places have a page, which of them search engines may show, the Maghrib table and the local guides
 - [[markdown-copies]] -- the Markdown version of public pages that AI assistants can ask for
 - [[teacher-excellence]] -- staff screen for teacher assessments and training, and who may read which rows
 
@@ -55,7 +55,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[change-notices]] -- how Bing (IndexNow) and Google (WebSub) hear about changed pages
 - [[live-audit]] -- the read-only audit of the live site after each merge, and why a red run needs reading
 - [[semrush-export-triage]] -- which Semrush issues are real on this site, which are owner decisions, and the bare-domain redirect
-- [[site-address]] -- why every address is on www, and how the bare domain, a slash at the end and the old WordPress names lead there
+- [[site-address]] -- why every address is on www, how the bare domain, a slash at the end and the old WordPress names lead there, and what answers when there is no page
 
 ## history
 

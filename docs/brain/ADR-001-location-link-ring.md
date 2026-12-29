@@ -9,3 +9,5 @@ Context: 52 pages were restored on 18 Nov ([[REQ-001-full-seo-2026-11-18]]); eac
 Consequence: every restored page gets at least 3 inbound links and at most 8 outbound related links; deterministic (no random), tested in `tests/seo-full-pass-2026-11-18.test.mjs`. Risk: ring neighbours are alphabetical, not geographic; revisit when real local content exists. Hubs link only to their live cities.
 
 Update 25 Dec 2026: city pages open to search no longer use the ring. New York sent readers to Vatican City and Albania. They link to their country and its cities, and the six European guides link to each other ([[ADR-006-city-guides]]).
+
+Update 29 Dec 2026: the ring runs over the places that still have a page. The retired ones ([[location-pages]]) left it.

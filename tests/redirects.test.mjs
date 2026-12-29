@@ -2,12 +2,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import nextConfig from '../next.config.mjs';
-import {LOCATIONS,INDEXED_MARKETS,locationCmsSlug,locationPath,isLiveLocation,RESTORED_LOCATION_PATHS} from '../src/lib/locations.js';
+import {LOCATIONS,INDEXED_MARKETS,locationCmsSlug,locationPath,isLiveLocation,retiredLocationTarget,RESTORED_LOCATION_PATHS} from '../src/lib/locations.js';
 import {LEARNING_GUIDES} from '../src/lib/learning-guides.js';
 import {BARE_HOST,OLD_ADDRESSES,WWW_ORIGIN,wwwAddress} from '../src/lib/old-addresses.js';
 
 const redirects=await nextConfig.redirects();
 const bySource=new Map(redirects.map(r=>[r.source,r]));
+const page=(address)=>address.split('#')[0];
 
 test('no rule in the config touches the bare domain: src/proxy.js answers it alone',()=>{
   // There the redirect carries HSTS (22 Dec 2026) and goes to the final page in one stop (29 Dec 2026).
@@ -23,14 +24,15 @@ test('the slash at the end of an address is removed by our own first rule, not b
 
 test('an old address on the bare domain leads to the final www page in one stop',()=>{
   assert.ok(Object.keys(OLD_ADDRESSES).length>=35);
-  for(const [old,page] of Object.entries(OLD_ADDRESSES)){
-    assert.equal(bySource.get(old)?.destination,page,old);assert.equal(bySource.get(old).permanent,true,old);
-    assert.equal(bySource.has(page),false,`${old} would stop once more at ${page}`);
-    for(const form of [old,old+'/'])assert.equal(wwwAddress(form).href,WWW_ORIGIN+page,form);
+  for(const [old,target] of Object.entries(OLD_ADDRESSES)){
+    assert.equal(bySource.get(old)?.destination,target,old);assert.equal(bySource.get(old).permanent,true,old);
+    assert.equal(bySource.has(page(target)),false,`${old} would stop once more at ${target}`);
+    for(const form of [old,old+'/'])assert.equal(wwwAddress(form).href,WWW_ORIGIN+target,form);
   }
   for(const [from,to] of [['/','/'],['/courses','/courses'],['/courses/','/courses'],['/robots.txt','/robots.txt'],['/sitemap.xml','/sitemap.xml'],['/2013/03/09/some-post/','/2013/03/09/some-post'],['/constructor','/constructor'],['/caf%C3%A9/','/caf%C3%A9']])assert.equal(wwwAddress(from).href,WWW_ORIGIN+to,from);
   assert.equal(wwwAddress('/book-now/','?utm_source=x&gclid=a%20b').href,WWW_ORIGIN+'/free-trial?utm_source=x&gclid=a%20b');
-  for(const path of ['//evil.example/','//evil.example','/\\evil.example/','/@evil.example/'])assert.equal(wwwAddress(path).origin,WWW_ORIGIN,path);
+  assert.equal(wwwAddress('/tajweed-quiz/','?utm_source=x').href,WWW_ORIGIN+'/blog/noon-sakinah-and-tanween-rules?utm_source=x#test-yourself');
+  for(const path of ['//evil.example/','//evil.example','/\\evil.example/','/@evil.example/','https://evil.example/','/%2F%2Fevil.example'])assert.equal(wwwAddress(path).origin,WWW_ORIGIN,path);
 });
 
 test('homepage and canonical learning/location pages are not redirect sources',()=>{
@@ -40,27 +42,26 @@ test('homepage and canonical learning/location pages are not redirect sources',(
   assert.deepEqual(matchers,[{source:'/:path*',has:[{type:'host',value:'onlinequrancollege.com'}]},'/admin/:path*','/auth/:path*','/parents','/parents/:path*',{source:'/:path*',has:[{type:'query',key:'jkit-ajax-request'}]}, ...['page','category'].map(key=>({source:'/blog',has:[{type:'query',key}]}))]);
 });
 
-// Owner decisions: 16 Nov 2026 retired all city and non-hub country pages; 18 Nov 2026 restored the 52 in
-// RESTORED_LOCATION_PATHS. Live pages have no redirect of their own; every other one resolves in one hop.
-test('every legacy country and city URL resolves in one hop to a live page, a hub or /courses',()=>{
+// Live pages have no redirect of their own. A retired place (owner, 29 Dec 2026) leads to its country, or to Europe on /locations.
+test('every country and city address is a live page or leads to one in a single stop',()=>{
   for(const country of LOCATIONS){
-    const market=INDEXED_MARKETS.includes(country.slug);
     for(const city of [null,...country.cities]){
       const live=isLiveLocation(country,city),path=locationPath(country,city);
-      const target=live?path:locationPath(country);
+      const target=live?path:retiredLocationTarget(country);
       const cms=bySource.get('/'+locationCmsSlug(country,city));
       assert.equal(cms?.destination,target,'/'+locationCmsSlug(country,city));assert.equal(cms.permanent,true);
       if(live)assert.equal(bySource.has(path),false,path+' is live and must not redirect');
       else{const route=bySource.get(path);assert.equal(route?.destination,target,path);assert.equal(route.permanent,true);}
     }
   }
-  assert.equal(RESTORED_LOCATION_PATHS.length,LOCATIONS.reduce((n,c)=>n+(INDEXED_MARKETS.includes(c.slug)?0:1)+c.cities.length,0));
-  for(const key of ['monaco/monaco','san-marino/san-marino','vatican-city/vatican-city'])assert.equal(bySource.has('/locations/'+key),false,key+' is a live city page and must not redirect (owner, 20 Nov 2026)');
+  assert.equal(bySource.get('/locations/germany/berlin').destination,'/locations/germany');
+  assert.equal(bySource.get('/locations/greece').destination,'/locations#europe-lessons');
+  assert.equal(bySource.get('/locations/greece/athens').destination,'/locations#europe-lessons');
 });
 
 test('redirect sources are unique and have no self redirects, chains or external targets',()=>{
   assert.equal(bySource.size,redirects.length);
-  for(const rule of redirects){assert.ok(rule.destination.startsWith('/')&&!rule.destination.startsWith('//'));assert.notEqual(rule.source,rule.destination);assert.equal(bySource.has(rule.destination),false,`${rule.source} creates a chain`);}
+  for(const rule of redirects){assert.ok(rule.destination.startsWith('/')&&!rule.destination.startsWith('//'));assert.notEqual(rule.source,rule.destination);assert.equal(bySource.has(page(rule.destination)),false,`${rule.source} creates a chain`);}
 });
 
 test('existing country, city, course and guide aliases retain their intended destinations',()=>{

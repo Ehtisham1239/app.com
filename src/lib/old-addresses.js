@@ -19,10 +19,21 @@ export const OLD_ADDRESSES = {
   "/online-quran-classes-in-perth-australia": "/locations/australia/perth",
   "/book-now": "/free-trial",
   "/op/book-now-online-quran-free-classes": "/free-trial",
-  ...Object.fromEntries(OLD_COURSE_NAMES.map((course) => [`/${course}`, `/courses/${course}`])),
+  ...Object.fromEntries(OLD_COURSE_NAMES.flatMap((course) => [[`/${course}`, `/courses/${course}`], [`/${course}.html`, `/courses/${course}`]])),
+  // Names ending in .html: Google still had /hifz-quran.html in its lists in December 2026.
+  ...Object.fromEntries(["about", "contact", "pricing", "careers"].map((page) => [`/${page}.html`, `/${page}`])),
+  "/index.html": "/",
   "/noorani-qaida-course": "/courses/noorani-qaida",
   "/hadith-translation-course": "/courses/hadith-translation",
   "/hifz-ul-quran-course": "/courses/hifz-quran",
+  // Old landing pages that Googlebot asked for on 11 Dec 2026.
+  "/hifz-quran-classes": "/courses/hifz-quran",
+  "/optin-nazra-classes": "/courses/quran-nazara",
+  // The old quizzes answered 410 until the site had tests of its own (29 Dec 2026).
+  "/tajweed-quiz": "/blog/noon-sakinah-and-tanween-rules#test-yourself",
+  "/noorani-qaida-quiz": "/blog/noorani-qaida-or-quran-reading#check-your-level",
+  ...Object.fromEntries(["quiz", "quiz-2", "quran-quiz", "islamic-quiz"].map((quiz) => [`/${quiz}`, "/quran-study"])),
+  "/sign-in": "/login",
   // Old WordPress pages still in the search index (2 Nov 2026 site: check) that now 404.
   // Only exact-intent targets: /ramzan-course has no current equivalent and stays a 404.
   "/quran-nazara-course": "/courses/quran-nazara",
@@ -47,8 +58,10 @@ export const OLD_ADDRESSES = {
 /** Where a path asked for on the bare domain lives: on www, without the slash at the end, under its present name. */
 export function wwwAddress(pathname, search = "") {
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
-  const url = new URL(WWW_ORIGIN);
-  url.pathname = Object.hasOwn(OLD_ADDRESSES, path) ? OLD_ADDRESSES[path] : path;
+  // Our own targets may name a section (#…). A path typed by a visitor only ever fills the path: read as an address of
+  // its own, //another.site would leave ours.
+  const url = new URL(Object.hasOwn(OLD_ADDRESSES, path) ? OLD_ADDRESSES[path] : "/", WWW_ORIGIN);
+  if (!Object.hasOwn(OLD_ADDRESSES, path)) url.pathname = path;
   url.search = search;
   return url;
 }

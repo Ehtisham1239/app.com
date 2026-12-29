@@ -2,7 +2,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import {readFileSync} from 'node:fs';
-import {LOCATIONS,locationPath} from '../src/lib/locations.js';
+import {LOCATIONS,isLiveLocation,locationPath} from '../src/lib/locations.js';
 const args = process.argv.slice(2);
 const base = (args.find(arg => !arg.startsWith('--')) || 'http://localhost:3012').replace(/\/$/, '');
 const httpOnly = args.includes('--http-only');
@@ -27,7 +27,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     report.assets++;
   }
 }));
-const paths=LOCATIONS.flatMap(c=>[locationPath(c),...c.cities.map(city=>locationPath(c,city))]);
+const paths=LOCATIONS.flatMap(c=>[null,...c.cities].filter(city=>isLiveLocation(c,city)).map(city=>locationPath(c,city)));
 let index=0;await Promise.all(Array.from({length:6},async()=>{while(index<paths.length){const path=paths[index++];const r=await fetch(base+path);assert.equal(r.status,200,path);const html=await r.text();assert.match(html,/srcSet="\/images\/learning\//,path);assert.match(html,/property="og:image:alt"/,path);assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,path);report.locations++;}}));
 const sitemap=await(await fetch(base+'/sitemap.xml')).text();assert.match(sitemap,/<image:loc>/);
 if (httpOnly) {

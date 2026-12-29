@@ -8,7 +8,7 @@ import { getLocation, locationPath, locationCmsSlug, locationSearchTitle, locati
 import { getPage } from "@/lib/site-data";
 import { SEARCH_INTENTS } from "@/lib/search-intent";
 export const revalidate = 3600;
-// Owner decision (18 Nov 2026): every city page in RESTORED_LOCATION_PATHS is live.
+// Live: the cities in RESTORED_LOCATION_PATHS and the US states. next.config.mjs redirects the retired cities.
 export function generateStaticParams() { return [...RESTORED_LOCATION_PATHS.filter((p) => p.includes("/")).map((p) => { const [country, city] = p.split("/"); return { country, city }; }), ...US_STATES.map((state) => ({ country: "united-states", city: state.slug }))]; }
 async function resolve(params) {
   const p = await params;

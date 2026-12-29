@@ -19,16 +19,28 @@ sources:
   - code: supabase/migrations/20261225140000_hide_near_duplicate_state_pages.sql
   - code: supabase/migrations/20261225150000_city_local_guides.sql
   - code: supabase/migrations/20261225210000_plain_copy.sql
-verified_at: fcfae20
+  - code: supabase/migrations/20261229140000_retire_unused_place_pages.sql
+  - code: tests/retired-places.test.mjs
+verified_at: 9c92f62
 ---
 
 # City, state and country pages
 
-Every page under `/locations` is live. Search engines may show only some of them, and the CMS row decides which
+Every page listed on `/locations` is live. Search engines may show only some of them, and the CMS row decides which
 (`pages.seo_noindex`): the five country hubs, sixteen cities with a guide of their own, Maryland and Massachusetts.
 `locationIndexRecord` in `src/lib/locations.js` feeds the robots tag and the sitemap from the same value. The owner's
 rules are in `AGENTS.md`. Maryland and Massachusetts carry their own school dates and sunset times since 25 December 2026;
 their questions must stay under a heading that begins "Questions about", or the page loses its question list and the markup.
+
+Some places have no page at all. `RETIRED_COUNTRIES` and `RETIRED_CITIES` in `src/lib/locations.js` name them (owner, 29 December
+2026): they carried the template text only, were hidden from search, and nobody had come through them. An old link goes in one stop
+to the country page, or to the Europe section of `/locations`. The place search on `/locations` answers them with the trial form, where
+the country can still be chosen. Their CMS rows are archived. To bring one back, write text that is true for that place alone, take the
+place off the list and publish the row; `tests/retired-places.test.mjs` keeps the list, the redirects and the migration together.
+
+> ⚠️ A hidden page can still be in Google's index with an old copy. That was so for most of these: Google had not looked at them since
+> October. A hidden page that still brings visitors loses them on the day Google looks again, so write its guide before that day
+> ([[ADR-006-city-guides]]).
 
 What a city page shows, in this order: time planner, lesson times with the Maghrib table, the local guide (the CMS text,
 only when `seo_noindex` is false), courses, fees, questions, nearby places. A hidden place has no text of its own: the same
