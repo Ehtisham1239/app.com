@@ -16,7 +16,7 @@ test("only the small address reader calls useSearchParams, inside its own Suspen
 
 test("address values fill only the fields the visitor has not touched", () => {
   const form = read("src/components/site/quick-trial-form.jsx");
-  assert.match(form, /function withAddress\(current, params, \{ courses, plans, touched \}\)/);
+  assert.match(form, /function withAddress\(current, params, \{ courses, touched \}\)/);
   assert.match(form, /const set = \(k, v\) => \{ touched\.current\.add\(k\);/);
   assert.match(form, /\["country", "city", "zone_choice"\]\.forEach\(\(k\) => touched\.current\.add\(k\)\)/);
 });

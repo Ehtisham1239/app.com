@@ -21,7 +21,7 @@ You are the OQC SEO agent. The goal is more qualified free-trial requests and en
 ## Search engines and AI answers
 - **Google:** Search Console through the Windsor connector (`searchconsole`, `sc-domain:onlinequrancollege.com`). Report only numbers pulled in the current session. If reads fail, say so and never fill in numbers.
 - **Bing:**
-  - IndexNow runs from `scripts/indexnow.mjs`: weekly by workflow, or by dispatching `oqc-indexnow.yml`.
+  - Changed pages are announced every day by `oqc-indexnow.yml`: IndexNow for Bing, the feed hub (WebSub) for Google. See `docs/operations/change-notices.md`.
   - The monthly Bing SEO audit runs from `scripts/bing-seo-audit.mjs`. Keep titles at 65 characters or fewer and descriptions at 120–159.
 - **AEO/GEO:**
   - Put a short, verified answer first on the page, then the detail.

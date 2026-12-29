@@ -6,12 +6,13 @@ import { contentMetadata } from "@/lib/seo-metadata";
 import { Suspense } from "react";
 import { QuickTrialForm } from "@/components/site/quick-trial-form";
 import { ContentImage } from "@/components/site/content-image";
-import { getCourses, getPlans, getSettings, getTestimonials } from "@/lib/site-data";
+import { getCourses, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { isAcademicCourse } from "@/lib/academic";
 import { whatsappLink } from "@/lib/format";
 import { faqSchema, safeJsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/config";
 import { heroArt } from "@/lib/hero-art";
+import { fullReviews } from "@/lib/review-topics";
 import { CmsPageSchema } from "@/components/site/custom-code";
 
 export const revalidate = 3600;
@@ -26,7 +27,7 @@ export const metadata = contentMetadata({
 
 const BOOKING_QUESTION = "How do I book a free online Quran trial?";
 const BOOKING_STEPS = [
-  "Send the form with the course you want and the times that suit you.",
+  "Send the form. You can add the course, a teacher and the hours that suit you.",
   "A coordinator writes to you on WhatsApp or by email, finds a teacher who is free and agrees the time.",
   "Join your live one-to-one lessons for three days. The trial comes with every plan except the Weekend plan.",
 ];
@@ -43,12 +44,12 @@ const TRIAL_FAQS = [
 // No searchParams on the server: the page is cached; ?plan=, ?course= and booking
 // preferences are read in the browser (TrialHeading, TrialPromises, QuickTrialForm).
 export default async function FreeTrialPage() {
-  const [courses, plans, settings, reviews] = await Promise.all([getCourses(), getPlans(), getSettings(), getTestimonials()]);
+  const [courses, plans, settings, reviews, teachers] = await Promise.all([getCourses(), getPlans(), getSettings(), getTestimonials(), getTeachers()]);
   const academic = courses.filter(isAcademicCourse).map(({ id, title }) => ({ id, title }));
   const planList = plans.map(({ id, name, trial_days }) => ({ id, name, trial_days }));
   const forms = settings["site.forms"] ?? {};
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I have sent a lesson enquiry on your website.");
-  const jsonLd = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${SITE_URL}/free-trial#webpage`, url: `${SITE_URL}/free-trial`, name: "Book a free 3-day trial", isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB" };
+  const jsonLd = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${SITE_URL}/free-trial#webpage`, url: `${SITE_URL}/free-trial`, name: "Free 3-day trial of online Quran classes", isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB" };
   return (
     <>
       <CmsPageSchema path="/free-trial" />
@@ -63,7 +64,7 @@ export default async function FreeTrialPage() {
         </div>
         <div id="trial-form" tabIndex={-1} className="min-w-0 scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {/* The form is in the cached HTML; only its small address reader waits for the browser (I-036). */}
-          <QuickTrialForm academic={academic} currencies={quoteCurrencies(plans)} courses={courses.map(({ id, title }) => ({ id, title }))} plans={planList} consentText={forms.consent_text} successText={forms.trial_success} whatsappHref={wa} />
+          <QuickTrialForm academic={academic} currencies={quoteCurrencies(plans)} courses={courses.map(({ id, title }) => ({ id, title }))} plans={planList} teachers={teachers.map(({ slug, display_name }) => ({ slug, name: display_name }))} consentText={forms.consent_text} successText={forms.trial_success} whatsappHref={wa} />
         </div>
         <div className="space-y-4 lg:col-start-1 lg:row-start-2">
           <Link className="inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href="/trial-video">Watch the 15-second trial guide</Link>
@@ -74,7 +75,7 @@ export default async function FreeTrialPage() {
     {reviews.length > 0 && <section className="border-y border-gold-300 bg-cream py-12 sm:py-14" aria-labelledby="trial-reviews">
       <div className="page-wrap">
         <h2 id="trial-reviews" className="text-2xl text-mushaf-900 sm:text-3xl">What families say about the lessons</h2>
-        <div className="mt-7"><Testimonials items={reviews.slice(0, 3)} swipe /></div>
+        <div className="mt-7"><Testimonials items={fullReviews(reviews)} swipe /></div>
         <p className="mt-4 text-ink-soft">Sent through our website and shown with permission, unedited. <Link href="/reviews" className="font-semibold text-leaf-700 underline underline-offset-4">Read all reviews</Link></p>
       </div>
     </section>}

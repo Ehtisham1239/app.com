@@ -12,8 +12,10 @@ import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
-import { CourseCard, FaqList } from "@/components/site/sections";
-import { ALL_POSTS_LIMIT, getCourse, getCourses, getFaqs, getPlans, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { CourseCard, FaqList, TeacherCard, Testimonials } from "@/components/site/sections";
+import { ALL_POSTS_LIMIT, getCourse, getCourses, getFaqs, getPlans, getPosts, getPublishedSlugs, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { courseTeachers } from "@/lib/teacher-courses";
+import { fullReviews } from "@/lib/review-topics";
 import { topicArticles } from "@/lib/article-resources";
 import { TopicArticles } from "@/components/site/topic-articles";
 import { cleanHtml } from "@/lib/sanitize";
@@ -41,7 +43,7 @@ export default async function CoursePage({ params }) {
   const { slug } = await params;
   const course = await getCourse(slug);
   if (!course) notFound();
-  const [courses, faqs, plans, settings, posts] = await Promise.all([getCourses(), getFaqs(), getPlans(), getSettings(), getPosts(ALL_POSTS_LIMIT)]);
+  const [courses, faqs, plans, settings, posts, allTeachers, testimonials] = await Promise.all([getCourses(), getFaqs(), getPlans(), getSettings(), getPosts(ALL_POSTS_LIMIT), getTeachers(), getTestimonials()]);
   const savedCourseFaqs = faqs.filter((f) => f.course_id === course.id);
   const courseFaqs = savedCourseFaqs.length ? savedCourseFaqs : supplementalCourseFaqs(course.slug);
   const academic = isAcademicCourse(course);
@@ -51,6 +53,10 @@ export default async function CoursePage({ params }) {
   const prices = plans.filter((p) => p.course_id === course.id && p.billing_period === "monthly").flatMap((p) => p.prices.filter((x) => x.currency === "USD").map((x) => x.amount_minor));
   const fromPrice = prices.length ? Math.min(...prices) : null;
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, `Assalamu alaikum, I am interested in the ${course.title} course.`);
+
+  // People before promises: who teaches the course and what families wrote. The reviews are about Quran lessons, so school subjects do not show them.
+  const teachers = academic ? [] : courseTeachers(course.slug, allTeachers);
+  const reviews = academic ? [] : fullReviews(testimonials);
 
   const intent = SEARCH_INTENTS[`/courses/${course.slug}`];
   const moreArticles = topicArticles(`/courses/${course.slug}`, posts, courseReading(course.slug).map(({ href }) => href));
@@ -121,6 +127,14 @@ export default async function CoursePage({ params }) {
             </section>
           )}
 
+          {teachers.length > 0 && (
+            <section className="mt-14" aria-labelledby="course-teachers">
+              <h2 id="course-teachers" className="text-[1.9rem] text-mushaf-900">{teachers.length > 1 ? "Teachers of this course" : "A teacher of this course"}</h2>
+              <p className="mt-3 max-w-2xl text-ink-soft">You can ask for a teacher by name on the trial form. Admissions checks who is free at your hour.</p>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">{teachers.map((teacher) => <TeacherCard key={teacher.id} teacher={teacher} />)}</div>
+            </section>
+          )}
+
           {(courseFaqs.length > 0 || generalFaqs.length > 0) && (
             <section className="mt-14">
               <h2 className="text-[1.9rem] text-mushaf-900">Questions about this course</h2>
@@ -164,6 +178,16 @@ export default async function CoursePage({ params }) {
           </div>
         </aside>
       </div>
+
+      {reviews.length > 0 && (
+        <section className="border-t border-line py-14" aria-labelledby="course-reviews">
+          <div className="page-wrap">
+            <h2 id="course-reviews" className="text-[1.9rem] text-mushaf-900">What families say about the lessons</h2>
+            <div className="mt-7"><Testimonials items={reviews} swipe /></div>
+            <p className="mt-4 text-ink-soft">Sent through our website and shown with permission, unedited. <Link href="/reviews" className="font-semibold text-leaf-700 underline underline-offset-4">Read all reviews</Link></p>
+          </div>
+        </section>
+      )}
 
       {others.length > 0 && (
         <section className="border-t border-gold-300 bg-cream py-14">

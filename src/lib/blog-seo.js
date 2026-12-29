@@ -63,10 +63,20 @@ export function xmlText(value = "") {
   return String(value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c]);
 }
 
+/** The hub that passes a change of the feed on to Google (WebSub). IndexNow reaches Bing and Yandex; Google does not use it. */
+export const FEED_HUB = "https://pubsubhubbub.appspot.com/";
+
+/** New and rewritten articles together, the last change first: search engines read the feed for what changed. */
+export const latestChanges = (posts, limit = 50) => {
+  const changed = ({ published, modified } = {}) => Date.parse(modified || published || "") || 0;
+  return [...posts].sort((a, b) => changed(articleDates(b)) - changed(articleDates(a))).slice(0, limit);
+};
+
 export function articleFeed(posts, siteUrl) {
+  const last = posts.map((post) => articleDates(post)).map(({ published, modified }) => modified || published).filter(Boolean).sort().at(-1);
   const items = posts.map(post => {
     const url = `${siteUrl}/blog/${post.slug}`, dates = articleDates(post);
-    return `<item><title>${xmlText(post.title)}</title><link>${xmlText(url)}</link><guid isPermaLink="true">${xmlText(url)}</guid><description>${xmlText(stripHtml(post.excerpt || ""))}</description>${post.category ? `<category>${xmlText(post.category)}</category>` : ""}${dates.published ? `<pubDate>${new Date(dates.published).toUTCString()}</pubDate>` : ""}</item>`;
+    return `<item><title>${xmlText(post.title)}</title><link>${xmlText(url)}</link><guid isPermaLink="true">${xmlText(url)}</guid><description>${xmlText(stripHtml(post.excerpt || ""))}</description>${post.category ? `<category>${xmlText(post.category)}</category>` : ""}${dates.published ? `<pubDate>${new Date(dates.published).toUTCString()}</pubDate>` : ""}${dates.modified || dates.published ? `<atom:updated>${dates.modified || dates.published}</atom:updated>` : ""}</item>`;
   }).join("");
-  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Online Quran College articles</title><link>${xmlText(siteUrl)}/blog</link><description>Practical Quran learning articles for learners and parents.</description><language>en-GB</language><atom:link href="${xmlText(siteUrl)}/blog/feed.xml" rel="self" type="application/rss+xml"/>${items}</channel></rss>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Online Quran College articles</title><link>${xmlText(siteUrl)}/blog</link><description>Practical Quran learning articles for learners and parents.</description><language>en-GB</language>${last ? `<lastBuildDate>${new Date(last).toUTCString()}</lastBuildDate>` : ""}<atom:link href="${xmlText(siteUrl)}/blog/feed.xml" rel="self" type="application/rss+xml"/><atom:link href="${FEED_HUB}" rel="hub"/>${items}</channel></rss>`;
 }

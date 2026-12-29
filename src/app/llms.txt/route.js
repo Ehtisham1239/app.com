@@ -46,6 +46,7 @@ export async function GET() {
     "- [About the college](/about)",
     "- [When is Ramadan 2027?](/ramadan-2027): expected dates for a first fast on 8 or 9 February, who decides them in the USA, Canada, the UK, Australia and the UAE, the evenings of the last ten nights, iftar times in ten cities, and a 30-day calendar with the juz of each day.",
     "- [Free printable Quran trackers](/free-quran-learning-resources): 30-day Ramadan tracker, weekly Hifz tracker, Noorani Qaida log and Makharij pairs, free for non-commercial teaching.",
+    ...(postSlugs.has("makharij-explained-for-beginners") ? ["- [Makharij chart with a letter finder](/blog/makharij-explained-for-beginners#find-a-letter): choose an Arabic letter to see where it is formed, what it does in the rules of Tajweed and a word from the Quran."] : []),
     "- [Editorial standards](/editorial-standards): who writes the articles, how Quran and hadith references are checked, AI use, reviews and corrections.",
     "- [Contact the college](/contact)", "",
     // Facts the public pages already state, so an assistant can answer without guessing.

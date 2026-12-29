@@ -74,7 +74,7 @@ test("the US page links only to US pages that are open to search, and to the dir
 
 test("the reviews page shows the reviews, and the trial page shows three beside the form", () => {
   const reviews = read("src/app/(site)/reviews/page.jsx"), trial = read("src/app/(site)/free-trial/page.jsx");
-  assert.match(reviews, /<Testimonials items=\{reviews\} \/>/); assert.match(trial, /<Testimonials items=\{reviews\.slice\(0, 3\)\} swipe \/>/);
+  assert.match(reviews, /<Testimonials items=\{reviews\} \/>/); assert.match(trial, /<Testimonials items=\{fullReviews\(reviews\)\} swipe \/>/);
   for (const page of [reviews, trial]) assert.doesNotMatch(page, /"@type": "(?:Review|AggregateRating)"/, "no rating markup for reviews on our own site");
 });
 

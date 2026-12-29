@@ -5,7 +5,7 @@ date: 2026-12-28
 ---
 # CHK-019 When is Ramadan 2027, and how long does the Quran take to read
 
-Hub: [[000-OQC-SEO-Hub]] · how-to: [[ramadan-pages]], [[site-voice]], [[public-links]] · previous: [[CHK-017-one-page-per-search-2026-12-28]]
+Hub: [[000-OQC-SEO-Hub]] · how-to: [[ramadan-pages]], [[site-voice]], [[public-links]] · previous: [[CHK-018-phone-forms-and-letters-2026-12-28]]
 
 **Observed**
 - `/ramadan-2027` answered 404, and the pages for the USA and Australia had one page each leading to them. No page said when Ramadan is for

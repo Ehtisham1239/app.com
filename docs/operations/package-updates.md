@@ -2,13 +2,13 @@
 title: Package and security updates
 type: operation
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 sources:
   - code: package.json
   - code: .github/workflows/oqc-quality-checks.yml
   - code: scripts/verify-build-assets.mjs
   - ext: https://nextjs.org/blog/december-2026-security-release
-verified_at: 8635e34
+verified_at: 9e3defc
 ---
 
 # Package and security updates
@@ -35,3 +35,4 @@ Do not use the panel's "Auto-fix all": it changes package versions on the server
 |---|---|---|
 | 2026-12-25 | Next.js 16.4.6 to 16.5.3, `ws` 8.23.4, `js-yaml` 4.3.3, `postcss-selector-parser` 7.1.8 | December 2026 Next.js security release (fixed from 16.5.2) and three packages used only by the tools |
 | 2026-12-25 | `flatted` 3.6.1, `glob` 15.0.12 (override under `@sentry/bundler-plugins`, which Lighthouse brings in) | The last four findings in the Hostinger panel; both are used only by the checks |
+| 2026-12-28 | `glob` 15.0.14 (the same override) | One low finding in the panel; used only by the checks |
