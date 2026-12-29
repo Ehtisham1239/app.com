@@ -2,7 +2,7 @@
 title: City, state and country pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-29
 sources:
   - code: src/components/site/location-page.jsx
   - code: src/components/site/location-time-facts.jsx
@@ -56,5 +56,6 @@ paragraph stood on 143 of them and named currencies the college does not quote, 
 > results against Luxon around every clock change and fails when an import comes back. A time the clocks skip gives no result,
 > and a time that happens twice is marked, so a lesson is never moved without the visitor knowing.
 
-> ⚠️ Vancouver, Calgary and Winnipeg stopped changing their clocks in 2026. A server with older time-zone data would show
-> their winter sunsets an hour early. Production was checked on 25 Dec 2026 and is up to date.
+> ⚠️ Vancouver, Calgary and Winnipeg stopped changing their clocks in 2026. A machine with older time-zone data puts their winter
+> sunsets an hour early (the Node 20 job in the pipeline did on 28 Dec 2026), so `src/lib/sunset.js` takes the rule from
+> `PERMANENT_OFFSETS` in `src/lib/lesson-time.js`. When another place changes its law, add it there.

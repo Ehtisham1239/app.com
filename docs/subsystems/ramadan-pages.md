@@ -40,7 +40,7 @@ The verse in the hero (2:185) is the one every page has ([[site-look]]).
 > holds it; a table written by hand is easily one day late.
 
 > ⚠️ Sunset times look an hour wrong in Vancouver, Calgary and Winnipeg and are right: British Columbia, Alberta and Manitoba stopped
-> changing their clocks in 2026.
+> changing their clocks in 2026. The rule is in the code ([[location-pages]]), so older machines agree.
 
 ## After the month
 
