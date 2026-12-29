@@ -8,8 +8,9 @@ sources:
   - code: src/components/site/article-practice.jsx
   - code: src/components/site/practice
   - code: src/app/(site)/blog/[slug]/page.jsx
+  - code: src/app/(site)/quran-study/page.jsx
   - code: supabase/migrations/20261229090000_titles_for_the_tests.sql
-verified_at: 2f45a6a
+verified_at: 65f775c
 ---
 
 # Tests, quizzes and calculators inside the guides
@@ -26,7 +27,8 @@ away. It cannot give the reader a test, so the search titles of these guides nam
 | `how-many-juz-in-the-quran` | juz finder | `#find-your-juz` |
 | `how-long-does-it-take-to-read-the-quran` | reading-time calculator | `#your-own-time` |
 
-`/quran-study` lists them all, and `/llms.txt` names them.
+`/quran-study` lists them all right under its first screen (`PRACTICE` in its `page.jsx`), and `/llms.txt` names them. A new tool needs a
+line in both.
 
 ## Where things are
 
@@ -49,5 +51,11 @@ away. It cannot give the reader a test, so the search titles of these guides nam
   and nothing is sent.
 - Right and wrong are never told by colour alone: there is a tick or a cross, and the result is read out to screen readers.
 - The letters use the class `quran-text`, not `arabic` (a second font of 106 KB).
+
+> ⚠️ A box inside an article is part of `.long-article-copy`, so the rules for links in running text reach it. The hover colour for
+> links once turned the words of a button dark green on green; the rule now leaves out `.btn`. Look at a new button with the pointer on it.
+
+> ⚠️ After a new build, stop the old preview server by the id of the `next-server` process, not of `npx`. Otherwise the old one keeps the
+> port and serves pages whose scripts are gone: nothing can be tapped and it looks like a fault of the tool.
 
 > ⚠️ A test shows that somebody knows the letters, not that they say them well. Keep the line that sends the reader to a teacher.

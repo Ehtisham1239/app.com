@@ -8,7 +8,7 @@ sources:
   - code: src/lib/markdown-agent.js
   - code: next.config.mjs
   - code: tests/markdown-agents.test.mjs
-verified_at: 2f45a6a
+verified_at: 65f775c
 ---
 
 # Markdown copies for AI assistants
