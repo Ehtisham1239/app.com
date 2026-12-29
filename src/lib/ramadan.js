@@ -6,7 +6,9 @@
 // pages send families to their mosque's timetable for those.
 import { CITY_COORDINATES } from "./city-coordinates.js";
 import { clockLabel, sunsetMinutes } from "./sunset.js";
+import { AUSTRALIA_REGION_PLACES } from "./australia-regions.js";
 import { LOCATIONS, locationTimeZone } from "./locations.js";
+import { STATE_SUNSET, US_STATES } from "./us-states.js";
 import { JUZ_STARTS } from "./juz.js";
 
 export const RAMADAN_YEAR = 2027;
@@ -17,21 +19,23 @@ export const RAMADAN_MARKETS = {
     slug: "united-states",
     title: "Ramadan 2027 USA: Iftar Times & Quran Lessons · OQC",
     heading: "Ramadan 2027 in the USA: iftar times and Quran lessons",
+    intro: "The first fast should be on Monday, February 8, at nearly every mosque in the country. Eid is where the dates may part: March 9 or March 10. Here are iftar times for fifteen cities, the school days off, and lesson hours for a winter evening.",
     place: "the USA",
     locale: "en-US",
     ogLocale: "en_US",
     cities: ["new-york", "chicago", "houston", "dallas", "los-angeles"],
-    description: "Ramadan 2027 is expected to begin on Monday, February 8. Iftar times for New York, Chicago, Houston, Dallas and Los Angeles, and lesson hours around the fast.",
+    description: "Ramadan 2027 begins on Monday, February 8. Iftar times for 15 US cities, the two possible dates for Eid, school days off, and lesson hours for winter evenings.",
   },
   australia: {
     slug: "australia",
     title: "Ramadan 2027 Australia: Iftar Times & Quran Lessons · OQC",
     heading: "Ramadan 2027 in Australia: iftar times and Quran lessons",
+    intro: "The first fast is expected on Monday 8 February, while it is still summer and Term 1 has just begun. In Melbourne and Hobart iftar is at almost half past eight, so a child’s lesson belongs in the morning. Here are the times for all eight capitals and the school dates of every state.",
     place: "Australia",
     locale: "en-AU",
     ogLocale: "en_AU",
-    cities: ["sydney", "melbourne", "brisbane", "adelaide", "perth"],
-    description: "Ramadan 2027 is expected to begin on Monday 8 February. Iftar times for Sydney, Melbourne, Brisbane, Adelaide and Perth, and lesson hours around the fast.",
+    cities: ["sydney", "melbourne", "brisbane", "perth", "adelaide"],
+    description: "Ramadan 2027 is expected on Monday 8 February. Iftar times for all eight capitals, the likely date of Eid, Term 1 by state, and hours for a child who fasts.",
   },
 };
 
@@ -41,6 +45,8 @@ export const RAMADAN_HUB = "/ramadan-2027";
 // The day the dates were last compared with the councils' pages: readers see it on the page, search engines in the
 // structured data and the sitemap. Change it only when somebody has compared them again.
 export const RAMADAN_CHECKED = "2026-12-28T00:00:00.000Z";
+/** The day the two country pages were last written. */
+export const RAMADAN_COUNTRIES_UPDATED = "2026-12-29T00:00:00.000Z";
 
 // Who fixes the date, read on 28 Dec 2026. North America: the Fiqh Council has declared 8 February and 9 March together with
 // the European Council for Fatwa and Research and Diyanet. Australia: the Fatwa Council goes by the birth of the new moon
@@ -51,6 +57,9 @@ export const AUSTRALIA_RULE = { label: "statement for 2026", href: "https://anic
 export const UK_MOSQUES = { label: "The National, February 2026", href: "https://www.thenationalnews.com/news/2026/02/17/will-local-moon-sighting-end-uks-disagreements-over-islamic-calendar" };
 // The evening of Monday 8 March 2027, worked out with PyEphem and Astropy (28 Dec 2026, city centres, sea level); the two
 // agree to the minute. New moon 09:29 UT. Minutes are moonset minus sunset, so a minus means the moon is down first.
+// The start, worked out the same way on 29 Dec 2026: new moon 15:56 UT on 6 February. On the evening of 7 February the crescent is 17 hours
+// old in Sydney and 30 in New York, so it is hard to see there and easy here.
+export const MOON_7_FEBRUARY = { bornSydney: "2:56 am", sydney: 17, perth: 20, newYork: 72, losAngeles: 74 };
 export const MOON_8_MARCH = { bornSydney: "8:29 pm", sydney: -16, perth: -13, dubai: 7, london: 27, newYork: 34, losAngeles: 37 };
 
 // The first expected fast, then a week apart, ending on 8 March (the last fast if the month has 29 days).
@@ -58,45 +67,38 @@ const TABLE_DAYS = [[2, 8], [2, 15], [2, 22], [3, 1], [3, 8]];
 const quarterBefore = (minutes) => Math.floor(minutes / 15) * 15;
 const halfHourAfter = (minutes) => Math.ceil(minutes / 30) * 30;
 
-/** Expected dates written for the market's readers ("February 8" in the US, "8 February" in Australia). */
-export function ramadanDates(countrySlug) {
-  const { locale } = RAMADAN_MARKETS[countrySlug];
-  const day = new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
-  const short = new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "long" });
-  const at = (month, date) => new Date(Date.UTC(RAMADAN_YEAR, month - 1, date));
-  const full = new Intl.DateTimeFormat(locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  return {
-    firstFast: day.format(at(2, 8)),
-    firstFastFull: full.format(at(2, 8)),
-    crescentEvening: day.format(at(2, 7)),
-    lastFast: [short.format(at(3, 8)), short.format(at(3, 9))],
-    eid: [short.format(at(3, 9)), short.format(at(3, 10))],
-  };
+const US_ZONES = { "America/New_York": "Eastern", "America/Indiana/Indianapolis": "Eastern", "America/Chicago": "Central", "America/Phoenix": "Mountain", "America/Los_Angeles": "Pacific" };
+
+// The places in a market's table: the city pages, then the ten US states under the city their page names, or the three Australian regions
+// under their capital. The US table runs from east to west.
+function marketPlaces(countrySlug) {
+  const country = LOCATIONS.find((c) => c.slug === countrySlug);
+  const cities = RAMADAN_MARKETS[countrySlug].cities.map((slug) => {
+    const city = country.cities.find((c) => c.slug === slug);
+    return { slug, name: city.name, coordinates: CITY_COORDINATES[`${countrySlug}/${slug}`], timeZone: locationTimeZone(country, city), lesson: true };
+  });
+  if (countrySlug === "australia") return [...cities, ...AUSTRALIA_REGION_PLACES.map((region) => ({ slug: region.slug, name: region.clock, coordinates: CITY_COORDINATES[`australia/${region.slug}`], timeZone: region.timezone }))];
+  const states = US_STATES.map((state) => ({ slug: state.slug, ...STATE_SUNSET[state.slug], timeZone: state.timezone }));
+  const order = Object.values(US_ZONES);
+  return [...cities, ...states].map((place) => ({ ...place, zone: US_ZONES[place.timeZone] })).sort((a, b) => order.indexOf(a.zone) - order.indexOf(b.zone));
 }
 
-/** Iftar (sunset) through the month for the market's cities, with lesson hours that leave room to break the fast. */
+/** Iftar (sunset) through the month for the market's places, with lesson hours that leave room to break the fast. */
 export function iftarTable(countrySlug) {
-  const market = RAMADAN_MARKETS[countrySlug];
-  const country = LOCATIONS.find((c) => c.slug === countrySlug);
-  const column = new Intl.DateTimeFormat(market.locale, { timeZone: "UTC", day: "numeric", month: "short" });
+  const column = new Intl.DateTimeFormat(RAMADAN_MARKETS[countrySlug].locale, { timeZone: "UTC", day: "numeric", month: "short" });
   const dates = TABLE_DAYS.map(([month, day]) => column.format(new Date(Date.UTC(RAMADAN_YEAR, month - 1, day))));
-  const rows = market.cities.flatMap((slug) => {
-    const city = country?.cities.find((c) => c.slug === slug);
-    const coordinates = CITY_COORDINATES[`${countrySlug}/${slug}`];
-    if (!city || !coordinates) return [];
-    const timeZone = locationTimeZone(country, city);
+  const rows = marketPlaces(countrySlug).map(({ slug, name, zone, lesson, coordinates, timeZone }) => {
     const minutes = TABLE_DAYS.map(([month, day]) => sunsetMinutes(coordinates, timeZone, RAMADAN_YEAR, month, day));
-    if (minutes.some((m) => m === null)) return [];
     const earliest = Math.min(...minutes), latest = Math.max(...minutes);
-    return [{
-      name: city.name,
+    return {
+      slug, name, zone, lesson: Boolean(lesson), minutes,
       path: `/locations/${countrySlug}/${slug}`,
       times: minutes.map(clockLabel),
       // A half-hour lesson that ends at least half an hour before the earliest iftar of the month.
       beforeIftar: clockLabel(quarterBefore(earliest - 60)),
       // Three quarters of an hour after the latest iftar, so the family has eaten and prayed Maghrib.
       afterIftar: clockLabel(halfHourAfter(latest + 45)),
-    }];
+    };
   });
   return { dates, rows };
 }

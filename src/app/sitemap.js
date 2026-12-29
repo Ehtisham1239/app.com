@@ -7,7 +7,7 @@ import { INDEXED_MARKETS, RESTORED_LOCATION_PATHS, getLocation, locationPath, lo
 import { MARKET_GUIDES } from "@/lib/market-guides";
 import { PLACE_GUIDES, PLACE_GUIDES_UPDATED } from "@/lib/place-guides";
 import { US_STATES, usStatePath } from "@/lib/us-states";
-import { RAMADAN_CHECKED, RAMADAN_HUB, RAMADAN_PATHS } from "@/lib/ramadan";
+import { RAMADAN_CHECKED, RAMADAN_COUNTRIES_UPDATED, RAMADAN_HUB, RAMADAN_PATHS } from "@/lib/ramadan";
 import { getPublishedPageVideos, getPublishedSlugs } from "@/lib/site-data";
 import { SITE_URL } from "@/lib/config";
 import { shouldIncludeInSitemap, STATIC_PAGES_REVIEWED } from "@/lib/seo";
@@ -36,7 +36,7 @@ export default async function sitemap() {
   const videos = new Map(videoPages.filter((page) => page.template === "standard" && isVideoPageSlug(page.slug) && !guideForSlug(page.slug)).map((page) => [page.slug, pageVideo(page.video)]));
   const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/at-a-glance", "/glossary", "/usa-quran-classes", ...(courses.some(isAcademicCourse) ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
   // Ramadan 2027: pages for the USA and Australia (owner, 26 Dec 2026) and the general page above them (28 Dec 2026).
-  const ramadan = [RAMADAN_HUB, ...RAMADAN_PATHS].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: RAMADAN_CHECKED, changeFrequency: "weekly", priority: 0.7 }));
+  const ramadan = [RAMADAN_HUB, ...RAMADAN_PATHS].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: path === RAMADAN_HUB ? RAMADAN_CHECKED : RAMADAN_COUNTRIES_UPDATED, changeFrequency: "weekly", priority: 0.7 }));
   // Every place page is open to search (owner, 29 Dec 2026). Staff can still close one in the CMS, and then it leaves this file too.
   const locationPages = new Map(pages.map((p) => [p.slug, p]));
   const places = [...INDEXED_MARKETS, ...RESTORED_LOCATION_PATHS].map((place) => {
