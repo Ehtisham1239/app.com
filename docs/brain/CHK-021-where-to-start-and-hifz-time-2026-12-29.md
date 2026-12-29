@@ -31,8 +31,9 @@ Hub: [[000-OQC-SEO-Hub]] · how-to: [[article-practice]], [[trial-form]] · prev
 - Two titles and two links were changed at 05:15 UTC with a check of all four rows; the code was live at 05:17 UTC.
 - On the live site: 196 pages answer 200, 388 internal links and 1,268 links with `#` find their place, no picture is missing. All six
   results of the check, the Hifz sums and the chosen course in the trial form were tried by tapping at 390 pixels.
-- Google read `/ramadan-2027` at 04:41 UTC on the same day, 49 minutes after it went live. Several older articles are still unknown to
-  Google although they stand in the sitemap; the owner can ask for them in Search Console, about ten a day.
+- Google read `/ramadan-2027` at 04:41 UTC on the same day, 49 minutes after it went live, and had it in its index before 05:25 UTC. Several
+  older articles are still unknown to Google although they stand in the sitemap, and of some changed pages it has a copy from October or
+  November; the owner can ask for them in Search Console, about ten a day.
 
 **Needs a person**
 - A teacher of the college reads the six results once and says whether they would send a learner to the same place.
