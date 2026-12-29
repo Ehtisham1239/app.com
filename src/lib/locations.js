@@ -895,10 +895,6 @@ export const LOCATIONS = [
 
 export const getLocation = (slug) => LOCATIONS.find((country) => country.slug === slug);
 export const locationPath = (country, city) => `/locations/${country.slug}${city ? `/${city.slug}` : ""}`;
-// City-states (Monaco, San Marino, Vatican City) have one "city" with the same
-// name as the country. Owner (20 Nov 2026): that city URL stays its own live page (no redirect);
-// like every city page it is noindex and out of the sitemap until the CMS approves it.
-export const isCityState = (country, city) => Boolean(city) && city.name === country.name;
 export const locationCmsSlug = (country, city) => `locations-${country.slug}${city ? `-${city.slug}` : ""}`;
 
 export function locationFromCmsSlug(slug) {
@@ -921,20 +917,13 @@ export const countryInName = (country) => `${/^(United |Netherlands$|Czech Repub
 // (no article) as the CMS title. Only that exact generated text is corrected;
 // a title staff have rewritten is shown as saved.
 export function locationHeading(country, city, cmsTitle) {
-  const place = city && !isCityState(country, city) ? `${city.name}, ${country.name}` : city ? country.name : countryInName(country);
+  const place = city ? `${city.name}, ${country.name}` : countryInName(country);
   const generated = `Online Quran classes in ${city ? place : country.name}`;
-  const doubled = city && isCityState(country, city) ? `Online Quran classes in ${city.name}, ${country.name}` : null;
-  return !cmsTitle || cmsTitle === generated || cmsTitle === doubled ? `Online Quran classes in ${place}` : cmsTitle;
+  return !cmsTitle || cmsTitle === generated ? `Online Quran classes in ${place}` : cmsTitle;
 }
-// Country pages whose Search Console demand is for Arabic first (evidence per slug). Lithuania,
-// 28 Oct–6 Nov 2026: "arabic classes near me" 166 impressions at position ~5.7 and 0 clicks while the
-// title led with Quran. These lead with Arabic; the page and its courses stay the same.
-export const ARABIC_FIRST_COUNTRIES = new Set(["lithuania"]);
-const arabicFirst = (country, city) => !city && ARABIC_FIRST_COUNTRIES.has(country?.slug);
 export function locationSearchTitle(country, city) {
   // Search Console (18 Nov 2026): location pages rank for "arabic classes near me" and city queries
   // but earn few clicks, so the title names both services the page offers.
-  if (arabicFirst(country, city)) return `Online Arabic & Quran Classes in ${countryInName(country)} | OQC`;
   return `${city ? "Quran & Arabic Classes" : "Online Quran & Arabic Classes"} in ${city?.name || countryInName(country)} | OQC`;
 }
 export function locationBreadcrumbs(country, city) {
@@ -944,7 +933,6 @@ export function locationBreadcrumbs(country, city) {
 }
 
 export function locationSearchIntro(country, city) {
-  if (arabicFirst(country, city)) return `Online Arabic classes in ${countryInName(country)}, live and one-to-one, for kids and adults. Start with the Arabic letters or with the Arabic of the Quran, and try 3 days free.`;
   return `Online Quran and Arabic classes in ${city?.name || countryInName(country)} for kids and adults, live and one-to-one: Noorani Qaida, Tajweed, Hifz and Quranic Arabic, ${city ? `on ${city.name} time` : "at an hour on your own clock"}.`;
 }
 
@@ -966,19 +954,29 @@ export function marketHreflang(siteUrl) {
   return { ...languages, "x-default": `${siteUrl}/locations` };
 }
 export const defaultLocationNoindex = (country, city) => Boolean(city) || !INDEXED_MARKETS.includes(country.slug);
-// Routes remain available independently of indexability. The five target-market hubs
-// are indexable by default; other country and city pages require an explicit CMS
-// seo_noindex=false decision after genuinely unique local value is reviewed.
-// Thin/duplicate pages remain live but noindex and out of the sitemap. The city-state
-// city URLs (Monaco, San Marino, Vatican City) are live too: no location page redirects (owner, 20 Nov 2026).
-// Every page states that classes are online and does not claim a local branch.
-export const RESTORED_LOCATION_PATHS = LOCATIONS.flatMap((country) => [
+// Places without a page of their own (owner, 29 Dec 2026: remove the pages that hold the site back). Nobody found these
+// through search or registered from them, and their text was the shared template. next.config.mjs sends an old link to
+// the country page, or to Europe on /locations when the whole country is on this list. The places stay in LOCATIONS, so
+// a family there can still choose its country on the forms. To bring a page back: take it off this list and publish its
+// CMS row (locations-{country}[-{city}]) again.
+export const RETIRED_COUNTRIES = ["albania", "andorra", "belarus", "bosnia-and-herzegovina", "bulgaria", "croatia", "cyprus", "estonia", "greece", "hungary", "iceland", "kosovo", "latvia", "liechtenstein", "lithuania", "luxembourg", "moldova", "monaco", "montenegro", "north-macedonia", "portugal", "romania", "san-marino", "serbia", "slovakia", "slovenia", "vatican-city"];
+export const RETIRED_CITIES = ["austria/graz", "czechia/brno", "czechia/prague", "denmark/copenhagen", "finland/tampere", "france/lyon", "france/marseille", "france/paris", "france/toulouse", "germany/berlin", "germany/hamburg", "italy/milan", "italy/rome", "malta/valletta", "netherlands/amsterdam", "norway/bergen", "norway/oslo", "poland/krakow", "poland/warsaw", "russia/saint-petersburg", "spain/madrid", "sweden/gothenburg", "turkey/ankara", "ukraine/kyiv", "ukraine/lviv"];
+const isRetired = (path) => RETIRED_COUNTRIES.includes(path.split("/")[0]) || RETIRED_CITIES.includes(path);
+const LOCATION_PATHS = LOCATIONS.flatMap((country) => [
   ...(INDEXED_MARKETS.includes(country.slug) ? [] : [country.slug]),
   ...country.cities.map((city) => `${country.slug}/${city.slug}`),
 ]).sort();
+export const RETIRED_LOCATION_PATHS = LOCATION_PATHS.filter(isRetired);
+// Every other country and city has a live page at its own address. Being live and being open to search are separate: the
+// five target-market hubs are indexable by default, any other page only after the CMS says seo_noindex=false, which needs
+// text that is true for that place alone. The rest stays noindex and out of the sitemap. Every page says that classes
+// are online and claims no local branch.
+export const RESTORED_LOCATION_PATHS = LOCATION_PATHS.filter((path) => !isRetired(path));
 const RESTORED_SET = new Set(RESTORED_LOCATION_PATHS);
 export const isRestoredLocation = (country, city) => RESTORED_SET.has(`${country.slug}${city ? `/${city.slug}` : ""}`);
 export const isLiveLocation = (country, city) => (!city && INDEXED_MARKETS.includes(country.slug)) || isRestoredLocation(country, city);
+/** The page that answers for a retired place. Every retired country is in Europe. */
+export const retiredLocationTarget = (country) => (isLiveLocation(country, null) ? locationPath(country) : "/locations#europe-lessons");
 export const APPROVED_CITY_PAGES = [];
 export const isApprovedCityPage = (country, city) => Boolean(city) && APPROVED_CITY_PAGES.includes(`${country.slug}/${city.slug}`);
 export const locationIndexRecord = (page, country, city) => ({

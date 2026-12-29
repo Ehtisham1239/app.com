@@ -17,3 +17,5 @@ A guide counts as real when it would be wrong for any other city: school dates, 
 Not done: UAE cities. They wait for the owner's written approval.
 
 Consequence: sixteen guides to keep up to date each year. The dates are for 2027.
+
+Update 29 Dec 2026 (owner): a place that nobody comes to, and that has no text of its own, does not keep a hidden page. It redirects to its country ([[location-pages]]).

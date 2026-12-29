@@ -1,6 +1,6 @@
 // Validate public database credentials before Next.js compiles client bundles.
 import "./src/lib/config.js";
-import { LOCATIONS, INDEXED_MARKETS, isLiveLocation, locationPath, locationCmsSlug } from "./src/lib/locations.js";
+import { LOCATIONS, isLiveLocation, locationPath, locationCmsSlug, retiredLocationTarget } from "./src/lib/locations.js";
 import { US_STATES, usStatePath } from "./src/lib/us-states.js";
 import { LEARNING_GUIDES } from "./src/lib/learning-guides.js";
 import { readFileSync } from "node:fs";
@@ -84,9 +84,10 @@ const nextConfig = {
         { source: "/usa-quran-classes/thank-you", destination: "/usa-quran-classes/thank-you/index.html" },
         // Old WordPress URLs with no equivalent page (Search Console 404/403 list, 18 Nov 2026):
         // answer 410 Gone instead of a vague 404. Equivalent pages are 301-redirected below instead.
-        { source: "/:slug(noorani-qaida-quiz|tajweed-quiz|islamic-quiz|quran-quiz|quiz|quiz-2|lp-profile|api-test|sign-in|importance-of-hajj-and-the-steps-of-hajj-2024|the-quran-a-guide-for-humanity)", destination: "/gone" },
+        { source: "/:slug(lp-profile|api-test|importance-of-hajj-and-the-steps-of-hajj-2024|the-quran-a-guide-for-humanity)", destination: "/gone" },
         { source: "/:dir(wp-content|wp-json|wp-admin|wp-includes)/:path*", destination: "/gone" },
-        { source: "/:file(wp-[a-z-]+\\.php|xmlrpc\\.php)", destination: "/gone" },
+        // The asterisk is meant: Google took "/wp-*.php" from the old site's robots.txt for an address.
+        { source: "/:file(wp-[a-z*-]+\\.php|xmlrpc\\.php)", destination: "/gone" },
         // WordPress date permalinks (/2012/10/17/post-name): the 2012-13 ones in the index are injected spam.
         { source: "/:year(20\\d{2})/:month(\\d{2})/:day(\\d{2})/:slug*", destination: "/gone" },
       ],
@@ -95,9 +96,6 @@ const nextConfig = {
   // Keep links from the previous WordPress site working
   async redirects() {
     const ukAliases = OLD_UK_CITIES.map((slug) => [`online-quran-classes-${slug}`, `/locations/united-kingdom/${slug}`]);
-    // Owner decision (18 Nov 2026): every country and city page is live. No location page redirects; the Monaco,
-    // San Marino and Vatican City city URLs are live pages of their own (owner, 20 Nov 2026).
-    const retiredLocationTarget = (country) => (isLiveLocation(country, null) ? locationPath(country) : "/courses");
     const oldRelativeLinks = [
       ...["about", "contact", "pricing", "careers"].map((slug) => [slug, `/${slug}`]),
       ...OLD_COURSE_NAMES.map((slug) => [slug, `/courses/${slug}`]),
@@ -115,9 +113,9 @@ const nextConfig = {
       ...legacyImageRedirects(imageManifest),
       { source: "/images/learning/map-:region([a-z-]+)-r2-:width(400|800|1200).webp", destination: "/images/learning/oqc-learning-:region-v3-:width.webp", permanent: true },
       { source: "/images/learning/map-:region([a-z-]+)-:width(400|800|1200).webp", destination: "/images/learning/oqc-learning-:region-v3-:width.webp", permanent: true },
-      ...LOCATIONS.filter((country) => !isLiveLocation(country, null)).map((country) => ({ source: locationPath(country), destination: "/courses", permanent: true })),
-      ...LOCATIONS.flatMap((country) => country.cities.filter((city) => !isLiveLocation(country, city)).map((city) => ({ source: locationPath(country, city), destination: retiredLocationTarget(country), permanent: true }))),
-      ...LOCATIONS.flatMap((country) => [null, ...country.cities].map((city) => ({ source: `/${locationCmsSlug(country, city)}`, destination: isLiveLocation(country, city) ? locationPath(country, city) : city ? retiredLocationTarget(country) : "/courses", permanent: true }))),
+      // Places without a page of their own (RETIRED_COUNTRIES and RETIRED_CITIES; owner, 29 Dec 2026).
+      ...LOCATIONS.flatMap((country) => [null, ...country.cities].filter((city) => !isLiveLocation(country, city)).map((city) => ({ source: locationPath(country, city), destination: retiredLocationTarget(country), permanent: true }))),
+      ...LOCATIONS.flatMap((country) => [null, ...country.cities].map((city) => ({ source: `/${locationCmsSlug(country, city)}`, destination: isLiveLocation(country, city) ? locationPath(country, city) : retiredLocationTarget(country), permanent: true }))),
       ...LEARNING_GUIDES.map((guide) => ({ source: `/${guide.slug}`, destination: guide.path, permanent: true })),
       // The state pages moved under Locations → United States (owner, 4 Dec 2026).
       ...US_STATES.flatMap((state) => [`/${state.slug}-quran-classes`, `/${state.slug}-quran-classes/index.html`, `/locations-united-states-${state.slug}`].map((source) => ({ source, destination: usStatePath(state.slug), permanent: true }))),

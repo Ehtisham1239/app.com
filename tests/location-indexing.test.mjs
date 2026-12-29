@@ -5,38 +5,22 @@ import {
   LOCATIONS,
   INDEXED_MARKETS,
   RESTORED_LOCATION_PATHS,
+  RETIRED_LOCATION_PATHS,
   isLiveLocation,
   locationIndexRecord,
   locationPath,
 } from "../src/lib/locations.js";
 import { shouldIncludeInSitemap } from "../src/lib/seo.js";
 
-const EXPECTED_LIVE = LOCATIONS.reduce(
-  (n, country) =>
-    n +
-    (INDEXED_MARKETS.includes(country.slug) ? 0 : 1) +
-    country.cities.length,
-  0,
-);
 const SITE_URL = "https://www.onlinequrancollege.com";
 
-test("every configured country and city route is live, including the three city-state URLs (owner, 20 Nov 2026)", () => {
-  assert.equal(RESTORED_LOCATION_PATHS.length, EXPECTED_LIVE);
-  assert.equal(new Set(RESTORED_LOCATION_PATHS).size, EXPECTED_LIVE);
-
-  for (const key of ["monaco/monaco", "san-marino/san-marino", "vatican-city/vatican-city"]) {
-    assert.equal(RESTORED_LOCATION_PATHS.includes(key), true, key);
-  }
-
-  for (const country of LOCATIONS) {
-    assert.equal(
-      isLiveLocation(country, null),
-      INDEXED_MARKETS.includes(country.slug) || RESTORED_LOCATION_PATHS.includes(country.slug),
-      country.slug,
-    );
-    for (const city of country.cities) {
-      assert.equal(isLiveLocation(country, city), true, `${country.slug}/${city.slug}`);
-    }
+test("every country and city has a live page, except the retired ones (owner, 29 Dec 2026)", () => {
+  const places = LOCATIONS.flatMap((country) => [null, ...country.cities].map((city) => ({ country, city, path: `${country.slug}${city ? `/${city.slug}` : ""}` })));
+  assert.equal(new Set(RESTORED_LOCATION_PATHS).size, RESTORED_LOCATION_PATHS.length);
+  for (const { country, city, path } of places) {
+    const hub = !city && INDEXED_MARKETS.includes(country.slug);
+    assert.equal(isLiveLocation(country, city), !RETIRED_LOCATION_PATHS.includes(path), path);
+    assert.equal(RESTORED_LOCATION_PATHS.includes(path), !hub && !RETIRED_LOCATION_PATHS.includes(path), path);
   }
 });
 
@@ -117,17 +101,4 @@ test("pages open to search link to nearby places instead of the ring of hidden p
   const vienna = links("austria", "vienna");
   for (const path of ["/locations/austria", "/locations/ireland/dublin", "/locations/belgium/brussels", "/locations/belgium/antwerp", "/locations/sweden/stockholm", "/locations/spain/barcelona"]) assert.ok(vienna.includes(path), path);
   assert.equal(vienna.includes("/locations/austria/vienna"), false);
-});
-
-test("city-state headings do not repeat the place name", async () => {
-  const { locationHeading, getLocation } = await import("../src/lib/locations.js");
-  for (const slug of ["monaco", "san-marino", "vatican-city"]) {
-    const country = getLocation(slug);
-    const city = country.cities[0];
-    const expected = `Online Quran classes in ${country.name}`;
-    assert.equal(locationHeading(country, city), expected, slug);
-    assert.equal(locationHeading(country, city, `${expected}, ${country.name}`), expected, slug);
-  }
-  const uk = getLocation("united-kingdom");
-  assert.equal(locationHeading(uk, uk.cities[0]), `Online Quran classes in ${uk.cities[0].name}, ${uk.name}`);
 });

@@ -23,7 +23,7 @@ import { FaqList } from "@/components/site/sections";
 import { ALL_POSTS_LIMIT, getPosts, getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { countryArticles } from "@/lib/article-resources";
 import { TopicArticles } from "@/components/site/topic-articles";
-import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, isCityState, locationHeading, countryInName } from "@/lib/locations";
+import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, locationHeading, countryInName } from "@/lib/locations";
 import { ownPlacePicture } from "@/lib/covers";
 import { PlaceClock } from "@/components/site/place-clock";
 import { cleanHtml } from "@/lib/sanitize";

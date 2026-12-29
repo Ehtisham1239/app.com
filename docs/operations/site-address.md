@@ -5,6 +5,9 @@ created: 2026-12-29
 updated: 2026-12-29
 sources:
   - code: src/lib/old-addresses.js
+  - code: src/lib/moved-addresses.js
+  - code: src/app/sitemap-moved.xml/route.js
+  - code: src/app/gone/route.js
   - code: src/proxy.js
   - code: next.config.mjs
   - code: src/app/robots.js
@@ -12,7 +15,8 @@ sources:
   - code: scripts/production-smoke.sh
   - code: tests/redirects.test.mjs
   - code: tests/proxy-csp.test.mjs
-verified_at: ecc245a
+  - code: tests/legacy-gone.test.mjs
+verified_at: 9c92f62
 ---
 
 # One address for the site (www)
@@ -38,7 +42,25 @@ starts with `http://`. Patterns such as `/category/…` are not in the list and 
 > ⚠️ `redirects()` adds the same exception for the bare domain to every rule, in its last line. A rule without it would answer the bare
 > domain first, cost a stop, and send no HSTS header (see [[semrush-export-triage]]).
 
-> ⚠️ A name in `src/lib/old-addresses.js` must lead to a page, not to another old name. `tests/redirects.test.mjs` checks this.
+> ⚠️ A name in `src/lib/old-addresses.js` must lead to a page, not to another old name. `tests/redirects.test.mjs` checks this. The
+> target may name a section (`#test-yourself`); a path typed by a visitor is only ever put into the path of our own address.
+
+## Addresses without a page
+
+| Address | Answer | Why |
+| --- | --- | --- |
+| old quiz, `.html` page, campaign page, `/sign-in` | redirect to the page or test that replaced it | the visitor finds what the link promised |
+| retired country or city ([[location-pages]]) | redirect to the country, or to Europe on `/locations` | the same lessons, one level up |
+| WordPress files, `/lp-profile`, `/api-test`, two old articles, posts of 2012-13 that were never ours | 410 from `src/app/gone/route.js` | nothing here replaces them |
+| anything else | 404 | it never existed |
+
+Search Console counts 410 as "Not found (404)", and says "Validation failed" as long as one address in the list still answers so. For
+the third and fourth row that is the right answer. Sending them to the home page would only turn them into "soft 404" and tie the spam
+to it. The list also names other hosts of the domain (`email.`, `hiring.`), which this project does not serve.
+
+`/sitemap-moved.xml` lists addresses that Google still showed on 29 December 2026 although they only redirect. With the day of the change
+beside them it looks again sooner. It is submitted in Search Console by hand and is not in `robots.txt`. **Remove it after March 2027:**
+delete `src/app/sitemap-moved.xml`, `src/lib/moved-addresses.js` and its test, and the entry in Search Console. The redirects stay.
 
 A sitemap line with the bare domain (asked for on 28 Dec 2026) would gain nothing: that address only leads to the one on www, and
 every page in the file is on www. In Search Console the domain property covers both hosts, and "Page with redirect" for bare,

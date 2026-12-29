@@ -72,3 +72,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: [[article-practice]] (the check where to begin, the Hifz calculator) and [[trial-form]] (`?course=` by short name) updated; new checkpoint `docs/brain/CHK-021`, release evidence in `CHK-020`
 
 - 2026-12-29: release evidence for the starting check and the Hifz calculator in `docs/brain/CHK-021`
+
+- 2026-12-29: [[location-pages]] and [[site-address]] updated (unused place pages retired, old quizzes and `.html` links lead to today's pages, what a 404 in Search Console means here, a temporary sitemap of moved addresses); new checkpoint `docs/brain/CHK-022`

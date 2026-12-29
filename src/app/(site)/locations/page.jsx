@@ -6,7 +6,7 @@ import { LocationDirectory } from "@/components/site/location-directory";
 import { STATIC_PAGES_REVIEWED } from "@/lib/seo";
 import { US_STATES, usStatePath } from "@/lib/us-states";
 import { PageHero } from "@/components/site/chrome";
-import { INDEXED_MARKETS, LOCATIONS, getLocation, isCityState, isLiveLocation, locationPath } from "@/lib/locations";
+import { INDEXED_MARKETS, LOCATIONS, getLocation, isLiveLocation, locationPath } from "@/lib/locations";
 
 export const metadata = contentMetadata({ title: "Online Quran classes by country", seo_noindex: false }, { path: "/locations", description: "Browse local-time guides for online Quran lessons in the UK, USA, Canada, Australia, UAE and Europe. Check courses, fee guidance and trial options." });
 
@@ -25,8 +25,9 @@ const index = LOCATIONS.filter((country) => isLiveLocation(country, null))
   .sort((a, b) => a.country.name.localeCompare(b.country.name, "en"));
 
 const places = [
-  ...index.map(({ country }) => ({ name: country.name, path: locationPath(country) })),
-  ...index.flatMap(({ country, cities }) => cities.filter((city) => !isCityState(country, city)).map((city) => ({ name: city.name, country: country.name, path: locationPath(country, city) }))),
+  // A city without a page of its own is found through its country: "Berlin" answers with Germany.
+  ...index.map(({ country }) => ({ name: country.name, path: locationPath(country), also: country.cities.filter((city) => !isLiveLocation(country, city)).map((city) => city.name).join(" ") })),
+  ...index.flatMap(({ country, cities }) => cities.map((city) => ({ name: city.name, country: country.name, path: locationPath(country, city) }))),
   ...US_STATES.map((state) => ({ name: state.name, country: "United States", path: usStatePath(state.slug) })),
 ];
 
@@ -79,7 +80,7 @@ export default function LocationsPage() {
           {index.map(({ country, cities }) => (
             <div key={country.slug} className="border-t border-line-strong py-2">
               <dt><Link prefetch={false} className="inline-flex min-h-11 items-center font-bold text-mushaf-900 underline decoration-gold-400 underline-offset-4" href={locationPath(country)}>{country.name}</Link></dt>
-              {cities.length > 0 && <dd className="flex flex-wrap gap-x-5">{cities.map((city) => <Link key={city.slug} prefetch={false} className={LINK} href={locationPath(country, city)}>{isCityState(country, city) ? "City guide" : city.name}</Link>)}</dd>}
+              {cities.length > 0 && <dd className="flex flex-wrap gap-x-5">{cities.map((city) => <Link key={city.slug} prefetch={false} className={LINK} href={locationPath(country, city)}>{city.name}</Link>)}</dd>}
             </div>
           ))}
         </dl>

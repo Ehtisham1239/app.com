@@ -2,7 +2,7 @@
 // For cloud proxy environments use NODE_USE_ENV_PROXY=1 and the supplied CA trust.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { LOCATIONS, locationPath, locationBreadcrumbs } from "../src/lib/locations.js";
+import { LOCATIONS, isLiveLocation, locationPath, locationBreadcrumbs } from "../src/lib/locations.js";
 const base = (process.argv[2] || "http://localhost:3010").replace(/\/$/, "");
 const canonicalOrigin = process.env.NEXT_PUBLIC_SITE_URL || base;
 const report = { base, redirects: 0, locationPages: 0, browserErrors: [], submittedForms: 0 };
@@ -16,6 +16,7 @@ for (const city of ["uk", "london", "birmingham", "manchester", "leeds", "bradfo
 }
 const titles = new Set();
 for (const country of LOCATIONS) for (const city of [null, ...country.cities]) {
+  if (!isLiveLocation(country, city)) continue;
   const path = locationPath(country, city), text = await html(path);
   const title = text.match(/<title>(.*?)<\/title>/)?.[1]; assert.ok(title); assert.equal(titles.has(title), false, title); titles.add(title);
   assert.equal((text.match(/<h1[\s>]/g) || []).length, 1, path);
