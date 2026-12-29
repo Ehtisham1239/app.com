@@ -30,7 +30,7 @@ The look comes from a Quran lesson: paper with a faint star lattice, a green wri
 | Paper with the lattice | `.home-hero`, `.page-hero`; the pattern is `--lattice` |
 | Lists and steps | a gold rule above each entry; `.step-mark` is an eight-pointed star and is only for real sequences |
 | Cards that open a page | `.editorial-card` with a plate on top |
-| Covers and article pictures | `ContentImage` applies the same cream-and-gold frame to editor uploads and drawn lesson plates; charts keep a quieter framed finish |
+| Covers and article pictures | `ContentImage` applies the same cream-and-gold frame to editor uploads and drawn lesson plates; article cards add an inset highlight and restrained hover zoom; long-form figures use a paper mount |
 | Clocks on place pages | `PlaceClock`, set by `lessonClocks` in `src/lib/lesson-time.js` |
 
 No small label stands above a page heading, apart from "Policy", "Blog" and an article's category. The words themselves are
