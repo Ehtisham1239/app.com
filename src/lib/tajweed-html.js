@@ -58,6 +58,9 @@ export function colourWord(text, ...topics) {
   }).join("");
 }
 
+/** A whole ayah with every rule that changes how it sounds. Long vowels are red only where they are held for more than two counts. */
+export const colourAyah = (text) => colourWord(text, "noon", "hum", "ghunnah", "echo", "long");
+
 /** Colours the Arabic of a Tajweed guide by rule and explains the colours above its first section. */
 export function colourTajweed(html, slug) {
   const guide = GUIDES[slug];

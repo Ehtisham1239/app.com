@@ -25,12 +25,15 @@ const RULES = {
     const merged = new Set([...r.noon, ...r.meem].filter((h) => h.rule === "nasal").map((h) => h.next.index));
     return r.ghunnah.filter((h) => !merged.has(h.index)).length;
   }],
+  "madd muttasil": ["madd_muttasil", (r) => r.long.filter((h) => h.rule === "madd-muttasil").length],
+  "madd munfasil": ["madd_munfasil", (r) => r.long.filter((h) => h.rule === "madd-munfasil").length],
+  "madd lazim": ["madd_6", (r) => r.long.filter((h) => h.rule === "madd-lazim").length],
 };
 
 const totals = {};
 for (const { surah, ayah, annotations: marks } of annotations) {
   const text = ayahs.get(`${surah}:${ayah}`);
-  const found = Object.fromEntries(["noon", "meem", "echo", "ghunnah"].map((topic) => {
+  const found = Object.fromEntries(["noon", "meem", "echo", "ghunnah", "long"].map((topic) => {
     const parts = tajweed(text, topic);
     if (parts.map((part) => part.text).join("") !== text) throw new Error(`${surah}:${ayah} ${topic}: the text changed`);
     return [topic, parts.hits];

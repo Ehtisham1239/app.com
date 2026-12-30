@@ -13,6 +13,7 @@ const TANWEEN = /[\u064b-\u064d\u0656\u0657\u065e\u08f0-\u08f2]/;
 const SMALL_MEEM = /[\u06e2\u06ed]/; // iqlab, as the Madinah print writes it
 
 const THROAT = new Set("ءأإآؤئهعحغخ");
+const HAMZAH = new Set("ءأإآؤئ");
 const YANMU = new Set("ينمو");
 const IKHFA = new Set("تثجدذزسشصضطظفقك");
 const ECHO = new Set("قطبجد");
@@ -29,7 +30,7 @@ export function noonRule(letter) {
 }
 
 /** Splits text into letters with their marks. Spaces and punctuation stay as entries without a letter. */
-function split(text) {
+export function lettersOf(text) {
   const out = [];
   // A hamzah over the joining line is a letter of its own: يَنْـَٔوْنَ (6:26). It joins on both sides, as one on a ya does.
   const hamzahs = new Set([...text.matchAll(/\u0640(?=[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]*\u0654)/g)].map((match) => match.index));
@@ -88,6 +89,27 @@ function heavyRa(list, i) {
   return KASRAH.test(next.marks) || KASRAH_TANWEEN.test(next.marks) ? null : true; // 26:63 is read both ways
 }
 
+/**
+ * The long vowel of more than two counts that a maddah sign stands for: "madd-muttasil", "madd-munfasil" or "madd-lazim".
+ * Null where the vowel keeps two counts: in ٱلۡأٓخِرَةُ, and at a stop, where the hamza of the next word is not reached.
+ */
+function maddOf(list, i) {
+  const c = list[i], end = list.findIndex((x, j) => j > i && x.space), word = list.slice(i + 1, end < 0 ? undefined : end);
+  if (!c.marks.includes(MADDAH)) return null;
+  if (!c.vowel && !/[اويىءأؤئ]/.test(c.letter)) return { rule: "madd-lazim", to: i }; // the letters that open a surah
+  const hamzah = (x) => HAMZAH.has(x.letter) || x.marks.includes("\u0655"); // تِلۡقَآيِٕ (10:15) has it under a ya
+  const [next, second] = word.filter((x) => x.letter && !(x.marks.includes("\u0652") && !x.vowel)); // U+0652: a letter that is not said
+  if (next && hamzah(next)) {
+    // Yā and hā of address are words of their own, written joined: يَٰٓأَيُّهَا, and with a waw before it وَهَٰٓؤُلَآءِ.
+    const first = !list[i - 1]?.letter || (/[وف]/.test(list[i - 1].letter) && !list[i - 2]?.letter);
+    return { rule: first && /[يه]/.test(c.letter) && c.marks.includes(DAGGER_ALIF) ? "madd-munfasil" : "madd-muttasil", to: i };
+  }
+  const doubled = (x) => x?.marks.includes(SHADDAH);
+  if (next && (doubled(next) || next.marks.includes("\u06e1") || (!next.marks && doubled(second)))) return { rule: "madd-lazim", to: i }; // the last is ءَآللَّهُ (10:59)
+  const after = end < 0 ? -1 : list.findIndex((x, j) => j > end && x.letter);
+  return !next && after > 0 && hamzah(list[after]) ? { rule: "madd-munfasil", to: after } : null;
+}
+
 const LONG = {
   ا: (before) => FATHAH.test(before.marks),
   و: (before) => DAMMAH.test(before.marks),
@@ -97,14 +119,15 @@ const LONG = {
 
 /**
  * Marks the letters a rule touches. Each topic is one of
- * "noon", "ikhfa", "meem", "ghunnah", "echo", "heavy", "stretch", "stop"; where two meet, the first one named wins.
+ * "noon", "ikhfa", "meem", "hum", "ghunnah", "echo", "heavy", "stretch", "long", "stop"; where two meet, the first one named wins.
+ * "hum" is "meem" without the meems that stay clear, and "long" marks only the vowels held for more than two counts.
  * Returns [{ text, rule, joined }]; the texts join back to the input, and `joined` says that the first letter is
  * written joined to the one before it.
  */
 export function tajweed(text, ...topics) {
   if (topics.length > 1) return combine(text, topics);
   const [topic] = topics;
-  const list = split(text), rule = new Array(list.length).fill(null), hits = [];
+  const list = lettersOf(text), rule = new Array(list.length).fill(null), hits = [];
   const mark = (name, ...at) => { for (const i of at) rule[i] ??= name; };
   const hit = (name, i, next) => { hits.push({ rule: name, index: i, next }); };
   const spelled = list.filter((c) => c.letter), bare = spelled.every((c) => !c.marks);
@@ -138,13 +161,15 @@ export function tajweed(text, ...topics) {
         if (name) { mark(name, i, ...(name === "merged" ? [] : [next.index])); hit(name, i, next); }
       }
     }
-    if (topic === "meem" && c.letter === "م" && !c.vowel) {
+    if ((topic === "meem" || topic === "hum") && c.letter === "م" && !c.vowel) {
       const next = following(list, i);
-      const name = next && (next.letter === "ب" || next.letter === "م" ? "nasal" : "clear");
+      const name = next && (next.letter === "ب" || next.letter === "م" ? "nasal" : topic === "meem" && "clear");
       if (name) { mark(name, i, ...(name === "nasal" ? [next.index] : [])); hit(name, i, next); }
     }
     // A shaddah on the first letter of a phrase belongs to the word before it, which is not there.
     if (topic === "ghunnah" && (c.letter === "ن" || c.letter === "م") && c.marks.includes(SHADDAH) && (c !== spelled[0] || !list[i + 1]?.letter)) { mark("nasal", i); hit("nasal", i); }
+    const madd = topic === "long" && maddOf(list, i);
+    if (madd) { mark("stretch", ...(c.letter === "ا" && list[i - 1]?.letter === "ل" ? [i - 1] : []), i); hit(madd.rule, i, { index: madd.to }); }
     if (topic === "stretch") {
       const before = list[i - 1];
       const long = before?.letter && !c.vowel && !SUKOON.test(c.marks) && LONG[c.letter]?.(before);

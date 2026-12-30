@@ -6,8 +6,9 @@ import { verseUrl } from "@/lib/source-links";
 // On articles, guides and courses the reference opens the verse on Quran.com. Pages with a form or prices keep plain text.
 const READING_PAGES = /^\/(?:blog|learn|courses)\/./;
 
-export function HeroAyah({ path }) {
-  const ayah = heroAyahFor(path);
+/** `verse` is for a page about one surah, which opens with the first words of that surah. */
+export function HeroAyah({ path, verse }) {
+  const ayah = verse || heroAyahFor(path);
   const [surah, first, last] = ayah.ref.split(/[:\u2013]/).map(Number);
   const reference = `Qur’an ${ayah.ref}`;
   return (

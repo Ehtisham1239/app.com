@@ -28,6 +28,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 - [[assistant-facts]] -- /llms-full.txt facts file that trains the Hatchium chatbot
 - [[rich-tables]] -- tables, links and Arabic inside CMS text, and how they fit a phone
 - [[tajweed-colours]] -- how the Quran examples in the Tajweed guides get their colours, and how the rules were checked
+- [[surah-pages]] -- 45 surahs and passages with transliteration, meaning and rules: where each part comes from and how to add one
 - [[lesson-plates]] -- the drawn charts and covers, and how to change or add one
 - [[letter-finder]] -- the letters to tap in the makharij guide: data, drawing and tests
 - [[article-practice]] -- the tests, quizzes, calculators and the check where to begin: where they stand and where their words come from

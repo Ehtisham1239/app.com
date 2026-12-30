@@ -12,27 +12,25 @@ const root = new URL("../../", import.meta.url).pathname, manifestPath = `${root
 mkdirSync(`${root}public/images/plates`, { recursive: true });
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
-async function save(name, width, height, version) {
-  const files = {};
-  for (const [format, options] of [["webp", { quality: 82, effort: 6, smartSubsample: true }], ["avif", { quality: 60, effort: 7, chromaSubsampling: "4:4:4" }]]) {
-    const url = `/images/plates/${name}-${version}-${width}.${format}`;
-    await sharp(`${from}/${name}.png`).resize(width, height, { kernel: "lanczos3" })[format](options).toFile(`${root}public${url}`);
-    files[format] = { url, width, bytes: statSync(`${root}public${url}`).size };
-  }
-  return files;
+const OPTIONS = { webp: { quality: 82, effort: 6, smartSubsample: true }, avif: { quality: 60, effort: 7, chromaSubsampling: "4:4:4" } };
+async function save(name, version, format, width, light) {
+  const url = `/images/plates/${name}-${version}-${width}.${format}`;
+  await sharp(`${from}/${name}.png`).resize({ width, kernel: "lanczos3" })[format]({ ...OPTIONS[format], ...(light ? { quality: light[format], effort: 5 } : {}) }).toFile(`${root}public${url}`);
+  return { url, width, bytes: statSync(`${root}public${url}`).size };
 }
 
 let total = 0;
 for (const [name, plate] of Object.entries(PLATES)) {
   if (only.length && !only.includes(name)) continue;
   if (plate.share) { await sharp(`${from}/${name}.png`).jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: "4:4:4" }).toFile(`${root}public/images/plates/${name}.jpg`); continue; }
-  const version = plate.version ?? VERSION, portrait = Boolean(plate.width), widths = portrait ? [320, 440, 640, 960] : [400, 800, 1200];
-  const sizes = [];
-  for (const width of widths) sizes.push(await save(name, width, Math.round((width * (plate.height ?? 800)) / (plate.width ?? 1200)), version));
-  console.log(name.padEnd(20), "avif", sizes.map((s) => s.avif.bytes).join(" / ").padEnd(26), "webp", sizes.map((s) => s.webp.bytes).join(" / "));
-  total += sizes.reduce((sum, s) => sum + s.avif.bytes + s.webp.bytes, 0);
+  const version = plate.version ?? VERSION, portrait = Boolean(plate.width) && !plate.grow, widths = portrait ? [320, 440, 640, 960] : [400, 800, 1200];
+  // The surah pages have 67 pictures of their own, so each of those comes in few sizes (`files`) and lighter (`quality`).
+  const plan = plate.files ?? { avif: widths, webp: widths }, saved = { avif: [], webp: [] };
+  for (const format of ["avif", "webp"]) for (const width of plan[format]) saved[format].push(await save(name, version, format, width, plate.quality));
+  console.log(name.padEnd(20), "avif", saved.avif.map((s) => s.bytes).join(" / ").padEnd(26), "webp", saved.webp.map((s) => s.bytes).join(" / "));
+  total += [...saved.avif, ...saved.webp].reduce((sum, s) => sum + s.bytes, 0);
   if (portrait) continue; // the home page names its picture itself
-  const entry = { name: `plate-${name}`, url: `/images/plates/${name}-${version}-1200.webp`, width: 1200, height: 800, alt: plate.alt, kind: "chart", variants: sizes.map((s) => s.webp), avif: sizes.map((s) => s.avif), ...(plate.replaces ? { previous_urls: [plate.replaces].flat() } : {}) };
+  const entry = { name: `plate-${name}`, url: `/images/plates/${name}-${version}-1200.webp`, width: 1200, height: plate.grow ? (await sharp(`${from}/${name}.png`).metadata()).height : 800, alt: plate.alt, kind: "chart", variants: saved.webp, avif: saved.avif, ...(plate.replaces ? { previous_urls: [plate.replaces].flat() } : {}) };
   const at = manifest.findIndex((image) => image.name === entry.name);
   if (at < 0) manifest.push(entry); else manifest[at] = entry;
 }

@@ -9,6 +9,8 @@ import { PLACE_GUIDES, PLACE_GUIDES_UPDATED } from "@/lib/place-guides";
 import { US_STATES, usStatePath } from "@/lib/us-states";
 import { RAMADAN_CHECKED, RAMADAN_COUNTRIES_UPDATED, RAMADAN_HUB, RAMADAN_PATHS } from "@/lib/ramadan";
 import { getPublishedPageVideos, getPublishedSlugs } from "@/lib/site-data";
+import { LAST_TEN_PATH, SURAHS, SURAHS_PATH, SURAHS_UPDATED, surahPath } from "@/lib/surahs";
+import { surahCard, surahPicture } from "@/lib/surahs/picture";
 import { SITE_URL } from "@/lib/config";
 import { shouldIncludeInSitemap, STATIC_PAGES_REVIEWED } from "@/lib/seo";
 import { authorPath } from "@/lib/blog-seo";
@@ -39,6 +41,9 @@ export default async function sitemap() {
   const fixed = ["", "/courses", "/pricing", "/free-trial", "/teachers", "/blog", "/faq", "/contact", "/careers", "/locations", "/learn", "/quran-study", "/reviews", "/verify-certificate", "/at-a-glance", "/glossary", "/usa-quran-classes", ...(courses.some(isAcademicCourse) ? ["/academic-subjects"] : [])].map((path) => ({ url: `${SITE_URL}${path}`, ...(fixedImages[path] ? { images: [imageUrl(fixedImages[path])] } : {}), lastModified: newest(STATIC_PAGES_REVIEWED, shown[path]), changeFrequency: path === "" ? "weekly" : "monthly", priority: path === "" ? 1 : 0.7 }));
   // Ramadan 2027: pages for the USA and Australia (owner, 26 Dec 2026) and the general page above them (28 Dec 2026).
   const ramadan = [RAMADAN_HUB, ...RAMADAN_PATHS].map((path) => ({ url: `${SITE_URL}${path}`, lastModified: path === RAMADAN_HUB ? RAMADAN_CHECKED : RAMADAN_COUNTRIES_UPDATED, changeFrequency: "weekly", priority: 0.7 }));
+  // Surahs in Arabic, Latin letters and English (30 Dec 2026), each with the pictures drawn for it.
+  const surahs = [[SURAHS_PATH, []], [LAST_TEN_PATH, []], ...SURAHS.map((surah) => [surahPath(surah), [surahPicture(surah), surahCard(surah)].filter(Boolean)])]
+    .map(([path, pictures]) => ({ url: `${SITE_URL}${path}`, lastModified: SURAHS_UPDATED, ...(pictures.length ? { images: pictures.map(({ src }) => imageUrl(src)) } : {}), changeFrequency: "monthly", priority: 0.7 }));
   // Every place page is open to search (owner, 29 Dec 2026). Staff can still close one in the CMS, and then it leaves this file too.
   const locationPages = new Map(pages.map((p) => [p.slug, p]));
   const places = [...INDEXED_MARKETS, ...RESTORED_LOCATION_PATHS].map((place) => {
@@ -64,5 +69,5 @@ export default async function sitemap() {
   const trialVideo = { url: `${SITE_URL}/trial-video`, lastModified: newest(STATIC_PAGES_REVIEWED, shown["/trial-video"]), videos: [videoSitemapEntry(pageVideo(TRIAL_GUIDE_VIDEO))] };
   const writers = [...new Set(posts.map((post) => authorPath(post.author_name)))].filter((path) => path.startsWith("/authors/"))
     .map((path) => ({ url: `${SITE_URL}${path}`, lastModified: lastChange(posts.filter((post) => authorPath(post.author_name) === path)), priority: 0.4 }));
-  return [...fixed, ...ramadan, trialVideo, ...writers, ...locations, ...usStates, ...content(courses.filter((course) => !isAcademicCourse(course)), "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers.map((row) => ({ ...row, updated_at: newest(row.updated_at, TEACHER_PROFILE_CHANGED) })), "/teachers", 0.5)];
+  return [...fixed, ...ramadan, trialVideo, ...surahs, ...writers, ...locations, ...usStates, ...content(courses.filter((course) => !isAcademicCourse(course)), "/courses", 0.8), ...content(pages.filter((p) => !p.slug.startsWith("locations-")), "", 0.5), ...content(posts, "/blog", 0.6), ...content(teachers.map((row) => ({ ...row, updated_at: newest(row.updated_at, TEACHER_PROFILE_CHANGED) })), "/teachers", 0.5)];
 }
