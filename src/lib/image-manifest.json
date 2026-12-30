@@ -16366,5 +16366,131 @@
         "bytes": 45435
       }
     ]
+  },
+  {
+    "name": "plate-chart-madd",
+    "url": "/images/plates/chart-madd-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of how long a long vowel lasts: two counts on its own, four or five before a hamza, six before a doubled letter, and two, four or six at a stop",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-madd-v1-400.webp",
+        "width": 400,
+        "bytes": 19108
+      },
+      {
+        "url": "/images/plates/chart-madd-v1-800.webp",
+        "width": 800,
+        "bytes": 48482
+      },
+      {
+        "url": "/images/plates/chart-madd-v1-1200.webp",
+        "width": 1200,
+        "bytes": 75854
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-madd-v1-400.avif",
+        "width": 400,
+        "bytes": 11864
+      },
+      {
+        "url": "/images/plates/chart-madd-v1-800.avif",
+        "width": 800,
+        "bytes": 27121
+      },
+      {
+        "url": "/images/plates/chart-madd-v1-1200.avif",
+        "width": 1200,
+        "bytes": 32859
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-meem",
+    "url": "/images/plates/chart-meem-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the three rules of meem sakinah: hide it before ba, join it to another meem, say it clearly before the other 26 letters, each with an example from the Quran",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-meem-v1-400.webp",
+        "width": 400,
+        "bytes": 17756
+      },
+      {
+        "url": "/images/plates/chart-meem-v1-800.webp",
+        "width": 800,
+        "bytes": 45668
+      },
+      {
+        "url": "/images/plates/chart-meem-v1-1200.webp",
+        "width": 1200,
+        "bytes": 71432
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-meem-v1-400.avif",
+        "width": 400,
+        "bytes": 11164
+      },
+      {
+        "url": "/images/plates/chart-meem-v1-800.avif",
+        "width": 800,
+        "bytes": 25916
+      },
+      {
+        "url": "/images/plates/chart-meem-v1-1200.avif",
+        "width": 1200,
+        "bytes": 31655
+      }
+    ]
+  },
+  {
+    "name": "plate-chart-ghunnah",
+    "url": "/images/plates/chart-ghunnah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Chart of the six places where you hum in the Quran: a doubled noon or meem, ikhfa, idgham, iqlab, a meem before ba and a meem before meem, each with an example",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/chart-ghunnah-v1-400.webp",
+        "width": 400,
+        "bytes": 18474
+      },
+      {
+        "url": "/images/plates/chart-ghunnah-v1-800.webp",
+        "width": 800,
+        "bytes": 46960
+      },
+      {
+        "url": "/images/plates/chart-ghunnah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 75558
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/chart-ghunnah-v1-400.avif",
+        "width": 400,
+        "bytes": 12562
+      },
+      {
+        "url": "/images/plates/chart-ghunnah-v1-800.avif",
+        "width": 800,
+        "bytes": 30666
+      },
+      {
+        "url": "/images/plates/chart-ghunnah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 33059
+      }
+    ]
   }
 ]

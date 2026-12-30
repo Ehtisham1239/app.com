@@ -147,6 +147,9 @@ const articleTopics = {
   "iqlab-letter-and-examples": "tajweed",
   "how-many-surahs-in-the-quran": "reading",
   "sajdah-in-the-quran": "reading",
+  "madd-rules": "tajweed", // 20261230090000_madd_meem_ghunnah_guides.sql
+  "meem-sakinah-rules": "tajweed",
+  "ghunnah-letters-and-rules": "tajweed",
   "juz-amma-surahs": "hifz",
   "hafiz-meaning": "hifz",
   "ijazah-and-hafs-an-asim": "tajweed",
@@ -171,6 +174,7 @@ const countryOf = post => (post.tags || []).find(tag => COUNTRY_TAGS.has(tag));
 const SERIES = [
   ["noon-sakinah-and-tanween-rules", "izhar-letters", "idgham-letters", "iqlab-letter-and-examples", "ikhfa-letters", "tanween-in-arabic"],
   ["tajweed-rules-for-beginners", "makharij-explained-for-beginners", "heavy-letters-in-arabic", "qalqalah-letters", "common-tajweed-mistakes", "online-quran-pronunciation-lessons"],
+  ["meem-sakinah-rules", "ghunnah-letters-and-rules", "madd-rules", "tajweed-rules-for-beginners", "ikhfa-letters", "quran-stop-signs"],
   ["noorani-qaida-lessons", "arabic-harakat", "sun-and-moon-letters", "tanween-in-arabic", "how-long-to-learn-noorani-qaida", "noorani-qaida-or-quran-reading", "noorani-qaida-home-practice-checklist", "noorani-qaida-for-adults-online"],
   ["how-many-surahs-in-the-quran", "how-many-juz-in-the-quran", "juz-amma-surahs", "sajdah-in-the-quran", "quran-stop-signs"],
   ["hafiz-meaning", "juz-amma-surahs", "how-long-does-hifz-take-online", "sabaq-sabqi-manzil-explained", "is-my-child-ready-for-hifz", "memorization-techniques-for-beginners"],

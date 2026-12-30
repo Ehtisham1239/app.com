@@ -1,4 +1,4 @@
-// Questions for the quizzes in the guides to the noon rules and to the stop signs. A script copied the phrases from the guides,
+// Questions for the quizzes in the guides to the noon rules, the meem, madd and the stop signs. A script copied the phrases from the guides,
 // letter for letter, and compared each with the Quran text at its surah and ayah. The answer follows from the letter after the noon.
 // tests/article-practice.test.mjs asks the rule engine in tajweed.js the same questions.
 import { LETTERS, letterFacts } from "../makharij.js";
@@ -86,6 +86,78 @@ export const PHRASES = {
   ],
 };
 
+// The same for the guides to the meem and to madd (30 Dec 2026).
+export const MEEM_PHRASES = {
+  ikhfa: [
+    ["تَرْمِيهِم بِحِجَارَةٍ", "105:4", "ب"],
+    ["يَعْلَم بِأَنَّ", "96:14", "ب"],
+    ["كُنتُم بِهِۦ", "83:17", "ب"],
+    ["فَبَشِّرْهُم بِعَذَابٍ", "84:24", "ب"],
+    ["هُم بِٱلسَّاهِرَةِ", "79:14", "ب"],
+    ["صَاحِبُكُم بِمَجْنُونٍ", "81:22", "ب"],
+  ],
+  idgham: [
+    ["أَطْعَمَهُم مِّن", "106:4", "م"],
+    ["رَبِّهِم مِّن", "97:4", "م"],
+    ["عَلَيْهِم مُّؤْصَدَةٌ", "104:8", "م"],
+    ["وَءَامَنَهُم مِّنْ", "106:4", "م"],
+    ["أَنَّهُم مَّبْعُوثُونَ", "83:4", "م"],
+    ["قُلُوبِهِم مَّا", "83:14", "م"],
+  ],
+  izhar: [
+    ["عَلَيْهِمْ وَلَا", "1:7", "و"],
+    ["فَلَهُمْ أَجْرٌ", "95:6", "أ"],
+    ["كَيْدَهُمْ فِي", "105:2", "ف"],
+    ["أَلَمْ يَجْعَلْ", "105:2", "ي"],
+    ["عَلَيْكُمْ لَحَٰفِظِينَ", "82:10", "ل"],
+    ["أَلَمْ تَرَ", "105:1", "ت"],
+    ["هُمْ عَن", "107:5", "ع"],
+    ["فَجَعَلَهُمْ كَعَصْفٍ", "105:5", "ك"],
+    ["صَلَاتِهِمْ سَاهُونَ", "107:5", "س"],
+    ["أَلَمْ نَشْرَحْ", "94:1", "ن"],
+    ["رَأَوْهُمْ قَالُوٓاْ", "83:32", "ق"],
+    ["رَبِّهِمْ جَنَّـٰتُ", "98:8", "ج"],
+    ["عَلَيْهِمْ حَٰفِظِينَ", "83:33", "ح"],
+    ["عَلَيْهِمْ غَيْرِ", "1:7", "غ"],
+    ["عَلَيْهِمْ طَيْرًا", "105:3", "ط"],
+    ["كُنتُمْ صَٰدِقِينَ", "36:48", "ص"],
+  ],
+};
+
+export const MADD_PHRASES = {
+  natural: [
+    ["قَالَ", "2:30"],
+    ["يَقُولُ", "2:8"],
+    ["قِيلَ", "2:11"],
+    ["أُوذِينَا", "7:129"],
+    ["ءَادَمَ", "2:31"],
+  ],
+  muttasil: [
+    ["جَآءَ", "110:1"],
+    ["وَٱلسَّمَآءِ", "85:1"],
+    ["أُوْلَـٰٓئِكَ", "98:7"],
+    ["ٱلْمَلَـٰٓئِكَةُ", "97:4"],
+  ],
+  munfasil: [
+    ["إِنَّآ أَعْطَيْنَٰكَ", "108:1"],
+    ["مَآ أَعْبُدُ", "109:3"],
+    ["فِيٓ أَحْسَنِ", "95:4"],
+    ["إِنَّآ أَنزَلْنَٰهُ", "97:1"],
+    ["يَـٰٓأَيُّهَا", "109:1"],
+    ["مَالَهُۥٓ أَخْلَدَهُۥ", "104:3"],
+  ],
+  lazim: [
+    ["ٱلضَّآلِّينَ", "1:7"],
+    ["ٱلْحَآقَّةُ", "69:1"],
+    ["ٱلطَّآمَّةُ", "79:34"],
+    ["ٱلصَّآخَّةُ", "80:33"],
+    ["لَضَآلُّونَ", "83:32"],
+    ["تَحَـٰٓضُّونَ", "89:18"],
+    ["ضَآلًّا", "93:7"],
+    ["ءَآمِّينَ", "5:2"],
+  ],
+};
+
 export const RULES = [
   { key: "izhar", label: "Izhar", hint: "the noon is clear" },
   { key: "idgham", label: "Idgham", hint: "it merges" },
@@ -139,6 +211,26 @@ function noonRound(random) {
   })), random);
 }
 
+const MEEM_RULES = {
+  izhar: { label: "Izhar", hint: "say it clearly", why: "Izhar: you close the lips and go on at once, without a hum." },
+  ikhfa: { label: "Ikhfa", hint: "hide it in a hum", why: "Ikhfa: the lips touch lightly and you hum for two counts." },
+  idgham: { label: "Idgham", hint: "join the two", why: "Idgham: the two become one doubled meem with a hum of two counts." },
+};
+const MADD_RULES = {
+  natural: { label: "Natural madd", hint: "two counts", why: "No hamza and no sukoon follows the long vowel, so it keeps two counts." },
+  muttasil: { label: "Madd muttasil", hint: "joined, four or five", why: "The hamza follows in the same word: four or five counts." },
+  munfasil: { label: "Madd munfasil", hint: "separate, four or five", why: "The hamza begins the next word: four or five counts." },
+  lazim: { label: "Madd lazim", hint: "always six", why: "A doubled letter follows in the same word: six counts, always." },
+};
+/** Ten questions from one guide: so many of each rule, and a wrong answer is explained on the spot. */
+function guideRound(random, rules, phrases, share, href, before = () => "") {
+  const options = Object.entries(rules).map(([key, { label, hint }]) => ({ key, label, hint }));
+  return shuffle(Object.entries(share).flatMap(([rule, count]) => shuffle(phrases[rule], random).slice(0, count).map((phrase) => ({
+    show: phrase[0], verse: phrase[1], options, answer: rule, why: before(phrase) + rules[rule].why, href,
+  }))), random);
+}
+const nextLetter = ([, , letter]) => `The next letter is ${LETTERS.find((entry) => entry.letter === plain(letter)).name}. `;
+
 function signRound(random) {
   const alone = shuffle(SIGNS.filter(([, verse]) => !verse), random).slice(0, 4), printed = shuffle(SIGNS.filter(([, verse]) => verse), random);
   // Four different signs from the page: half of the phrases carry the jeem.
@@ -151,5 +243,7 @@ function signRound(random) {
 
 export const QUIZZES = {
   noon: { task: "What happens to the noon or the tanween in these words? Read them together and stop at the end.", round: (seed) => noonRound(dice(seed)) },
+  meem: { task: "What do you do with the meem that has no vowel? Read the words together and stop at the end.", round: (seed) => guideRound(dice(seed), MEEM_RULES, MEEM_PHRASES, { izhar: 4, ikhfa: 3, idgham: 3 }, "/blog/meem-sakinah-rules", nextLetter) },
+  madd: { task: "Which madd is the longest vowel in these words? Read on after them, without a stop.", round: (seed) => guideRound(dice(seed), MADD_RULES, MADD_PHRASES, { natural: 2, muttasil: 2, munfasil: 3, lazim: 3 }, "/blog/madd-rules") },
   signs: { task: "What does this sign tell you?", taskInPlace: "What does the small sign above these words tell you?", round: (seed) => signRound(dice(seed)) },
 };

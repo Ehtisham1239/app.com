@@ -41,7 +41,7 @@ export function Quiz({ set, path }) {
         <p className="mt-1 leading-relaxed text-ink">{question.verse && quiz.taskInPlace ? quiz.taskInPlace : quiz.task}</p>
         <p className="mt-3 text-center"><Phrase show={question.show} verse={question.verse} className="text-[2.1rem] leading-[2.4] sm:text-[2.5rem]" /></p>
       </div>
-      <div role="group" aria-label="Answers" className="mt-3 grid grid-cols-2 gap-2 sm:gap-3">
+      <div role="group" aria-label="Answers" className={clsx("mt-3 grid gap-2 sm:gap-3", question.options.length === 3 ? "sm:grid-cols-3" : "grid-cols-2")}>
         {question.options.map(({ key, label, hint }) => {
           const isRight = answer && key === question.answer, isWrong = answer === key && !isRight;
           return (
