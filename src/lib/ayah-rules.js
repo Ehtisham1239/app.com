@@ -14,15 +14,15 @@ export const AYAH_RULES = {
   iqlab: { name: "Iqlab", does: "Read the noon as an m, with a hum", href: "/blog/iqlab-letter-and-examples", colour: "nasal" },
   "idgham-hum": { name: "Idgham with ghunnah", does: "Let the noon go over into the next letter, with a hum", href: "/blog/idgham-letters", colour: "nasal" },
   idgham: { name: "Idgham without ghunnah", does: "Leave the noon out and double the lam or ra", href: "/blog/idgham-letters", colour: "merged" },
-  "meem-ikhfa": { name: "Ikhfa of the meem", does: "Close the lips lightly and hum before the ba", href: "/blog/tajweed-rules-for-beginners#section-2-meem-sakinah", colour: "nasal" },
-  "meem-idgham": { name: "Idgham of the meem", does: "Join two meems into one and hum", href: "/blog/tajweed-rules-for-beginners#section-2-meem-sakinah", colour: "nasal" },
-  ghunnah: { name: "Ghunnah", does: "Hold the doubled noon or meem for two counts", href: "/blog/tajweed-rules-for-beginners#section-4-ghunnah", colour: "nasal" },
+  "meem-ikhfa": { name: "Ikhfa of the meem", does: "Close the lips lightly and hum before the ba", href: "/blog/meem-sakinah-rules", colour: "nasal" },
+  "meem-idgham": { name: "Idgham of the meem", does: "Join two meems into one and hum", href: "/blog/meem-sakinah-rules", colour: "nasal" },
+  ghunnah: { name: "Ghunnah", does: "Hold the doubled noon or meem for two counts", href: "/blog/ghunnah-letters-and-rules", colour: "nasal" },
   qalqalah: { name: "Qalqalah", does: "Let the letter echo", href: "/blog/qalqalah-letters", colour: "echo" },
-  "madd-muttasil": { name: "Madd muttasil", does: "Stretch four or five counts: a hamza follows in the same word", href: "/blog/tajweed-rules-for-beginners#section-5-the-natural-madd", colour: "stretch" },
-  "madd-munfasil": { name: "Madd munfasil", does: "Stretch four or five counts: the next word begins with a hamza", href: "/blog/tajweed-rules-for-beginners#section-5-the-natural-madd", colour: "stretch" },
-  "madd-lazim": { name: "Madd lazim", does: "Stretch six counts: a doubled letter or a sukoon follows", href: "/blog/tajweed-rules-for-beginners#section-5-the-natural-madd", colour: "stretch" },
-  "madd-arid": { name: "Madd at a stop", does: "Stretch two, four or six counts because you stop here", href: "/blog/tajweed-rules-for-beginners#section-5-the-natural-madd", colour: "stretch" },
-  "madd-leen": { name: "Leen at a stop", does: "Glide on ay or aw for two, four or six counts because you stop here", href: "/blog/tajweed-rules-for-beginners#section-5-the-natural-madd", colour: "stretch" },
+  "madd-muttasil": { name: "Madd muttasil", does: "Stretch four or five counts: a hamza follows in the same word", href: "/blog/madd-rules", colour: "stretch" },
+  "madd-munfasil": { name: "Madd munfasil", does: "Stretch four or five counts: the next word begins with a hamza", href: "/blog/madd-rules", colour: "stretch" },
+  "madd-lazim": { name: "Madd lazim", does: "Stretch six counts: a doubled letter or a sukoon follows", href: "/blog/madd-rules", colour: "stretch" },
+  "madd-arid": { name: "Madd at a stop", does: "Stretch two, four or six counts because you stop here", href: "/blog/madd-rules", colour: "stretch" },
+  "madd-leen": { name: "Leen at a stop", does: "Glide on ay or aw for two, four or six counts because you stop here", href: "/blog/madd-rules", colour: "stretch" },
 };
 
 function wordsOf(list) {
@@ -50,7 +50,7 @@ export function rulesOf(text) {
   // The doubled meem or noon of an idgham is the same hum, so it is not counted twice.
   const hummed = new Set(found.filter(({ rule }) => rule === "idgham-hum" || rule === "meem-idgham").map(({ at }) => at));
   for (const hit of tajweed(text, "ghunnah").hits) {
-    const before = [...hummed].some((at) => { const next = list.findIndex((c, i) => i > at && c.letter && !(list[at].marks && c.letter === "ا" && !c.marks)); return next === hit.index; });
+    const before = [...hummed].some((at) => { const next = list.findIndex((c, i) => i > at && c.letter && !(list[at].marks && /[اى]/.test(c.letter) && !/[^\u06d6-\u06db\u0652]/.test(c.marks))); return next === hit.index; });
     if (!before) add("ghunnah", hit.index);
   }
   for (const hit of tajweed(text, "echo").hits) add("qalqalah", hit.index);

@@ -10,13 +10,14 @@ sources:
   - code: scripts/check-tajweed-colours.mjs
   - code: supabase/migrations/20261225180000_tajweed_guide_corrections.sql
   - code: supabase/migrations/20261228150000_quran_reading_guides.sql
+  - code: supabase/migrations/20261230090000_madd_meem_ghunnah_guides.sql
 verified_at: bf923d9
 ---
 
 # Colours in the Tajweed guides
 
-Nine guides colour the letters of their Quran examples by rule: qalqalah, ikhfa, izhar, idgham, iqlab, noon sakinah, heavy letters,
-stop signs and the beginners' guide. Nothing is stored in the CMS. The page works the colours out from the vowel signs each time it is built,
+Twelve guides colour the letters of their Quran examples by rule: qalqalah, ikhfa, izhar, idgham, iqlab, noon sakinah, heavy letters,
+stop signs, the meem, ghunnah, madd and the beginners' guide. Nothing is stored in the CMS. The page works the colours out from the vowel signs each time it is built,
 so an editor writes plain Arabic and gets them.
 
 `src/lib/tajweed.js` finds the rule at work in a word. It follows Hafs by the route of ash-Shatibiyyah, joins one word to the
@@ -55,6 +56,13 @@ Heavy and light ra and the lam of Allah are not in that annotation; they were re
 
 > ⚠️ A few words have two accepted readings when you stop on them (89:4, 54:16). The script picks one, so do not use them as
 > examples without a note.
+
+The guide to madd uses a topic of its own, `madd`. It reddens the one vowel an example is about: the vowel a hamza or a doubled letter makes longer, or
+the small waw of "his", or the alif of a double fathah at a stop, or the vowel before the last letter. An example with nothing of the kind shows all its long
+vowels. Choose examples with one point each; `ءَامَنُواْ` would show two.
+
+> ⚠️ The reading at a stop (`rulesOf`, `latin`) needs the Uthmani sukoon U+06E1. The articles write the ordinary U+0652, which means "silent" in that text.
+> Replace it before you ask for the rule at a stop, as `tests/tajweed-guides-2026-12-30.test.mjs` does.
 
 A whole ayah is coloured by `colourAyah`, which leaves out what needs no attention: a clear meem and a long vowel of two counts.
 

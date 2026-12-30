@@ -50,8 +50,9 @@ The footer has a column "Free guides" with six articles that learners look up mo
 new Muslims and those who want a female teacher (`FREE_GUIDES` and `LEARNERS` in `src/components/site/footer.jsx`).
 It is in the code because it stands on every page; the menus above it come from the CMS.
 
-The box beside an article has two links of its topic and, since 28 December 2026, a third: articles on Tajweed, the Qaida, Hifz and Arabic
-lead to `/glossary`, those for adults, beginners and new Muslims to `/quran-study` (`more` in `src/lib/article-resources.js`). The two
+The box beside an article has two links of its topic and, since 28 December 2026, a third: articles on the Qaida and on Arabic lead to
+`/glossary`, those on Tajweed and Hifz to `/surahs` (30 December), those for adults, beginners and new Muslims to `/quran-study` (`more` in
+`src/lib/article-resources.js`). The two
 pages had one and two pages leading to them before.
 
 Trial links on location pages carry `lesson_timezone` only when the visitor picked a lesson date. The form works the zone

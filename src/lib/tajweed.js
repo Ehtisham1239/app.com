@@ -118,16 +118,33 @@ const LONG = {
 };
 
 /**
+ * The vowel that an example in the guide to madd is about: the one a hamza or a doubled letter makes longer, or the vowel of
+ * "his" and "him", or the one that a stop makes long. Null when every long vowel in the example is an ordinary one.
+ */
+function vowelInQuestion(list) {
+  const longer = list.flatMap((c, i) => (maddOf(list, i) ? [i] : []));
+  if (longer.length) return longer;
+  const last = list.findLastIndex((c) => c.letter), end = list[last], before = list[last - 1];
+  const his = list.flatMap((c, i) => (i < last && /[\u06e5\u06e6]/.test(c.marks) ? [i] : []));
+  if (his.length) return his;
+  if (/[اى]/.test(end.letter) && !end.vowel && /[\u064b\u0657\u08f0]/.test(before?.marks)) return [last]; // afwājan, which ends in ā
+  const soft = /[وي]/.test(before?.letter) && FATHAH.test(list[last - 2]?.marks), long = LONG[before?.letter]?.(list[last - 2] ?? { marks: "" }) && !SUKOON.test(before.marks);
+  return end.vowel && before && !before.vowel && (soft || long) ? [last - 1] : null;
+}
+
+/**
  * Marks the letters a rule touches. Each topic is one of
- * "noon", "ikhfa", "meem", "hum", "ghunnah", "echo", "heavy", "stretch", "long", "stop"; where two meet, the first one named wins.
- * "hum" is "meem" without the meems that stay clear, and "long" marks only the vowels held for more than two counts.
+ * "noon", "ikhfa", "meem", "hum", "ghunnah", "echo", "heavy", "stretch", "long", "madd", "stop"; where two meet, the first one named wins.
+ * "hum" is "meem" without the meems that stay clear, "long" marks only the vowels held for more than two counts, and "madd" marks the
+ * one vowel that an example is about.
  * Returns [{ text, rule, joined }]; the texts join back to the input, and `joined` says that the first letter is
  * written joined to the one before it.
  */
 export function tajweed(text, ...topics) {
   if (topics.length > 1) return combine(text, topics);
-  const [topic] = topics;
-  const list = lettersOf(text), rule = new Array(list.length).fill(null), hits = [];
+  const list = lettersOf(text), aboutMadd = topics[0] === "madd" && list.some((c) => c.letter && c.marks);
+  const inQuestion = aboutMadd ? vowelInQuestion(list) : null, topic = aboutMadd && !inQuestion ? "stretch" : topics[0];
+  const rule = new Array(list.length).fill(null), hits = [];
   const mark = (name, ...at) => { for (const i of at) rule[i] ??= name; };
   const hit = (name, i, next) => { hits.push({ rule: name, index: i, next }); };
   const spelled = list.filter((c) => c.letter), bare = spelled.every((c) => !c.marks);
@@ -179,6 +196,7 @@ export function tajweed(text, ...topics) {
   });
 
   if (topic === "heavy" && !bare) markLamOfAllah(list, mark);
+  for (const i of inQuestion ?? []) mark("stretch", ...(list[i].letter === "ا" && list[i - 1]?.letter === "ل" ? [i - 1] : []), i); // lam and alif are one shape
 
   const parts = [];
   list.forEach((c, i) => {

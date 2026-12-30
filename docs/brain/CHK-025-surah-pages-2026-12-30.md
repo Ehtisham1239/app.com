@@ -28,6 +28,10 @@ content cluster of its own for Quran reading. What to write first was left to th
   to one ayah and the printed version were tried by hand.
 - 931 tests pass.
 
+**Production verified** (30 December 2026, commit `e762b48`, #565)
+- All 47 addresses answer 200 with their own title, description and canonical, one h1 and no noindex. They stand in the sitemap (298 addresses) and in `/llms.txt`.
+- Change notices were sent for them, for `/learn` and for `/quran-study` ([[change-notices]]).
+
 **Not verified:** no Tajweed teacher has read the notes. The pages claim no reviewer.
 
 **Next action:** guides of their own for the madd, the meem at rest and the ghunnah, to which the rule names on these pages then lead. After 28 days

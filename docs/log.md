@@ -88,3 +88,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-29: [[location-pages]] (the first lines under a title keep its promise), [[site-look]] (the clocks plate on the US trial page) and [[rich-tables]] (a word in a table stays whole) updated
 
 - 2026-12-30: new page [[surah-pages]] (45 surahs and passages with transliteration, meaning and counted Tajweed rules); [[tajweed-colours]] (the madd) and [[lesson-plates]] (pictures of surahs) updated; new checkpoint `docs/brain/CHK-025`
+
+- 2026-12-30: [[tajweed-colours]] (the topic `madd`), [[article-practice]] (quizzes on the meem and on madd) and [[public-links]] (third link of the Tajweed and Hifz articles) updated; new checkpoint `docs/brain/CHK-026`, release evidence in `CHK-025`

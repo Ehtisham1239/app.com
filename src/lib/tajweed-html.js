@@ -39,6 +39,12 @@ const GUIDES = {
   "iqlab-letter-and-examples": { topic: "noon", key: `${shade("nasal", "green")} marks the noon or tanween that you read as an m, and the ba after it.` },
   "heavy-letters-in-arabic": { topic: "heavy", key: `${shade("heavy", "navy")} letters are heavy and ${shade("light", "gold")} marks a ra or a lam that is light in that word.` },
   "quran-stop-signs": { topic: "stop", key: `${shade("stop", "gold")} marks a stop sign, or the letter that carries one.` },
+  "madd-rules": { topic: "madd", key: `${shade("stretch", "red")} marks the long vowel that the example is about.` },
+  "meem-sakinah-rules": { topic: "meem", key: `${shade("nasal", "green")} marks a hum on the lips and the letter that causes it, ${shade("clear", "gold")} marks a meem you say clearly.` },
+  "ghunnah-letters-and-rules": {
+    topic: ["noon", "meem", "ghunnah"],
+    key: `${shade("nasal", "green")} is a hum of two counts, ${shade("clear", "gold")} is a noon or meem you say clearly and ${shade("merged", "grey")} is a noon that is not heard.`,
+  },
   "tajweed-rules-for-beginners": {
     // Each section teaches one rule, so its examples show that rule alone.
     topic: (heading) => ({ noon: "noon", meem: "meem", qalqalah: "echo", ghunnah: "ghunnah", madd: "stretch" })[heading.match(/noon|meem|qalqalah|ghunnah|madd/i)?.[0].toLowerCase()],
@@ -67,8 +73,8 @@ export function colourTajweed(html, slug) {
   if (!guide) return html;
   const [intro, ...sections] = html.split(/(?=<h2\b)/);
   const colour = (section) => {
-    const topic = typeof guide.topic === "string" ? guide.topic : guide.topic(section.match(/^<h2\b[^>]*>(.*?)<\/h2>/s)?.[1] ?? "");
-    return topic ? section.replace(/(<span lang="ar"[^>]*>)([^<]+)(<\/span>)/g, (_, open, text, close) => open + colourWord(text, topic) + close) : section;
+    const topic = typeof guide.topic === "function" ? guide.topic(section.match(/^<h2\b[^>]*>(.*?)<\/h2>/s)?.[1] ?? "") : guide.topic;
+    return topic ? section.replace(/(<span lang="ar"[^>]*>)([^<]+)(<\/span>)/g, (_, open, text, close) => open + colourWord(text, ...[topic].flat()) + close) : section;
   };
   return [colour(intro), `<p class="tajweed-key">In the Arabic examples, ${guide.key}</p>`, ...sections.map(colour)].join("");
 }

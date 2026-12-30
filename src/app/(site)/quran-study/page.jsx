@@ -30,6 +30,8 @@ const PRACTICE = [
   ["Surahs with transliteration: cover the Latin letters and read", "/surahs"],
   ["Makharij chart: tap a letter, see where it is formed", "/blog/makharij-explained-for-beginners#find-a-letter"],
   ["Quiz: which noon rule is it? Ten words from the Quran", "/blog/noon-sakinah-and-tanween-rules#test-yourself"],
+  ["Quiz: is the meem clear, hidden or joined?", "/blog/meem-sakinah-rules#test-yourself"],
+  ["Quiz: which madd is it, and how long?", "/blog/madd-rules#test-yourself"],
   ["Quiz: what do the stop signs tell you?", "/blog/quran-stop-signs#test-yourself"],
   ["Find the 15 ikhfa letters", "/blog/ikhfa-letters#test-yourself"],
   ["Find the six izhar letters", "/blog/izhar-letters#test-yourself"],

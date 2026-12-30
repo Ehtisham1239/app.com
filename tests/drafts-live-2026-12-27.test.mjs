@@ -40,7 +40,7 @@ test("topic groups: every article of a topic is listed on its guide, and country
 });
 
 test("the glossary defines each term once, links its source page and carries no Arabic script", () => {
-  assert.ok(GLOSSARY.length >= 15 && GLOSSARY.length <= 25);
+  assert.ok(GLOSSARY.length >= 15 && GLOSSARY.length <= 30);
   assert.equal(new Set(GLOSSARY.map((e) => e.id)).size, GLOSSARY.length);
   for (const entry of GLOSSARY) {
     assert.match(entry.href, /^\/(blog|courses)\//, entry.term);

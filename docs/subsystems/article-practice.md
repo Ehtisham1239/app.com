@@ -17,7 +17,7 @@ verified_at: 9ca58ff
 
 # Tests, quizzes and calculators inside the guides
 
-Thirteen guides let the reader do something: tap the letters of a rule, name the rule in ten words from the Quran, say what a stop sign
+Fifteen guides let the reader do something: tap the letters of a rule, name the rule in ten words from the Quran, say what a stop sign
 means, find the juz of a page or a surah, work out how long reading or Hifz takes at their own pace, or check where to begin. A search result can give an answer
 away. It cannot give the reader a test, so the search titles of these guides name the test.
 
@@ -25,6 +25,8 @@ away. It cannot give the reader a test, so the search titles of these guides nam
 | --- | --- | --- |
 | `ikhfa-letters`, `izhar-letters`, `idgham-letters`, `qalqalah-letters`, `heavy-letters-in-arabic`, `sun-and-moon-letters` | find the letters | `#test-yourself` |
 | `noon-sakinah-and-tanween-rules`, `iqlab-letter-and-examples` | ten words, which rule is it | `#test-yourself` |
+| `meem-sakinah-rules` | ten words: clear, hidden or joined | `#test-yourself` |
+| `madd-rules` | ten words: natural, muttasil, munfasil or lazim | `#test-yourself` |
 | `quran-stop-signs` | eight signs | `#test-yourself` |
 | `how-many-juz-in-the-quran` | juz finder | `#find-your-juz` |
 | `how-long-does-it-take-to-read-the-quran` | reading-time calculator | `#your-own-time` |
@@ -59,6 +61,8 @@ line in both.
 
 - Never type a word of the Quran into `quiz.js`. Take it from a guide with a script. `tests/article-practice.test.mjs` compares every word
   with the guide, mark for mark, and asks the rule engine of [[tajweed-colours]] the same question.
+- An explanation must be true for every phrase of its rule. "Stop before the hamza and two counts are left" is wrong for the *hu* of "his", which
+  has no long vowel at a stop, so the quiz on madd does not say it.
 - A quiz phrase holds one noon or tanween with a letter after it, and no second one. A tanween at the very end does not count, because the
   reader stops there; the question says so.
 - Each answer comes at once with its reason, and a wrong one links to the guide of that rule. There is no time limit, nothing is stored

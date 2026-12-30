@@ -6,7 +6,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { ARTICLE_PRACTICE } from "../src/lib/practice/index.js";
 import { LETTER_TESTS, TEST_LETTERS, letterAnswer } from "../src/lib/practice/letters.js";
-import { PHRASES, QUIZZES, RULES, SIGNS, SIGN_MEANINGS } from "../src/lib/practice/quiz.js";
+import { MADD_PHRASES, MEEM_PHRASES, PHRASES, QUIZZES, RULES, SIGNS, SIGN_MEANINGS } from "../src/lib/practice/quiz.js";
+import { rulesOf } from "../src/lib/ayah-rules.js";
 import { SURAHS, pagePlace, surahPlace } from "../src/lib/practice/juz-finder.js";
 import { duration, readingTime } from "../src/lib/practice/reading-time.js";
 import { GOALS, PACES, hifzTime, juzWords, revisionADay, span } from "../src/lib/practice/hifz-time.js";
@@ -23,7 +24,7 @@ const titleRows = (sql) => [...sql.matchAll(/\('([a-z-]+)', '([^']+)', '([^']+)'
 const GROUPS = { ikhfa: 15, izhar: 6, idgham: 6, qalqalah: 5, heavy: 7, sun: 14 };
 
 test("every tool belongs to a published guide and has a place, a heading and a link of its own", () => {
-  assert.equal(Object.keys(ARTICLE_PRACTICE).length, 13);
+  assert.equal(Object.keys(ARTICLE_PRACTICE).length, 15);
   const wrapper = read("src/components/site/article-practice.jsx"), practicePage = read("src/app/(site)/quran-study/page.jsx");
   for (const [slug, { tool, set, id, title, invite, before }] of Object.entries(ARTICLE_PRACTICE)) {
     assert.ok(guides.includes(`'${slug}'`), slug); assert.ok(Number.isInteger(before) && before >= 0 && before <= 6, slug);
@@ -66,6 +67,31 @@ test("the quiz phrases are the guides' own, and the rule engine gives the same a
       assert.equal(expected, rule, text); assert.equal(hits[0].rule, noonRule(letter), text);
     }
   }
+});
+
+// 30 Dec 2026: the guides to the meem and to madd have a quiz as well.
+test("the quizzes on the meem and on madd ask what their guides teach, and the rule engine agrees", () => {
+  const guide = read("supabase/migrations/20261230090000_madd_meem_ghunnah_guides.sql"), stands = (text, verse) => assert.ok(guide.includes(`${text}</span> (${verse})`), `${text} ${verse} as in the guide`);
+  for (const [rule, phrases] of Object.entries(MEEM_PHRASES)) {
+    assert.ok(phrases.length >= 6, rule);
+    for (const [text, verse, letter] of phrases) {
+      stands(text, verse); const { hits } = tajweed(text, "meem"); assert.equal(hits.length, 1, `${text} asks one thing`); assert.equal(hits[0].next.letter, letter, text);
+      assert.equal(rule, letter === "ب" ? "ikhfa" : letter === "م" ? "idgham" : "izhar", text); assert.equal(hits[0].rule, rule === "izhar" ? "clear" : "nasal", text);
+    }
+  }
+  for (const [rule, phrases] of Object.entries(MADD_PHRASES)) {
+    assert.ok(phrases.length >= 4, rule);
+    for (const [text, verse] of phrases) {
+      stands(text, verse); const kinds = rulesOf(text).map((entry) => entry.rule).filter((name) => /^madd-(muttasil|munfasil|lazim)$/.test(name));
+      assert.deepEqual(kinds, rule === "natural" ? [] : [`madd-${rule}`], text);
+      assert.ok(tajweed(text, "madd").some((part) => part.rule === "stretch"), text);
+    }
+  }
+  for (const [set, answers] of [["meem", 3], ["madd", 4]]) for (const seed of [1, 2, 99]) {
+    const round = QUIZZES[set].round(seed); assert.equal(round.length, 10); assert.equal(new Set(round.map(({ show }) => show)).size, 10, set); assert.equal(new Set(round.map(({ answer }) => answer)).size, answers);
+    for (const { answer, options, why, href } of round) { assert.equal(options.length, answers); assert.ok(options.some(({ key }) => key === answer)); assert.ok(why && !/undefined/.test(why)); assert.ok(guide.includes(`'${href.slice(6)}'`)); }
+  }
+  assert.deepEqual(QUIZZES.madd.round(1), QUIZZES.madd.round(1)); assert.notDeepEqual(QUIZZES.madd.round(2), QUIZZES.madd.round(1));
 });
 
 test("a round has ten questions from all four rules, starts the same for everybody and changes afterwards", () => {
@@ -116,7 +142,8 @@ test("the calculator gives the numbers of the article's own tables", () => {
 
 test("the search title of each guide promises the tool, and a title changed by staff stays", async () => {
   const rows = [...titleRows(TITLES), ...titleRows(MORE)];
-  assert.deepEqual(rows.map(({ slug }) => slug).sort(), Object.keys(ARTICLE_PRACTICE).sort());
+  // The guides to the meem and to madd were written with their quiz (30 Dec 2026); their titles are checked with the guides.
+  assert.deepEqual(rows.map(({ slug }) => slug).sort(), Object.keys(ARTICLE_PRACTICE).filter((slug) => !["madd-rules", "meem-sakinah-rules"].includes(slug)).sort());
   for (const { slug, before, title, description } of rows) {
     assert.ok(guides.includes(`'${before}'`), `${slug}: the title before`); assert.match(title, /Test|Quiz|Finder|Calculator|Check/, slug); assert.ok(title.length <= 60, title); assert.ok(description.length >= 110 && description.length <= 160, slug); assert.doesNotMatch(description, FORM_LETTER);
   }
