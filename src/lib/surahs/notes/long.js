@@ -1,0 +1,143 @@
+// Al-Fatihah and the longer surahs. How a note is written: ../index.js.
+export const LONG = [
+  {
+    slug: "al-fatiha", key: "1", name: "Al-Fatihah", popular: "Surah Fatiha", arabic: "الفاتحة", meaning: "The Opening",
+    description: "Alhamdu lillahi rabbil aalameen: Surah Al-Fatihah in Arabic with Tajweed colours, transliteration and English meaning, and the sounds teachers correct most.",
+    intro: "Seven ayahs that you say in every prayer. The noon rules hardly come up here. What counts are clean letters, 14 doubled ones and the right lengths.",
+    plain: "It praises Allah as the Lord of all worlds, full of mercy, who rules on the Day of Judgement. Then the reader speaks: we worship only You, and we ask only You for help. The end is the request itself, to be guided on the straight path.",
+    listen: [
+      ["The ḥ", "[[2:1]], [[1:3]] and [[1:4]] have a ح. It comes from the middle of the throat with a strong breath and no voice. A soft h there makes another word."],
+      ["ʿAyn, six times", "It stands in [[2:4]], [[5:2]], [[5:4]], [[7:3]] and [[7:4]], which comes twice. It is a letter with a sound of its own, not a pause and not an a."],
+      ["Fourteen doubled letters", "Press on each of them for a moment. In [[5:1]] it is the ya. Without the doubling the word means something else."],
+      ["The ḍ", "[[7:6]] and [[7:9]]: the side of the tongue lies against the upper back teeth. It is neither a d nor a ẓ."],
+      ["The last word", "The ā in [[7:9]] takes six counts, the longest sound of the surah, and a doubled l follows at once."],
+    ],
+    learn: [
+      "Stop after every ayah. That gives you seven breaths and time to hear each ending.",
+      "The seventh ayah is longer than the first two together. Take it in two breaths at first: stop after the first [[7:4]] and go on from [[7:5]].",
+      "Record yourself once a week and listen for one letter only, ʿayn this week and ḥ the next.",
+    ],
+    faqs: [
+      ["Why is Surah Al-Fatihah so important?", "The Prophet ﷺ called it the greatest surah of the Quran (Sahih al-Bukhari 5006), and he said that there is no prayer for the one who does not recite it (Sahih Muslim 394)."],
+      ["Which Tajweed rules are in Surah Al-Fatihah?", "Few, for a surah everybody learns first. The noon in [[7:3]] is said clearly (izhar), the ā in [[7:9]] is stretched for six counts (madd lazim), and every ayah ends in a long vowel that you may hold for two, four or six counts. The rest is about the letters themselves."],
+      ["Is the bismillah an ayah of Al-Fatihah?", "In the count of Kufa, which most printed copies follow, it is the first of the seven. Some other counts begin with [[2:1]] and make two ayahs of the last one. The words are the same."],
+      ["Is Amin part of the surah?", "No. It is said after the surah and stands in no copy of the Quran."],
+    ],
+  },
+  {
+    slug: "al-kahf", key: "18", name: "Al-Kahf", popular: "Surah Kahf", arabic: "الكهف", meaning: "The Cave",
+    description: "Surah Al-Kahf in Arabic with Tajweed colours, transliteration and English meaning: all 110 ayahs, the four stories marked, and a way to prepare it for Friday.",
+    intro: "110 ayahs on twelve pages, and every one of them ends in ā. Many families read it on Friday. Here you can prepare it a page at a time.",
+    plain: "Four stories carry this surah: the young men who slept in the cave, the owner of two gardens, Musa and the man who knew something he did not, and Dhul-Qarnayn, who built the barrier. Between them it comes back to one thought: wealth, knowledge and power are lent to us for a time, and good deeds are what lasts.",
+    listen: [
+      ["One ending, 110 times", "At every stop you say a plain ā of two counts. The two strokes on the page are not said as an n: [[1:11]] is ʿiwajā."],
+      ["The short silence after ayah 1", "Over [[1:11]] stands a small س. If you read on into ayah 2, stop the sound for a moment without taking a breath. It is one of the four places where Hafs does this."],
+      ["Ikhfa and echoes", "107 hidden noons and 91 echoes, when you stop at every pause sign. Take one page and mark only these two."],
+      ["Words to practise alone", "[[16:2]], [[19:34]], [[51:2]] and [[77:22]]. Say each one three times before you read its ayah."],
+      ["Two verbs that look the same", "[[97:2]] and [[97:6]] stand in one ayah. The second has a t that the first has lost."],
+    ],
+    learn: [
+      "Read two pages a day from Sunday to Friday. By Friday you have met every line once, and you read a text you know.",
+      "The stories begin in ayahs 9, 32, 60 and 83. Learn these four openings first, and you always know where you are.",
+      "If you want to learn some of it by heart, begin with the first ten ayahs.",
+    ],
+    faqs: [
+      ["What does the hadith say about the first ten ayahs?", "Whoever learns the first ten ayahs of Surah Al-Kahf by heart is protected from the Dajjal (Sahih Muslim 809)."],
+      ["Why is Surah Al-Kahf read on Friday?", "Because of reports that speak of a light for whoever reads it on that day. Al-Hakim and al-Bayhaqi collected them, and scholars have not all graded them the same."],
+      ["How long does it take to read Surah Al-Kahf?", "It fills twelve pages. At two minutes a page that is 24 minutes, at three minutes 36."],
+      ["How many ayahs are in Surah Al-Kahf?", "{{length}}"],
+    ],
+  },
+  {
+    slug: "yaseen", key: "36", name: "Ya-Sin", popular: "Surah Yaseen", arabic: "يس", meaning: "Ya Sin, two letters",
+    description: "Surah Yaseen in Arabic with Tajweed colours, transliteration and English meaning: all 83 ayahs, the pause in ayah 52 and a six-week plan for its six pages.",
+    intro: "83 ayahs on six pages. Every rule is coloured in the text, and a tick shows its name, so you can open the page you are working on and check one line.",
+    plain: "It tells of a town that turned three messengers away, and of the one man who came running to stand by them. Then it points to signs that everyone can see: dead land that turns green, the sun, the moon, the ships. It ends with the question who will bring old bones back to life, and answers: He who made them the first time.",
+    listen: [
+      ["The two letters at the start", "[[1:1]] is read by the names of its letters: yā with two counts, sīn with six."],
+      ["Ikhfa", "63 hidden noons, when you stop at every pause sign. If you want to master one thing in this surah, take this one."],
+      ["The ends of the ayahs", "55 of the 83 end in ūn, 16 in īn and 12 in īm. Choose one length for the long vowel and keep it from the first ayah to the last."],
+      ["The short silence in ayah 52", "After [[52:6]] stands a small س. Stop the sound for a moment without taking a breath, then go on with [[52:7]]. It is one of the four places where Hafs does this."],
+      ["Words to take slowly", "[[10:3]], [[18:8]], [[33:4]] and [[49:8]]. Say each one three times on its own before you read its ayah."],
+    ],
+    learn: [
+      "Read before you memorise. One page a week from page 440 to 445 of the Madinah print makes six weeks.",
+      "Ayahs 29 and 53 begin with the same seven words, and 33, 37 and 41 with the same two. Mark the word where they part.",
+      "If you know it by heart from listening, read it once from this page with your finger on the line. Small mistakes that came in by ear show up there.",
+    ],
+    faqs: [
+      ["How many ayahs are in Surah Yaseen?", "83. It begins in juz 22, and from ayah 28 on it belongs to juz 23."],
+      ["Is Yaseen the heart of the Quran?", "The report that calls it so stands in Jami at-Tirmidhi (2887), and its chain is graded weak."],
+      ["Is it Yaseen, Yasin or Ya-Sin?", "All three stand for the same two Arabic letters, ya and seen. The s is followed by a long ī, so sīn, not sin."],
+      ["Do I have to stop at every ayah?", "Stopping at the end of an ayah is always possible, and beginners should use every one. The pause signs inside the longer ayahs show where else you may breathe."],
+    ],
+  },
+  {
+    slug: "ar-rahman", key: "55", name: "Ar-Rahman", popular: "Surah Rahman", arabic: "الرحمن", meaning: "The Most Merciful",
+    description: "Surah Ar-Rahman in Arabic with Tajweed colours, transliteration and English meaning: 78 ayahs, and the one line that comes back 31 times.",
+    intro: "78 ayahs and 351 words. One ayah comes back 31 times, so with a single line you know 31 of the 78.",
+    plain: "The Most Merciful taught the Quran, created people and taught them to speak. The surah counts what He has given on land and at sea, and after almost every gift it asks jinn and people the same question: which of your Lord’s favours will you deny? Then everything on earth passes away, and it ends in the gardens of those who feared to stand before their Lord.",
+    listen: [
+      ["The line that returns", "[[13:1-4]]. Press on the y in [[13:1]], and hold the ā in [[13:2]] for four or five counts, the same every time."],
+      ["Five stretches of six", "The ā before a doubled letter in [[15:2]], [[39:8]], [[56:9]], [[64:1]] and [[74:6]]. These are the longest sounds of the surah."],
+      ["63 stops on ān", "The long ā at the stop may have two, four or six counts. Choose one, or the refrain sounds different every time."],
+      ["An ayah of one word", "[[64:1]] has a light echo on the d, a clear h, a six-count ā and a doubled m."],
+    ],
+    learn: [
+      "Learn the refrain first. That leaves 47 ayahs.",
+      "Write the first word of the ayah that follows each refrain on a card. The order of these cards is what people lose, not the ayahs.",
+      "There are two pairs of gardens, from ayah 46 and from ayah 62. The first pair has flowing springs, [[50:3]], the second gushing ones, [[66:3]].",
+    ],
+    faqs: [
+      ["How many times does the refrain come in Surah Ar-Rahman?", "31 times, first in ayah 13 and last in ayah 77."],
+      ["Who is asked in the refrain?", "Jinn and people. The word [[13:3]] means the Lord of you both, and ayah 33 names the two."],
+      ["How many ayahs are in Surah Ar-Rahman?", "{{length}}"],
+    ],
+  },
+  {
+    slug: "al-waqiah", key: "56", name: "Al-Waqiʿah", popular: "Surah Waqiah", arabic: "الواقعة", meaning: "The Event",
+    description: "Surah Al-Waqiah in Arabic with Tajweed colours, transliteration and English meaning: 96 short ayahs in six parts, and what is known about the hadith on poverty.",
+    intro: "96 ayahs and 379 words. Short lines, three groups of people, and four questions that begin alike.",
+    plain: "When the Event comes, people will be in three groups: the foremost, those on the right and those on the left, and the surah says what waits for each. Then it asks about things we take for granted: the drop we came from, the seed, the water, the fire. Did you make them, or did We? At the end, by the bed of someone who is dying, the three groups come back.",
+    listen: [
+      ["Two noon rules, 70 times", "37 hidden noons and 33 that go over into the next letter with a hum. Ayah 18 has three of the second kind in five words."],
+      ["Two stretches of six", "[[51:4]] and [[92:6]]: the ā before the doubled l."],
+      ["ẓ and ḍ", "[[30:1]] has a ẓ, with the tongue at the edge of the front teeth. [[28:3]] and [[29:2]] have a ḍ, from the side of the tongue. The three ayahs stand together, so compare them."],
+      ["The first word of the four questions", "[[58:1]]. The hamza in the middle has a vowel, so it is a-fa-ra-ʾay-tum."],
+    ],
+    learn: [
+      "Go by the parts: 1 to 10, the foremost from 11 to 26, those on the right from 27 to 40, those on the left from 41 to 56, the questions from 57 to 74, and the end from 75.",
+      "The four questions are in ayahs 58, 63, 68 and 71: the drop, the seed, the water, the fire.",
+      "Ayahs 13 and 39 are the same, and what follows is not: few of the later people in 14, many in 40. Ayahs 74 and 96 are the same too.",
+    ],
+    faqs: [
+      ["Does reading Surah Al-Waqiah every night keep poverty away?", "There is a well-known report that says so. Al-Bayhaqi collected it, and hadith scholars have graded it weak."],
+      ["How many ayahs are in Surah Al-Waqiʿah?", "{{length}}"],
+      ["Which Tajweed rules come most often in it?", "The two noon rules with a hum: ikhfa 37 times and idgham 33 times. Then the doubled noon or meem that you hold, 25 times."],
+    ],
+  },
+  {
+    slug: "al-mulk", key: "67", name: "Al-Mulk", popular: "Surah Mulk", arabic: "الملك", meaning: "Sovereignty",
+    description: "Tabarakal ladhi biyadihil mulk: Surah Al-Mulk in Arabic with Tajweed colours, transliteration and English meaning, and the r at the end of 21 ayahs.",
+    intro: "30 ayahs on pages 562 to 564 of the Madinah print. Every rule is coloured in the text and named under its ayah.",
+    plain: "Everything is in the hand of Allah, who made death and life to see who acts best. The surah asks you to look at the sky and search for a flaw. It warns those who laughed at the warning, and it closes with a question: if your water sank into the ground, who would bring you flowing water?",
+    listen: [
+      ["The r at the end", "The first 21 ayahs all end in r. After ī it is light, as in [[1:9]]. After ū it is heavy, as in [[2:11]]. Thirteen are light and eight are heavy."],
+      ["Ikhfa", "27 hidden noons, four of them in ayah 9 alone. Hum for two counts each time and don’t let the tongue touch the roof of the mouth."],
+      ["One word with three things in it", "[[4:5]]: a hidden noon, a heavy qaf, and an echo on the last letter."],
+      ["A noon that stays clear", "In [[5:4]] a ya follows the noon, and still you say it clearly, because both stand in one word."],
+      ["The only six counts", "The ā in [[19:6]] is stretched for six, because a doubled f follows."],
+    ],
+    learn: [
+      "Take one page at a time, and read it from the book until nothing makes you stop before you begin to learn it by heart.",
+      "Ayahs 16 and 17 begin almost alike, and so do 20 and 21. Learn them as pairs, and mark where they part: [[16:6]] and [[17:7]], [[20:7]] and [[21:4]].",
+      "Six of the last eight ayahs begin with [[23:1]]: 23, 24, 26, 28, 29 and 30. Write the second and third word of each on a card, and you will not jump from one to another.",
+    ],
+    faqs: [
+      ["Is there a hadith about Surah Al-Mulk?", "Yes. A surah of thirty ayahs pleads for the one who reads it until he is forgiven, and it is this one (Jami at-Tirmidhi 2891, graded hasan)."],
+      ["How many ayahs are in Surah Al-Mulk?", "30. It is the first surah of juz 29 and fills pages 562 to 564 of the Madinah print."],
+      ["How long does it take to learn it by heart?", "With one ayah a day on five days a week, six weeks. Keep the other two days for what you already know."],
+      ["Which Tajweed rule comes most often in it?", "Among the noon rules it is ikhfa, 27 times. You also stop on a long vowel at the end of all 30 ayahs, so the length you choose there is heard more than anything else."],
+    ],
+  },
+];

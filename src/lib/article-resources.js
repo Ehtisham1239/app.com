@@ -9,11 +9,13 @@ export const PRACTICE_GUIDES = {
 // to an existing course, guide or practical article with a different purpose.
 // 28 Dec 2026: "more" is a third link. The glossary and the practice page had one or two pages leading to them.
 const GLOSSARY = ["Words you meet in lessons, explained", "/glossary"], PRACTICE = ["Practice at home between lessons", "/quran-study"];
+// 30 Dec 2026: the pages of the surahs show the rules at work and are what somebody memorises from.
+const SURAHS = ["Surahs with every rule in colour, transliteration and meaning", "/surahs"];
 const topics = {
   parents: { label: "For parents", guide: ["Online Quran classes for kids: a guide for parents", "/learn/quran-for-kids"], course: ["The Noorani Qaida course", "/courses/noorani-qaida"] },
   reading: { label: "Where to begin", guide: ["Which course should you start with?", "/learn"], course: ["All Quran courses", "/courses"], more: PRACTICE },
-  tajweed: { label: "Tajweed lessons", guide: ["Online Tajweed classes", "/courses/tajweed"], course: ["Quran reading with a teacher", "/courses/quran-nazara"], more: GLOSSARY },
-  hifz: { label: "Memorising with a teacher", guide: ["The Hifz course", "/courses/hifz-quran"], course: ["Ask us about Hifz", "/contact"], more: GLOSSARY },
+  tajweed: { label: "Tajweed lessons", guide: ["Online Tajweed classes", "/courses/tajweed"], course: ["Quran reading with a teacher", "/courses/quran-nazara"], more: SURAHS },
+  hifz: { label: "Memorising with a teacher", guide: ["The Hifz course", "/courses/hifz-quran"], course: ["Ask us about Hifz", "/contact"], more: SURAHS },
   adults: { label: "For adult learners", guide: ["Online Quran classes for adults: where you begin", "/learn/quran-for-adults"], course: ["All Quran courses", "/courses"], more: PRACTICE },
   qaida: { label: "Learning to read", guide: ["The Noorani Qaida course", "/courses/noorani-qaida"], course: ["Quran reading with a teacher", "/courses/quran-nazara"], more: GLOSSARY },
   understanding: { label: "Meaning and Arabic", guide: ["Quran translation and Tafseer", "/courses/quran-translation"], course: ["The Arabic course", "/courses/arabic-language"], more: GLOSSARY },

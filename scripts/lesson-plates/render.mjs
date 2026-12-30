@@ -9,6 +9,18 @@ if (!out) { console.error("Usage: node scripts/lesson-plates/render.mjs OUTDIR [
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
 
+// Runs in the page: makes the letters of a [data-fit] box as large as the box allows, starting from the size it names.
+function fit() {
+  for (const box of document.querySelectorAll("[data-fit]")) {
+    let size = Number(box.dataset.fit);
+    const text = box.firstElementChild, tooLarge = () => box.scrollHeight > box.clientHeight || text.scrollWidth > box.clientWidth;
+    for (text.style.fontSize = `${size}px`; tooLarge() && size > 24; text.style.fontSize = `${size}px`) size -= 1;
+  }
+  // The border is a tile of 50 pixels, so a plate that grows with its text ends on a whole tile.
+  const plate = document.querySelector(".plate");
+  if (plate.style.height === "auto") plate.style.height = `${Math.ceil(plate.scrollHeight / 50) * 50}px`;
+}
+
 // Runs in the page: places each note beside its letters and draws a pen line between them.
 function draw(notes) {
   const plate = document.querySelector(".plate"), box = plate.getBoundingClientRect();
@@ -30,14 +42,15 @@ function draw(notes) {
   return { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, box: [box.width, box.height] };
 }
 
-for (const [name, { html, notes = [], width = 1200, height = 800, css = "" }] of Object.entries(PLATES)) {
+for (const [name, { html, notes = [], width = 1200, height = 800, css = "", grow = false }] of Object.entries(PLATES)) {
   if (only.length && !only.includes(name)) continue;
   const page = await browser.newPage({ viewport: { width, height } });
-  await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>${CSS}${css}</style><style>:root{--w:${width}px;--h:${height}px}</style><body>${html}</body></html>`);
+  await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><style>${CSS}${css}</style><style>:root{--w:${width}px;--h:${grow ? "auto" : `${height}px`}}</style><body>${html}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(fit);
   const size = await page.evaluate(draw, notes);
-  if (size.width > width || size.height > height) console.warn(`${name}: drawn larger than its plate`, size);
-  await page.screenshot({ path: `${out}/${name}.png` });
+  if (size.width > width || (!grow && size.height > height)) console.warn(`${name}: drawn larger than its plate`, size);
+  await page.screenshot({ path: `${out}/${name}.png`, fullPage: grow });
   await page.close();
 }
 await browser.close();

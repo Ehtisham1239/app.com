@@ -730,6 +730,14 @@ main input:not([type="checkbox"]):not([type="radio"]), main select, main textare
    page and covers the full Uthmani set; the small display subset lacks letters such as zay, so the
    footer verse used to pull the complete 109 KB Amiri face on every page (19 Nov 2026). */
 .quran-text { font-family: var(--font-amiri-quran), var(--font-arabic); }
+/* Surah pages (30 Dec 2026): the ticks above the text show and hide the lines under each ayah, without any script. */
+.surah-view .surah-easy, .surah-view:has([name="show-easy"]:checked) .surah-exact, .surah-view:has([name="show-latin"]:not(:checked)) .surah-latin,
+.surah-view:has([name="show-meaning"]:not(:checked)) .surah-meaning, .surah-view:has([name="show-rules"]:not(:checked)) .surah-rules { display: none; }
+.surah-view:has([name="show-easy"]:checked):has([name="show-latin"]:checked) .surah-easy { display: block; }
+/* A long surah has a hundred ayahs: the browser draws the ones near the screen and leaves the rest until they are reached.
+   A link to one ayah needs the true height of all the ayahs above it, so then the whole text is drawn at once. */
+@media screen { .surah-view ol:not(:has(:target)) > li { content-visibility: auto; contain-intrinsic-size: auto 17rem; } }
+@media print { .surah-view li { break-inside: avoid; } }
 .ayah-band { --font-quran: var(--font-amiri-quran), var(--font-arabic); position: relative; isolation: isolate; overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 26rem;
   background: radial-gradient(90% 120% at 50% 0%, var(--color-leaf-100) 0%, var(--color-leaf-50) 55%, var(--color-gold-50) 100%); color: var(--color-mushaf-900); border-block: 1px solid var(--color-leaf-100); padding-block: clamp(2.75rem, 6vw, 4.5rem); }
 .ayah-band::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35; pointer-events: none;

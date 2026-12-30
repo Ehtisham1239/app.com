@@ -293,7 +293,7 @@ test("every page hero carries a sourced verse that fits the page (19 Nov 2026)",
   assert.equal(heroAyahFor("/free-trial").ref, "20:25–26");
   assert.equal(heroAyahFor("/locations/france/paris"), heroAyahFor("/locations/france/paris"), "stable per path");
   const chrome = readFileSync(new URL("../src/components/site/chrome.jsx", import.meta.url), "utf8");
-  assert.equal((chrome.match(/<HeroAyah path=\{path \|\| title\} \/>/g) || []).length, 2, "both hero variants");
+  assert.equal((chrome.match(/<HeroAyah path=\{path \|\| title\}(?: verse=\{verse\})? \/>/g) || []).length, 2, "both hero variants");
   const hero = readFileSync(new URL("../src/components/site/hero-ayah.jsx", import.meta.url), "utf8");
   assert.doesNotMatch(hero, /"use client"/);
   assert.match(hero, /aria-hidden="true">\{ayah\.ar\}/);

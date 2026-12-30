@@ -85,7 +85,7 @@ function heroPageSchema({ path, title, intro, datePublished, dateModified, pageT
   return { "@context": "https://schema.org", "@type": pageType, "@id": `${SITE_URL}${path}#webpage`, url: `${SITE_URL}${path}`, name: title, description: intro, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB", ...(mainEntity ? { mainEntity: { "@id": mainEntity } } : {}), ...(datePublished ? { datePublished } : {}), ...(dateModified ? { dateModified } : {}) };
 }
 
-export function PageHero({ eyebrow, title, intro, children, arabic, visual, path, art, imageOverride, board = false, modified, published, visualOnMobile = true, pageType, mainEntity }) {
+export function PageHero({ eyebrow, title, intro, children, arabic, visual, path, art, imageOverride, board = false, modified, published, visualOnMobile = true, pageType, mainEntity, verse }) {
   const dateModified = modifiedIso(modified);
   const datePublished = modifiedIso(published);
   if (board) {
@@ -106,7 +106,7 @@ export function PageHero({ eyebrow, title, intro, children, arabic, visual, path
           </div>
           {intro && <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-ink-soft">{intro}</p>}
           {children}
-          <HeroAyah path={path || title} />
+          <HeroAyah path={path || title} verse={verse} />
         </div>
         <div data-hero-visual className={`inner-hero-visual min-w-0 overflow-hidden${visualOnMobile ? "" : " max-lg:hidden"}`}>{visual || <ContentImage src={image.src} alt={image.alt} priority wideOnly={!visualOnMobile} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}</div>
       </div>

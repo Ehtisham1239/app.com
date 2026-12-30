@@ -27,6 +27,7 @@ const resources = [
 ];
 
 const PRACTICE = [
+  ["Surahs with transliteration: cover the Latin letters and read", "/surahs"],
   ["Makharij chart: tap a letter, see where it is formed", "/blog/makharij-explained-for-beginners#find-a-letter"],
   ["Quiz: which noon rule is it? Ten words from the Quran", "/blog/noon-sakinah-and-tanween-rules#test-yourself"],
   ["Quiz: what do the stop signs tell you?", "/blog/quran-stop-signs#test-yourself"],

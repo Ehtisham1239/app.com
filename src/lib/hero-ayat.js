@@ -18,7 +18,7 @@ export const HERO_AYAT = {
 // Pages get a verse that fits them; everything else gets a stable verse from its path.
 const BY_PREFIX = [
   [/^\/(ramadan-2027|blog\/ramadan)/, "ramadan"],
-  [/^\/(courses\/hifz|blog\/(how-long-does-hifz|is-my-child-ready-for-hifz|hifz-|sabaq|memorization|online-hifz))/, "hifz"],
+  [/^\/(surahs|courses\/hifz|blog\/(how-long-does-hifz|is-my-child-ready-for-hifz|hifz-|sabaq|memorization|online-hifz))/, "hifz"],
   [/^\/(courses\/(tajweed|quran-nazara|noorani)|blog\/(tajweed|makharij|common-tajweed|importance-of-reciting))/, "recite"],
   [/^\/(free-trial|contact|trial-video)/, "ask"],
   [/^\/(courses\/quran-translation|blog\/(online-tafseer|quran-translation|arabic-for))/, "reflect"],

@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/config";
 import { LEARNING_GUIDES } from "@/lib/learning-guides";
 import { INDEXED_MARKETS, getLocation, locationPath } from "@/lib/locations";
 import { MARKET_GUIDES } from "@/lib/market-guides";
+import { LAST_TEN_PATH, SURAHS, SURAHS_PATH, surahPath } from "@/lib/surahs";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -46,6 +47,7 @@ export async function GET() {
     "- [Teachers](/teachers): public teacher profiles. Families can ask for a female teacher; Admissions confirms the language and who is available.",
     "- [About the college](/about)",
     "- [When is Ramadan 2027?](/ramadan-2027): expected dates for a first fast on 8 or 9 February, who decides them in the USA, Canada, the UK, Australia and the UAE, the evenings of the last ten nights, iftar times in ten cities, and a 30-day calendar with the juz of each day.",
+    `- [Quran transliteration with meaning and Tajweed](${SURAHS_PATH}): ${SURAHS.length} pages. Each gives a surah or passage in Arabic, in Latin letters as it is read aloud, and in English (Marmaduke Pickthall, 1930), with the Tajweed rules named under every ayah and counted in a table. Among them: ${SURAHS.filter(({ slug }) => ["al-fatiha", "ayatul-kursi", "yaseen", "al-mulk", "al-kahf", "ar-rahman"].includes(slug)).map((surah) => `[${surah.name}](${surahPath(surah)})`).join(", ")} and [the last ten surahs](${LAST_TEN_PATH}).`,
     "- [Free Quran practice tools](/quran-study): tests for the letters of ikhfa, izhar, idgham and qalqalah, for heavy letters and sun letters, quizzes on the four noon rules and the stop signs, a juz finder for any page or surah, and calculators for reading time and Hifz.",
     "- [Which Quran course should I start with?](/courses#check-your-level): five short things to read aloud; the first one that does not go well shows whether to begin with Noorani Qaida, Quran reading with Tajweed, Hifz or translation.",
     "- [Free printable Quran trackers](/free-quran-learning-resources): 30-day Ramadan tracker, weekly Hifz tracker, Noorani Qaida log and Makharij pairs, free for non-commercial teaching.",

@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 
-export function ArticleTools({ url, title }) {
+/** `noun` is what the buttons call the page: an article, a lesson, a page. */
+export function ArticleTools({ url, title, noun = "article" }) {
   const [status, setStatus] = useState("");
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(url);
-      setStatus("Article link copied.");
+      setStatus("Link copied.");
     } catch {
-      setStatus("Use the address bar to copy this article’s link.");
+      setStatus("Use the address bar to copy the link.");
     }
   }
   const articleUrl = encodeURIComponent(url);
@@ -21,10 +22,10 @@ export function ArticleTools({ url, title }) {
   ];
   return <div data-article-tools className="mt-6 border-t border-line pt-5">
     <div className="flex flex-wrap gap-2">
-      <button type="button" className="btn btn-outline btn-sm" onClick={copyLink}>Copy article link</button>
+      <button type="button" className="btn btn-outline btn-sm" onClick={copyLink}>Copy {noun} link</button>
       <button type="button" className="btn btn-outline btn-sm" onClick={() => window.print()}>Print or save PDF</button>
     </div>
-    <nav aria-label="Share this article" className="mt-3 flex flex-wrap gap-2">
+    <nav aria-label={`Share this ${noun}`} className="mt-3 flex flex-wrap gap-2">
       {shares.map(([name, href]) => (
         <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
           Share on {name}

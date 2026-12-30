@@ -14667,5 +14667,1704 @@
         "bytes": 28606
       }
     ]
+  },
+  {
+    "name": "plate-surah-al-fatiha",
+    "url": "/images/plates/surah-al-fatiha-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Fatihah in Arabic with Tajweed colours: red for a long stretch and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-fatiha-v1-1200.webp",
+        "width": 1200,
+        "bytes": 76652
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-fatiha-v1-800.avif",
+        "width": 800,
+        "bytes": 30396
+      },
+      {
+        "url": "/images/plates/surah-al-fatiha-v1-1200.avif",
+        "width": 1200,
+        "bytes": 39867
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-fatiha-card",
+    "url": "/images/plates/surah-al-fatiha-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2450,
+    "alt": "Surah Al-Fatihah with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-fatiha-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 145386
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-fatiha-card-v1-800.avif",
+        "width": 800,
+        "bytes": 60028
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-kahf",
+    "url": "/images/plates/surah-al-kahf-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Kahf (18:1–5) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-kahf-v1-1200.webp",
+        "width": 1200,
+        "bytes": 77686
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-kahf-v1-800.avif",
+        "width": 800,
+        "bytes": 30780
+      },
+      {
+        "url": "/images/plates/surah-al-kahf-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40637
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-yaseen",
+    "url": "/images/plates/surah-yaseen-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Ya-Sin (36:1–9) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-yaseen-v1-1200.webp",
+        "width": 1200,
+        "bytes": 81852
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-yaseen-v1-800.avif",
+        "width": 800,
+        "bytes": 31905
+      },
+      {
+        "url": "/images/plates/surah-yaseen-v1-1200.avif",
+        "width": 1200,
+        "bytes": 43377
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-ar-rahman",
+    "url": "/images/plates/surah-ar-rahman-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Ar-Rahman (55:1–15) in Arabic with Tajweed colours: green for a hum, red for a long stretch and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-ar-rahman-v1-1200.webp",
+        "width": 1200,
+        "bytes": 84938
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-ar-rahman-v1-800.avif",
+        "width": 800,
+        "bytes": 33327
+      },
+      {
+        "url": "/images/plates/surah-ar-rahman-v1-1200.avif",
+        "width": 1200,
+        "bytes": 44125
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-waqiah",
+    "url": "/images/plates/surah-al-waqiah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Waqiʿah (56:1–17) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-waqiah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 85794
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-waqiah-v1-800.avif",
+        "width": 800,
+        "bytes": 33333
+      },
+      {
+        "url": "/images/plates/surah-al-waqiah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 44823
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-mulk",
+    "url": "/images/plates/surah-al-mulk-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Mulk (67:1–4) in Arabic with Tajweed colours: green for a hum and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-mulk-v1-1200.webp",
+        "width": 1200,
+        "bytes": 77004
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-mulk-v1-800.avif",
+        "width": 800,
+        "bytes": 30417
+      },
+      {
+        "url": "/images/plates/surah-al-mulk-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40320
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-an-naba",
+    "url": "/images/plates/surah-an-naba-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah An-Naba (78:1–17) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-an-naba-v1-1200.webp",
+        "width": 1200,
+        "bytes": 83196
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-an-naba-v1-800.avif",
+        "width": 800,
+        "bytes": 32756
+      },
+      {
+        "url": "/images/plates/surah-an-naba-v1-1200.avif",
+        "width": 1200,
+        "bytes": 43468
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-an-naziat",
+    "url": "/images/plates/surah-an-naziat-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah An-Naziʿat (79:1–17) in Arabic with Tajweed colours: green for a hum, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-an-naziat-v1-1200.webp",
+        "width": 1200,
+        "bytes": 83884
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-an-naziat-v1-800.avif",
+        "width": 800,
+        "bytes": 32970
+      },
+      {
+        "url": "/images/plates/surah-an-naziat-v1-1200.avif",
+        "width": 1200,
+        "bytes": 43267
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-abasa",
+    "url": "/images/plates/surah-abasa-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah ʿAbasa (80:1–18) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-abasa-v1-1200.webp",
+        "width": 1200,
+        "bytes": 86392
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-abasa-v1-800.avif",
+        "width": 800,
+        "bytes": 33332
+      },
+      {
+        "url": "/images/plates/surah-abasa-v1-1200.avif",
+        "width": 1200,
+        "bytes": 46172
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-at-takwir",
+    "url": "/images/plates/surah-at-takwir-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah At-Takwir (81:1–18) in Arabic with Tajweed colours: green for a hum, red for a long stretch and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-at-takwir-v1-1200.webp",
+        "width": 1200,
+        "bytes": 83046
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-at-takwir-v1-800.avif",
+        "width": 800,
+        "bytes": 32504
+      },
+      {
+        "url": "/images/plates/surah-at-takwir-v1-1200.avif",
+        "width": 1200,
+        "bytes": 42693
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-infitar",
+    "url": "/images/plates/surah-al-infitar-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Infitar in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-infitar-v1-1200.webp",
+        "width": 1200,
+        "bytes": 87662
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-infitar-v1-800.avif",
+        "width": 800,
+        "bytes": 34282
+      },
+      {
+        "url": "/images/plates/surah-al-infitar-v1-1200.avif",
+        "width": 1200,
+        "bytes": 47665
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-mutaffifin",
+    "url": "/images/plates/surah-al-mutaffifin-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Mutaffifin (83:1–12) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-mutaffifin-v1-1200.webp",
+        "width": 1200,
+        "bytes": 86316
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-mutaffifin-v1-800.avif",
+        "width": 800,
+        "bytes": 33494
+      },
+      {
+        "url": "/images/plates/surah-al-mutaffifin-v1-1200.avif",
+        "width": 1200,
+        "bytes": 45983
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-inshiqaq",
+    "url": "/images/plates/surah-al-inshiqaq-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Inshiqaq (84:1–13) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-inshiqaq-v1-1200.webp",
+        "width": 1200,
+        "bytes": 85382
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-inshiqaq-v1-800.avif",
+        "width": 800,
+        "bytes": 32173
+      },
+      {
+        "url": "/images/plates/surah-al-inshiqaq-v1-1200.avif",
+        "width": 1200,
+        "bytes": 45433
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-buruj",
+    "url": "/images/plates/surah-al-buruj-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Buruj (85:1–10) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-buruj-v1-1200.webp",
+        "width": 1200,
+        "bytes": 82566
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-buruj-v1-800.avif",
+        "width": 800,
+        "bytes": 32487
+      },
+      {
+        "url": "/images/plates/surah-al-buruj-v1-1200.avif",
+        "width": 1200,
+        "bytes": 44497
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-at-tariq",
+    "url": "/images/plates/surah-at-tariq-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah At-Tariq in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-at-tariq-v1-1200.webp",
+        "width": 1200,
+        "bytes": 83726
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-at-tariq-v1-800.avif",
+        "width": 800,
+        "bytes": 32647
+      },
+      {
+        "url": "/images/plates/surah-at-tariq-v1-1200.avif",
+        "width": 1200,
+        "bytes": 43220
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-ala",
+    "url": "/images/plates/surah-al-ala-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Aʿla in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-ala-v1-1200.webp",
+        "width": 1200,
+        "bytes": 84546
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-ala-v1-800.avif",
+        "width": 800,
+        "bytes": 33021
+      },
+      {
+        "url": "/images/plates/surah-al-ala-v1-1200.avif",
+        "width": 1200,
+        "bytes": 45782
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-ghashiyah",
+    "url": "/images/plates/surah-al-ghashiyah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Ghashiyah (88:1–16) in Arabic with Tajweed colours: green for a hum, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-ghashiyah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 87680
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-ghashiyah-v1-800.avif",
+        "width": 800,
+        "bytes": 33792
+      },
+      {
+        "url": "/images/plates/surah-al-ghashiyah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 46818
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-fajr",
+    "url": "/images/plates/surah-al-fajr-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Fajr (89:1–14) in Arabic with Tajweed colours: green for a hum, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-fajr-v1-1200.webp",
+        "width": 1200,
+        "bytes": 84318
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-fajr-v1-800.avif",
+        "width": 800,
+        "bytes": 32604
+      },
+      {
+        "url": "/images/plates/surah-al-fajr-v1-1200.avif",
+        "width": 1200,
+        "bytes": 44498
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-balad",
+    "url": "/images/plates/surah-al-balad-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Balad (90:1–14) in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-balad-v1-1200.webp",
+        "width": 1200,
+        "bytes": 83244
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-balad-v1-800.avif",
+        "width": 800,
+        "bytes": 32597
+      },
+      {
+        "url": "/images/plates/surah-al-balad-v1-1200.avif",
+        "width": 1200,
+        "bytes": 44504
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-ash-shams",
+    "url": "/images/plates/surah-ash-shams-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Ash-Shams in Arabic with Tajweed colours: green for a hum, red for a long stretch and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-ash-shams-v1-1200.webp",
+        "width": 1200,
+        "bytes": 83830
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-ash-shams-v1-800.avif",
+        "width": 800,
+        "bytes": 32791
+      },
+      {
+        "url": "/images/plates/surah-ash-shams-v1-1200.avif",
+        "width": 1200,
+        "bytes": 43798
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-layl",
+    "url": "/images/plates/surah-al-layl-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Layl in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-layl-v1-1200.webp",
+        "width": 1200,
+        "bytes": 93450
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-layl-v1-800.avif",
+        "width": 800,
+        "bytes": 35723
+      },
+      {
+        "url": "/images/plates/surah-al-layl-v1-1200.avif",
+        "width": 1200,
+        "bytes": 50047
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-ad-duha",
+    "url": "/images/plates/surah-ad-duha-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Ad-Duha in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-ad-duha-v1-1200.webp",
+        "width": 1200,
+        "bytes": 77802
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-ad-duha-v1-800.avif",
+        "width": 800,
+        "bytes": 30733
+      },
+      {
+        "url": "/images/plates/surah-ad-duha-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40405
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-ad-duha-card",
+    "url": "/images/plates/surah-ad-duha-card-v1-1200.webp",
+    "width": 1200,
+    "height": 3350,
+    "alt": "Surah Ad-Duha with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-ad-duha-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 193502
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-ad-duha-card-v1-800.avif",
+        "width": 800,
+        "bytes": 80776
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-inshirah",
+    "url": "/images/plates/surah-al-inshirah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Inshirah in Arabic with Tajweed colours: green for a hum, red for a long stretch and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-inshirah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 71132
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-inshirah-v1-800.avif",
+        "width": 800,
+        "bytes": 28059
+      },
+      {
+        "url": "/images/plates/surah-al-inshirah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 36231
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-inshirah-card",
+    "url": "/images/plates/surah-al-inshirah-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2600,
+    "alt": "Surah Al-Inshirah with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-inshirah-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 138132
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-inshirah-card-v1-800.avif",
+        "width": 800,
+        "bytes": 55981
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-at-tin",
+    "url": "/images/plates/surah-at-tin-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah At-Tin in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-at-tin-v1-1200.webp",
+        "width": 1200,
+        "bytes": 79992
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-at-tin-v1-800.avif",
+        "width": 800,
+        "bytes": 31122
+      },
+      {
+        "url": "/images/plates/surah-at-tin-v1-1200.avif",
+        "width": 1200,
+        "bytes": 42088
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-at-tin-card",
+    "url": "/images/plates/surah-at-tin-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2700,
+    "alt": "Surah At-Tin with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-at-tin-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 160008
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-at-tin-card-v1-800.avif",
+        "width": 800,
+        "bytes": 64700
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-alaq",
+    "url": "/images/plates/surah-al-alaq-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-ʿAlaq in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-alaq-v1-1200.webp",
+        "width": 1200,
+        "bytes": 88600
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-alaq-v1-800.avif",
+        "width": 800,
+        "bytes": 34441
+      },
+      {
+        "url": "/images/plates/surah-al-alaq-v1-1200.avif",
+        "width": 1200,
+        "bytes": 47960
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-qadr",
+    "url": "/images/plates/surah-al-qadr-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Qadr in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-qadr-v1-1200.webp",
+        "width": 1200,
+        "bytes": 71138
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-qadr-v1-800.avif",
+        "width": 800,
+        "bytes": 28544
+      },
+      {
+        "url": "/images/plates/surah-al-qadr-v1-1200.avif",
+        "width": 1200,
+        "bytes": 36636
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-qadr-card",
+    "url": "/images/plates/surah-al-qadr-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2000,
+    "alt": "Surah Al-Qadr with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-qadr-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 129786
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-qadr-card-v1-800.avif",
+        "width": 800,
+        "bytes": 53250
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-bayyinah",
+    "url": "/images/plates/surah-al-bayyinah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Bayyinah (98:1–5) in Arabic with Tajweed colours: green for a hum, red for a long stretch and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-bayyinah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 78658
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-bayyinah-v1-800.avif",
+        "width": 800,
+        "bytes": 31145
+      },
+      {
+        "url": "/images/plates/surah-al-bayyinah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40941
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-az-zalzalah",
+    "url": "/images/plates/surah-az-zalzalah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Az-Zalzalah in Arabic with Tajweed colours: green for a hum, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-az-zalzalah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 77894
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-az-zalzalah-v1-800.avif",
+        "width": 800,
+        "bytes": 30645
+      },
+      {
+        "url": "/images/plates/surah-az-zalzalah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40882
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-az-zalzalah-card",
+    "url": "/images/plates/surah-az-zalzalah-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2600,
+    "alt": "Surah Az-Zalzalah with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-az-zalzalah-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 164054
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-az-zalzalah-card-v1-800.avif",
+        "width": 800,
+        "bytes": 67635
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-adiyat",
+    "url": "/images/plates/surah-al-adiyat-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-ʿAdiyat in Arabic with Tajweed colours: green for a hum, blue for an echo and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-adiyat-v1-1200.webp",
+        "width": 1200,
+        "bytes": 79360
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-adiyat-v1-800.avif",
+        "width": 800,
+        "bytes": 31145
+      },
+      {
+        "url": "/images/plates/surah-al-adiyat-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40870
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-adiyat-card",
+    "url": "/images/plates/surah-al-adiyat-card-v1-1200.webp",
+    "width": 1200,
+    "height": 3350,
+    "alt": "Surah Al-ʿAdiyat with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-adiyat-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 187226
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-adiyat-card-v1-800.avif",
+        "width": 800,
+        "bytes": 77927
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-qariah",
+    "url": "/images/plates/surah-al-qariah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Qariʿah in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-qariah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 79132
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-qariah-v1-800.avif",
+        "width": 800,
+        "bytes": 30982
+      },
+      {
+        "url": "/images/plates/surah-al-qariah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40809
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-qariah-card",
+    "url": "/images/plates/surah-al-qariah-card-v1-1200.webp",
+    "width": 1200,
+    "height": 3350,
+    "alt": "Surah Al-Qariʿah with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-qariah-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 180024
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-qariah-card-v1-800.avif",
+        "width": 800,
+        "bytes": 75164
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-at-takathur",
+    "url": "/images/plates/surah-at-takathur-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah At-Takathur in Arabic with Tajweed colours: green for a hum and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-at-takathur-v1-1200.webp",
+        "width": 1200,
+        "bytes": 73170
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-at-takathur-v1-800.avif",
+        "width": 800,
+        "bytes": 28899
+      },
+      {
+        "url": "/images/plates/surah-at-takathur-v1-1200.avif",
+        "width": 1200,
+        "bytes": 38325
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-at-takathur-card",
+    "url": "/images/plates/surah-at-takathur-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2600,
+    "alt": "Surah At-Takathur with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-at-takathur-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 146354
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-at-takathur-card-v1-800.avif",
+        "width": 800,
+        "bytes": 59858
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-asr",
+    "url": "/images/plates/surah-al-asr-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-ʿAsr in Arabic with Tajweed colours: green for a hum and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-asr-v1-1200.webp",
+        "width": 1200,
+        "bytes": 64390
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-asr-v1-800.avif",
+        "width": 800,
+        "bytes": 25591
+      },
+      {
+        "url": "/images/plates/surah-al-asr-v1-1200.avif",
+        "width": 1200,
+        "bytes": 32574
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-asr-card",
+    "url": "/images/plates/surah-al-asr-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1550,
+    "alt": "Surah Al-ʿAsr with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-asr-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 92732
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-asr-card-v1-800.avif",
+        "width": 800,
+        "bytes": 39213
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-humazah",
+    "url": "/images/plates/surah-al-humazah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Humazah in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-humazah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 74292
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-humazah-v1-800.avif",
+        "width": 800,
+        "bytes": 29367
+      },
+      {
+        "url": "/images/plates/surah-al-humazah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 38574
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-humazah-card",
+    "url": "/images/plates/surah-al-humazah-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2850,
+    "alt": "Surah Al-Humazah with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-humazah-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 161616
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-humazah-card-v1-800.avif",
+        "width": 800,
+        "bytes": 66246
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-fil",
+    "url": "/images/plates/surah-al-fil-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Fil in Arabic with Tajweed colours: green for a hum, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-fil-v1-1200.webp",
+        "width": 1200,
+        "bytes": 67346
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-fil-v1-800.avif",
+        "width": 800,
+        "bytes": 27886
+      },
+      {
+        "url": "/images/plates/surah-al-fil-v1-1200.avif",
+        "width": 1200,
+        "bytes": 34858
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-fil-card",
+    "url": "/images/plates/surah-al-fil-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1850,
+    "alt": "Surah Al-Fil with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-fil-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 118648
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-fil-card-v1-800.avif",
+        "width": 800,
+        "bytes": 49683
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-quraysh",
+    "url": "/images/plates/surah-quraysh-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Quraysh in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-quraysh-v1-1200.webp",
+        "width": 1200,
+        "bytes": 69292
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-quraysh-v1-800.avif",
+        "width": 800,
+        "bytes": 27754
+      },
+      {
+        "url": "/images/plates/surah-quraysh-v1-1200.avif",
+        "width": 1200,
+        "bytes": 35626
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-quraysh-card",
+    "url": "/images/plates/surah-quraysh-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "Surah Quraysh with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-quraysh-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 103148
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-quraysh-card-v1-800.avif",
+        "width": 800,
+        "bytes": 42197
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-maun",
+    "url": "/images/plates/surah-al-maun-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Maʿun in Arabic with Tajweed colours: green for a hum, red for a long stretch and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-maun-v1-1200.webp",
+        "width": 1200,
+        "bytes": 70872
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-maun-v1-800.avif",
+        "width": 800,
+        "bytes": 28000
+      },
+      {
+        "url": "/images/plates/surah-al-maun-v1-1200.avif",
+        "width": 1200,
+        "bytes": 37140
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-maun-card",
+    "url": "/images/plates/surah-al-maun-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2350,
+    "alt": "Surah Al-Maʿun with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-maun-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 132476
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-maun-card-v1-800.avif",
+        "width": 800,
+        "bytes": 54870
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-kawthar",
+    "url": "/images/plates/surah-al-kawthar-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Kawthar in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-kawthar-v1-1200.webp",
+        "width": 1200,
+        "bytes": 65190
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-kawthar-v1-800.avif",
+        "width": 800,
+        "bytes": 26419
+      },
+      {
+        "url": "/images/plates/surah-al-kawthar-v1-1200.avif",
+        "width": 1200,
+        "bytes": 32672
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-kawthar-card",
+    "url": "/images/plates/surah-al-kawthar-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1350,
+    "alt": "Surah Al-Kawthar with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-kawthar-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 80102
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-kawthar-card-v1-800.avif",
+        "width": 800,
+        "bytes": 31485
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-kafirun",
+    "url": "/images/plates/surah-al-kafirun-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Kafirun in Arabic with Tajweed colours: green for a hum, red for a long stretch and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-kafirun-v1-1200.webp",
+        "width": 1200,
+        "bytes": 71130
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-kafirun-v1-800.avif",
+        "width": 800,
+        "bytes": 28945
+      },
+      {
+        "url": "/images/plates/surah-al-kafirun-v1-1200.avif",
+        "width": 1200,
+        "bytes": 36712
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-kafirun-card",
+    "url": "/images/plates/surah-al-kafirun-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2100,
+    "alt": "Surah Al-Kafirun with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-kafirun-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 120930
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-kafirun-card-v1-800.avif",
+        "width": 800,
+        "bytes": 48419
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-an-nasr",
+    "url": "/images/plates/surah-an-nasr-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah An-Nasr in Arabic with Tajweed colours: green for a hum, red for a long stretch and blue for an echo",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-an-nasr-v1-1200.webp",
+        "width": 1200,
+        "bytes": 65136
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-an-nasr-v1-800.avif",
+        "width": 800,
+        "bytes": 26080
+      },
+      {
+        "url": "/images/plates/surah-an-nasr-v1-1200.avif",
+        "width": 1200,
+        "bytes": 33530
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-an-nasr-card",
+    "url": "/images/plates/surah-an-nasr-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1400,
+    "alt": "Surah An-Nasr with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-an-nasr-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 97310
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-an-nasr-card-v1-800.avif",
+        "width": 800,
+        "bytes": 41461
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-masad",
+    "url": "/images/plates/surah-al-masad-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Masad in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-masad-v1-1200.webp",
+        "width": 1200,
+        "bytes": 69442
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-masad-v1-800.avif",
+        "width": 800,
+        "bytes": 28303
+      },
+      {
+        "url": "/images/plates/surah-al-masad-v1-1200.avif",
+        "width": 1200,
+        "bytes": 36006
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-masad-card",
+    "url": "/images/plates/surah-al-masad-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1850,
+    "alt": "Surah Al-Masad with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-masad-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 110068
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-masad-card-v1-800.avif",
+        "width": 800,
+        "bytes": 45846
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-ikhlas",
+    "url": "/images/plates/surah-al-ikhlas-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Ikhlas in Arabic with Tajweed colours: blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-ikhlas-v1-1200.webp",
+        "width": 1200,
+        "bytes": 62808
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-ikhlas-v1-800.avif",
+        "width": 800,
+        "bytes": 24985
+      },
+      {
+        "url": "/images/plates/surah-al-ikhlas-v1-1200.avif",
+        "width": 1200,
+        "bytes": 31682
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-ikhlas-card",
+    "url": "/images/plates/surah-al-ikhlas-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1600,
+    "alt": "Surah Al-Ikhlas with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-ikhlas-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 86846
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-ikhlas-card-v1-800.avif",
+        "width": 800,
+        "bytes": 34864
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-falaq",
+    "url": "/images/plates/surah-al-falaq-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah Al-Falaq in Arabic with Tajweed colours: green for a hum, blue for an echo and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-falaq-v1-1200.webp",
+        "width": 1200,
+        "bytes": 68922
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-falaq-v1-800.avif",
+        "width": 800,
+        "bytes": 27909
+      },
+      {
+        "url": "/images/plates/surah-al-falaq-v1-1200.avif",
+        "width": 1200,
+        "bytes": 35518
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-al-falaq-card",
+    "url": "/images/plates/surah-al-falaq-card-v1-1200.webp",
+    "width": 1200,
+    "height": 1850,
+    "alt": "Surah Al-Falaq with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-al-falaq-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 108808
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-al-falaq-card-v1-800.avif",
+        "width": 800,
+        "bytes": 45522
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-an-nas",
+    "url": "/images/plates/surah-an-nas-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Surah An-Nas in Arabic with Tajweed colours: green for a hum",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-an-nas-v1-1200.webp",
+        "width": 1200,
+        "bytes": 67914
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-an-nas-v1-800.avif",
+        "width": 800,
+        "bytes": 27573
+      },
+      {
+        "url": "/images/plates/surah-an-nas-v1-1200.avif",
+        "width": 1200,
+        "bytes": 35228
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-an-nas-card",
+    "url": "/images/plates/surah-an-nas-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2100,
+    "alt": "Surah An-Nas with transliteration and English meaning under each ayah",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-an-nas-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 110418
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-an-nas-card-v1-800.avif",
+        "width": 800,
+        "bytes": 44006
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-ayatul-kursi",
+    "url": "/images/plates/surah-ayatul-kursi-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Ayat al-Kursi in Arabic with Tajweed colours: green for a hum, red for a long stretch and gold for a clear noon",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-ayatul-kursi-v1-1200.webp",
+        "width": 1200,
+        "bytes": 77548
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-ayatul-kursi-v1-800.avif",
+        "width": 800,
+        "bytes": 31029
+      },
+      {
+        "url": "/images/plates/surah-ayatul-kursi-v1-1200.avif",
+        "width": 1200,
+        "bytes": 40882
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-ayatul-kursi-card",
+    "url": "/images/plates/surah-ayatul-kursi-card-v1-1200.webp",
+    "width": 1200,
+    "height": 2950,
+    "alt": "Ayat al-Kursi with transliteration and English meaning under each part",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-ayatul-kursi-card-v1-1200.webp",
+        "width": 1200,
+        "bytes": 183212
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-ayatul-kursi-card-v1-800.avif",
+        "width": 800,
+        "bytes": 77051
+      }
+    ]
+  },
+  {
+    "name": "plate-surah-last-two-verses-of-baqarah",
+    "url": "/images/plates/surah-last-two-verses-of-baqarah-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "The last two ayahs of Surah Al-Baqarah in Arabic with Tajweed colours: green for a hum, red for a long stretch, blue for an echo, gold for a clear noon and grey for a noon that is not heard",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/surah-last-two-verses-of-baqarah-v1-1200.webp",
+        "width": 1200,
+        "bytes": 85858
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/surah-last-two-verses-of-baqarah-v1-800.avif",
+        "width": 800,
+        "bytes": 33656
+      },
+      {
+        "url": "/images/plates/surah-last-two-verses-of-baqarah-v1-1200.avif",
+        "width": 1200,
+        "bytes": 45435
+      }
+    ]
   }
 ]

@@ -16,9 +16,10 @@ test('new CMS articles receive a useful fallback without fabricated article or c
   assert.equal(relatedArticles({ slug: 'new' }, [{ slug: 'a' }, { slug: 'b' }], 1).length, 1);
 });
 
-test('articles on the rules lead to the glossary, articles for learners to practice at home (28 Dec 2026)', () => {
+test('articles on the rules and on Hifz lead to the surahs, on letters and words to the glossary, for learners to practice at home', () => {
   const hrefs = slug => articleResources({ slug }).links.map(link => link.href);
-  for (const slug of ['ikhfa-letters', 'arabic-harakat', 'hafiz-meaning', 'arabic-for-quran-readers']) assert.deepEqual([hrefs(slug).length, hrefs(slug)[2]], [3, '/glossary'], slug);
+  for (const slug of ['ikhfa-letters', 'hafiz-meaning']) assert.deepEqual([hrefs(slug).length, hrefs(slug)[2]], [3, '/surahs'], slug);
+  for (const slug of ['arabic-harakat', 'arabic-for-quran-readers']) assert.deepEqual([hrefs(slug).length, hrefs(slug)[2]], [3, '/glossary'], slug);
   for (const slug of ['returning-to-quran-study-adults', 'can-i-learn-quran-by-myself', 'quran-study-for-new-muslims']) assert.deepEqual([hrefs(slug).length, hrefs(slug)[2]], [3, '/quran-study'], slug);
   assert.equal(hrefs('choose-online-quran-classes-kids').length, 2);
 });

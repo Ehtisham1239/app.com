@@ -9,7 +9,9 @@ test('generated covers have real responsive dimensions and bounded payloads',asy
  assert.equal(new Set(manifest.map(image=>image.name)).size,manifest.length);
  assert.equal(manifest.filter(image=>image.kind === "map").length,0);
  assert.equal(manifest.filter(image=>image.replacesLegacyVisual).length,171);
- for(const image of manifest){assert.ok(image.alt.length>30);assert.equal(image.width,1200);assert.deepEqual(image.variants.map(v=>v.width),[400,800,1200]);
+ for(const image of manifest){assert.ok(image.alt.length>30);assert.equal(image.width,1200);
+  // 30 Dec 2026: the 67 pictures of the surah pages come in fewer sizes; on phones the first of them is not loaded at all.
+  assert.deepEqual(image.variants.map(v=>v.width),image.name.startsWith('plate-surah-')?[1200]:[400,800,1200]);if(image.name.startsWith('plate-surah-'))assert.deepEqual(image.avif.map(v=>v.width),image.name.endsWith('-card')?[800]:[800,1200]);
  for(const variant of [...image.variants,...(image.avif||[])]){const path=new URL(`../public${variant.url}`,import.meta.url);const m=await sharp(readFileSync(path)).metadata();assert.equal(m.width,variant.width);assert.ok(statSync(path).size<200000,`${variant.url} is too large`);}}
 });
 test('original homepage artwork stays byte-identical',()=>{
