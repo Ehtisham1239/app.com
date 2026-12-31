@@ -104,15 +104,15 @@ function RuleList({ rules }) {
   return (
     <ul className="surah-rules mt-2.5 flex flex-wrap items-baseline gap-x-6 gap-y-1">
       {shown.map(({ rule, words }, i) => (
-        <li key={i}><span className={`tj-${AYAH_RULES[rule].colour} font-semibold`}>{AYAH_RULES[rule].name}</span> <Arabic className="whitespace-nowrap text-[1.45rem] leading-[1.9] text-ink">{words}</Arabic></li>
+        <li key={i}><span className={`tj-${AYAH_RULES[rule].colour} font-semibold`}>{AYAH_RULES[rule].name}</span> <Arabic className="surah-rule-word">{words}</Arabic></li>
       ))}
     </ul>
   );
 }
 
-const Line = ({ html }) => <p className="text-right"><Arabic html={html} className="text-[1.95rem] leading-[2.25] text-ink sm:text-[2.4rem]" /></p>;
+const Line = ({ html }) => <p className="text-right"><Arabic html={html} className="surah-arabic-line" /></p>;
 function Reading({ children }) {
-  const line = "surah-latin mt-1 text-[1.12rem] leading-relaxed text-ink";
+  const line = "surah-latin";
   return <><p lang="ar-Latn" className={`${line} surah-exact`}>{children}</p><p lang="ar-Latn" className={`${line} surah-easy`}>{easy(children)}</p></>;
 }
 

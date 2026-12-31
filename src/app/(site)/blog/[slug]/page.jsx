@@ -14,8 +14,8 @@ import { LETTER_FINDER } from "@/lib/makharij";
 import { articleDates, articleAuthor, authorPath, blogPosting } from "@/lib/blog-seo";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
-import { CtaBand } from "@/components/site/sections";
-import { ALL_POSTS_LIMIT, getPlans, getPost, getPosts, getPublishedSlugs, getSettings } from "@/lib/site-data";
+import { CtaBand, TeacherCard } from "@/components/site/sections";
+import { ALL_POSTS_LIMIT, getPlans, getPost, getPosts, getPublishedSlugs, getSettings, getTeachers } from "@/lib/site-data";
 import { cleanHtml } from "@/lib/sanitize";
 import { linkSources } from "@/lib/source-links";
 import { colourTajweed, markArabic } from "@/lib/tajweed-html";
@@ -60,7 +60,13 @@ export default async function PostPage({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) notFound();
-  const [posts, settings, quick] = await Promise.all([getPosts(ALL_POSTS_LIMIT), getSettings(), articleNeedsAnswer(post.slug) ? Promise.all([getPlans(), getUsdRates()]).then(([plans, fx]) => articleAnswer(post.slug, { plans, fx })) : articleAnswer(post.slug)]);
+  const [posts, settings, quick, teachers] = await Promise.all([
+    getPosts(ALL_POSTS_LIMIT),
+    getSettings(),
+    articleNeedsAnswer(post.slug) ? Promise.all([getPlans(), getUsdRates()]).then(([plans, fx]) => articleAnswer(post.slug, { plans, fx })) : articleAnswer(post.slug),
+    post.category === "Teachers" ? getTeachers() : [],
+  ]);
+  const profiles = teachers.filter((teacher) => teacher.photo_url && (!post.slug.includes("female") || teacher.gender === "female")).slice(0, 2);
   const more = relatedArticles(post, posts);
   const resources = articleResources(post);
   const isAustraliaGuide = ["quran-lessons-australia-time-zones", "quran-teacher-online-in-australia"].includes(post.slug);
@@ -109,6 +115,13 @@ export default async function PostPage({ params }) {
           {practiceAt > 0 && <><div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(0, practiceAt) }} /><ArticlePractice practice={practice} path={`/blog/${post.slug}`} /></>}
           {finderAt > 0 && <><div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(0, finderAt) }} /><ArticleLetterFinder /></>}
           <div className="prose-oqc long-article-copy" dangerouslySetInnerHTML={{ __html: html.slice(Math.max(finderAt, practiceAt, 0)) }} />
+          {profiles.length > 0 && <section className="mt-10" aria-labelledby="article-teachers">
+            <h2 id="article-teachers" className="text-2xl">Meet the teachers</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {profiles.map((teacher) => <TeacherCard key={teacher.id} teacher={teacher} />)}
+            </div>
+            <Link href="/teachers" className="mt-3 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline">See all teacher profiles</Link>
+          </section>}
           {post.tags?.length > 0 && (
             <ul className="mt-10 flex flex-wrap gap-2">
               {post.tags.map((t) => (
@@ -140,7 +153,8 @@ export default async function PostPage({ params }) {
                   {resources.links.map(link => <Link key={link.href} href={link.href} className="article-resource">{link.label}</Link>)}
                 </>
               )}
-              <Link href={trialHref} className="btn btn-primary mt-3 w-full">Register for free</Link>
+              {!isAustraliaGuide && !resources.links.some(({ href }) => href.split(/[?#]/)[0] === "/pricing") && <Link href="/pricing" className="article-resource">Compare Quran class fees</Link>}
+              <Link href={trialHref} className="btn btn-primary mt-3 w-full">Book a free Quran trial lesson</Link>
             </div>
           </aside>
         </div>

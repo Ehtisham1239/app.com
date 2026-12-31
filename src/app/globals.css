@@ -731,6 +731,9 @@ main input:not([type="checkbox"]):not([type="radio"]), main select, main textare
    footer verse used to pull the complete 109 KB Amiri face on every page (19 Nov 2026). */
 .quran-text { font-family: var(--font-amiri-quran), var(--font-arabic); }
 /* Surah pages (30 Dec 2026): the ticks above the text show and hide the lines under each ayah, without any script. */
+.surah-rule-word { @apply whitespace-nowrap text-[1.45rem] leading-[1.9] text-ink; }
+.surah-arabic-line { @apply text-[1.95rem] leading-[2.25] text-ink sm:text-[2.4rem]; }
+.surah-latin { @apply mt-1 text-[1.12rem] leading-relaxed text-ink; }
 .surah-view .surah-easy, .surah-view:has([name="show-easy"]:checked) .surah-exact, .surah-view:has([name="show-latin"]:not(:checked)) .surah-latin,
 .surah-view:has([name="show-meaning"]:not(:checked)) .surah-meaning, .surah-view:has([name="show-rules"]:not(:checked)) .surah-rules { display: none; }
 .surah-view:has([name="show-easy"]:checked):has([name="show-latin"]:checked) .surah-easy { display: block; }

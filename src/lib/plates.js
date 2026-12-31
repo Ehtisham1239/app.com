@@ -1,6 +1,9 @@
 // The lesson plates that stand in for a picture anywhere on the site, and what each one shows.
 // They are drawn by scripts/lesson-plates; tests/covers.test.mjs keeps this list equal to the picture manifest.
+import { ARTICLE_CARDS, cardAlt } from "./article-cards.js";
+
 const PLATES = {
+  ...Object.fromEntries(Object.entries(ARTICLE_CARDS).map(([slug, card]) => ["lesson-" + slug, cardAlt(card)])),
   "fatihah-page": "Surah Al-Fatihah on a page with Tajweed colours: red for long vowels, navy for heavy letters and gold for a clear noon",
   "tajweed-line": "The words min sharri ma khalaq (Quran 113:2) with a teacher's notes: hide the noon, a heavy kha and an echo on the qaf",
   "hifz-lines": "The first ayah of Surah Al-Kawthar written three times with one more word missing each time, then a blank line to say from memory",
