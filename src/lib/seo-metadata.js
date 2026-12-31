@@ -30,7 +30,7 @@ export function fitTitle(seoTitle, plainTitle) {
 export function contentMetadata(record, { path, title, description, type = "website", locale = "en_GB", languages }) {
   const canonical = canonicalUrl(record.canonical_url, path, SITE_URL);
   const displayTitle = record.seo_title || title || record.title;
-  const cover = publicImageUrl(record.cover_url || heroArt(path).src);
+  const cover = publicImageUrl(record.cover_url || heroArt(path, title || record.title || displayTitle).src);
   const coverAsset = publicImages.find(item => `${SITE_URL}${item.url}` === cover);
   const coverAlt = coverAsset?.replacesLegacyVisual ? coverAsset.alt : (record.cover_alt || coverAsset?.alt || displayTitle);
   return {

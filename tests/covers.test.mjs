@@ -42,6 +42,14 @@ test("an article's plate follows its subject", () => {
   for (const post of seed.posts) assert.ok(PLATE_NAMES.includes(plate(post.slug)), post.slug);
 });
 
+test("editing the title changes the automatic cover for the same page address", () => {
+  const post = { slug: "lesson-guide" };
+  assert.equal(plateOf(contentVisual({ ...post, title: "How much do Quran lessons cost?" })), "fees-list");
+  assert.ok(["hifz-lines", "juz-amma"].includes(plateOf(contentVisual({ ...post, title: "A plan to memorise the Quran" }))));
+  const upload = { ...post, cover_url: "/uploads/my-cover.webp", cover_alt: "A teacher at a desk" };
+  assert.equal(contentVisual({ ...upload, title: "How much do Quran lessons cost?" }).src, upload.cover_url);
+});
+
 test("courses, guides and countries have a plate, policies have none", () => {
   for (const course of seed.courses) assert.ok(PLATE_NAMES.includes(plateOf(courseVisual({ slug: course.slug }))), course.slug);
   assert.equal(plateOf(courseVisual({ slug: "gcse-maths", category: "academic" })), "school-board");
