@@ -2,7 +2,7 @@
 title: Tracking and lead conversions (GTM, GA4, Google Ads)
 type: subsystem
 created: 2026-12-04
-updated: 2026-12-25
+updated: 2026-12-31
 sources:
   - code: src/lib/analytics.js
   - code: src/lib/conversion-events.js
@@ -23,7 +23,7 @@ verified_at: 9711dd3
 
 Since 7 Dec 2026 there is no Google cookie banner: GA4 measures every visitor cookielessly
 (`COOKIELESS_GOOGLE_ANALYTICS` in `public/assets/google-consent.js`); ad storage, user data and
-personalization stay denied. The container starts when the page is idle, on the live host only. One container, `GTM-W7CMZS53`, plus the
+personalization stay denied. On the website the container starts at the first tap, click, key or scroll, or 5 s after load (`whenEngaged`, owner, 31 December 2026: at idle it cost ~400 ms of a phone's main thread in the first seconds); the static US pages start it when the page is idle. On the live host only. One container, `GTM-W7CMZS53`, plus the
 Ads tag. The website uses `createAnalyticsController` (`src/lib/analytics.js`); the two US static
 pages repeat the same rules inline.
 

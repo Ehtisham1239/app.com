@@ -114,14 +114,30 @@ function addResponsiveTableRegions(html) {
 // Text pasted into the editor often carries the space beside a link inside it, or an underline tag around its words.
 // Both show as an underline that runs past the words, so the space moves outside and the extra tag goes.
 // A link with nothing in it is dropped: keyboard and screen-reader users would land on an empty stop.
-function tidyLinks(html) {
+// A link to one of our pages whose words are only an address of the site gets that page's title (see link-titles.js).
+const escapeText = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function titleForAddressText(open, words, titles) {
+  if (!titles?.size) return null;
+  const href = open.match(/\shref="([^"]*)"/)?.[1]?.replace(/&amp;/g, "&");
+  if (!href || !href.startsWith("/")) return null;
+  const shown = words.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+  const shownPath = ownSite.test(shown) ? shown.replace(ownSite, "") || "/" : shown;
+  const path = href.split(/[?#]/)[0];
+  // Only when the words are the address itself (with or without https://www…), never when an editor wrote words.
+  if (!/^(?:https?:\/\/|\/)/i.test(shown) || shownPath.split(/[?#]/)[0].replace(/\/+$/, "") !== path.replace(/\/+$/, "")) return null;
+  const title = titles.get(path);
+  return title ? escapeText(title) : null;
+}
+
+function tidyLinks(html, titles) {
   return html.replace(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g, (_, open, inner) => {
     const [, before, words, after] = inner.replace(/<\/?u>/g, "").match(/^((?:\s|&nbsp;)*)([\s\S]*?)((?:\s|&nbsp;)*)$/);
-    return words ? `${before}${open}${words}</a>${after}` : before;
+    return words ? `${before}${open}${titleForAddressText(open, words, titles) ?? words}</a>${after}` : before;
   });
 }
 
-export function cleanHtml(html = "") {
-  const safeHtml = tidyLinks(sanitizeHtml(html || "", options));
+/** Clean CMS HTML for the public site. `titles` (from getLinkTitles) names links whose text is only an address. */
+export function cleanHtml(html = "", { titles } = {}) {
+  const safeHtml = tidyLinks(sanitizeHtml(html || "", options), titles);
   return addResponsiveTableRegions(restoreLegacyParagraphTables(safeHtml));
 }

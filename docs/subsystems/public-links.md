@@ -2,7 +2,7 @@
 title: Links on public pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-29
+updated: 2026-12-31
 sources:
   - code: src/components/site/navigation-link.jsx
   - code: src/lib/plain-choice-link.js
@@ -22,6 +22,9 @@ sources:
   - code: src/lib/glossary.js
   - code: src/app/robots.js
   - code: src/components/site/key-facts.jsx
+  - code: src/lib/sanitize.js
+  - code: src/lib/link-titles.js
+  - code: scripts/technical-seo-audit.mjs
 verified_at: 09b662a
 ---
 
@@ -67,6 +70,18 @@ would want it next, with the topic as the link text.
 
 Articles for adults and for children lead to their main page in the first or last lines (28 December 2026, table in [[site-voice]]). The
 link texts differ on purpose. Four guides show the lowest published fee at the top with a link to `/pricing`.
+
+## Links whose text is an address
+
+The editor turns a pasted address into a link whose words are the address itself. On 31 December 2026, 75 such links on 22 published pages
+pointed at our own pages, and PageSpeed gave those pages SEO 92 ("Links do not have descriptive text"). `cleanHtml` now shows the title of the
+page instead, but only when the words are the address and nothing else (`titleForAddressText` in `src/lib/sanitize.js`). The titles come from
+the published articles and courses, the learning guides and a few fixed pages (`linkTitleIndex` in `src/lib/link-titles.js`, loaded once per
+request by `getLinkTitles`). Every public renderer of CMS HTML passes them; `tests/link-titles.test.mjs` fails when one does not.
+
+> ⚠️ When the editor makes a link from an address typed straight before the next sentence, the first word of that sentence becomes part of
+> the address ("…/courses/hifz-quranThe"). Six such links led to 404 pages until 31 December 2026. `scripts/technical-seo-audit.mjs` now asks
+> every internal link target outside the sitemap once (at most 200) and reports a 4xx or 5xx answer as "Broken internal link".
 
 ## Links the code writes itself
 

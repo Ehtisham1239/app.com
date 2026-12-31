@@ -13,7 +13,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "@/components/site/icons";
 import { PageHero } from "@/components/site/chrome";
 import { CourseCard, FaqList, TeacherCard, Testimonials } from "@/components/site/sections";
-import { ALL_POSTS_LIMIT, getCourse, getFaqs, getPlans, getPosts, getPublishedSlugs, getQuranCourses, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getCourse, getFaqs, getLinkTitles, getPlans, getPosts, getPublishedSlugs, getQuranCourses, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { courseTeachers } from "@/lib/teacher-courses";
 import { fullReviews } from "@/lib/review-topics";
 import { topicArticles } from "@/lib/article-resources";
@@ -45,7 +45,7 @@ export default async function CoursePage({ params }) {
   const course = await getCourse(slug);
   if (!course) notFound();
   if (isAcademicCourse(course)) permanentRedirect(subjectPath(course));
-  const [courses, faqs, plans, settings, posts, allTeachers, testimonials] = await Promise.all([getQuranCourses(), getFaqs(), getPlans(), getSettings(), getPosts(ALL_POSTS_LIMIT), getTeachers(), getTestimonials()]);
+  const [courses, faqs, plans, settings, posts, allTeachers, testimonials, titles] = await Promise.all([getQuranCourses(), getFaqs(), getPlans(), getSettings(), getPosts(ALL_POSTS_LIMIT), getTeachers(), getTestimonials(), getLinkTitles()]);
   const savedCourseFaqs = faqs.filter((f) => f.course_id === course.id);
   const courseFaqs = savedCourseFaqs.length ? savedCourseFaqs : supplementalCourseFaqs(course.slug);
   const generalFaqs = faqs.filter((f) => !f.course_id && !f.category.startsWith("Market:")).slice(0, Math.max(0, 5 - courseFaqs.length));
@@ -76,7 +76,7 @@ export default async function CoursePage({ params }) {
       <div className="page-wrap grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0">
           {intent && <h2 className="mb-5 text-2xl sm:text-3xl">{intent.heading}</h2>}
-          {course.description_html && <div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(course.description_html) }} />}
+          {course.description_html && <div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(course.description_html, { titles }) }} />}
           <QuranPath current={course.slug} courses={courses} />
 
           {courseReading(course.slug).length > 0 && <nav aria-labelledby="course-reading" className="mt-10"><h2 id="course-reading" className="text-2xl">Further reading</h2><ul className="mt-4 grid gap-x-8 sm:grid-cols-2">{courseReading(course.slug).map(({ label, href }) => <li key={href}><Link href={href} className="flex min-h-11 items-center border-t border-line-strong py-2 font-semibold text-leaf-700">{label}</Link></li>)}</ul></nav>}

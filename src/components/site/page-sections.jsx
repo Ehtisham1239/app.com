@@ -60,7 +60,7 @@ function Block({ section, data }) {
     }
 
     case "rich_text": {
-      const html = cleanHtml(d.html ?? "");
+      const html = cleanHtml(d.html ?? "", { titles: data.linkTitles });
       if (!html && !d.title) return null;
       return (
         <section className="page-wrap py-14 sm:py-16">
@@ -193,7 +193,7 @@ function Block({ section, data }) {
       );
 
     case "image_text": {
-      const html = cleanHtml(d.html ?? "");
+      const html = cleanHtml(d.html ?? "", { titles: data.linkTitles });
       return (
         <section className="page-wrap py-16 sm:py-20">
           <div className={`grid items-center gap-10 lg:grid-cols-2 ${d.reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>

@@ -2,18 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { COOKIELESS_GOOGLE_ANALYTICS, COOKIELESS_GOOGLE_CHOICE, googleConsentSignals, mountGooglePreferences, whenIdle } from "../public/assets/google-consent.js";
-import { analyticsConfig, createAnalyticsController } from "../src/lib/analytics.js";
+import { analyticsConfig, createAnalyticsController, ENGAGED_START_MS, whenEngaged } from "../src/lib/analytics.js";
 
 // Owner decision, 7 Dec 2026: no Google preference control; GA4 measures every visitor without cookies;
 // Google Ads storage, user data and personalization stay denied; tags start when the page is idle.
-function fakeWindow({ idle = true, readyState = "complete" } = {}) {
-  const win = new EventTarget(), doc = new EventTarget(), scripts = [], queue = [];
+function fakeWindow({ idle = true, readyState = "complete", timers = false } = {}) {
+  const win = new EventTarget(), doc = new EventTarget(), scripts = [], queue = [], timeouts = [];
   Object.assign(doc, { readyState, visibilityState: "visible", title: "T", referrer: "", cookie: "", head: { appendChild: s => scripts.push(s) }, body: { append() { throw new Error("no banner may be mounted"); } } });
   doc.getElementById = id => scripts.find(s => s.id === id);
   doc.createElement = () => ({});
   Object.assign(win, { CustomEvent, document: doc, location: new URL("https://college.test/contact"), Event, localStorage: { getItem: () => null, setItem() {} } });
   if (idle) win.requestIdleCallback = fn => { queue.push(fn); return queue.length; };
-  return { win, doc, scripts, queue };
+  if (timers) { win.setTimeout = (fn, ms) => timeouts.push({ fn, ms }); win.clearTimeout = id => { if (timeouts[id - 1]) timeouts[id - 1].cleared = true; }; }
+  return { win, doc, scripts, queue, timeouts };
 }
 
 test("analytics is granted for everyone, advertising and personalization stay denied", () => {
@@ -51,8 +52,8 @@ test("whenIdle runs at once when the visitor leaves first, and immediately witho
   assert.equal(runs, 2);
 });
 
-test("the container loads only when idle; consent grants analytics, denies ads, and a lead is counted once", () => {
-  const { win, scripts, queue } = fakeWindow();
+test("the container loads at the first interaction, not during load; consent grants analytics, denies ads", () => {
+  const { win, scripts, timeouts } = fakeWindow({ timers: true });
   const adapter = createAnalyticsController(win, analyticsConfig({ enabled: true, gtm_container_id: "GTM-TEST123", google_ads_id: "" }));
   adapter.setConsent(COOKIELESS_GOOGLE_CHOICE.analytics, COOKIELESS_GOOGLE_CHOICE.advertising);
   assert.equal(scripts.length, 0, "nothing is requested during load");
@@ -61,8 +62,11 @@ test("the container loads only when idle; consent grants analytics, denies ads, 
   assert.equal(updates.at(-1)[2].ad_storage, "denied");
   assert.equal(updates.at(-1)[2].ad_personalization, "denied");
   assert.ok(win.dataLayer.some(item => item.event === "gtm.js"));
-  queue[0]();
+  assert.equal(timeouts.length, 1, "a fallback timer is set");
+  win.dispatchEvent(new Event("scroll"));
   assert.equal(scripts.length, 1);
+  win.dispatchEvent(new Event("pointerdown")); timeouts[0].fn();
+  assert.equal(scripts.length, 1, "it loads once");
   assert.ok(scripts[0].src.includes("/gtm.js?id=GTM-TEST123"));
   adapter.destroy();
 });
@@ -90,4 +94,34 @@ test("a saved lead is still counted once in GA4 and once for Google Ads while ad
   assert.equal(updates.at(-1)[2].ad_storage, "denied");
   assert.equal(updates.at(-1)[2].ad_user_data, "denied");
   adapter.destroy();
+});
+
+// Owner decision, 31 Dec 2026: on the website the container starts at the first interaction or 5 s after load.
+test("whenEngaged runs once: at the first tap, key or scroll, after 5 s, or when the visitor leaves", () => {
+  for (const type of ["pointerdown", "keydown", "touchstart", "scroll"]) {
+    const { win, timeouts } = fakeWindow({ timers: true });
+    let runs = 0;
+    whenEngaged(win, () => runs++);
+    assert.equal(runs, 0); assert.equal(timeouts[0].ms, ENGAGED_START_MS);
+    win.dispatchEvent(new Event(type)); win.dispatchEvent(new Event(type)); timeouts[0].fn();
+    assert.equal(runs, 1, type);
+  }
+  const timer = fakeWindow({ timers: true, readyState: "loading" });
+  let runs = 0;
+  whenEngaged(timer.win, () => runs++);
+  assert.equal(timer.timeouts.length, 0, "the 5 s start counts from load");
+  timer.win.dispatchEvent(new Event("load"));
+  timer.timeouts[0].fn();
+  assert.equal(runs, 1);
+  const leaving = fakeWindow({ timers: true });
+  whenEngaged(leaving.win, () => runs++);
+  leaving.win.dispatchEvent(new Event("pagehide"));
+  assert.equal(runs, 2);
+});
+
+test("the website loads the container through whenEngaged; the US pages keep their idle start", () => {
+  const source = readFileSync(new URL("../src/lib/analytics.js", import.meta.url), "utf8");
+  assert.match(source, /whenEngaged\(win, \(\) => \{\n\s+if \(doc\.getElementById\(id\)\) return;/);
+  assert.doesNotMatch(source, /whenIdle\(win/);
+  assert.equal(ENGAGED_START_MS, 5000);
 });

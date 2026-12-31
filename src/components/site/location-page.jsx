@@ -22,7 +22,7 @@ import { PageHero, UK_ADMISSIONS } from "@/components/site/chrome";
 import { admissionsForCountry, trialWhatsAppHref } from "@/lib/admissions-contacts";
 import { MessageCircle } from "@/components/site/icons";
 import { FaqList } from "@/components/site/sections";
-import { ALL_POSTS_LIMIT, getPosts, getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getLinkTitles, getPosts, getQuranCourses, getPage, getPlans, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { countryArticles } from "@/lib/article-resources";
 import { TopicArticles } from "@/components/site/topic-articles";
 import { locationPath, locationCmsSlug, locationBreadcrumbs, locationLocale, locationSearchIntro, locationHeading, countryInName, placeInName } from "@/lib/locations";
@@ -47,7 +47,7 @@ export async function LocationPage({ country, city }) {
   const article = !city ? MARKET_ARTICLES[country.slug] : null;
   // Country landing sections on the five indexed hubs; city pages keep the standard layout.
   const hub = !city ? COUNTRY_HUBS[country.slug] || null : null;
-  const [courses, plans, row, fx, teachers, settings, testimonials, posts] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : [], hub ? getPosts(ALL_POSTS_LIMIT) : []]);
+  const [courses, plans, row, fx, teachers, settings, testimonials, posts, titles] = await Promise.all([getQuranCourses(), getPlans(), getPage(locationCmsSlug(country, city)), getUsdRates(), hub ? getTeachers() : [], hub || isAustralia ? getSettings() : {}, hub ? getTestimonials() : [], hub ? getPosts(ALL_POSTS_LIMIT) : [], getLinkTitles()]);
   const cms = withPlaceGuide(row, country.slug, city?.slug);
   const query = new URLSearchParams({ country: country.name, currency: country.currency, ...(city ? { city: city.clock || city.name } : {}) });
   const breadcrumbs = locationBreadcrumbs(country, city);
@@ -162,7 +162,7 @@ export async function LocationPage({ country, city }) {
         </section>
       )}
       {!hub && <LocationTimeFacts country={country} city={city} />}
-      {localGuide && <section aria-label={`Local guide for ${where}`}><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide) }} /></section>}
+      {localGuide && <section aria-label={`Local guide for ${where}`}><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(localGuide, { titles }) }} /></section>}
       {hub && <CountryLanding hub={hub} fee={hubFee} teachers={teachers} trialHref={`/free-trial?${query}`} trustpilotProfile={trustpilotProfile} testimonials={testimonials} />}
       {hub && <TopicArticles id="hub-country-articles" heading={`Every article for families in ${hub.place}`} links={countryArticles(country.slug, posts, hub.reading.map(({ href }) => href))} />}
       {guide && <section aria-labelledby="local-guide-title" className="space-y-5">
@@ -186,7 +186,7 @@ export async function LocationPage({ country, city }) {
       <section aria-labelledby="local-courses"><div className="flex flex-wrap items-center justify-between gap-4"><h2 id="local-courses" className="scroll-mt-24 text-2xl sm:text-3xl">Online Quran courses in {where}</h2><Link href="/courses" className="font-semibold text-leaf-700 underline underline-offset-4">All courses</Link></div><p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">{city ? <>Not sure which one fits? <Link href="/learn#course-comparison" prefetch={false} className="font-semibold text-leaf-700 underline underline-offset-4">Compare the reading courses</Link>.</> : "Every course is live and one-to-one, for children and adults. Noorani Qaida is for anyone who can’t read Arabic yet. Quran reading with Tajweed comes next, and Hifz is for people who already read well. You can take Arabic or Quran translation at any reading level."}</p><ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{courses.map(course => <li key={course.slug}><Link href={`/courses/${course.slug}`} prefetch={false} className="editorial-card flex h-full items-center gap-4"><div className="w-32 shrink-0"><ContentImage src={course.cover_url} alt="" sizes="128px" className="block aspect-[4/3] w-full object-cover" /></div><div className="min-w-0 py-2 pr-4"><h3 className="font-bold leading-snug text-mushaf-900">{course.title}</h3><p className="mt-1 text-[0.95rem] text-ink-soft">{course.age_group || "Children and adults"}</p></div></Link></li>)}</ul></section>
       <div className="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-gold-50 p-6 sm:p-8"><div><h2 id="local-fees" className="scroll-mt-24 text-2xl">What lessons cost</h2><p className="mt-2 max-w-2xl text-ink-soft">{lowest !== null ? `Monthly plans start at ${formatMoney(lowest, country.currency)}.` : approx !== null ? `Plans start at ${formatMoney(lowestUsd, "USD")} a month, about ${formatMoney(approx, country.currency)} at the latest available exchange rate. The coordinator confirms the fee in ${country.currency}.` : `Ask us for the fee in ${country.currency}.`} You choose how many lessons a week. Each one is 30 minutes long.</p></div><Link className="btn btn-outline" href={`/pricing?currency=${country.currency}`}>See all plans</Link></div>
       {hub && <CountrySunset country={country} place={hub.place} locale={locationLocale(country).replace("_", "-")} />}
-      {hub && cms?.body_html && <section aria-label={`Local planning guide for ${countryInName(country)}`} className="surface p-6 sm:p-8"><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html) }} /></section>}
+      {hub && cms?.body_html && <section aria-label={`Local planning guide for ${countryInName(country)}`} className="surface p-6 sm:p-8"><div className="prose-oqc" dangerouslySetInnerHTML={{ __html: cleanHtml(cms.body_html, { titles }) }} /></section>}
 
       <section><h2 className="mb-5 text-2xl sm:text-3xl">Questions about lessons in {where}</h2><FaqList faqs={faqs} defaultOpen={-1} /></section>
       <div className="board rounded-2xl px-6 py-9 sm:px-10 sm:py-12"><h2 className="text-3xl text-white">Start from {where}</h2><p className="mt-3 text-white/85">{city ? "" : "Every plan except the Weekend plan starts with three free days. "}If the learner is a child, a parent or guardian fills in the form.</p><div className="mt-5 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={`/free-trial?${query}`}>Register for free in {where}</Link>{country.slug === "united-states" && <a className="btn btn-outline" href="tel:+17869645678">Call +1 (786) 964-5678</a>}{isUK && <a className="btn btn-outline" href={`tel:${UK_ADMISSIONS.phone}`}>Call {UK_ADMISSIONS.display}</a>}</div></div>
