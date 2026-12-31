@@ -2,6 +2,7 @@ import { NavigationLink as Link } from "@/components/site/navigation-link";
 import imageManifest from "@/lib/image-manifest.json";
 import { placeVisual } from "@/lib/covers";
 import { contentMetadata } from "@/lib/seo-metadata";
+import { indexableMarketLanguages } from "@/lib/market-alternates";
 import { LocationDirectory } from "@/components/site/location-directory";
 import { STATIC_PAGES_REVIEWED } from "@/lib/seo";
 import { AUSTRALIA_REGION_PLACES } from "@/lib/australia-regions";
@@ -9,7 +10,12 @@ import { US_STATES, usStatePath } from "@/lib/us-states";
 import { PageHero } from "@/components/site/chrome";
 import { INDEXED_MARKETS, LOCATIONS, getLocation, isLiveLocation, locationPath } from "@/lib/locations";
 
-export const metadata = contentMetadata({ title: "Online Quran classes by country", seo_noindex: false }, { path: "/locations", description: "Browse local-time guides for online Quran lessons in the UK, USA, Canada, Australia, UAE and Europe. Check courses, fee guidance and trial options." });
+export const revalidate = 3600;
+
+// /locations is the x-default of the hubs' hreflang set, so it carries the same set: Google ignores tags that do not point back.
+export async function generateMetadata() {
+  return contentMetadata({ title: "Online Quran classes by country", seo_noindex: false }, { path: "/locations", description: "Browse local-time guides for online Quran lessons in the UK, USA, Canada, Australia, UAE and Europe. Check courses, fee guidance and trial options.", languages: await indexableMarketLanguages() });
+}
 
 const LINK = "inline-flex min-h-11 items-center text-leaf-700 underline underline-offset-4";
 const STRONG_LINK = `${LINK} font-semibold`;

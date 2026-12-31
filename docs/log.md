@@ -94,3 +94,7 @@ Append-only. Newest entries at the bottom.
 - 2026-12-31: [[public-links]] updated (links whose text is an address show the page title; the live audit asks internal link targets outside the sitemap)
 
 - 2026-12-31: [[tracking]] updated (the website starts Tag Manager at the first interaction or after 5 s; the US pages keep the idle start)
+
+- 2026-12-31: [[tracking]] updated (GA4 runs from a destination tag in GTM version 32; the paused Google tag caused the gtag/js 404)
+
+- 2026-12-31: technical SEO sweep of the live site and Search Console. The weekly crawl (`scripts/site-crawl.mjs --check-external`) now checks links to other websites, the x-default page `/locations` carries the hubs' hreflang set (`src/lib/market-alternates.js`), and the Munich guide's "this" link names its article
