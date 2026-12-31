@@ -2,12 +2,15 @@
 title: How the site looks, and where its pictures come from
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-29
+updated: 2026-12-31
 sources:
   - code: src/app/globals.css
   - code: src/lib/covers.js
   - code: src/lib/plates.js
   - code: src/components/site/chrome.jsx
+  - code: src/components/site/breadcrumbs.jsx
+  - code: src/components/site/footer.jsx
+  - code: src/lib/footer-groups.js
   - code: src/components/site/sections.jsx
   - code: src/components/site/place-clock.jsx
   - code: src/components/site/hero.jsx
@@ -33,6 +36,23 @@ The look comes from a Quran lesson: paper with a faint star lattice, a green wri
 
 No small label stands above a page heading, apart from "Policy", "Blog" and an article's category. The words themselves are
 covered in [[site-voice]].
+
+## Breadcrumbs, header and footer
+
+Every breadcrumb is `Breadcrumbs` in `src/components/site/breadcrumbs.jsx`, passed to `PageHero` as `breadcrumbs` and drawn above the
+page heading. It names the same steps as the page's BreadcrumbList data. Until 31 Dec 2026 there were four looks, and the
+breadcrumb stood above the heading, below it, or under the picture depending on the page.
+
+The header has one link to the trial page, its "Register for free" button. A CMS menu entry for `/free-trial` is left out
+(`src/app/(site)/layout.jsx`); one was added on 30 Dec 2026, showed the same link twice and broke onto a second line.
+
+The footer has one kind of link per column: Courses, College, Learn, Free guides, Who we teach, Countries, Policies. They sit in a
+grid (2 columns on phones, 3 on tablets, 4 on wide screens), so the headings of one row start at the same height.
+`splitCompanyLinks` in `src/lib/footer-groups.js` sorts the CMS "company" menu by address: `/locations…` goes to Countries,
+`/learn`, `/surahs`, `/glossary`, `/quran-study` and `/ramadan-2027…` go to Learn, the rest to College.
+
+> ⚠️ Add a footer link to the CMS "company" menu or to the list in `layout.jsx`; its address decides the column. Do not stack two
+> groups in one grid cell again: that is what made one column run far below the others.
 
 ## Which picture a page shows
 

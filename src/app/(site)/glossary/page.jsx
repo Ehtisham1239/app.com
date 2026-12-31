@@ -19,8 +19,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema([{ name: "Learning guides", path: "/learn" }, { name: "Glossary", path: GLOSSARY_PATH }], SITE_URL)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(glossarySchema(SITE_URL)) }} />
-      <PageHero path={GLOSSARY_PATH} title="Glossary: words you will meet in Quran lessons" modified={REVIEWED} mainEntity={`${SITE_URL}${GLOSSARY_PATH}#terms`} intro={`${GLOSSARY.length} terms you hear while learning the Noorani Qaida, Tajweed and Hifz. Each one is explained in a sentence or two, with a link to the article or course that goes further.`}>
-        <nav aria-label="Breadcrumb" className="mt-5 text-sm text-ink-soft"><Link href="/learn" className="underline">Learning guides</Link> / <span aria-current="page">Glossary</span></nav>
+      <PageHero path={GLOSSARY_PATH} breadcrumbs={[{ name: "Learning guides", path: "/learn" }, { name: "Glossary", path: GLOSSARY_PATH }]} title="Glossary: words you will meet in Quran lessons" modified={REVIEWED} mainEntity={`${SITE_URL}${GLOSSARY_PATH}#terms`} intro={`${GLOSSARY.length} terms you hear while learning the Noorani Qaida, Tajweed and Hifz. Each one is explained in a sentence or two, with a link to the article or course that goes further.`}>
       </PageHero>
       <div className="page-wrap py-12">
         <nav aria-label="Terms on this page" className="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-leaf-700">

@@ -33,9 +33,8 @@ export default function LastTenPage() {
   return (
     <article>
       {[crumbs, lessonSchema({ path: LAST_TEN_PATH, name: TITLE, description: DESCRIPTION, teaches: ["Reciting the last ten surahs", "Tajweed"], updated: SURAHS_UPDATED }), faqSchema(FAQS.map(([question, answer]) => ({ question, answer })))].map((data, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(data) }} />)}
-      <PageHero path={LAST_TEN_PATH} title="The last 10 surahs of the Quran with transliteration and meaning" modified={SURAHS_UPDATED} mainEntity={`${SITE_URL}${LAST_TEN_PATH}#lesson`} imageOverride={plateVisual("juz-amma")}
+      <PageHero path={LAST_TEN_PATH} breadcrumbs={[{ name: "Learning guides", path: "/learn" }, { name: "Surahs", path: SURAHS_PATH }, { name: "The last ten", path: LAST_TEN_PATH }]} title="The last 10 surahs of the Quran with transliteration and meaning" modified={SURAHS_UPDATED} mainEntity={`${SITE_URL}${LAST_TEN_PATH}#lesson`} imageOverride={plateVisual("juz-amma")}
         intro={`From Al-Fil to An-Nas: ten surahs with ${AYAHS} ayahs and ${WORDS} words, on four pages of the Quran. Many people learn these first.`}>
-        <nav aria-label="Breadcrumb" className="mt-4 text-ink-soft"><Link href="/learn" className="underline underline-offset-4">Learning guides</Link> / <Link href={SURAHS_PATH} className="underline underline-offset-4">Surahs</Link> / <span aria-current="page">The last ten</span></nav>
         <div data-article-tools className="mt-6 flex flex-wrap items-center gap-3">
           <a className="btn btn-primary" href="#order">An order to learn them in</a>
           <Link className="btn btn-outline" href="/free-trial?course=hifz">Learn them with a teacher</Link>

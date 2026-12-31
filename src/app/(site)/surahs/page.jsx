@@ -42,9 +42,8 @@ export default function SurahsPage() {
   return (
     <>
       {[crumbs, listSchema, faqSchema(FAQS.map(([question, answer]) => ({ question, answer })))].map((data, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(data) }} />)}
-      <PageHero path={SURAHS_PATH} title={`Quran transliteration: ${COUNT} surahs with meaning and Tajweed`} modified={SURAHS_UPDATED} mainEntity={`${SITE_URL}${SURAHS_PATH}#surahs`} imageOverride={plateVisual("fatihah-page")}
+      <PageHero path={SURAHS_PATH} breadcrumbs={[{ name: "Learning guides", path: "/learn" }, { name: "Surahs", path: SURAHS_PATH }]} title={`Quran transliteration: ${COUNT} surahs with meaning and Tajweed`} modified={SURAHS_UPDATED} mainEntity={`${SITE_URL}${SURAHS_PATH}#surahs`} imageOverride={plateVisual("fatihah-page")}
         intro="Each surah in Arabic with Tajweed colours, in Latin letters and in English. Under every ayah stand the rules that are in it. Start with a short one.">
-        <nav aria-label="Breadcrumb" className="mt-4 text-ink-soft"><Link href="/learn" className="underline underline-offset-4">Learning guides</Link> / <span aria-current="page">Surahs</span></nav>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link className="btn btn-primary" href={LAST_TEN_PATH}>The last ten on one page</Link>
           <a className="btn btn-outline" href="#questions">Can I learn it this way?</a>

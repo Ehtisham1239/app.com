@@ -72,6 +72,10 @@ const options = {
   },
   allowedClasses: { span: ["arabic"] },
   allowedSchemes: ["http", "https", "mailto", "tel"],
+  // The editor leaves empty paragraphs behind (up to 42 in one article on 31 Dec 2026) and once an empty heading.
+  // Each showed as a gap in the article and an empty heading also as an empty entry for screen readers.
+  // A paragraph holding only a picture keeps it.
+  exclusiveFilter: (frame) => ["p", "h2", "h3", "h4"].includes(frame.tag) && !frame.text.replace(/&nbsp;|\u00a0/g, " ").trim() && !frame.mediaChildren.length,
   transformTags: {
     a: (tagName, attribs) => {
       const path = ownPath(attribs.href);

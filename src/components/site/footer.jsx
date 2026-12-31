@@ -3,22 +3,24 @@ import { Mail, MessageCircle, Phone } from "@/components/site/icons";
 import { whatsappLink } from "@/lib/format";
 import { US_ADMISSIONS } from "@/components/site/chrome";
 import { MarketingCookieSettingsLink } from "@/components/site/marketing-cookie-settings-link";
+import { splitCompanyLinks } from "@/lib/footer-groups";
 
 const SOCIAL_LABELS = { facebook: "Facebook", instagram: "Instagram", x: "X (Twitter)", youtube: "YouTube", tiktok: "TikTok", trustpilot: "Trustpilot" };
 
-function FooterColumn({ title, items }) {
-  if (!items?.length) return null;
+function FooterColumn({ title, items, children }) {
+  if (!items?.length && !children) return null;
   return (
     <nav aria-label={`Footer ${title}`} className="footer-column">
       <h2 className="font-sans text-[1.05rem] font-bold tracking-normal text-gold-300">{title}</h2>
       <ul className="mt-2">
-        {items.map((item) => (
+        {(items || []).map((item) => (
           <li key={item.href + item.label}>
             <Link href={item.href} prefetch={false} className="footer-link">
               {item.label}
             </Link>
           </li>
         ))}
+        {children}
       </ul>
     </nav>
   );
@@ -52,6 +54,7 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
   const wa = whatsappLink(contact.whatsapp, "Assalamu alaikum, I would like to know more about your Quran classes.");
   const year = new Date().getFullYear();
   const socials = Object.entries(social).filter(([, url]) => typeof url === "string" && /^https?:\/\//.test(url));
+  const { college, learn, countries } = splitCompanyLinks([...(menus.footer_company || []).filter((i) => i.href !== "/locations" && i.href !== reviewPage), { label: "All countries and cities", href: "/locations" }, ...(reviews.enabled ? [{ label: "Share your experience", href: reviewPage }] : [])]);
 
   return (
     <footer className="site-footer">
@@ -64,8 +67,8 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
           <a href="https://quran.com/20/114" className="inline-flex min-h-11 items-center font-semibold text-gold-300 underline underline-offset-4">Part of Qur’an 20:114</a>
         </figcaption>
       </figure>
-      <div className="page-wrap grid gap-10 py-10 sm:py-12 lg:grid-cols-12 lg:gap-14">
-        <div className="min-w-0 lg:col-span-4">
+      <div className="page-wrap grid gap-10 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 lg:col-span-3">
           <Link href="/" prefetch={false} aria-label={`${identity.name ?? "Online Quran College"} — home`} className="footer-brand inline-flex rounded-xl bg-white p-2.5"><img src="/brand/oqc-logo-v3-160.webp" alt={identity.name ?? "Online Quran College"} width={240} height={240} loading="lazy" decoding="async" className="size-20 object-contain" /></Link>
           <p className="mt-5 max-w-sm leading-relaxed text-white/85">{identity.tagline}</p>
           <div className="footer-contact mt-4">
@@ -89,18 +92,18 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
             )}
           </div>
         </div>
-        <div className="footer-navigation grid min-w-0 grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-8 lg:col-span-8">
-          <div className="grid content-start gap-y-8">
-            <FooterColumn title="Courses" items={menus.footer_courses} />
-            <FooterColumn title="Who we teach" items={LEARNERS} />
-            <FooterColumn title="Free guides" items={FREE_GUIDES} />
-          </div>
-          <FooterColumn title="College" items={[...(menus.footer_company || []).filter((i) => i.href !== "/locations" && i.href !== reviewPage), { label: "Country guides", href: "/locations" }, ...(reviews.enabled ? [{ label: "Share your experience", href: reviewPage }] : [])]} />
-          <FooterColumn title="Policies" items={menus.footer_legal} />
-          {marketingCookiesEnabled && <div className="footer-column">
-            <h2 className="font-sans text-[1.05rem] font-bold tracking-normal text-gold-300">Privacy choices</h2>
-            <ul className="mt-2"><li><MarketingCookieSettingsLink /></li></ul>
-          </div>}
+        {/* One kind of link per column, in rows whose headings line up (31 Dec 2026). Before, three lists were stacked in
+            one column and a 20-link "College" column ran far below the short ones beside it. */}
+        <div className="footer-navigation min-w-0 lg:col-span-9">
+          <FooterColumn title="Courses" items={menus.footer_courses} />
+          <FooterColumn title="College" items={college} />
+          <FooterColumn title="Learn" items={learn} />
+          <FooterColumn title="Free guides" items={FREE_GUIDES} />
+          <FooterColumn title="Who we teach" items={LEARNERS} />
+          <FooterColumn title="Countries" items={countries} />
+          <FooterColumn title="Policies" items={menus.footer_legal}>
+            {marketingCookiesEnabled && <li><MarketingCookieSettingsLink /></li>}
+          </FooterColumn>
         </div>
       </div>
       <div className="border-t border-gold-300/30">

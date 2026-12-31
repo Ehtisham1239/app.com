@@ -51,10 +51,9 @@ export default async function SurahPage({ params }) {
     <article>
       {[crumbs, lessonSchema({ path, name: `${name} with transliteration, meaning and Tajweed`, description: surah.description, teaches, updated: SURAHS_UPDATED, image: picture.src }), faqSchema(faqs.map(({ question, text }) => ({ question, answer: text })))]
         .map((data, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(data) }} />)}
-      <PageHero path={path} title={`${name}: transliteration, meaning and Tajweed`} intro={surah.intro} modified={SURAHS_UPDATED} mainEntity={`${SITE_URL}${path}#lesson`} imageOverride={picture} visualOnMobile={false}
+      <PageHero path={path} breadcrumbs={[{ name: "Learning guides", path: "/learn" }, { name: "Surahs", path: SURAHS_PATH }, { name: surah.name, path }]} title={`${name}: transliteration, meaning and Tajweed`} intro={surah.intro} modified={SURAHS_UPDATED} mainEntity={`${SITE_URL}${path}#lesson`} imageOverride={picture} visualOnMobile={false}
         verse={{ ref: `${number}:${ayahs[0].number}`, part: more.length > 0, ar: first.replace(/[\u06d6-\u06db]/g, "").trim(), en: more.length ? ayahs[0].en.match(/^[^.]+\./)[0] : ayahs[0].en }}>
         <p className="mt-4 text-ink"><span lang="ar" dir="rtl" className="quran-text text-[1.5rem] leading-none text-leaf-700">{passage ? surah.arabic : `سورة ${surah.arabic}`}</span> <span aria-hidden="true" className="mx-1 text-ink-soft">·</span> {surah.meaning}. {place}, {wordCount(surah)} words, {pages[0] === pages[1] ? `page ${pages[0]}` : `pages ${pages[0]} to ${pages[1]}`} of the Madinah print.</p>
-        <nav aria-label="Breadcrumb" className="mt-4 text-ink-soft"><Link href="/learn" className="underline underline-offset-4">Learning guides</Link> / <Link href={SURAHS_PATH} className="underline underline-offset-4">Surahs</Link> / <span aria-current="page">{surah.name}</span></nav>
         <div data-article-tools className="mt-6 flex flex-wrap items-center gap-3">
           <a className="btn btn-primary" href="#text">Read the text</a>
           <Link className="btn btn-outline" href="/free-trial?course=quran-nazara">Read it to a teacher, free for 3 days</Link>

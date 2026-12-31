@@ -112,7 +112,7 @@ function HeaderForPath({ menu, courses, brandName, pathname }) {
                   type="button"
                   ref={coursesButtonRef}
                   className={clsx(
-                    "flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
+                    "flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
                     isActive(pathname, item.href) ? "text-leaf-700" : "text-ink-soft hover:text-ink",
                   )}
                   aria-expanded={coursesOpen}
@@ -156,7 +156,7 @@ function HeaderForPath({ menu, courses, brandName, pathname }) {
                 prefetch={item.href === "/" ? false : undefined}
                 target={item.opens_new_tab ? "_blank" : undefined}
                 className={clsx(
-                  "rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
+                  "whitespace-nowrap rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors",
                   isActive(pathname, item.href) ? "text-leaf-700" : "text-ink-soft hover:text-ink",
                 )}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}

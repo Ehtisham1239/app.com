@@ -2,6 +2,7 @@ import { HeroAyah } from "@/components/site/hero-ayah";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ContentImage } from "./content-image";
 import { CoverTitle } from "./cover-title";
+import { Breadcrumbs } from "./breadcrumbs";
 import { heroArt } from "@/lib/hero-art";
 import { safeJsonLd, modifiedIso } from "@/lib/seo";
 import { CmsPageSchema } from "./custom-code";
@@ -63,12 +64,13 @@ export function SectionHeading({ eyebrow, title, intro, align = "start", tone = 
 
 // Section pages (teachers, questions, countries, contact) open on the writing board: the words on one side and the
 // page's verse written large on the other.
-function BoardHero({ eyebrow, title, intro, children, jsonLd, path }) {
+function BoardHero({ eyebrow, title, intro, children, jsonLd, path, breadcrumbs }) {
   return (
     <section className="inner-hero hero-board board">
       {jsonLd}
       <div className="page-wrap grid items-center gap-9 py-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-16">
         <div className="min-w-0">
+          <Breadcrumbs items={breadcrumbs} />
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 className="mt-2 text-[clamp(2.1rem,4.7vw,3.35rem)] text-white">{title}</h1>
           {intro && <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-white/85">{intro}</p>}
@@ -86,12 +88,12 @@ function heroPageSchema({ path, title, intro, datePublished, dateModified, pageT
   return { "@context": "https://schema.org", "@type": pageType, "@id": `${SITE_URL}${path}#webpage`, url: `${SITE_URL}${path}`, name: title, description: intro, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB", ...(mainEntity ? { mainEntity: { "@id": mainEntity } } : {}), ...(datePublished ? { datePublished } : {}), ...(dateModified ? { dateModified } : {}) };
 }
 
-export function PageHero({ eyebrow, title, intro, children, arabic, visual, path, art, imageOverride, board = false, modified, published, visualOnMobile = true, pageType, mainEntity, verse }) {
+export function PageHero({ eyebrow, title, intro, children, arabic, visual, path, art, imageOverride, board = false, modified, published, visualOnMobile = true, pageType, mainEntity, verse, breadcrumbs }) {
   const dateModified = modifiedIso(modified);
   const datePublished = modifiedIso(published);
   if (board) {
     const jsonLd = path && <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity })) }} /><CmsPageSchema path={path} /></>;
-    return <BoardHero {...{ eyebrow, title, intro, children, jsonLd, path }} />;
+    return <BoardHero {...{ eyebrow, title, intro, children, jsonLd, path, breadcrumbs }} />;
   }
   const image = imageOverride || heroArt(art || path || title, title);
   return (
@@ -100,6 +102,7 @@ export function PageHero({ eyebrow, title, intro, children, arabic, visual, path
       {path && <CmsPageSchema path={path} />}
       <div className="page-wrap inner-hero-layout grid items-center gap-7 py-9 sm:py-14 lg:grid-cols-2 lg:gap-14">
         <div className="min-w-0">
+          <Breadcrumbs items={breadcrumbs} />
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <h1 className="max-w-3xl text-[clamp(2rem,4.6vw,3.15rem)] text-mushaf-900">{title}</h1>
