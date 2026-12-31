@@ -1,6 +1,7 @@
 import { HeroAyah } from "@/components/site/hero-ayah";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { ContentImage } from "./content-image";
+import { CoverTitle } from "./cover-title";
 import { heroArt } from "@/lib/hero-art";
 import { safeJsonLd, modifiedIso } from "@/lib/seo";
 import { CmsPageSchema } from "./custom-code";
@@ -92,7 +93,7 @@ export function PageHero({ eyebrow, title, intro, children, arabic, visual, path
     const jsonLd = path && <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity })) }} /><CmsPageSchema path={path} /></>;
     return <BoardHero {...{ eyebrow, title, intro, children, jsonLd, path }} />;
   }
-  const image = imageOverride || heroArt(art || path || title);
+  const image = imageOverride || heroArt(art || path || title, title);
   return (
     <section className="inner-hero text-mushaf-900">
       {path && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity })) }} />}
@@ -108,7 +109,10 @@ export function PageHero({ eyebrow, title, intro, children, arabic, visual, path
           {children}
           <HeroAyah path={path || title} verse={verse} />
         </div>
-        <div data-hero-visual className={`inner-hero-visual min-w-0 overflow-hidden${visualOnMobile ? "" : " max-lg:hidden"}`}>{visual || <ContentImage src={image.src} alt={image.alt} priority wideOnly={!visualOnMobile} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}</div>
+        <div data-hero-visual className={`inner-hero-visual min-w-0 overflow-hidden${visualOnMobile ? "" : " max-lg:hidden"}`}>
+          {visual || <ContentImage src={image.src} alt={image.alt} priority wideOnly={!visualOnMobile} sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" />}
+          {pageType !== "ProfilePage" && <CoverTitle title={title} />}
+        </div>
       </div>
     </section>
   );

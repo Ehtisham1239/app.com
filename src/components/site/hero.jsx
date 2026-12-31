@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { SEARCH_INTENTS } from "@/lib/search-intent";
 import { Check } from "@/components/site/icons";
+import { CoverTitle } from "@/components/site/cover-title";
 
 // Surah Al-Alaq 96:1, split into words for the arrival animation. The spaces stay between the words: a space at the end of an
 // inline block is dropped, and the ayah would read as one word.
@@ -56,6 +57,7 @@ export function HomeHero({ hero }) {
             <source type="image/avif" srcSet={HERO_AVIF} sizes={HERO_SIZES} />
             <img data-oqc-image="" src="/brand/oqc-home-hero-v3-440.webp" srcSet={HERO_WEBP} alt="A mother and her daughter learning Quran together at home" width={440} height={480} sizes={HERO_SIZES} loading="eager" fetchPriority="high" decoding="async" className="aspect-[11/12] w-full object-cover" />
           </picture>
+          <CoverTitle title={title} />
         </div>
       </div>
     </section>

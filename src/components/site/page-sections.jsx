@@ -1,6 +1,7 @@
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { SectionHeading } from "@/components/site/chrome";
 import { ContentImage } from "@/components/site/content-image";
+import { CoverTitle } from "@/components/site/cover-title";
 import { Benefits, CoursesGrid, CtaBand, FaqList, PricingCards, Steps, TeacherCard, Testimonials } from "@/components/site/sections";
 import { cleanHtml } from "@/lib/sanitize";
 
@@ -49,7 +50,10 @@ function Block({ section, data }) {
                 </Link>
               </div>
             </div>
-            {heroImage && <div data-hero-visual><ContentImage src={heroImage.src} alt={heroImage.alt || ""} sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1599px) 42vw, 42rem" priority className="aspect-[4/3] w-full rounded-2xl object-cover" /></div>}
+            {heroImage && <div data-hero-visual className="overflow-hidden rounded-2xl">
+              <ContentImage src={heroImage.src} alt={heroImage.alt || ""} sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1599px) 42vw, 42rem" priority className="block aspect-[4/3] w-full object-cover" />
+              <CoverTitle title={d.title} />
+            </div>}
           </div>
         </section>
       );

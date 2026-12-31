@@ -1,6 +1,7 @@
 import { ARTICLE_CARDS } from "./article-cards.js";
 import { plateVisual } from "./plates.js";
 import { isAcademicCourse } from "./academic.js";
+import { slugify } from "./format.js";
 
 // Scenes made with an image generator in October 2026. The files stay on the server for old links, but every page shows a
 // lesson plate instead until an editor uploads a picture of their own (owner, 25 Dec 2026: the site should look less like AI).
@@ -25,10 +26,10 @@ export const courseVisual = (course) => ownCover(course) ?? plateVisual(isAcadem
 
 // What an article is about decides its plate. The first line that fits wins, so the narrow topics come first.
 const TOPICS = [
-  [/time-zones?$|uae-families/, null], // the clocks of the country named in the address, below
+  [/time-zones?\b|uae-families/, null], // the clocks of the country named in the title or address
   [/hifz|memori[sz]|sabaq/, ["hifz-lines", "juz-amma"]],
   [/sibling|multiple-children/, ["siblings"]],
-  [/fees|cost/, ["fees-list"]],
+  [/fees|cost|pricing/, ["fees-list"]],
   [/progress|feedback|monitor/, ["progress-report", "feedback-slip"]],
   [/setup|accessib/, ["lesson-setup"]],
   [/trial|enrol|questions/, ["trial-questions"]],
@@ -47,9 +48,11 @@ const TOPICS = [
 const CLOCKS = [[/usa|united-states/, "clock-usa"], [/canada/, "clock-canada"], [/australia/, "clock-australia"], [/uae|emirates/, "clock-uae"], [/uk|united-kingdom/, "clock-uk"], [/new-zealand/, "clock-newzealand"]];
 const clock = (address) => CLOCKS.find(([place]) => place.test(address))?.[1] ?? "clock-europe";
 
-function articlePlate(slug) {
-  const [, names] = TOPICS.find(([topic]) => topic.test(slug)) ?? [null, ["letters-to-ayah", "zidni-ilma", "iqra"]];
-  return names ? pick(names, slug) : clock(slug);
+export function topicVisual(title, path) {
+  const normalTitle = slugify(title ?? "");
+  const [, names] = TOPICS.find(([topic]) => topic.test(normalTitle)) ??
+    TOPICS.find(([topic]) => topic.test(path)) ?? [null, ["letters-to-ayah", "zidni-ilma", "iqra"]];
+  return plateVisual(names ? pick(names, path) : clock(`${normalTitle} ${path}`));
 }
 export function contentVisual(record) {
   const own = ownCover(record);
@@ -57,7 +60,7 @@ export function contentVisual(record) {
   if (card && (!own || own.src === "/images/plates/" + card.previous)) {
     return plateVisual("lesson-" + record.slug);
   }
-  return own ?? plateVisual(articlePlate(record.slug ?? ""));
+  return own ?? topicVisual(record.title, record.slug ?? "");
 }
 
 const GUIDES = {
