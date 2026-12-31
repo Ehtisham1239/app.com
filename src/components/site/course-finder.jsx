@@ -8,7 +8,7 @@ export default function CourseFinder({ goals, entries }) {
 
   return (
     <>
-      <div className="surface mb-6 px-4 py-4 sm:px-6">
+      <div className="directory-toolbar">
         <fieldset>
           <legend className="mb-3 font-semibold text-mushaf-900">What would you like to learn?</legend>
           <div className="flex flex-wrap gap-2">
@@ -18,14 +18,14 @@ export default function CourseFinder({ goals, entries }) {
                 type="button"
                 aria-pressed={goal === id}
                 onClick={() => setGoal(id)}
-                className="min-h-11 rounded-full border border-line bg-white px-4 text-sm font-semibold text-mushaf-900 hover:border-leaf-700 aria-pressed:border-mushaf-900 aria-pressed:bg-mushaf-900 aria-pressed:text-white"
+                className="directory-choice"
               >
                 {label}
               </button>
             ))}
           </div>
         </fieldset>
-        <p className="mt-3 text-sm text-ink-soft" role="status">
+        <p className="directory-status" role="status">
           {visible.length} {visible.length === 1 ? "course" : "courses"}
         </p>
       </div>

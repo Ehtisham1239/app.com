@@ -69,9 +69,9 @@ export default async function HomePage() {
       <CmsPageSchema path="/" />
       <HomeHero hero={settings["site.hero"]} />
       {/* One compact row of links, in the same order as the sections below. It scrolls sideways on phones. */}
-      <nav aria-label="On this page" className="border-b border-line bg-white">
-        <ul className="page-wrap home-jump-row flex gap-x-7 overflow-x-auto py-1.5 sm:flex-wrap sm:overflow-visible">
-          {[["#courses", "Courses"], ["#how-it-works", "How it works"], ...(homePlans.length ? [["#fees", "Fees"]] : []), ...(testimonials.length ? [["#reviews", "Reviews"]] : []), ["#countries", "Your country"], ["#us-states", "US cities"], ...(faqs.length ? [["#questions", "Questions"]] : []), ["#contact", "Contact"]].map(([href, label]) => <li key={href} className="shrink-0"><a href={href} className="inline-flex min-h-11 items-center font-semibold text-leaf-700">{label}</a></li>)}
+      <nav aria-label="On this page" className="border-b border-line bg-cream">
+        <ul className="page-wrap home-jump-row flex gap-2 overflow-x-auto py-2 sm:flex-wrap sm:overflow-visible">
+          {[["#courses", "Courses"], ["#how-it-works", "How it works"], ...(homePlans.length ? [["#fees", "Fees"]] : []), ...(testimonials.length ? [["#reviews", "Reviews"]] : []), ["#countries", "Your country"], ["#us-states", "US cities"], ...(faqs.length ? [["#questions", "Questions"]] : []), ["#contact", "Contact"]].map(([href, label]) => <li key={href} className="shrink-0"><a href={href} className="home-jump-link">{label}</a></li>)}
         </ul>
       </nav>
 

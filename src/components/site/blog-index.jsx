@@ -4,6 +4,7 @@ import { ContentImage } from "@/components/site/content-image";
 import { notFound } from "next/navigation";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageHero } from "@/components/site/chrome";
+import { DirectorySearch } from "@/components/site/directory-search";
 import { ALL_POSTS_LIMIT, getPostPage, getPosts } from "@/lib/site-data";
 import { blogUrl } from "@/lib/blog-seo";
 import { safeJsonLd } from "@/lib/seo";
@@ -57,11 +58,14 @@ export async function BlogIndex({ filters }) {
   // 22 Dec 2026: older articles sat 7-9 "Next articles" clicks deep and Google left several as
   // "Discovered - currently not indexed". The first page links every article once, A to Z.
   const allArticles = [...everyPost].sort((a, b) => a.title.localeCompare(b.title));
+  const topics = [...new Set(allArticles.map(post => post.category?.trim()).filter(Boolean))].sort();
   const collection = { "@context": "https://schema.org", "@type": "Blog", "@id": `${SITE_URL}${blogUrl(page)}#blog`, url: `${SITE_URL}${blogUrl(page)}`, name: "Quran learning articles", publisher: { "@id": `${SITE_URL}/#organization` }, mainEntity: { "@type": "ItemList", itemListElement: posts.map((post, index) => ({ "@type": "ListItem", position: (page === 1 ? 0 : 13 + (page - 2) * 12) + index + 1, url: `${SITE_URL}/blog/${post.slug}`, name: post.title })) } };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collection) }} />
-      <PageHero path={blogUrl(page)} eyebrow="Blog" title={`Quran learning articles for learners and parents${page > 1 ? `, page ${page}` : ""}`} intro="Preparing for a first lesson or trying to make practice more consistent? Find advice on Quran reading, Tajweed and Hifz that you can use at home." />
+      <PageHero path={blogUrl(page)} eyebrow="Blog" title={`Quran learning articles for learners and parents${page > 1 ? `, page ${page}` : ""}`} intro="Preparing for a first lesson or trying to make practice more consistent? Find advice on Quran reading, Tajweed and Hifz that you can use at home.">
+        {allArticles.length > 0 && <a href="#blog-all-articles" className="btn btn-primary mt-6">Search all articles</a>}
+      </PageHero>
       {page === 1 && (
         <nav aria-labelledby="blog-topics-heading" className="page-wrap pt-10">
           <h2 id="blog-topics-heading" className="text-2xl text-mushaf-900">Find Quran learning guides by topic</h2>
@@ -93,12 +97,19 @@ export async function BlogIndex({ filters }) {
         {(page > 1 || hasNext) && <nav aria-label="Article pages" className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">{page > 1 ? <Link rel="prev" className="btn btn-outline whitespace-normal text-center" href={blogUrl(page-1)}>Previous articles</Link> : null}<span aria-current="page">Page {page}</span>{hasNext ? <Link rel="next" className="btn btn-primary whitespace-normal text-center" href={blogUrl(page+1)}>Next articles</Link> : null}</nav>}
         {allArticles.length > 0 && (
           <nav aria-labelledby="blog-all-articles" data-blog-all-articles className="mt-14 border-t border-line pt-10">
-            <h2 id="blog-all-articles" className="text-2xl text-mushaf-900">All Quran learning articles, A to Z</h2>
-            <ul className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-              {allArticles.map(post => (
-                <li key={post.slug}><Link prefetch={false} className="inline-flex min-h-11 items-center text-[0.97rem] text-leaf-700 underline underline-offset-4" href={`/blog/${post.slug}`}>{post.title}</Link></li>
-              ))}
-            </ul>
+            <h2 id="blog-all-articles" className="mb-5 scroll-mt-28 text-2xl text-mushaf-900">All Quran learning articles, A to Z</h2>
+            <DirectorySearch
+              entries={allArticles.map(post => ({
+                id: post.slug,
+                text: [post.title, post.category, post.excerpt, ...(post.tags ?? [])].filter(Boolean).join(" "),
+                values: { topic: [post.category?.trim()] },
+                content: <Link prefetch={false} className="inline-flex min-h-11 items-center text-[0.97rem] text-leaf-700 underline underline-offset-4" href={`/blog/${post.slug}`}>{post.title}</Link>,
+              }))}
+              facets={[{ key: "topic", label: "Topic", allLabel: "All topics", options: topics }]}
+              searchLabel="Search articles"
+              itemName="article"
+              listClassName="directory-links grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3"
+            />
           </nav>
         )}
         <p className="mt-8 text-sm text-ink-soft"><a href="/blog/feed.xml" className="underline underline-offset-4">Subscribe to the article RSS feed</a></p>
