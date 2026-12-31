@@ -30,7 +30,7 @@ export async function LearningGuidePage({ guide }) {
   // A guide that lives under /courses/ (Tajweed) is the page families find for that class, so it carries the same
   // Course data as the course pages; Tajweed is taught within the linked Quran reading packages (26 Dec 2026).
   const offer = isCourse && course ? courseOffers(plans, course.id) : null;
-  const courseLd = isCourse ? courseSchema({ slug: guide.path.slice("/courses/".length), title: page.title, summary: page.excerpt || intent?.intro, category: course?.category }, SITE_URL, undefined, offer) : null;
+  const courseLd = guide.path.startsWith("/courses/") ? courseSchema({ slug: guide.path.slice("/courses/".length), title: page.title, summary: page.excerpt || intent?.intro, category: course?.category }, SITE_URL, undefined, offer) : null;
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />{courseLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(courseLd) }} />}{faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />}<PageHero path={guide.path} mainEntity={courseLd?.["@id"]} modified={page.updated_at} published={page.published_at} title={page.title} intro={page.excerpt} visual={page.cover_url ? <ContentImage src={page.cover_url} alt={page.cover_alt} priority sizes="(max-width: 1024px) 100vw, 600px" className="aspect-[3/2] w-full object-cover" /> : undefined}>{page.updated_at && <p className="mt-4 text-[0.95rem] text-ink-soft">Updated <time dateTime={page.updated_at}>{formatDate(page.updated_at, "UTC")}</time>. <Link href="/editorial-standards" className="underline underline-offset-4">How we write</Link></p>}</PageHero>
     <KeyFacts facts={guideFacts(guide.topic, plans)} label={`${page.title}: key facts`} />
     <section className="page-wrap article-layout">
@@ -45,7 +45,7 @@ export async function LearningGuidePage({ guide }) {
       <aside className="article-sidebar space-y-8">
         <div className="rounded-lg bg-gold-50 p-6">
           <h2 className="text-xl">Try it with a teacher</h2>
-          {offer && <p className="mt-2 text-ink-soft">Quran reading with Tajweed starts at <strong>{formatMoney(offer.low, "USD")} USD a month</strong>. <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">Compare monthly lesson plans</Link></p>}
+          {offer && <p className="mt-2 text-ink-soft">Quran reading with Tajweed starts at <strong>{formatMoney(offer.low, "USD")} a month</strong>. <Link href="/pricing" className="font-semibold text-leaf-700 underline underline-offset-4">Compare monthly lesson plans</Link></p>}
           <p className="mt-2 text-ink-soft">Three days of live one-to-one lessons, free and without a card. Only the Weekend plan is excluded.</p>
           {course && <Link className="mt-1 inline-flex min-h-11 items-center font-semibold text-leaf-700 underline underline-offset-4" href={`/courses/${course.slug}`}>About the {course.title} course</Link>}
           <Link className="btn btn-primary mt-3 w-full" href={`/free-trial${course ? `?course=${course.id}` : ""}`}>Register for free</Link>
