@@ -4,7 +4,8 @@ import { topicVisual } from "./covers.js";
 // The plate beside a page title, and the picture other sites show for a page without one of its own.
 export function heroArt(key = "", title) {
   if (/contact/.test(key)) return plateVisual("salam");
-  if (/^\/blog(?:\?|$)/.test(key)) return plateVisual("tajweed-line");
+  if (/^\/blog(?:\?|$)/.test(key)) return plateVisual("article-library");
+  if (key === "/courses") return plateVisual("course-paths");
   if (/trial/.test(key)) return plateVisual("trial-questions");
   if (/pricing/.test(key)) return plateVisual("fees-list");
   if (/ramadan-2027/.test(key)) return plateVisual("chart-ramadan-dates");
