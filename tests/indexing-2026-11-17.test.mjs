@@ -29,7 +29,8 @@ test("CMS landing pages declare a WebPage identity and open with a hero visual",
   assert.match(page, /"@type": "WebPage", "@id": `\$\{url\}#webpage`, url/);
   assert.match(page, /heroImage: page\.cover_url \?/);
   const sections = read("src/components/site/page-sections.jsx");
-  assert.match(sections, /<div data-hero-visual><ContentImage src=\{heroImage\.src\}/);
+  assert.match(sections, /<div data-hero-visual\b[^>]*>\s*<ContentImage src=\{heroImage\.src\}/);
+  assert.match(sections, /<CoverTitle title=\{d\.title\}/);
 });
 
 test("/reviews declares its WebPage identity and marks its hero visual", () => {
