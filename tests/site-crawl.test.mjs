@@ -124,8 +124,9 @@ test("links to other websites: share buttons skipped, refusals kept apart from b
   assert.equal(classifyExternal(999), "refused");
   assert.equal(classifyExternal(404), "broken");
   assert.equal(classifyExternal(410), "broken");
-  assert.equal(classifyExternal(500), "broken");
-  assert.equal(classifyExternal(0), "broken");
+  assert.equal(classifyExternal(500), "server error");
+  assert.equal(classifyExternal(502), "server error");
+  assert.equal(classifyExternal(0), "no answer");
 
   let active = 0;
   let most = 0;
@@ -149,21 +150,24 @@ test("links to other websites: share buttons skipped, refusals kept apart from b
   assert.ok(mostPerHost <= 2, `at most 2 per website, saw ${mostPerHost}`);
   assert.equal(results.get("https://c.test/gone").result, "broken");
   assert.equal(results.get("https://c.test/bot").result, "refused");
-  assert.equal(results.get("https://d.test/down").result, "broken");
+  assert.equal(results.get("https://d.test/down").result, "no answer");
   assert.equal(results.get("https://d.test/down").status, 0);
   assert.equal(results.get("https://a.test/0").result, "ok");
 });
 
 test("the crawl reports a broken link to another website with the page that links to it", async () => {
   const { summariseExternal, externalMarkdown } = await import("../scripts/sf-crawl-summary.mjs");
-  const gone = http.createServer((req, res) => { res.writeHead(req.url === "/gone" ? 404 : 200, { "content-type": "text/html" }); res.end("x"); });
+  const gone = http.createServer((req, res) => {
+    if (req.url === "/moved-away") { res.writeHead(301, { location: "/" }); return res.end(); }
+    res.writeHead(req.url === "/gone" ? 404 : 200, { "content-type": "text/html" }); res.end("x");
+  });
   await new Promise((r) => gone.listen(0, "127.0.0.1", r));
   const site = http.createServer((req, res) => {
     const other = `http://localhost:${gone.address().port}`;
     if (req.url === "/robots.txt") { res.writeHead(404); return res.end(); }
     if (req.url === "/sitemap.xml") { res.writeHead(200, { "content-type": "application/xml" }); return res.end(`<urlset><url><loc>http://${req.headers.host}/</loc></url></urlset>`); }
     res.writeHead(200, { "content-type": "text/html" });
-    res.end(page("Home", `<h1>Home</h1><a href="${other}/gone">old source</a> <a href="${other}/fine">source</a> <a href="https://wa.me/?text=hi">share</a>`));
+    res.end(page("Home", `<h1>Home</h1><a href="${other}/gone">old source</a> <a href="${other}/fine">source</a> <a href="${other}/moved-away">moved</a> <a href="https://wa.me/?text=hi">share</a>`));
   });
   await new Promise((r) => site.listen(0, "127.0.0.1", r));
   try {
@@ -180,11 +184,24 @@ test("the crawl reports a broken link to another website with the page that link
     const broken = readFileSync(join(dir, "broken_external_links_sources.csv"), "utf8");
     assert.match(broken, /\/gone/);
     assert.doesNotMatch(broken, /\/fine/);
+    assert.match(broken, /\/moved-away/, "a link that now lands on the home page is reported with the broken ones");
     const e = summariseExternal(parseCsv(readFileSync(join(dir, "external_links.csv"), "utf8")));
     assert.equal(e.broken.length, 1);
-    assert.equal(e.checked, 2, "the share button is listed but not counted as checked");
-    assert.match(externalMarkdown(e), /\| Broken \(gone or no answer\) \| 1 \|/);
+    assert.equal(e.home.length, 1);
+    assert.equal(e.checked, 3, "the share button is listed but not counted as checked");
+    assert.match(externalMarkdown(e), /\| Gone \(4xx\) \| 1 \|/);
+    assert.match(externalMarkdown(e), /\| Now land on their site's home page \| 1 \|/);
     const plain = await crawl({ origin, concurrency: 2 });
     assert.deepEqual(plain.externalRows, [], "without --check-external nothing outside the site is asked");
   } finally { site.close(); gone.close(); }
+});
+
+test("a link that lands on its site's home page is told apart from an ordinary redirect", async () => {
+  const { landsOnHomePage } = await import("../scripts/site-crawl.mjs");
+  assert.equal(landsOnHomePage("https://a.test/old/page", "https://a.test/"), true);
+  assert.equal(landsOnHomePage("https://a.test/old/page", "https://www.a.test"), true);
+  assert.equal(landsOnHomePage("https://a.test/", "https://www.a.test/"), false, "the home page moving host is fine");
+  assert.equal(landsOnHomePage("https://quran.com/67/1", "https://quran.com/al-mulk/1"), false);
+  assert.equal(landsOnHomePage("https://a.test/x", "https://a.test/?lang=en"), false);
+  assert.equal(landsOnHomePage("https://a.test/x", ""), false);
 });

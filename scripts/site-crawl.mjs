@@ -3,7 +3,8 @@
 // Seeds: the home page + every URL in the sitemap(s). Follows <a href> links.
 // Usage: node scripts/site-crawl.mjs <origin> [--out artifacts/site-crawl] [--max-pages 2000] [--concurrency 4] [--check-external]
 // --check-external also asks every linked page on other websites once (GET, two per website at a time) and writes
-// external_links.csv and broken_external_links_sources.csv. Share buttons (WhatsApp, Facebook, LinkedIn, X) are skipped.
+// external_links.csv and broken_external_links_sources.csv (gone, server errors, and links that now land on a home
+// page). Share buttons (WhatsApp, Facebook, LinkedIn, X) are skipped.
 // Writes Screaming-Frog-style CSVs (internal_all.csv, response_codes_*.csv, page_titles_*.csv, ...)
 // plus broken_links_sources.csv and crawl_meta.json. Summarise with scripts/sf-crawl-summary.mjs.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -110,11 +111,27 @@ export function externalSkip(url) {
   return SHARE_LINK.test(url) ? "share link" : "";
 }
 
-/** "ok", "refused" (the site will not answer a crawler, check it by hand) or "broken" (gone, or no answer at all). */
+/**
+ * "ok"; "refused" (the site turns away a crawler); "no answer" (no connection: government sites often block cloud
+ * machines, so check it by hand); "server error" (5xx: their site is down, often for a while); "broken" (4xx: the
+ * page is gone).
+ */
 export function classifyExternal(status) {
   if (status >= 200 && status < 400) return "ok";
   if (BOT_REFUSAL.has(status)) return "refused";
+  if (!status) return "no answer";
+  if (status >= 500) return "server error";
   return "broken";
+}
+
+/** A link that now lands on the home page of its site usually means the page it named was removed. */
+export function landsOnHomePage(target, final) {
+  if (!final) return false;
+  try {
+    const from = new URL(target);
+    const to = new URL(final);
+    return from.pathname.replace(/\/$/, "") !== "" && to.pathname.replace(/\/$/, "") === "" && !to.search;
+  } catch { return false; }
 }
 
 // Each other website is asked about at most two of its pages at a time, all of them together at most `concurrency`.
@@ -327,7 +344,8 @@ export function writeOutputs(dir, { rows, linkPairs, externalRows = [], warnings
   if (externalRows.length) {
     const ext = [...externalRows].sort((a, b) => a.target.localeCompare(b.target));
     writeFileSync(join(dir, "external_links.csv"), csv(["Target", "Status Code", "Result", "Final URL", "Pages linking", "First page linking"], ext.map((r) => [r.target, r.status, r.skipped || r.result, r.final || "", r.sources.length, r.sources[0] || ""])));
-    writeFileSync(join(dir, "broken_external_links_sources.csv"), csv(["Source", "Target", "Status Code", "Result"], ext.filter((r) => r.result === "broken").flatMap((r) => r.sources.map((s) => [s, r.target, r.status || r.error || "No Response", r.result]))));
+    const failing = (r) => r.result === "broken" || r.result === "server error" || landsOnHomePage(r.target, r.final);
+    writeFileSync(join(dir, "broken_external_links_sources.csv"), csv(["Source", "Target", "Status Code", "Result"], ext.filter(failing).flatMap((r) => r.sources.map((s) => [s, r.target, r.status || r.error || "No Response", landsOnHomePage(r.target, r.final) ? "lands on the home page" : r.result]))));
   }
   writeFileSync(join(dir, "crawl_meta.json"), `${JSON.stringify({ ...meta, finished: new Date().toISOString(), urls: rows.length, sitemapUrls: sitemapCount, robotsFound, warnings }, null, 2)}\n`);
 }
