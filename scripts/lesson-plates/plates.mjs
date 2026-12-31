@@ -67,6 +67,31 @@ function lessonCard({ title, steps }) {
 }
 
 export const PLATES = {
+  "article-library": {
+    alt: "Three study notebooks for Arabic letters, Tajweed and Hifz",
+    html: desk(`<div class="library-plate">
+      <div class="library-notebook">
+        <div class="library-letter a" lang="ar" dir="rtl">ب</div>
+        <div class="library-label">Arabic letters</div>
+      </div>
+      <div class="library-notebook library-notebook-green">
+        <div class="library-reading"><i></i><i></i><i></i></div>
+        <div class="library-label">Tajweed</div>
+      </div>
+      <div class="library-notebook">
+        <div class="library-hifz">${[true, true, false].map(done => `<div>${box(done)}<i></i></div>`).join("")}</div>
+        <div class="library-label">Hifz</div>
+      </div>
+    </div>`),
+  },
+  "course-paths": {
+    alt: "Three Quran learning courses: Noorani Qaida, Quran reading and Hifz",
+    html: desk(`<div class="course-plate">
+      <div><span class="course-plate-mark a" lang="ar" dir="rtl">ب</span><p>Noorani Qaida</p></div>
+      <div><span class="course-plate-mark library-reading"><i></i><i></i><i></i></span><p>Quran reading</p></div>
+      <div><span class="course-plate-mark">${box(true)}</span><p>Hifz</p></div>
+    </div>`),
+  },
   ...Object.fromEntries(Object.entries(ARTICLE_CARDS).map(([slug, card]) => ["lesson-" + slug, lessonCard(card)])),
   // Pages of the Quran
   "falaq-page": {

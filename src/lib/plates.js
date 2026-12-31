@@ -6,6 +6,8 @@ const PLATES = {
   ...Object.fromEntries(Object.entries(ARTICLE_CARDS).map(([slug, card]) => ["lesson-" + slug, cardAlt(card)])),
   "fatihah-page": "Surah Al-Fatihah on a page with Tajweed colours: red for long vowels, navy for heavy letters and gold for a clear noon",
   "tajweed-line": "The words min sharri ma khalaq (Quran 113:2) with a teacher's notes: hide the noon, a heavy kha and an echo on the qaf",
+  "article-library": "Three study notebooks for Arabic letters, Tajweed and Hifz",
+  "course-paths": "Three Quran learning courses: Noorani Qaida, Quran reading and Hifz",
   "hifz-lines": "The first ayah of Surah Al-Kawthar written three times with one more word missing each time, then a blank line to say from memory",
   "word-by-word": "Quran 1:2 written word by word with the meaning under each word: all praise, is for Allah, Lord, of the worlds",
   "tartil": "Quran 73:4 in Arabic with its meaning: recite the Quran slowly and clearly",

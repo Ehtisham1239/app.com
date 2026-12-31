@@ -19390,5 +19390,89 @@
         "bytes": 16038
       }
     ]
+  },
+  {
+    "name": "plate-article-library",
+    "url": "/images/plates/article-library-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Three study notebooks for Arabic letters, Tajweed and Hifz",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/article-library-v1-400.webp",
+        "width": 400,
+        "bytes": 7722
+      },
+      {
+        "url": "/images/plates/article-library-v1-800.webp",
+        "width": 800,
+        "bytes": 20936
+      },
+      {
+        "url": "/images/plates/article-library-v1-1200.webp",
+        "width": 1200,
+        "bytes": 35070
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/article-library-v1-400.avif",
+        "width": 400,
+        "bytes": 6067
+      },
+      {
+        "url": "/images/plates/article-library-v1-800.avif",
+        "width": 800,
+        "bytes": 15532
+      },
+      {
+        "url": "/images/plates/article-library-v1-1200.avif",
+        "width": 1200,
+        "bytes": 24471
+      }
+    ]
+  },
+  {
+    "name": "plate-course-paths",
+    "url": "/images/plates/course-paths-v1-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "alt": "Three Quran learning courses: Noorani Qaida, Quran reading and Hifz",
+    "kind": "chart",
+    "variants": [
+      {
+        "url": "/images/plates/course-paths-v1-400.webp",
+        "width": 400,
+        "bytes": 5816
+      },
+      {
+        "url": "/images/plates/course-paths-v1-800.webp",
+        "width": 800,
+        "bytes": 14452
+      },
+      {
+        "url": "/images/plates/course-paths-v1-1200.webp",
+        "width": 1200,
+        "bytes": 23280
+      }
+    ],
+    "avif": [
+      {
+        "url": "/images/plates/course-paths-v1-400.avif",
+        "width": 400,
+        "bytes": 4600
+      },
+      {
+        "url": "/images/plates/course-paths-v1-800.avif",
+        "width": 800,
+        "bytes": 10825
+      },
+      {
+        "url": "/images/plates/course-paths-v1-1200.avif",
+        "width": 1200,
+        "bytes": 15354
+      }
+    ]
   }
 ]

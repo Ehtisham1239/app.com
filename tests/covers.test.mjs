@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { contentVisual, courseVisual, ownPlacePicture, pageVisual, placeVisual, withCover } from "../src/lib/covers.js";
 import { PLATE_NAMES, plateVisual } from "../src/lib/plates.js";
 import { LOCATIONS } from "../src/lib/locations.js";
+import { heroArt } from "../src/lib/hero-art.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const manifest = JSON.parse(read("src/lib/image-manifest.json"));
@@ -18,6 +19,13 @@ test("every plate a page can choose has its files and says the same as the pictu
     assert.equal(alt, asset.alt, name);
     for (const { url } of [...asset.variants, ...asset.avif]) assert.ok(existsSync(new URL(`../public${url}`, import.meta.url)), url);
   }
+});
+
+test("the article index and courses have their own artwork, including paged article indexes", () => {
+  assert.equal(plateOf(heroArt("/blog")), "article-library");
+  assert.equal(plateOf(heroArt("/blog?page=2")), "article-library");
+  assert.equal(plateOf(heroArt("/courses")), "course-paths");
+  assert.equal(plateOf(heroArt("/pricing")), "fees-list");
 });
 
 // Owner, 25 Dec 2026: the site should look less like AI.
