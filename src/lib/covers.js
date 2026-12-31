@@ -1,3 +1,4 @@
+import { ARTICLE_CARDS } from "./article-cards.js";
 import { plateVisual } from "./plates.js";
 import { isAcademicCourse } from "./academic.js";
 
@@ -50,7 +51,14 @@ function articlePlate(slug) {
   const [, names] = TOPICS.find(([topic]) => topic.test(slug)) ?? [null, ["letters-to-ayah", "zidni-ilma", "iqra"]];
   return names ? pick(names, slug) : clock(slug);
 }
-export const contentVisual = (record) => ownCover(record) ?? plateVisual(articlePlate(record.slug ?? ""));
+export function contentVisual(record) {
+  const own = ownCover(record);
+  const card = ARTICLE_CARDS[record.slug];
+  if (card && (!own || own.src === "/images/plates/" + card.previous)) {
+    return plateVisual("lesson-" + record.slug);
+  }
+  return own ?? plateVisual(articlePlate(record.slug ?? ""));
+}
 
 const GUIDES = {
   about: "hadith-best",

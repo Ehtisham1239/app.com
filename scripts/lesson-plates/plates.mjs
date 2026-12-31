@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { quran, ayahEnd } from "./theme.mjs";
 import { digitalFace } from "../../src/lib/seven-segment.js";
+import { ARTICLE_CARDS, cardAlt } from "../../src/lib/article-cards.js";
 import { SURAH_PLATES } from "./surah-plates.mjs";
 
 const AL_FALAQ = ["قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ", "مِن شَرِّ مَا خَلَقَ", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"];
@@ -52,7 +53,21 @@ const mouth = `<svg width="470" height="500" viewBox="30 0 470 500" stroke-linec
 <path d="M101 272C99 282 92 288 84 294 77 300 84 309 99 310M99 323C82 323 77 333 88 341" fill="none" stroke="#1a69b4" stroke-width="8"/>
 ${spot(1, 232, 210, "#1f3b82")}${spot(2, 246, 277, "#8a5a00")}${spot(3, 62, 317, "#1a69b4")}${spot(4, 224, 350, "#187a0b")}${spot(5, 328, 416, "#b5302a")}</svg>`;
 
+function lessonCard({ title, steps }) {
+  return {
+    alt: cardAlt({ title, steps }),
+    html: '<div class="plate lesson-card"><section><h1>' + title + '</h1></section><ul>'
+      + steps.map((step) => '<li><i></i>' + step + '</li>').join("") + '</ul></div>',
+    css: `.lesson-card{background:#fcf8ea;color:#173523;border:18px solid #174e31;font-family:Outfit,sans-serif;padding:52px 64px}
+      .lesson-card section{height:185px;display:flex;align-items:center;border-bottom:4px solid #ad8936}
+      .lesson-card h1{font-size:64px;line-height:1.05;max-width:1000px;letter-spacing:-1px;margin:0}
+      .lesson-card ul{list-style:none;margin:20px 0 0;padding:0}.lesson-card li{display:flex;align-items:center;gap:35px;min-height:142px;font-size:43px;line-height:1.14;border-bottom:2px solid #d1d8c2}
+      .lesson-card i{width:43px;height:43px;flex:none;border:4px solid #518357;border-radius:8px;background:#e6edda}`,
+  };
+}
+
 export const PLATES = {
+  ...Object.fromEntries(Object.entries(ARTICLE_CARDS).map(([slug, card]) => ["lesson-" + slug, lessonCard(card)])),
   // Pages of the Quran
   "falaq-page": {
     width: 1100, height: 1200,

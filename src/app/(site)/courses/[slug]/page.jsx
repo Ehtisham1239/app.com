@@ -50,8 +50,8 @@ export default async function CoursePage({ params }) {
   const courseFaqs = savedCourseFaqs.length ? savedCourseFaqs : supplementalCourseFaqs(course.slug);
   const generalFaqs = faqs.filter((f) => !f.course_id && !f.category.startsWith("Market:")).slice(0, Math.max(0, 5 - courseFaqs.length));
   const others = courses.filter((c) => c.slug !== course.slug).slice(0, 3);
-  const prices = plans.filter((p) => p.course_id === course.id && p.billing_period === "monthly").flatMap((p) => p.prices.filter((x) => x.currency === "USD").map((x) => x.amount_minor));
-  const fromPrice = prices.length ? Math.min(...prices) : null;
+  const offerRange = courseOffers(plans, course.id);
+  const fromPrice = offerRange?.low ?? null;
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, `Assalamu alaikum, I am interested in the ${course.title} course.`);
 
   // People before promises: who teaches the course and what families wrote.
@@ -60,7 +60,7 @@ export default async function CoursePage({ params }) {
 
   const intent = SEARCH_INTENTS[`/courses/${course.slug}`];
   const moreArticles = topicArticles(`/courses/${course.slug}`, posts, courseReading(course.slug).map(({ href }) => href));
-  const jsonLd = courseSchema({ ...course, cover_url: publicImageUrl(course.cover_url) }, SITE_URL, settings["site.identity"]?.name, courseOffers(plans, course.id));
+  const jsonLd = courseSchema({ ...course, cover_url: publicImageUrl(course.cover_url) }, SITE_URL, settings["site.identity"]?.name, offerRange);
 
   return (
     <>

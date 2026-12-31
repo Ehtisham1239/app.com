@@ -2,13 +2,14 @@
 //   node scripts/lesson-plates/render.mjs OUTDIR && node scripts/lesson-plates/export.mjs OUTDIR [name...]
 // Give a plate its own `version` when a published one changes: browsers keep these files for a long time.
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { PLATES } from "./plates.mjs";
 
 const VERSION = "v1";
 const [from, ...only] = process.argv.slice(2);
 if (!from) { console.error("Usage: node scripts/lesson-plates/export.mjs OUTDIR [name...]"); process.exit(2); }
-const root = new URL("../../", import.meta.url).pathname, manifestPath = `${root}src/lib/image-manifest.json`;
+const root = fileURLToPath(new URL("../../", import.meta.url)), manifestPath = `${root}src/lib/image-manifest.json`;
 mkdirSync(`${root}public/images/plates`, { recursive: true });
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
