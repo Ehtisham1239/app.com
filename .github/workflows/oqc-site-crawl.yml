@@ -2,8 +2,9 @@ name: OQC site crawl
 
 # Free weekly crawl of the live site (scripts/site-crawl.mjs, no licence needed): status codes,
 # redirects, indexability, titles / meta descriptions / H1, duplicate titles, broken links with the
-# pages that link to them, sitemap problems and orphan pages. Read-only: GET requests only, 4 at a time,
-# robots.txt honoured. Report: job summary + artifact (CSV files). It never changes the site.
+# pages that link to them, sitemap problems and orphan pages, and links to other websites that no longer
+# answer (each asked once, two per website at a time; share buttons skipped). Read-only: GET requests only,
+# 4 at a time, robots.txt honoured. Report: job summary + artifact (CSV files). It never changes the site.
 # Scheduled runs fail on 5xx responses so GitHub emails the owner.
 on:
   schedule:
@@ -56,7 +57,7 @@ jobs:
           node-version: 22
       - name: Crawl
         if: steps.reach.outputs.reachable == 'yes'
-        run: node scripts/site-crawl.mjs "$SF_URL" --out artifacts/site-crawl --max-pages "$MAX_PAGES"
+        run: node scripts/site-crawl.mjs "$SF_URL" --out artifacts/site-crawl --max-pages "$MAX_PAGES" --check-external
       - name: Summarise
         if: steps.reach.outputs.reachable == 'yes'
         run: |

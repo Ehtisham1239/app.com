@@ -1,8 +1,10 @@
 // Summarises internal_all.csv from scripts/site-crawl.mjs (free crawler) or a Screaming Frog
 // SEO Spider headless export into a Markdown report for the GitHub job summary.
-// Usage: node scripts/sf-crawl-summary.mjs <export-folder> [--fail-on-5xx]
-//   writes <export-folder>/summary.md and appends it to $GITHUB_STEP_SUMMARY when set.
-// Read-only: it never touches the site. Exit 1 only with --fail-on-5xx and a 5xx URL.
+// Usage: node scripts/sf-crawl-summary.mjs <export-folder> [--fail-on-5xx] [--fail-on-broken-external]
+//   writes <export-folder>/summary.md and appends it to $GITHUB_STEP_SUMMARY when set. When the folder has
+//   external_links.csv (site-crawl.mjs --check-external) the report also lists broken links to other websites.
+// Read-only: it never touches the site. Exit 1 only with --fail-on-5xx and a 5xx URL, or --fail-on-broken-external
+// and a broken link to another website.
 import { existsSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -72,6 +74,20 @@ export function summarise(rows) {
   };
 }
 
+/** Links to other websites (external_links.csv, written by site-crawl.mjs --check-external). */
+export function summariseExternal(rows) {
+  const by = (result) => rows.filter((r) => r.Result === result);
+  return { total: rows.length, checked: rows.filter((r) => r.Result !== "share link").length, ok: by("ok"), broken: by("broken"), refused: by("refused"), moved: by("ok").filter((r) => (r["Final URL"] || "").trim()) };
+}
+
+export function externalMarkdown(e, max = 30) {
+  const rows = (list) => list.slice(0, max).map((r) => `- ${r.Target} (${r["Status Code"] || "no answer"}, linked from ${r["Pages linking"]} page${r["Pages linking"] === "1" ? "" : "s"}, e.g. ${r["First page linking"]})`).join("\n") + (list.length > max ? `\n- … and ${list.length - max} more (see CSV artifact)` : "");
+  const parts = ["### Links to other websites", "| Check | Links |", "| --- | ---: |", `| Checked | ${e.checked} |`, `| Answered | ${e.ok.length} |`, `| Broken (gone or no answer) | ${e.broken.length} |`, `| Refused an automatic visitor (check by hand) | ${e.refused.length} |`, `| Answered from another address | ${e.moved.length} |`, ""];
+  if (e.broken.length) parts.push("#### Broken links to other websites", rows(e.broken), "");
+  if (e.refused.length) parts.push("#### Refused an automatic visitor", rows(e.refused, 15), "");
+  return parts.join("\n");
+}
+
 const list = (rows, max = 15) => rows.slice(0, max)
   .map((r) => `- ${r.Address}${r.Inlinks ? ` (${r.Inlinks} inlinks)` : ""}`).join("\n")
   + (rows.length > max ? `\n- … and ${rows.length - max} more (see CSV artifact)` : "");
@@ -108,9 +124,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   if (!existsSync(file)) { console.error(`BLOCKED: ${file} not found; the crawl exported nothing.`); process.exit(2); }
   const summary = summarise(parseCsv(readFileSync(file, "utf8")));
   if (!summary.total) { console.error("FAIL: internal_all.csv has no rows."); process.exit(2); }
-  const md = toMarkdown(summary, { site: process.env.SF_SITE, note: process.env.SF_NOTE });
+  const externalFile = join(dir, "external_links.csv");
+  const external = existsSync(externalFile) ? summariseExternal(parseCsv(readFileSync(externalFile, "utf8"))) : null;
+  const md = toMarkdown(summary, { site: process.env.SF_SITE, note: process.env.SF_NOTE }) + (external ? `\n${externalMarkdown(external)}` : "");
   writeFileSync(join(dir, "summary.md"), md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
   console.log(md);
   if (process.argv.includes("--fail-on-5xx") && summary.serverErrors.length) process.exit(1);
+  if (process.argv.includes("--fail-on-broken-external") && external?.broken.length) process.exit(1);
 }

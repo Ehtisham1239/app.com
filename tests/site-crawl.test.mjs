@@ -110,3 +110,81 @@ test("crawler retries 429 and recovers", async () => {
     assert.equal(hits, 3, "two 429s then success");
   } finally { server.close(); delete process.env.SITE_CRAWL_RETRY_MS; }
 });
+
+test("links to other websites: share buttons skipped, refusals kept apart from broken links, two per website at a time", async () => {
+  const { checkExternal, classifyExternal, externalSkip } = await import("../scripts/site-crawl.mjs");
+  assert.equal(externalSkip("https://wa.me/?text=hi"), "share link");
+  assert.equal(externalSkip("https://www.facebook.com/sharer/sharer.php?u=x"), "share link");
+  assert.equal(externalSkip("https://www.linkedin.com/sharing/share-offsite/?url=x"), "share link");
+  assert.equal(externalSkip("https://www.facebook.com/onlinequrancollege"), "", "a profile page is checked");
+  assert.equal(externalSkip("https://quran.com/67/1"), "");
+  assert.equal(classifyExternal(200), "ok");
+  assert.equal(classifyExternal(301), "ok");
+  assert.equal(classifyExternal(403), "refused");
+  assert.equal(classifyExternal(999), "refused");
+  assert.equal(classifyExternal(404), "broken");
+  assert.equal(classifyExternal(410), "broken");
+  assert.equal(classifyExternal(500), "broken");
+  assert.equal(classifyExternal(0), "broken");
+
+  let active = 0;
+  let most = 0;
+  const perHost = new Map();
+  let mostPerHost = 0;
+  const fetcher = async (url) => {
+    const host = new URL(url).host;
+    active += 1; most = Math.max(most, active);
+    perHost.set(host, (perHost.get(host) || 0) + 1); mostPerHost = Math.max(mostPerHost, perHost.get(host));
+    await new Promise((r) => setTimeout(r, 5));
+    active -= 1; perHost.set(host, perHost.get(host) - 1);
+    if (url.endsWith("/gone")) return new Response("", { status: 404 });
+    if (url.endsWith("/bot")) return new Response("", { status: 403 });
+    if (url.endsWith("/down")) throw new TypeError("fetch failed");
+    return new Response("ok", { status: 200 });
+  };
+  const urls = [...Array.from({ length: 6 }, (_, i) => `https://a.test/${i}`), ...Array.from({ length: 6 }, (_, i) => `https://b.test/${i}`), "https://c.test/gone", "https://c.test/bot", "https://d.test/down", "https://wa.me/?text=x"];
+  const results = await checkExternal(urls, { concurrency: 4, fetcher });
+  assert.equal(results.size, 15, "the share link is not asked for");
+  assert.ok(most <= 4, `at most 4 at a time, saw ${most}`);
+  assert.ok(mostPerHost <= 2, `at most 2 per website, saw ${mostPerHost}`);
+  assert.equal(results.get("https://c.test/gone").result, "broken");
+  assert.equal(results.get("https://c.test/bot").result, "refused");
+  assert.equal(results.get("https://d.test/down").result, "broken");
+  assert.equal(results.get("https://d.test/down").status, 0);
+  assert.equal(results.get("https://a.test/0").result, "ok");
+});
+
+test("the crawl reports a broken link to another website with the page that links to it", async () => {
+  const { summariseExternal, externalMarkdown } = await import("../scripts/sf-crawl-summary.mjs");
+  const gone = http.createServer((req, res) => { res.writeHead(req.url === "/gone" ? 404 : 200, { "content-type": "text/html" }); res.end("x"); });
+  await new Promise((r) => gone.listen(0, "127.0.0.1", r));
+  const site = http.createServer((req, res) => {
+    const other = `http://localhost:${gone.address().port}`;
+    if (req.url === "/robots.txt") { res.writeHead(404); return res.end(); }
+    if (req.url === "/sitemap.xml") { res.writeHead(200, { "content-type": "application/xml" }); return res.end(`<urlset><url><loc>http://${req.headers.host}/</loc></url></urlset>`); }
+    res.writeHead(200, { "content-type": "text/html" });
+    res.end(page("Home", `<h1>Home</h1><a href="${other}/gone">old source</a> <a href="${other}/fine">source</a> <a href="https://wa.me/?text=hi">share</a>`));
+  });
+  await new Promise((r) => site.listen(0, "127.0.0.1", r));
+  try {
+    const origin = `http://127.0.0.1:${site.address().port}`;
+    const result = await crawl({ origin, concurrency: 2, external: true });
+    const byTarget = Object.fromEntries(result.externalRows.map((r) => [new URL(r.target).pathname + new URL(r.target).search, r]));
+    assert.equal(byTarget["/gone"].result, "broken");
+    assert.equal(byTarget["/gone"].status, 404);
+    assert.deepEqual(byTarget["/gone"].sources, [`${origin}/`]);
+    assert.equal(byTarget["/fine"].result, "ok");
+    assert.equal(byTarget["/?text=hi"].skipped, "share link");
+    const dir = mkdtempSync(join(tmpdir(), "crawl-ext-"));
+    writeOutputs(dir, result, { origin });
+    const broken = readFileSync(join(dir, "broken_external_links_sources.csv"), "utf8");
+    assert.match(broken, /\/gone/);
+    assert.doesNotMatch(broken, /\/fine/);
+    const e = summariseExternal(parseCsv(readFileSync(join(dir, "external_links.csv"), "utf8")));
+    assert.equal(e.broken.length, 1);
+    assert.equal(e.checked, 2, "the share button is listed but not counted as checked");
+    assert.match(externalMarkdown(e), /\| Broken \(gone or no answer\) \| 1 \|/);
+    const plain = await crawl({ origin, concurrency: 2 });
+    assert.deepEqual(plain.externalRows, [], "without --check-external nothing outside the site is asked");
+  } finally { site.close(); gone.close(); }
+});

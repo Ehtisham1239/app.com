@@ -1,7 +1,9 @@
 // Free, dependency-free site crawler (a licence-free stand-in for the Screaming Frog CLI).
 // Read-only: GET requests only, polite (4 at a time), honours robots.txt, same host only.
 // Seeds: the home page + every URL in the sitemap(s). Follows <a href> links.
-// Usage: node scripts/site-crawl.mjs <origin> [--out artifacts/site-crawl] [--max-pages 2000] [--concurrency 4]
+// Usage: node scripts/site-crawl.mjs <origin> [--out artifacts/site-crawl] [--max-pages 2000] [--concurrency 4] [--check-external]
+// --check-external also asks every linked page on other websites once (GET, two per website at a time) and writes
+// external_links.csv and broken_external_links_sources.csv. Share buttons (WhatsApp, Facebook, LinkedIn, X) are skipped.
 // Writes Screaming-Frog-style CSVs (internal_all.csv, response_codes_*.csv, page_titles_*.csv, ...)
 // plus broken_links_sources.csv and crawl_meta.json. Summarise with scripts/sf-crawl-summary.mjs.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -99,6 +101,63 @@ export function extractLinks(html, base) {
   return [...out];
 }
 
+// Links to other websites. A share button is not a page (it needs the visitor's own account), so it is not checked.
+const SHARE_LINK = /^https?:\/\/(?:wa\.me|api\.whatsapp\.com|(?:www\.)?facebook\.com\/sharer|(?:www\.)?linkedin\.com\/sharing|(?:x|twitter)\.com\/intent)(?:[/?]|$)/i;
+// These answers mean the site turned away an automatic visitor, not that the page is gone: a person still gets the page.
+const BOT_REFUSAL = new Set([401, 403, 405, 429, 999]);
+
+export function externalSkip(url) {
+  return SHARE_LINK.test(url) ? "share link" : "";
+}
+
+/** "ok", "refused" (the site will not answer a crawler, check it by hand) or "broken" (gone, or no answer at all). */
+export function classifyExternal(status) {
+  if (status >= 200 && status < 400) return "ok";
+  if (BOT_REFUSAL.has(status)) return "refused";
+  return "broken";
+}
+
+// Each other website is asked about at most two of its pages at a time, all of them together at most `concurrency`.
+export async function checkExternal(urls, { concurrency = 4, perHost = 2, timeoutMs = 20000, fetcher = fetch } = {}) {
+  const pending = [...urls].filter((u) => !externalSkip(u));
+  const busy = new Map();
+  const results = new Map();
+  const ask = async (url) => {
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        const res = await fetcher(url, { redirect: "follow", headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,*/*;q=0.5" }, signal: AbortSignal.timeout(timeoutMs) });
+        await res.body?.cancel();
+        if (res.status === 429 && attempt < 1) { await new Promise((r) => setTimeout(r, 3000)); continue; }
+        return { status: res.status, final: res.url && res.url !== url ? res.url : "" };
+      } catch (error) {
+        if (attempt < 1) continue;
+        return { status: 0, final: "", error: error?.cause?.code || error?.name || "Error" };
+      }
+    }
+  };
+  await new Promise((resolve) => {
+    let active = 0;
+    const pump = () => {
+      for (let i = 0; i < pending.length && active < concurrency; ) {
+        const url = pending[i];
+        const host = new URL(url).host;
+        if ((busy.get(host) || 0) >= perHost) { i += 1; continue; }
+        pending.splice(i, 1);
+        active += 1;
+        busy.set(host, (busy.get(host) || 0) + 1);
+        ask(url).then((r) => results.set(url, { ...r, result: classifyExternal(r.status) })).finally(() => {
+          active -= 1;
+          busy.set(host, busy.get(host) - 1);
+          pump();
+        });
+      }
+      if (!active && !pending.length) resolve();
+    };
+    pump();
+  });
+  return results;
+}
+
 const RETRY_STATUS = new Set([429, 503]);
 
 // GET with up to 3 retries on 429/503, honouring Retry-After (seconds, capped at 30) or backing off 1s/2s/4s.
@@ -144,7 +203,7 @@ async function readSitemaps(urls, host, warnings, depth = 0) {
   return found;
 }
 
-export async function crawl({ origin, maxPages = 2000, concurrency = 4, log = () => {} }) {
+export async function crawl({ origin, maxPages = 2000, concurrency = 4, external = false, log = () => {} }) {
   const base = new URL(origin);
   const host = base.host;
   const warnings = [];
@@ -162,6 +221,7 @@ export async function crawl({ origin, maxPages = 2000, concurrency = 4, log = ()
   const rows = new Map();
   const inlinks = new Map(); // target -> Set(source)
   const linkPairs = [];
+  const externalLinks = new Map(); // link to another website -> Set(source)
   let active = 0;
 
   const addInlink = (source, target) => {
@@ -202,6 +262,8 @@ export async function crawl({ origin, maxPages = 2000, concurrency = 4, log = ()
       else { row.indexability = "Indexable"; row.indexStatus = ""; }
       if (res.status === 200) for (const link of extractLinks(res.body, url)) {
         if (new URL(link).host === host) { addInlink(url, link); enqueue(link); }
+        else if (!externalLinks.has(link)) externalLinks.set(link, new Set([url]));
+        else externalLinks.get(link).add(url);
       }
     } else {
       row.indexability = res.status === 200 ? "Indexable" : "Non-Indexable";
@@ -231,13 +293,19 @@ export async function crawl({ origin, maxPages = 2000, concurrency = 4, log = ()
     inlinks: inlinks.get(r.url)?.size || 0,
     inSitemap: inSitemap.has(r.url),
   }));
-  return { rows: result, linkPairs, warnings, sitemapCount: inSitemap.size, robotsFound: robotsRes.status === 200 };
+  let externalRows = [];
+  if (external) {
+    log(`checking ${externalLinks.size} links to other websites`);
+    const checked = await checkExternal(externalLinks.keys(), { concurrency });
+    externalRows = [...externalLinks].map(([target, sources]) => ({ target, sources: [...sources].sort(), skipped: externalSkip(target), ...(checked.get(target) || { status: "", final: "", result: "skipped" }) }));
+  }
+  return { rows: result, linkPairs, externalRows, warnings, sitemapCount: inSitemap.size, robotsFound: robotsRes.status === 200 };
 }
 
 const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 const csv = (header, lines) => `${[header.map(q).join(","), ...lines.map((l) => l.map(q).join(","))].join("\n")}\n`;
 
-export function writeOutputs(dir, { rows, linkPairs, warnings, sitemapCount, robotsFound }, meta) {
+export function writeOutputs(dir, { rows, linkPairs, externalRows = [], warnings, sitemapCount, robotsFound }, meta) {
   mkdirSync(dir, { recursive: true });
   const H = ["Address", "Content Type", "Status Code", "Status", "Indexability", "Indexability Status", "Title 1", "Title 1 Length", "Meta Description 1", "Meta Description 1 Length", "H1-1", "H1 Count", "Canonical Link Element 1", "Meta Robots 1", "Word Count", "Response Time", "Size (bytes)", "Inlinks", "In Sitemap", "Redirect URL", "Images Missing Alt"];
   const line = (r) => [r.url, r.type || "", r.status, r.statusText || "", r.indexability || "", r.indexStatus || "", r.title ?? "", (r.title ?? "").length, r.description ?? "", (r.description ?? "").length, r.h1 ?? "", r.h1Count ?? "", r.canonical ?? "", r.metaRobots ?? "", r.words ?? "", r.seconds != null ? r.seconds.toFixed(3) : "", r.size ?? "", r.inlinks, r.inSitemap ? "Yes" : "No", r.redirect || "", r.imagesMissingAlt ?? ""];
@@ -256,6 +324,11 @@ export function writeOutputs(dir, { rows, linkPairs, warnings, sitemapCount, rob
   write("page_titles_duplicate.csv", [...byTitle.values()].filter((g) => g.length > 1).flat());
   const bad = new Map(sorted.filter((r) => r.status === 0 || r.status >= 400).map((r) => [r.url, r]));
   writeFileSync(join(dir, "broken_links_sources.csv"), csv(["Source", "Target", "Status Code", "Status"], linkPairs.filter(([, t]) => bad.has(t) && bad.get(t).statusText !== "Blocked by robots.txt").map(([s, t]) => [s, t, bad.get(t).status, bad.get(t).statusText])));
+  if (externalRows.length) {
+    const ext = [...externalRows].sort((a, b) => a.target.localeCompare(b.target));
+    writeFileSync(join(dir, "external_links.csv"), csv(["Target", "Status Code", "Result", "Final URL", "Pages linking", "First page linking"], ext.map((r) => [r.target, r.status, r.skipped || r.result, r.final || "", r.sources.length, r.sources[0] || ""])));
+    writeFileSync(join(dir, "broken_external_links_sources.csv"), csv(["Source", "Target", "Status Code", "Result"], ext.filter((r) => r.result === "broken").flatMap((r) => r.sources.map((s) => [s, r.target, r.status || r.error || "No Response", r.result]))));
+  }
   writeFileSync(join(dir, "crawl_meta.json"), `${JSON.stringify({ ...meta, finished: new Date().toISOString(), urls: rows.length, sitemapUrls: sitemapCount, robotsFound, warnings }, null, 2)}\n`);
 }
 
@@ -266,7 +339,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   if (!origin) { console.error("Usage: node scripts/site-crawl.mjs <origin> [--out dir] [--max-pages n] [--concurrency n]"); process.exit(2); }
   const out = opt("--out", "artifacts/site-crawl");
   const started = new Date().toISOString();
-  const result = await crawl({ origin, maxPages: Number(opt("--max-pages", 2000)), concurrency: Number(opt("--concurrency", 4)), log: console.log });
+  const result = await crawl({ origin, maxPages: Number(opt("--max-pages", 2000)), concurrency: Number(opt("--concurrency", 4)), external: args.includes("--check-external"), log: console.log });
   const homeRow = result.rows.find((r) => r.url === new URL("/", origin).href);
   if (!homeRow || homeRow.status !== 200) { console.error(`FAIL: home page did not return 200 (${homeRow ? homeRow.status : "not crawled"}).`); process.exit(2); }
   writeOutputs(out, result, { origin, started, userAgent: UA });
