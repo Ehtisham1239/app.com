@@ -68,7 +68,7 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
         </figcaption>
       </figure>
       <div className="page-wrap grid gap-10 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12">
-        <div className="min-w-0 lg:col-span-3">
+        <div className="min-w-0 lg:col-span-4">
           <Link href="/" prefetch={false} aria-label={`${identity.name ?? "Online Quran College"} — home`} className="footer-brand inline-flex rounded-xl bg-white p-2.5"><img src="/brand/oqc-logo-v3-160.webp" alt={identity.name ?? "Online Quran College"} width={240} height={240} loading="lazy" decoding="async" className="size-20 object-contain" /></Link>
           <p className="mt-5 max-w-sm leading-relaxed text-white/85">{identity.tagline}</p>
           <div className="footer-contact mt-4">
@@ -94,7 +94,7 @@ export function SiteFooter({ settings, menus, marketingCookiesEnabled = false })
         </div>
         {/* One kind of link per column, in rows whose headings line up (31 Dec 2026). Before, three lists were stacked in
             one column and a 20-link "College" column ran far below the short ones beside it. */}
-        <div className="footer-navigation min-w-0 lg:col-span-9">
+        <div className="footer-navigation min-w-0 lg:col-span-8">
           <FooterColumn title="Courses" items={menus.footer_courses} />
           <FooterColumn title="College" items={college} />
           <FooterColumn title="Learn" items={learn} />

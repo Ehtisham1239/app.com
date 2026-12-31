@@ -23,8 +23,8 @@ test("the footer has seven link groups in a grid whose rows line up", () => {
   const footer = read("src/components/site/footer.jsx");
   const titles = [...footer.matchAll(/<FooterColumn title="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(titles, ["Courses", "College", "Learn", "Free guides", "Who we teach", "Countries", "Policies"]);
-  assert.match(footer, /lg:col-span-3/);
-  assert.match(footer, /footer-navigation min-w-0 lg:col-span-9/);
+  assert.match(footer, /<div className="min-w-0 lg:col-span-4">/, "the e-mail address fits on one line");
+  assert.match(footer, /footer-navigation min-w-0 lg:col-span-8/);
   assert.doesNotMatch(footer, /grid content-start gap-y-8/, "no column stacks several groups");
   const css = read("src/app/globals.css");
   assert.match(css, /\.footer-navigation \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); align-items: start;/);
