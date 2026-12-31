@@ -15,7 +15,7 @@ import { articleDates, articleAuthor, authorPath, blogPosting } from "@/lib/blog
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { notFound } from "next/navigation";
 import { CtaBand, TeacherCard } from "@/components/site/sections";
-import { ALL_POSTS_LIMIT, getPlans, getPost, getPosts, getPublishedSlugs, getSettings, getTeachers } from "@/lib/site-data";
+import { ALL_POSTS_LIMIT, getLinkTitles, getPlans, getPost, getPosts, getPublishedSlugs, getSettings, getTeachers } from "@/lib/site-data";
 import { cleanHtml } from "@/lib/sanitize";
 import { linkSources } from "@/lib/source-links";
 import { colourTajweed, markArabic } from "@/lib/tajweed-html";
@@ -74,7 +74,7 @@ export default async function PostPage({ params }) {
   const trialHref = market
     ? `/free-trial?${new URLSearchParams({ country: market.name, currency: market.currency })}#trial-form`
     : "/free-trial#trial-form";
-  const text = markArabic(cleanHtml(post.body_html));
+  const text = markArabic(cleanHtml(post.body_html, { titles: await getLinkTitles() }));
   const { html, headings } = articleNavigation(linkSources(colourTajweed(text, post.slug)));
   // The guide to makharij answers first, then lets the reader tap a letter; the sections follow.
   const finderAt = post.slug === LETTER_FINDER.slug ? html.search(/<h2\b/) : -1;

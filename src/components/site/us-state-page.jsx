@@ -11,7 +11,7 @@ import { getLocation, locationBreadcrumbs, locationPath } from "@/lib/locations"
 import { cleanHtml } from "@/lib/sanitize";
 import { breadcrumbSchema, faqSchema, locationServiceSchema, safeJsonLd } from "@/lib/seo";
 import { withPlaceGuide } from "@/lib/place-guides";
-import { getPage } from "@/lib/site-data";
+import { getLinkTitles, getPage } from "@/lib/site-data";
 import { STATE_SUNSET, US_STATES, splitStateBody, usStatePath, usStatePlace } from "@/lib/us-states";
 
 // Indiana and Tennessee each keep two clocks; every other state here is shown under its own name.
@@ -26,7 +26,7 @@ export async function UsStatePage({ state }) {
   const path = usStatePath(state.slug);
   const cms = withPlaceGuide(await getPage(`locations-united-states-${state.slug}`), country.slug, state.slug);
   const intro = cms?.excerpt || cms?.place_intro || state.intro;
-  const { sections, faq } = splitStateBody(cleanHtml(cms?.body_html || state.body));
+  const { sections, faq } = splitStateBody(cleanHtml(cms?.body_html || state.body, { titles: await getLinkTitles() }));
   const breadcrumbs = locationBreadcrumbs(country, place);
   const picture = ownPlacePicture(cms, country);
   const trialHref = `/free-trial?${new URLSearchParams({ country: country.name, currency: country.currency })}`;

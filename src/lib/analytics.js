@@ -1,4 +1,4 @@
-import { campaignQuery, googleConsentSignals, whenIdle } from "../../public/assets/google-consent.js";
+import { campaignQuery, googleConsentSignals } from "../../public/assets/google-consent.js";
 
 export const ANALYTICS_CONSENT_KEY = "oqc-analytics-consent-v1";
 export const ANALYTICS_CONSENT_EVENT = "oqc:analytics-consent";
@@ -157,6 +157,36 @@ function leadAlreadyCounted(win, ref) {
   catch { if (countedLeads.has(key)) return true; countedLeads.add(key); return false; } // Storage blocked: once per page session.
 }
 
+// Owner decision, 31 Dec 2026 (answered in chat, "Pehli interaction ya 5 sec"): on the website the container starts at
+// the visitor's first tap, click, key or scroll, or 5 s after the page has loaded, whichever comes first; at once when
+// the visitor leaves first. Started at idle (at most 2 s after load) it was 355 KB and ~400 ms of main-thread work
+// inside the first seconds on a phone (PageSpeed mobile, 31 Dec 2026: Total Blocking Time 430 ms on /locations/united-states).
+// A saved lead always follows a tap, so lead counting is not delayed. The static US pages keep whenIdle.
+export const ENGAGED_START_MS = 5000;
+const ENGAGE_EVENTS = ["pointerdown", "keydown", "touchstart", "scroll"];
+export function whenEngaged(win, fn, wait = ENGAGED_START_MS) {
+  const doc = win.document;
+  // Without timers (not a browser) it runs now, as whenIdle does.
+  if (typeof win.setTimeout !== "function") { fn(); return; }
+  let done = false, timer = null;
+  const onHide = () => { if (doc.visibilityState === "hidden") run(); };
+  const start = () => { if (!done) timer = win.setTimeout(run, wait); };
+  function run() {
+    if (done) return;
+    done = true;
+    if (timer !== null && typeof win.clearTimeout === "function") win.clearTimeout(timer);
+    for (const type of ENGAGE_EVENTS) win.removeEventListener(type, run);
+    win.removeEventListener("pagehide", run);
+    win.removeEventListener("load", start);
+    doc.removeEventListener("visibilitychange", onHide);
+    fn();
+  }
+  for (const type of ENGAGE_EVENTS) win.addEventListener(type, run, { passive: true });
+  win.addEventListener("pagehide", run);
+  doc.addEventListener("visibilitychange", onHide);
+  if (doc.readyState === "complete") start(); else win.addEventListener("load", start, { once: true });
+}
+
 export function pageClientId(random = Math.random, now = Date.now) {
   return `${Math.floor(random() * 2147483647) + 1}.${Math.floor(now() / 1000)}`;
 }
@@ -212,11 +242,11 @@ export function createAnalyticsController(win, config) {
       command("js", new Date());
       command("config", config.ga4Id, { send_page_view: false, page_location: address, page_referrer: previousPage, allow_google_signals: false, allow_ad_personalization_signals: false, ...cookieless });
     }
-    // The dataLayer already holds the consent, page and event commands; the script that reads them starts
-    // once the page is idle, so measuring every visitor does not slow first paint (owner, 19 Nov 2026).
+    // The dataLayer already holds the consent, page and event commands; the script that reads them starts at the
+    // first interaction or 5 s after load (whenEngaged above), so measuring every visitor does not slow the first seconds.
     const load = (id, src) => {
       if (doc.getElementById(id)) return;
-      whenIdle(win, () => {
+      whenEngaged(win, () => {
         if (doc.getElementById(id)) return;
         const script = doc.createElement("script"); script.id = id; script.async = true; script.src = src;
         doc.head.appendChild(script);

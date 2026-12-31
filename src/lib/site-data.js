@@ -5,6 +5,7 @@ import { cache } from "react";
 import { publicDb } from "@/lib/supabase/public";
 import { readContentQuery } from "@/lib/content-query";
 import { contentVisual, courseVisual, pageVisual, withCover } from "@/lib/covers";
+import { linkTitleIndex } from "@/lib/link-titles";
 
 // Successful queries, including empty/unpublished results, are authoritative.
 // During a backend outage ISR retains its last successful page; do not cache a
@@ -173,6 +174,11 @@ export const getPosts = cache(async (limit = 50) => {
   // Keep explicitly noindexed drafts/review articles out of public discovery surfaces.
   return posts.filter(post => !post.seo_noindex).map((post) => withCover(post, contentVisual));
 });
+
+// Titles of our own pages, for CMS links whose text is only an address (cleanHtml's `titles`).
+export const getLinkTitles = cache(async () =>
+  linkTitleIndex({ posts: await getPosts(ALL_POSTS_LIMIT), courses: await getCourses() }),
+);
 
 export const getPost = cache(async (slug) =>
   withCover(await safe(() =>

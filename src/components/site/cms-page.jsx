@@ -10,7 +10,7 @@ import { TrialVideoLink } from "@/components/site/trial-video-link";
 import { PageSections } from "@/components/site/page-sections";
 import { cleanHtml } from "@/lib/sanitize";
 import { formatDate, slugify, whatsappLink } from "@/lib/format";
-import { getQuranCourses, getFaqs, getPlans, getPageVideo, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
+import { getQuranCourses, getFaqs, getLinkTitles, getPlans, getPageVideo, getSettings, getTeachers, getTestimonials } from "@/lib/site-data";
 import { analyticsConfig, cookielessAnalyticsConfig } from "@/lib/analytics";
 import { CmsPageSchema } from "@/components/site/custom-code";
 import { safeJsonLd, shouldIncludeInSitemap, modifiedIso } from "@/lib/seo";
@@ -57,7 +57,8 @@ export async function CmsPage({ page }) {
     getPageVideo(page.id),
   ]);
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I have a question.");
-  const { html, toc } = withHeadingIds(cleanHtml(page.body_html ?? ""));
+  const titles = await getLinkTitles();
+  const { html, toc } = withHeadingIds(cleanHtml(page.body_html ?? "", { titles }));
   const video = pageVideo(videoRecord?.video);
   const watch = video?.primary && page.template === "standard";
   const isPolicy = page.template === "policy";
@@ -128,7 +129,7 @@ export async function CmsPage({ page }) {
         </div>
       )}
       {video && !watch && <PageVideo video={{ ...video, primary: false }} />}
-      <PageSections sections={sections} data={{ courses, plans, faqs, teachers, testimonials, whatsappHref: wa, heroImage: page.cover_url ? { src: page.cover_url, alt: page.cover_alt } : null }} />
+      <PageSections sections={sections} data={{ courses, plans, faqs, teachers, testimonials, linkTitles: titles, whatsappHref: wa, heroImage: page.cover_url ? { src: page.cover_url, alt: page.cover_alt } : null }} />
       {!isPolicy && !needs.has("cta") && (
         <CtaBand title="Read a page with a teacher" text="Three days of live lessons, free and without a card. Only the Weekend plan is excluded. Admissions finds a teacher who is free at your hour and agrees the time with you." whatsappHref={wa} />
       )}
