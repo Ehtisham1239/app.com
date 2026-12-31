@@ -46,7 +46,9 @@ export default async function SiteLayout({ children }) {
   const identity = settings["site.identity"] || {};
   const contact = settings["site.contact"] || {};
   const brandName = settings["site.identity"]?.name ?? "Online Quran College";
-  const header = (menus.header ?? []).map(({ label, href, opens_new_tab }) => ({ label, href, opens_new_tab }));
+  // The header always carries the "Register for free" button, so a menu entry for the trial page would show the same
+  // link twice and push the last entry onto a second line (31 Dec 2026).
+  const header = (menus.header ?? []).filter(({ href }) => !/^\/free-trial\/?(?:[?#]|$)/.test(href || "")).map(({ label, href, opens_new_tab }) => ({ label, href, opens_new_tab }));
   if (!header.some((item) => item.href === "/locations")) header.splice(3, 0, { label: "Areas", href: "/locations" });
   const courseLinks = courses.map(({ slug, title, age_group }) => ({ slug, title, age_group }));
   const footerMenus = {

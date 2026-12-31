@@ -67,7 +67,9 @@ test("a source is an official page, a study or the text itself, and the link say
 test("the new words are plain, and the site shows their tables, links and Arabic", () => {
   for (const { slug, words } of EDITS) {
     assert.doesNotMatch(text(words), FORM_LETTER, slug);
-    const shown = cleanHtml(words);
+    // One edit ends with the opening tag of the next heading, whose words already stand in the article. On its own that
+    // heading is empty, and empty headings are dropped since 31 Dec 2026, so it gets a word here.
+    const shown = cleanHtml(/<h[2-4]>\s*$/.test(words) ? `${words}x` : words);
     for (const tag of ["<table", "<th scope", "<a href", "<li", "<h2", "<h3", 'lang="ar"']) assert.equal(shown.split(tag).length, words.split(tag).length, `${slug}: ${tag}`);
     // Arabic outside a span would be read from the wrong side.
     const plain = words.replace(/<span lang="ar" dir="rtl">[\s\S]*?<\/span>/g, "");
