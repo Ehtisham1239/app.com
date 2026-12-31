@@ -6,6 +6,7 @@ import { db, downloadCsv, useLoad } from "@/lib/admin/db";
 import { useAccess } from "@/lib/admin/access";
 import { RESOURCES } from "@/lib/admin/resources";
 import { analyzeSeo, duplicateMetadata } from "@/lib/seo";
+import { asPublished } from "@/lib/admin/published-record";
 import { SITE_URL } from "@/lib/config";
 import { Card, EmptyState, ErrorState, Loading, PageHeader, StatCard } from "@/components/admin/ui";
 const TYPES = [{ key: "pages", table: "pages", label: "Page", permission: "pages:read" }, { key: "blog", table: "blog_posts", label: "Article", permission: "blog:read" }, { key: "courses", table: "courses", label: "Course", permission: "courses:read" }];
@@ -29,7 +30,7 @@ export default function SeoPage() {
         const { data, error } = await q; if (error) throw error;
         rows.push(...(data || [])); if (!data || data.length < 500) break;
       }
-      return rows.map((row) => ({ ...row, type: type.key, typeLabel: type.label, auditId: `${type.key}:${row.id}`, path: RESOURCES[type.key].publicPath(row), audit: analyzeSeo(row) }));
+      return rows.map((row) => ({ ...row, type: type.key, typeLabel: type.label, auditId: `${type.key}:${row.id}`, path: RESOURCES[type.key].publicPath(row), audit: analyzeSeo(asPublished(row)) }));
     }));
     return { data: lists.flat() };
   }, [permissions]);

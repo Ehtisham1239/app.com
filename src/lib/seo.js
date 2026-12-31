@@ -51,7 +51,13 @@ export function analyzeSeo(record = {}, siteUrl = "https://www.onlinequrancolleg
     { id: "alt", label: `${missingAlt} images without an alt attribute`, pass: missingAlt === 0, advice: "Describe informative images. Keep alt=\"\" for purely decorative images." },
     { id: "links", label: `${linkCounts.invalid} empty or unsafe links`, pass: linkCounts.invalid === 0, advice: "Replace empty and # links with a useful destination." },
   ];
-  if (keyword) checks.push({ id: "focus", label: "Focus phrase appears naturally in the title or content", pass: `${title} ${text}`.toLowerCase().includes(keyword), advice: "Use your focus phrase naturally where relevant. Do not repeat it just to satisfy this check." });
+  // Every word of the phrase, in any order: asking for the exact phrase made people (and assistants) bolt
+  // "online quran classes in vienna ..." sentences onto pages that already named Vienna and online Quran classes.
+  if (keyword) {
+    const haystack = `${title} ${text}`.toLowerCase();
+    const terms = keyword.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2);
+    checks.push({ id: "focus", label: "Words of the focus phrase appear in the title or content", pass: terms.length ? terms.every((w) => haystack.includes(w)) : haystack.includes(keyword), advice: "Use the words of your focus phrase where they belong; they need not appear as one exact phrase. Do not add a sentence just to satisfy this check." });
+  }
   return { title, description, words, linkCounts, checks, recommendations: checks.filter((c) => !c.pass), score: Math.round(100 * checks.filter((c) => c.pass).length / checks.length) };
 }
 export function duplicateMetadata(records) {

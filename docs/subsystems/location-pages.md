@@ -2,8 +2,9 @@
 title: City, state and country pages
 type: subsystem
 created: 2026-12-25
-updated: 2026-12-29
+updated: 2026-12-31
 sources:
+  - code: src/lib/admin/published-record.js
   - code: src/components/site/location-page.jsx
   - code: src/components/site/location-time-facts.jsx
   - code: src/components/site/location-related.jsx
@@ -90,6 +91,13 @@ Maghrib. Tasmania, the ACT and the Northern Territory show their capital.
 
 > ⚠️ A new city needs an entry in `CITY_COORDINATES`, or its page falls back to the UK and US clock table and
 > `tests/city-sunset.test.mjs` fails.
+
+> ⚠️ Text typed into a place page's CMS box replaces its built-in guide on the live page. On 31 Dec 2026 an
+> assistant working through the admin SEO checklist (which then read only the CMS box and reported "0 words") wrote a
+> ~200-word general text into 51 place pages and so replaced guides of 300-460 words; the texts shared up to 86% of
+> their phrases. They were put back from `content_revisions` (the snapshot is the row as it was before each save), and
+> the checklist now reads the guide a page shows (`src/lib/admin/published-record.js`). Leave the box empty unless
+> the text is true for that place alone.
 
 > ⚠️ Do not write a guide by copying another and changing the name. That is how nine city pages came to say the same thing.
 > `tests/place-guides.test.mjs` fails when two guides share more than 8% of their six-word phrases. Ask of every paragraph: would it be
