@@ -98,3 +98,5 @@ Append-only. Newest entries at the bottom.
 - 2026-12-31: [[tracking]] updated (GA4 runs from a destination tag in GTM version 32; the paused Google tag caused the gtag/js 404)
 
 - 2026-12-31: technical SEO sweep of the live site and Search Console. The weekly crawl (`scripts/site-crawl.mjs --check-external`) now checks links to other websites, the x-default page `/locations` carries the hubs' hreflang set (`src/lib/market-alternates.js`), and the Munich guide's "this" link names its article
+
+- 2026-12-31: [[location-pages]] 51 place guides put back after an assistant replaced them with ~200-word general texts (up to 86% alike); 20 sentences that only repeated a focus phrase taken out of articles; the admin SEO checklist now reads the guide a place page shows and asks for the words of a focus phrase, not the exact phrase
