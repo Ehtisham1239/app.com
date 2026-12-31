@@ -2,6 +2,7 @@ import { SEARCH_INTENTS } from "@/lib/search-intent";
 import { contentMetadata } from "@/lib/seo-metadata";
 import { NavigationLink as Link } from "@/components/site/navigation-link";
 import { PageHero } from "@/components/site/chrome";
+import { DirectorySearch } from "@/components/site/directory-search";
 import { CtaBand, FaqList, TeacherCard } from "@/components/site/sections";
 import { faqSchema, safeJsonLd } from "@/lib/seo";
 import { getSettings, getTeachers } from "@/lib/site-data";
@@ -34,6 +35,20 @@ export default async function TeachersPage() {
   const [teachers, settings] = await Promise.all([getTeachers(), getSettings()]);
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I would like to know about your teachers.");
   const people = teacherListSchema(teachers, SITE_URL);
+  const entries = teachers.map((teacher) => {
+    const language = (teacher.languages ?? []).map(value => value.trim()).filter(Boolean);
+    const gender = teacher.gender === "female" ? ["Female"] : teacher.gender === "male" ? ["Male"] : [];
+    return {
+      id: teacher.slug,
+      text: [teacher.display_name, teacher.headline, ...language, ...(teacher.specialties ?? [])].filter(Boolean).join(" "),
+      values: { language, gender },
+      content: <TeacherCard teacher={teacher} />,
+    };
+  });
+  const facets = [
+    { key: "language", label: "Teaching language", allLabel: "All languages" },
+    { key: "gender", label: "Teacher preference", allLabel: "Any teacher" },
+  ].map(facet => ({ ...facet, options: [...new Set(entries.flatMap(({ values }) => values[facet.key]))].sort() }));
   return (
     <>
       {people && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(people) }} />}
@@ -42,12 +57,8 @@ export default async function TeachersPage() {
       <section className="page-wrap py-14 sm:py-16">
         {teachers.length > 0 ? (
           <>
-          <h2 className="sr-only">Our teachers</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {teachers.map((t) => (
-              <TeacherCard key={t.id} teacher={t} />
-            ))}
-          </div>
+          <h2 className="mb-5 text-2xl sm:text-3xl">Find a teacher</h2>
+          <DirectorySearch entries={entries} facets={facets} searchLabel="Search by name or subject" itemName="teacher" listClassName="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" />
           </>
         ) : (
           <div className="grid gap-5 md:grid-cols-2">

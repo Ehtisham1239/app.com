@@ -11,7 +11,11 @@ export function CurrencyPricing({ plans, defaultCurrency = "USD", explicit = fal
   const [currency, setCurrency] = useVisitorCurrency(currencies, defaultCurrency, explicit);
   return (
     <div>
-      <label className="mb-6 flex flex-wrap items-center gap-3 font-semibold text-mushaf-900">Display currency<select value={currency} onChange={(e) => setCurrency(e.target.value)} className="input w-auto" aria-label="Display currency">{currencies.map((code) => <option key={code} value={code}>{code}</option>)}</select></label>
+      <div className="directory-toolbar">
+        <label className="directory-field max-w-52">Display currency
+          <select value={currency} onChange={(e) => setCurrency(e.target.value)}>{currencies.map((code) => <option key={code} value={code}>{code}</option>)}</select>
+        </label>
+      </div>
       <PricingCards plans={plans} currency={currency} fx={fx} />
       <p className="mt-5 text-sm text-ink-soft">
         {fx
