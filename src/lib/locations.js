@@ -948,8 +948,8 @@ export const locationLastModified = (page, guideUpdatedAt) => [page?.updated_at,
 export const INDEXED_MARKETS = ["united-kingdom", "united-states", "australia", "canada", "united-arab-emirates"];
 // hreflang for the five country hubs: same service, one English page per market, so
 // Google can show the UK hub in the UK, the Australia hub in Australia, and so on.
-// x-default is the country directory. Only hubs carry these tags, and every hub lists
-// all five (the tags must be reciprocal).
+// x-default is the country directory. The hubs and the directory carry these tags (src/lib/market-alternates.js),
+// and each lists all five plus x-default (the tags must be reciprocal; the directory too since 31 Dec 2026).
 export const MARKET_HREFLANG = { "united-kingdom": "en-GB", "united-states": "en-US", canada: "en-CA", australia: "en-AU", "united-arab-emirates": "en-AE" };
 export function marketHreflang(siteUrl) {
   const languages = Object.fromEntries(INDEXED_MARKETS.map((slug) => [MARKET_HREFLANG[slug], `${siteUrl}/locations/${slug}`]));

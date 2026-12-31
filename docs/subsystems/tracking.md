@@ -50,6 +50,13 @@ pages repeat the same rules inline.
 > only through a container. The `ga-disable-G-Y7XQGEXTN4` switch in the adapter and both US pages is
 > what stops it.
 
+> ⚠️ Inside the container GA4 is a Google Analytics *destination* tag ("Google Analytics G-57TGPTDNT4", version 32,
+> published 31 Dec 2026), not a Google tag. G-57TGPTDNT4 is also linked to the other Google tag GT-PJ46G6PQ
+> (AW-18534318879, "Untitled tag"), so a Google tag with that ID asked `gtag/js?id=G-57TGPTDNT4` on every page and got
+> 404 (Best Practices 96 in PageSpeed). The old "Google tag - GA4 (cookieless)" is paused, not deleted: un-pausing it
+> brings the 404 back. The destination tag carries the same settings (no automatic page_view, `client_storage` none,
+> signals and ad personalisation off).
+
 > ⚠️ Google must get the public path plus campaign parameters only (`campaignQuery`). Dropping the
 > campaign values loses ad attribution; passing the raw address sends lead references.
 

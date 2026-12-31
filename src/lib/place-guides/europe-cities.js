@@ -117,7 +117,7 @@ For children in primary school, half past two or three is worth trying. The half
 
 ## Parents who want to learn too
 
-It happens often that a mother or father sits beside the child for a few weeks, notices what they never learned, and asks for a lesson of their own. That works well when the two lessons are on different days. You will practise together without comparing. If you start with the letters, the first month looks like [this](/blog/adult-quran-beginner-first-month).
+It happens often that a mother or father sits beside the child for a few weeks, notices what they never learned, and asks for a lesson of their own. That works well when the two lessons are on different days. You will practise together without comparing. If you start with the letters, [an adult beginner's first month](/blog/adult-quran-beginner-first-month) shows what to expect.
 
 ## Asking for a female teacher
 
