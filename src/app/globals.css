@@ -186,10 +186,6 @@
     overflow: hidden;
     border-radius: .82rem .82rem 0 0;
   }
-  .inner-hero-visual img[data-image-kind="chart"] {
-    object-fit: contain;
-    background: var(--color-cream);
-  }
   .cover-title {
     margin: 0;
     padding: .9rem clamp(.9rem, 2.5vw, 1.35rem);
@@ -229,7 +225,6 @@
   /* Shared server-rendered card styles keep utility strings out of repeated
      HTML and hydration payloads without changing content or layout. */
   .course-visual { @apply relative aspect-[3/2] overflow-hidden; }
-  :is(.course-visual, .article-preview) img[data-image-kind="chart"] { object-fit: contain; background: var(--color-cream); }
   .course-body { @apply flex flex-1 flex-col px-5 pb-5 pt-5; }
   .course-title { @apply text-xl font-bold leading-snug text-mushaf-900; }
   .course-summary { @apply mt-2 flex-1 text-[0.97rem] leading-relaxed text-ink-soft; }
@@ -531,6 +526,11 @@ main section[id], main [id^="c-"], main [id^="t-"] { scroll-margin-top: 7rem; }
   .prose-oqc, .prose { overflow-wrap: anywhere; }
 }
 img { max-width: 100%; }
+/* Plates may include labels or rule diagrams along their edges. */
+:is(.inner-hero-visual, .course-visual, .article-preview) img[data-image-kind="chart"] {
+  object-fit: contain;
+  background: var(--color-cream);
+}
 .editorial-card {
   min-width: 0;
   overflow: hidden;
