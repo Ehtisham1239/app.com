@@ -57,5 +57,17 @@ for path in /review /copoloit; do
     *) fail "Unexpected redirect for $path: $result" ;;
   esac
 done
+echo "== The home page answers its lesson heading, and the verse leads to its surah"
+# 2 Jan 2027 (#578). The loop allows for the minute or two the host needs to swap in a new build after a merge.
+home_ok=0
+for attempt in $(seq 1 30); do
+  curl -sS --connect-timeout 10 --max-time 30 -o "$work/home.html" "$base/" || true
+  if grep -Fq "Each lesson is a live video call of 30 minutes with one teacher and one learner." "$work/home.html" \
+    && grep -Fq 'href="/surahs/al-alaq#text"' "$work/home.html"; then home_ok=1; break; fi
+  sleep 10
+done
+test "$home_ok" = "1" || fail "The home page lost the answer under its lesson heading or the link from Qur’an 96:1"
+! grep -Fq "Ijazah teachers" "$work/home.html" || fail "The home page claims Ijazah teachers again; one public profile lists an ijazah"
+
 rm -rf "$work"
 echo "All live checks passed"
