@@ -8,7 +8,7 @@ import { getFaqs, getPlans, getSettings } from "@/lib/site-data";
 import { whatsappLink } from "@/lib/format";
 import { faqSchema, safeJsonLd, STATIC_PAGES_REVIEWED } from "@/lib/seo";
 import { getUsdRates } from "@/lib/fx";
-import { feeAnswer } from "@/lib/fee-answer";
+import { worldFeeAnswer } from "@/lib/fee-answer";
 import { INDEXED_MARKETS, getLocation, locationPath } from "@/lib/locations";
 
 export const revalidate = 3600;
@@ -23,8 +23,8 @@ export default async function PricingPage() {
   // General fee, payment and missed-class questions; country-specific answers stay on their country pages.
   const feeFaqs = faqs.filter((f) => !/^Market:/i.test(f.category || "") && /fee|pay|cancel|discount|reschedul|miss/i.test(`${f.category} ${f.question}`));
   const wa = whatsappLink(settings["site.contact"]?.whatsapp, "Assalamu alaikum, I have a question about your fees.");
-  // Direct answer for the most-searched fee question; built from the same published plans as the cards.
-  const quickAnswer = feeAnswer(plans, fx, "GBP", "the UK", settings["site.family_discount"]);
+  // Direct answer for the most-searched fee question, for every market; built from the same published plans as the cards.
+  const quickAnswer = worldFeeAnswer(plans, fx, settings["site.family_discount"]);
   const familyDiscount = settings["site.family_discount"];
   const familyDiscountCopy = familyDiscount?.enabled && Number(familyDiscount?.percent) > 0
     ? `Each additional child from the same family gets ${Number(familyDiscount.percent)}% off the monthly fee.`

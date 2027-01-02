@@ -37,7 +37,7 @@ export async function UsStatePage({ state }) {
     {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faq.faqs)) }} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(locationServiceSchema({ country, city: place, placeName: `${state.name}, ${country.name}`, url: `${SITE_URL}${path}`, siteUrl: SITE_URL, description: intro })) }} />
-    <PageHero breadcrumbs={breadcrumbs} path={path} mainEntity={`${SITE_URL}${path}#service`} title={cms?.title || state.title} intro={intro} visual={picture ? <ContentImage src={picture.src} alt={picture.alt || state.title} priority sizes="(max-width: 1023px) 90vw, 600px" className="aspect-[3/2] w-full object-cover" /> : <PlaceClock places={SPLIT_STATES[state.slug] ?? [state]} />}>
+    <PageHero breadcrumbs={breadcrumbs} language="en-US" path={path} mainEntity={`${SITE_URL}${path}#service`} title={cms?.title || state.title} intro={intro} visual={picture ? <ContentImage src={picture.src} alt={picture.alt || state.title} priority sizes="(max-width: 1023px) 90vw, 600px" className="aspect-[3/2] w-full object-cover" /> : <PlaceClock places={SPLIT_STATES[state.slug] ?? [state]} />}>
       <div className="mt-6 flex flex-wrap items-center gap-3"><Link className="btn btn-gold" href={trialHref}>Register for free</Link><a className="btn btn-outline-light" href="tel:+17869645678">Call our US team: +1 (786) 964-5678</a></div>
       <p className="mt-3 max-w-xl text-[0.97rem] leading-relaxed text-ink-soft">Three days free, and no card needed. Only the Weekend plan has no free trial.</p>
     </PageHero>

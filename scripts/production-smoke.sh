@@ -69,5 +69,11 @@ done
 test "$home_ok" = "1" || fail "The home page lost the answer under its lesson heading or the link from Qur’an 96:1"
 ! grep -Fq "Ijazah teachers" "$work/home.html" || fail "The home page claims Ijazah teachers again; one public profile lists an ijazah"
 
+echo "== Market pages name their own English"
+# 2 Jan 2027: the page schema said en-GB on the US page, whose hreflang is en-US.
+curl -sS --connect-timeout 10 --max-time 30 -o "$work/us-hub.html" "$base/locations/united-states" || fail "The US page did not answer"
+grep -Fq '"inLanguage":"en-US"' "$work/us-hub.html" || fail "The US page schema does not say en-US"
+grep -Fq 'property="og:locale" content="en_US"' "$work/us-hub.html" || fail "The US page Open Graph locale is not en_US"
+
 rm -rf "$work"
 echo "All live checks passed"

@@ -84,21 +84,22 @@ function BoardHero({ eyebrow, title, intro, children, jsonLd, path, breadcrumbs 
 
 // The page node every hero publishes. pageType (for example ProfilePage) and mainEntity (the @id of the
 // Person, Course or Service the page is about) tie the page to the thing it describes (26 Dec 2026).
-function heroPageSchema({ path, title, intro, datePublished, dateModified, pageType = "WebPage", mainEntity }) {
-  return { "@context": "https://schema.org", "@type": pageType, "@id": `${SITE_URL}${path}#webpage`, url: `${SITE_URL}${path}`, name: title, description: intro, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-GB", ...(mainEntity ? { mainEntity: { "@id": mainEntity } } : {}), ...(datePublished ? { datePublished } : {}), ...(dateModified ? { dateModified } : {}) };
+// language: the English the page is written for (src/lib/market-language.js); en-GB unless a market page says otherwise.
+function heroPageSchema({ path, title, intro, datePublished, dateModified, pageType = "WebPage", mainEntity, language = "en-GB" }) {
+  return { "@context": "https://schema.org", "@type": pageType, "@id": `${SITE_URL}${path}#webpage`, url: `${SITE_URL}${path}`, name: title, description: intro, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#organization` }, inLanguage: language, ...(mainEntity ? { mainEntity: { "@id": mainEntity } } : {}), ...(datePublished ? { datePublished } : {}), ...(dateModified ? { dateModified } : {}) };
 }
 
-export function PageHero({ eyebrow, title, intro, children, arabic, visual, path, art, imageOverride, board = false, modified, published, visualOnMobile = true, pageType, mainEntity, verse, breadcrumbs }) {
+export function PageHero({ eyebrow, title, intro, children, arabic, visual, path, art, imageOverride, board = false, modified, published, visualOnMobile = true, pageType, mainEntity, verse, breadcrumbs, language }) {
   const dateModified = modifiedIso(modified);
   const datePublished = modifiedIso(published);
   if (board) {
-    const jsonLd = path && <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity })) }} /><CmsPageSchema path={path} /></>;
+    const jsonLd = path && <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity, language })) }} /><CmsPageSchema path={path} /></>;
     return <BoardHero {...{ eyebrow, title, intro, children, jsonLd, path, breadcrumbs }} />;
   }
   const image = imageOverride || heroArt(art || path || title, title);
   return (
     <section className="inner-hero text-mushaf-900">
-      {path && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity })) }} />}
+      {path && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(heroPageSchema({ path, title, intro, datePublished, dateModified, pageType, mainEntity, language })) }} />}
       {path && <CmsPageSchema path={path} />}
       <div className="page-wrap inner-hero-layout grid items-center gap-7 py-9 sm:py-14 lg:grid-cols-2 lg:gap-14">
         <div className="min-w-0">

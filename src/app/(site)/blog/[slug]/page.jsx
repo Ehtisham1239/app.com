@@ -23,6 +23,7 @@ import { formatDate, truncate, stripHtml, whatsappLink } from "@/lib/format";
 import { SITE_URL } from "@/lib/config";
 import { LOCATIONS } from "@/lib/locations";
 import { COUNTRY_HUBS } from "@/lib/country-hubs";
+import { articleLanguage, ogLocale } from "@/lib/market-language";
 
 const articleMarkets = {
   "online-quran-class-fees-usa-comparison": "united-states",
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }) {
   if (!post) return { title: "Article not found" };
   const description = post.seo_description || post.excerpt || truncate(stripHtml(post.body_html), 158);
   const dates = articleDates(post), author = articleAuthor(post.author_name);
-  const metadata = contentMetadata({ ...post, published_at: dates.published, updated_at: dates.modified }, { path: `/blog/${post.slug}`, description, type: "article" });
+  const metadata = contentMetadata({ ...post, published_at: dates.published, updated_at: dates.modified }, { path: `/blog/${post.slug}`, description, type: "article", locale: ogLocale(articleLanguage(post.slug)) });
   return {
     ...metadata,
     authors: [{ name: author.name, url: `${SITE_URL}${authorPath(post.author_name)}` }],
@@ -94,7 +95,7 @@ export default async function PostPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema(breadcrumbs, SITE_URL)) }} />
       {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema(faqs)) }} />}
-      <article className="blog-article bg-white">
+      <article className="blog-article bg-white" lang={articleLanguage(post.slug)}>
         <PageHero path={`/blog/${post.slug}`} breadcrumbs={breadcrumbs} eyebrow={post.category} title={post.title} visual={<ContentImage src={visual.src} alt={visual.alt} priority sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 4rem), (max-width: 1216px) 46vw, 550px" className="block aspect-[3/2] w-full object-cover object-center" />}>
           <p className="mt-5 flex flex-wrap items-center gap-3 text-sm text-ink-soft"><Link href={authorPath(post.author_name)} rel="author" className="underline underline-offset-4">{author.name}</Link>{dates.published && <span>Published <time dateTime={dates.published}>{formatDate(dates.published, "UTC")}</time></span>}{dates.showModified && <span>Updated <time dateTime={dates.modified}>{formatDate(dates.modified, "UTC")}</time></span>}{readingMinutes > 0 && <span>{readingMinutes} min read</span>}<Link href="/editorial-standards" className="underline underline-offset-4">How we write</Link></p>
         </PageHero>

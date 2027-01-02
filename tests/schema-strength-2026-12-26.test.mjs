@@ -39,7 +39,8 @@ test("location services carry the page's own opening sentence and a stable @id",
 
 test("each page node points at what the page is about", () => {
   const chrome = read("src/components/site/chrome.jsx");
-  assert.match(chrome, /function heroPageSchema\(\{ path, title, intro, datePublished, dateModified, pageType = "WebPage", mainEntity \}\)/);
+  // language joined on 2 Jan 2027: market pages name their own English (src/lib/market-language.js).
+  assert.match(chrome, /function heroPageSchema\(\{ path, title, intro, datePublished, dateModified, pageType = "WebPage", mainEntity, language = "en-GB" \}\)/);
   assert.equal((chrome.match(/safeJsonLd\(heroPageSchema\(/g) || []).length, 2, "both hero layouts use it");
   assert.match(read("src/app/(site)/teachers/[slug]/page.jsx"), /pageType="ProfilePage" mainEntity=\{person\?\.\["@id"\]\}/);
   assert.match(read("src/app/(site)/courses/[slug]/page.jsx"), /mainEntity=\{jsonLd\?\.\["@id"\]\}/);
