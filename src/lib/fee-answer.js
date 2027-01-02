@@ -38,6 +38,30 @@ export function feeAnswer(plans, fx, localCurrency = "GBP", place = "the UK", fa
   return { question: FEE_QUESTION, answer: sentences.join(" "), usd, local, localCurrency, approximate };
 }
 
+// The fees page answers for every market at once (2 Jan 2027): it used to give the UK figure only, so it competed with
+// the UK page for the same question and left the other markets out. Each market page keeps its own currency answer.
+// A currency whose rates are missing is left out rather than guessed.
+export const WORLD_FEE_PLACES = [["GBP", "the UK"], ["AUD", "Australia"], ["AED", "the UAE"]];
+
+export function worldFeeAnswer(plans, fx, familyDiscount = null) {
+  const base = feeAnswer(plans, fx, "USD", "", familyDiscount);
+  if (!base) return null;
+  const rows = (Array.isArray(plans) ? plans : []).filter((plan) => displayPrice(plan.prices, "USD", fx));
+  let converted = false;
+  const markets = WORLD_FEE_PLACES.map(([currency, place]) => {
+    const local = rows.map((plan) => displayPrice(plan.prices, currency, fx));
+    if (!local.length || local.some((price) => !price || !Number.isFinite(price.amount_minor))) return null;
+    const approximate = local.some((price) => price.approximate);
+    converted ||= approximate;
+    return `${approximate ? "about " : ""}${fmtRange(range(local.map((price) => price.amount_minor)), currency)} in ${place}`;
+  }).filter(Boolean);
+  const [first, ...rest] = base.answer.split(/(?<=\.) /);
+  const local = markets.length
+    ? [`A month, that is ${markets.length > 1 ? `${markets.slice(0, -1).join(", ")} and ${markets.at(-1)}` : markets[0]}${converted ? " at the latest available exchange rate" : ""}; families in Canada and other countries are quoted in US dollars.`]
+    : [];
+  return { ...base, answer: [first, ...local, ...rest].join(" "), markets };
+}
+
 // One row per published monthly plan for the fee table on the market hubs (owner, 27 Dec 2026: publish the
 // 26 Jan drafts now). USD always; the hub's own currency beside it, marked "≈" when converted. A plan with no
 // USD price is left out rather than guessed.

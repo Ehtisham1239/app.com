@@ -1,5 +1,6 @@
 import { slugify, stripHtml } from "./format.js";
 import { categoryTopics } from "./topic-entities.js";
+import { articleLanguage } from "./market-language.js";
 
 // Reject malformed/polluted page values rather than serving duplicate first pages.
 // The ?category= topic filter was removed on 18 Nov 2026; /blog?category=... now 301s to /blog.
@@ -44,7 +45,8 @@ export function blogPosting(post, { siteUrl, visual, html, description }) {
     "@id": `${url}#article`,
     headline: post.title,
     description,
-    inLanguage: "en-GB",
+    // An article about one market is written in its English (2 Jan 2027); every other article stays en-GB.
+    inLanguage: articleLanguage(post.slug),
     ...(post.category ? { articleSection: post.category } : {}),
     ...(categoryTopics(post.category).length ? { about: categoryTopics(post.category) } : {}),
     ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
