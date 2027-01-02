@@ -39,6 +39,8 @@ test("location, state and article pages pass their language on", () => {
   const article = read("src/app/(site)/blog/[slug]/page.jsx");
   assert.match(article, /locale: ogLocale\(articleLanguage\(post\.slug\)\)/);
   assert.match(article, /<article className="blog-article bg-white" lang=\{articleLanguage\(post\.slug\)\}>/);
+  // The page node agrees with the article node (the live check on 2 Jan 2027 found WebPage en-GB beside BlogPosting en-US).
+  assert.match(article, /<PageHero path=\{`\/blog\/\$\{post\.slug\}`\} language=\{articleLanguage\(post\.slug\)\}/);
   assert.match(read("src/components/site/chrome.jsx"), /inLanguage: language,/);
 });
 
