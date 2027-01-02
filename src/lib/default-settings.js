@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS = {
     trustpilot: "",
   },
   "site.hero": {
-    title: "Learn Quran online with live one-to-one classes",
+    title: "Live one-to-one online Quran classes",
     subtitle: "One teacher, one learner. Start with the Arabic letters, read with Tajweed or begin memorising, at an hour that suits your family.",
     primary_label: "Register for free",
     secondary_label: "Explore courses",
@@ -72,7 +72,7 @@ export const DEFAULT_SETTINGS = {
   "site.chat": { enabled: true, widget_key: "BZrCMwoaC3UYn9OpkcSASivkWFYm5A0B" },
   "site.analytics": { enabled: true, ga4_measurement_id: "G-57TGPTDNT4", gtm_container_id: "GTM-W7CMZS53" },
   "site.seo": {
-    title: "Online Quran College — Live 1-on-1 Online Quran Classes",
+    title: "Online Quran Classes for Kids & Adults · Online Quran College",
     description:
       "Learn Quran online with live one-to-one classes for children and adults. Noorani Qaida, Tajweed, Hifz and Arabic, with 3 days free on every plan except Weekend.",
   },

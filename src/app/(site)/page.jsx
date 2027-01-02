@@ -27,7 +27,9 @@ const COUNTRY_GUIDES = [
   { href: "/blog/online-quran-classes-europe-time-zones", plate: "clock-europe", title: "Quran classes across Europe", text: "Local lesson times, clock changes and a guide to arranging your trial." },
 ];
 
-// What the published questions and answers say about a lesson.
+// What the published questions and answers say about a lesson. Every published plan has 30-minute one-to-one classes.
+// The first sentence answers the heading on its own, for a reader who stops there (and for answer engines).
+const LESSON_ANSWER = "Each lesson is a live video call of 30 minutes with one teacher and one learner. You read from the page on the screen, the teacher listens and corrects you, and you end with a page to practise before the next lesson.";
 const LESSON = [
   ["The page is on your screen", "Your teacher opens the Qaida or the mushaf on screen, so there are no books to buy."],
   ["You read, the teacher listens", "Pronunciation is corrected as you go, and Tajweed rules come up in the lines you are reading."],
@@ -79,7 +81,7 @@ export default async function HomePage() {
         <div className="page-wrap">
           <SectionHeading
             title={<span id="courses-heading">Online Quran courses, from the first letter to Hifz</span>}
-            intro="New to Arabic letters? Begin with Noorani Qaida. If you can already read, work on your Tajweed, start memorising, or learn what the verses mean."
+            intro="Our online Quran classes are for children from about 4½ and for adults of any age. New to Arabic letters? Begin with Noorani Qaida. If you can already read, work on your Tajweed, start memorising, or learn what the verses mean."
           />
           <div className="mt-9">
             <CoursesGrid courses={courses} swipe />
@@ -110,7 +112,7 @@ export default async function HomePage() {
       <section className="board py-14 sm:py-20" aria-labelledby="lesson-heading">
         <div className="page-wrap grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            <SectionHeading tone="dark" title={<span id="lesson-heading">What happens in a 30-minute lesson</span>} />
+            <SectionHeading tone="dark" title={<span id="lesson-heading">What happens in a 30-minute lesson</span>} intro={LESSON_ANSWER} />
             <dl className="mt-8 space-y-6">
               {LESSON.map(([title, text]) => (
                 <div key={title} className="border-l-2 border-gold-400 pl-5">
