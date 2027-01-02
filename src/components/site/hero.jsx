@@ -15,7 +15,7 @@ const HERO_SIZES = "(max-width: 471px) calc(100vw - 48px), (min-width: 768px) an
 const HERO_AVIF = "/brand/oqc-home-hero-v3-320.avif 320w, /brand/oqc-home-hero-v3-440.avif 440w, /brand/oqc-home-hero-v3-640.avif 640w";
 const HERO_WEBP = "/brand/oqc-home-hero-v3-320.webp 320w, /brand/oqc-home-hero-v3-440.webp 440w, /brand/oqc-home-hero-v3-640.webp 640w";
 const DEFAULT_HERO = {
-  title: "Learn Quran online with live one-to-one classes",
+  title: "Live one-to-one online Quran classes",
   subtitle: "Live Quran lessons for children and adults. Choose your course and a time that suits your family.",
   primary_label: "Register for free", secondary_label: "Explore courses", badges: [],
 };
@@ -48,7 +48,7 @@ export function HomeHero({ hero }) {
           </ul>}
           <blockquote className="hero-verse verse-card mt-7 w-fit max-w-full border-s-2 border-gold-400 ps-4">
             <p lang="ar" dir="rtl" className="arabic verse-ar text-left text-[1.8rem] text-mushaf-900 sm:text-[2.15rem]">{AL_ALAQ_1.split(" ").map((word, i) => <Fragment key={word}>{i > 0 && " "}<span className="verse-word" style={{ "--i": i }}>{word}</span></Fragment>)}</p>
-            <p className="verse-en text-[0.95rem] leading-relaxed text-ink-soft">“Recite in the name of your Lord who created” <span className="whitespace-nowrap font-semibold text-leaf-800">Qur’an 96:1</span></p>
+            <p className="verse-en text-[0.95rem] leading-relaxed text-ink-soft">“Recite in the name of your Lord who created” <Link href="/surahs/al-alaq#text" prefetch={false} className="whitespace-nowrap font-semibold text-leaf-800 underline decoration-gold-400 underline-offset-4">Qur’an 96:1</Link></p>
           </blockquote>
         </div>
 

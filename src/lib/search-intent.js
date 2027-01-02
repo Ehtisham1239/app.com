@@ -1,9 +1,11 @@
 // Original, offering-matched topics. Query demand and ranking positions are unverified.
 export const SEARCH_INTENTS = {
+  // 2 Jan 2027: Search Console showed the home page for "online quran classes" (position 19) and hardly for "learn quran
+  // online" (2 impressions, position 68), which /blog/how-to-learn-quran-online answers. The home page takes the head term.
   "/": {
-    "phrase": "learn Quran online",
-    "heading": "Learn Quran online",
-    "intro": "Learn Quran online with a teacher of your own. Start with the Arabic letters, work on your reading or begin to memorise."
+    "phrase": "online Quran classes",
+    "heading": "Live one-to-one online Quran classes",
+    "intro": "Online Quran classes with a teacher of your own. Start with the Arabic letters, work on your reading or begin to memorise."
   },
   "/learn/quran-for-kids": {
     "phrase": "online Quran classes for kids",
